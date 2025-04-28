@@ -1,0 +1,151 @@
+{
+  "title": "Discrete Control System Design for Receiver Positioning and Accurate Satellite Tracking",
+  "url": "/projects/ee470_design_01_servomotor_control_sys/",
+  "layout": "fullpage",
+  "collection": "projects",
+  "description": "Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.",
+  "topics": [
+    "discrete control",
+    "state-space",
+    "pole placement",
+    "servomotor",
+    "satellite tracking",
+    "matlab",
+    "simulink"
+  ],
+  "groups": [
+    "coursework"
+  ],
+  "toc": false,
+  "importance": "4506758246",
+  "inline": false,
+  "featured": false,
+  "old_heading": "",
+  "nav_title": "Discrete Control System Design for Receiver Positioning and Accurate Satellite Tracking",
+  "preview": "assets/img/ee470/Position_Full_Plot.jpg"
+}
+
+## Overview {#overview}
+**Course:** EE-470 Discrete Digital Computer Control Systems
+**Project:** Final Design Project 01 - Discrete Control for Receiver Positioning and Satellite Tracking
+**Team:** Steven Placzek, Bryam Yanza
+**Date:** 2025-04-28
+
+This project designs a **discrete-time controller** for a **servo-driven receiver positioning system** (satellite tracking use-case). The design target was a tight transient response—**~1% overshoot** and **~0.05 s peak time**—so the actuator can reposition quickly without hunting or ringing that would break alignment.
+
+**Tools:** MATLAB + Simulink (state-space modeling, ZOH discretization, pole placement via `acker`)
+**Deliverable:** Digital controller design + simulation validation + rapid-prototyping readiness notes
+
+---
+
+## System Model (Plant) {#system-model-plant}
+The servo actuator was modeled from the open-loop transfer function:
+
+\[
+G_p(s) = \frac{6776.29}{s(s+48.27)}
+\]
+
+A state-space model was constructed with states \(x_1=\theta\) and \(x_2=\dot{\theta}\), then discretized using **zero-order hold (ZOH)** for digital implementation.
+
+---
+
+## Digital Control Design (Pole Placement) {#digital-control-design-pole-placement}
+**Performance specs:**
+
+- **Percent overshoot:** PO = 1%
+- **Peak time:** \(T_p = 0.05\) s
+- **Nominal controller sample time:** \(T_s = 0.01\) s (**100 Hz**)
+
+From PO and \(T_p\), the damping ratio \(\zeta\) and natural frequency \(\omega_n\) were computed, producing desired continuous poles, then mapped into the z-plane via:
+
+\[
+z = e^{sT_s}
+\]
+
+State-feedback gains were computed via **discrete-time pole placement**, then converted into an **output-feedback form** suitable for implementation:
+
+\[
+u(k) = -G_1\,y_1(k) - G_2\,y_2(k) + r(k)
+\]
+
+---
+
+## Implementation View (Simulink) {#implementation-view-simulink}
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1.png" "6f9c9acdc5c76e3903857624587e32d0676da12887283444b021dea0f17d88d1" "eager" >}}
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Continous_Sys_TF.png" "1e130cb5b7ffc701cd974779c6cba90ccaa0d47dd1f3928e9f4ce71d30c6d6c1" "eager" >}}
+  </div>
+</div>
+
+<div class="caption">
+  The controller was built and validated in Simulink using both continuous and discrete representations to verify that the discrete controller tracks the continuous design closely at the chosen sampling rate.
+</div>
+
+---
+
+## Sampling-Rate Sensitivity (50 Hz → 500 Hz) {#sampling-rate-sensitivity-50-hz--500-hz}
+A key part of the project was showing how sampling rate affects the _practical_ discrete response. Below are representative **position** and **velocity** step response comparisons at different sampling frequencies.
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Figure_1_Step_response_Pos_50Hz.png" "05ff60ce1764257e6258fa4bbdf690d5bedcd22f73ed612b6c7af7012cabaffd" "eager" >}}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Position_Full_Plot.jpg" "8034687caf0b679652c37d58232e4e14bdbf7ebcc8224e88ac1eca80d62c5da2" "eager" >}}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Sweep_500Hz_Pos.jpg" "5feed1c6c48f12f34e8351dfa70a89694cea161e3f28580992cdb0deba30d7b8" "eager" >}}
+  </div>
+</div>
+
+<div class="caption">
+  Position response sweep: increasing sampling frequency reduces discretization artifacts and improves how closely the discrete response overlays the continuous reference.
+</div>
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Figure_2_Step_Response_Vel_50Hz.png" "5aff5ab543bb1ef940227ef79906c704c0af218c58ae9c02b07088fb1cc2d6db" "eager" >}}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Velocity_Full_Plot.jpg" "1699b79faefd0cf78594f979d184268ea2d1797017cbf688d12878c77ded08b7" "eager" >}}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {{< figure "assets/img/ee470/Sweep_500Hz_Vel.jpg" "2d493335bce3bbf498dc736ec244bf5d68c0fee0f2055bf9427909b3eb5cfecd" "eager" >}}
+  </div>
+</div>
+
+<div class="caption">
+  Velocity response sweep: discrete velocity feedback can amplify measurement noise in real hardware, so filtering and careful timing become part of the control design (not an afterthought).
+</div>
+
+---
+
+## Performance Summary (100 Hz Design Point) {#performance-summary-100-hz-design-point}
+Simulation results show that the discrete controller closely matches the continuous design at **100 Hz**, meeting the intended transient response targets:
+
+| Metric             | Continuous | Discrete |
+| ------------------ | ---------: | -------: |
+| Peak time          |    0.049 s |  0.050 s |
+| Settling time (2%) |    0.061 s |  0.060 s |
+| Percent overshoot  |      0.98% |    1.02% |
+
+---
+
+## Hardware Feasibility Notes {#hardware-feasibility-notes}
+The report also documents practical constraints that matter when you leave MATLAB:
+
+- **Sampling/timing:** interrupt-driven timing to maintain a stable 100 Hz loop
+- **Noise:** velocity measurement filtering to prevent noise-driven control effort
+- **Limits:** saturation + anti-windup recommended for ±6 V actuator constraints
+- **Rapid prototyping readiness:** code-generation setup and I/O scaling considerations are included
+
+---
+
+## Repository Contents {#repository-contents}
+- Full technical report (PDF + LaTeX source)
+- MATLAB scripts for discretization, pole placement, and plotting
+- Simulink models + scope plots (position/velocity/control input)
+- Motor + gearhead specification appendix and compliance checks

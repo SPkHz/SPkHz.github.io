@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>{{ site.Title }}</title><id>{{ site.BaseURL }}</id>
+<link rel="self" href="{{ "feed.xml" | absURL }}"/><link href="{{ site.BaseURL }}"/>
+<updated>2025-05-08T00:00:00Z</updated><author><name>SPkHz</name></author>
+{{ range where site.RegularPages "Params.kindlabel" "news" -}}
+<entry><title>{{ .Title }}</title><id>{{ .Permalink }}</id><link href="{{ .Permalink }}"/>
+<updated>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</updated><summary>{{ .Plain | htmlEscape }}</summary></entry>
+{{- end }}
+</feed>

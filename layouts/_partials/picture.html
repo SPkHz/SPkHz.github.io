@@ -1,0 +1,12 @@
+{{- $image := resources.Get .resource -}}
+{{- if not $image }}{{ errorf "Missing pilot picture: %s" .resource }}{{ end -}}
+{{- $src := $image.RelPermalink -}}
+{{- $paths := slice -}}
+{{- range slice 480 800 1400 -}}
+  {{- $variant := $image.Resize (printf "%dx webp" .) -}}
+  {{- $paths = $paths | append (printf "%s %dw" $variant.RelPermalink .) -}}
+{{- end -}}
+<figure><picture>
+<source type="image/webp" srcset="{{ delimit $paths ", " | safeHTMLAttr }}" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="{{ $src }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+</picture>{{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>

@@ -1,0 +1,35 @@
+baseURL = "https://spkhz.github.io/"
+locale = "en-us"
+title = "SPkHz | Engineering portfolio"
+contentDir = "content"
+dataDir = "public-data"
+resourceDir = "/work/resources"
+disableKinds = ["taxonomy", "term", "rss", "section", "404"]
+enableGitInfo = false
+enableRobotsTXT = false
+[outputs]
+home = ["HTML", "Atom"]
+[mediaTypes."application/atom+xml"]
+suffixes = ["xml"]
+[outputFormats.Atom]
+mediaType = "application/atom+xml"
+baseName = "feed"
+isPlainText = true
+notAlternative = true
+[security]
+enableInlineShortcodes = false
+[security.exec]
+allow = ["none"]
+[security.http]
+urls = ["none"]
+[markup.goldmark.renderer]
+unsafe = true
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
+[markup.highlight]
+noClasses = false
+[params]
+pilot = true

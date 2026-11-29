@@ -22,8 +22,14 @@
   "featured": false,
   "old_heading": "",
   "nav_title": "Building, Simulating, and Measuring a Common-Source Amplifier with an Active Load",
-  "preview": "assets/img/ee322/lab-03/cover.png"
+  "preview": "assets/img/ee322/lab-03/cover.png",
+  "toc_math_labels": {
+    "experiment-1--dc-operating-point-v_o-approx-5textv": "Experiment 1 — DC operating point (output voltage approximately 5 V)",
+    "experiment-2--gain-sensitivity-to-r_sig-r_l--10textmomega": "Experiment 2 — Gain sensitivity to signal resistance (load resistance equals 10 megohms)",
+    "experiment-3--gain-sensitivity-to-rl-rsig--1textkomega": "Experiment 3 — Gain sensitivity to load resistance (signal resistance equals 1 kilohm)"
+  }
 }
+
 
 ## Overview {#overview}
 - **Course:** EE-322 — Electronics Lab II
@@ -75,7 +81,7 @@ The work is organized into three experiments:
 
 ---
 
-## Experiment 1 — DC operating point (\(V_O \approx 5\,\text{V}\)) {#experiment-1--dc-operating-point-v_o-approx-5textv}
+## Experiment 1 — DC operating point (\(V_{O} \approx 5\,\text{V}\)) {#experiment-1--dc-operating-point-v_o-approx-5textv}
 ### Procedure {#procedure}
 - Adjust the DC bias supply (\(V*G\) / \(V*{GG}\)) until the output node is approximately **\(V_O = 5\,\text{V}\)**.
 - Record node voltages and compute/confirm currents.
@@ -157,7 +163,7 @@ The LTspice values below are slightly higher (≈32.8 dB), consistent with model
 
 ---
 
-## Experiment 2 — Gain sensitivity to \(R\_{sig}\) (\(R_L = 10\,\text{M}\Omega\)) {#experiment-2--gain-sensitivity-to-r_sig-r_l--10textmomega}
+## Experiment 2 — Gain sensitivity to \(R_{sig}\) (\(R_L = 10\,\text{M}\Omega\)) {#experiment-2--gain-sensitivity-to-r_sig-r_l--10textmomega}
 ### Simulated results {#simulated-results}
 | \(R\_{sig}\) | \(G_v\) (V/V) |     {{< texspan "IHwgICAgIEdfdiB8IA==" >}} (dB) | Phase |
 | -----------: | ------------: | -----: | ------: | ------- | ----- |
@@ -178,7 +184,7 @@ The LTspice values below are slightly higher (≈32.8 dB), consistent with model
 
 ---
 
-## Experiment 3 — Gain sensitivity to \(R*L\) (\(R*{sig} = 1\,\text{k}\Omega\)) {#experiment-3--gain-sensitivity-to-rl-rsig--1textkomega}
+## Experiment 3 — Gain sensitivity to \(R_L\) (\(R_{sig} = 1\,\text{k}\Omega\)) {#experiment-3--gain-sensitivity-to-rl-rsig--1textkomega}
 ### Correction applied (graded notebook) {#correction-applied-graded-notebook}
 The graded notebook indicates the intention of Experiment 3 is **\(R\_{sig}=1\,\text{k}\Omega\)** (per the lab handout). The raw RL-sweep data file contained gains consistent with an additional **\(10\,\text{M}\Omega / 10\,\text{M}\Omega\)** input divider (i.e., \(R\_{sig}=R_G\)), which halves \(v_g\) and therefore halves \(G_v\).
 

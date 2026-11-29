@@ -210,9 +210,15 @@
   "fd19365651d938ffd6bf86b367a6286998f7e8d4a2bbbf4511c13b25cbf0988c": "ALD1106/ALD1105 pinout and internal devices",
   "ee617d59cb9e58797f32d17dee2322300cca3a4291ac4ce9738f2ac3aaf89ec4": "Experiment 1 wiring diagram (MOSFET-resistor bias)",
   "44204c7577f6705eb78e46187fd6672257fb823705f7a333f8e5f9e72b80bb21": "Breadboard build (photo)",
-  "6da78f522e67e6d7c68258a8618b10b7b251205551a8a316db43ec47bbd3c2c3": "Experiment 1: $I_D$ vs $V_{DD}$ (measured vs simulated)",
+  "6da78f522e67e6d7c68258a8618b10b7b251205551a8a316db43ec47bbd3c2c3": {
+    "caption": "Experiment 1: $I_D$ vs $V_{DD}$ (measured vs simulated)",
+    "alt": "Experiment 1: I D vs V DD (measured vs simulated)"
+  },
   "0894a99333235fea641d3ad9a66d0887e67e44d08dc345a00aa36bd433b9e63d": "Experiment 2 wiring diagram (beta multiplier)",
-  "a1975ded0f3fac8b79f6faf5be74c9fa39f51adc2cc2350727cf649551cded7a": "Experiment 2: $I_D$ vs $V_{DD}$ (measured vs simulated)",
+  "a1975ded0f3fac8b79f6faf5be74c9fa39f51adc2cc2350727cf649551cded7a": {
+    "caption": "Experiment 2: $I_D$ vs $V_{DD}$ (measured vs simulated)",
+    "alt": "Experiment 2: I D vs V DD (measured vs simulated)"
+  },
   "ef1ad8d62bfe46b05d803562e2b401a34977bdda3c08afd65129eecd61754a1e": "Experiment 2: derivative-based supply sensitivity visualization",
   "0f4420e6daee5002d1aebdd6649cc98be8bdeb3759f92e388728d044e08804dd": "ALD1105 pinout and internal device diagram",
   "0dec7d33f8faa8421f8525defb0793986d9589314dbde6e54ab6d3640de102bb": "Wiring diagram used for the actively loaded common-source amplifier",
@@ -336,7 +342,10 @@
   "7023366fde9ad18a9335edae8f7d60ceeb22b6abf43c737bdb136b259bd2b4fb": "Noise figure comparison (ADS vs MATLAB)",
   "acb44c08ea8998345ff3286b05179183d57532aee60ae4c45d9b8abe26b37138": "Final comparison summary",
   "a1c4b87ba14b93b9e15ce9cf0b2d380d857ae4cd4c63a549336585f9c6f402ab": "EE-456 Design Project 04 — MAG Amplifier Design / Non-Linear Simulation",
-  "892ff3d74439df41f15a6e5e5d97b8cddae973bee89229e357ba85e67cb008fe": "MAG design specifications (\\(\\Gamma_S\\), \\(\\Gamma_L\\), \\(G_T\\))",
+  "892ff3d74439df41f15a6e5e5d97b8cddae973bee89229e357ba85e67cb008fe": {
+    "caption": "MAG design specifications (\\(\\Gamma_S\\), \\(\\Gamma_L\\), \\(G_T\\))",
+    "alt": "MAG design specifications (Gamma S, Gamma L, G T)"
+  },
   "d77d721da7d6725b2672a55e2ee685efad09d261a9d6e28b20d2881c16435a98": "Transmission-line electrical lengths used in the IMN and OMN",
   "149b75a2a7eec6457ee73b7c3989d3f1c3d10ba369227f8ce268cba940deed27": "IMN Smith-chart design (part 1)",
   "ae07e15a8a147363d7e28ae8562ce1380be25f7c0540e65247bd9703edfe63f7": "IMN Smith-chart design (part 2)",
@@ -346,17 +355,41 @@
   "bff082164f86b34e95ddd3f0bf85c6919cd0fa7a74cbec0404ec8aa33b57dd99": "OMN schematic in ADS",
   "7aa9535faa3fb45f2e7be31870a47d24c16fd53a4435c2562e71e82632427c38": "Matching-network layout and reflection-coefficient relations (image credit: Dr. Burke)",
   "31ad27b9bd75a9b97f91935e9c2380442bbcff83217386ac0b23115f8bea41b2": "Full ADS device-level schematic (IMN → pHEMT → OMN, with biasing and S-parameter simulation)",
-  "d35340a71674bc9acea2ba63aefff0423887b480e59907508e49cca7a47d56b6": "\\(|S_{21}|\\) MATLAB vs ADS",
-  "f6aef58574fbe176a77f7b9f7f7b15ce8ba8621aeae2c18e95dc4e48f00c1e87": "\\(|S_{11}|\\) MATLAB vs ADS",
-  "e15fcf388f200ab762aa9f3eb7e0d093d6d9ec5fec48cfaea36478e5021ab5b6": "\\(|S_{22}|\\) MATLAB vs ADS",
-  "1723b8ed320ea50e339516eff07168a1d1e3886fef78f54f41c00a3ba2ad543d": "All \\(S_{ij}\\) overlay (MATLAB vs ADS)",
-  "a122265896b75953bc326a424e56d6453047df53fdfaa25ca76397bac1003fa0": "ADS small-signal summary (\\(G_T\\) and S-parameter response)",
+  "d35340a71674bc9acea2ba63aefff0423887b480e59907508e49cca7a47d56b6": {
+    "caption": "\\(|S_{21}|\\) MATLAB vs ADS",
+    "alt": "magnitude of S 21 MATLAB vs ADS"
+  },
+  "f6aef58574fbe176a77f7b9f7f7b15ce8ba8621aeae2c18e95dc4e48f00c1e87": {
+    "caption": "\\(|S_{11}|\\) MATLAB vs ADS",
+    "alt": "magnitude of S 11 MATLAB vs ADS"
+  },
+  "e15fcf388f200ab762aa9f3eb7e0d093d6d9ec5fec48cfaea36478e5021ab5b6": {
+    "caption": "\\(|S_{22}|\\) MATLAB vs ADS",
+    "alt": "magnitude of S 22 MATLAB vs ADS"
+  },
+  "1723b8ed320ea50e339516eff07168a1d1e3886fef78f54f41c00a3ba2ad543d": {
+    "caption": "All \\(S_{ij}\\) overlay (MATLAB vs ADS)",
+    "alt": "All S ij overlay (MATLAB vs ADS)"
+  },
+  "a122265896b75953bc326a424e56d6453047df53fdfaa25ca76397bac1003fa0": {
+    "caption": "ADS small-signal summary (\\(G_T\\) and S-parameter response)",
+    "alt": "ADS small-signal summary (G T and S-parameter response)"
+  },
   "4727628845268de0e16b9dad606a004184f22cf35d347334ca8b322b7625739c": "1 dB compression point summary",
-  "847a376bd6552f500cd0619a6f99e916a45a9bb762f66adad3a81f9634a4a334": "Gain compression plot used to extract \\(P_{in,1\\text{dB}}\\) and \\(G_T(1\\text{dB})\\)",
-  "4cab8658934dff585485036ab64142ac3470c7375ca5072ead0550f028bf9e2b": "Harmonic balance example at \\(P_{in} = P_{in,1\\text{dB}}\\): output spectrum and \\(v_o(t)\\)",
+  "847a376bd6552f500cd0619a6f99e916a45a9bb762f66adad3a81f9634a4a334": {
+    "caption": "Gain compression plot used to extract \\(P_{in,1\\text{dB}}\\) and \\(G_T(1\\text{dB})\\)",
+    "alt": "Gain compression plot used to extract P in,1dB and G T(1dB)"
+  },
+  "4cab8658934dff585485036ab64142ac3470c7375ca5072ead0550f028bf9e2b": {
+    "caption": "Harmonic balance example at \\(P_{in} = P_{in,1\\text{dB}}\\): output spectrum and \\(v_o(t)\\)",
+    "alt": "Harmonic balance example at P in equals P in,1dB: output spectrum and v o(t)"
+  },
   "77f7c2a27321846932e1c99bf9a8f0100051ab1d0518bb3122b73499bb2826fd": "Two-tone IP3 point summary",
   "68df68b14722f091d9d0ba3fa337b46096c2151470f09c83f59baa63240f1517": "Two-tone spectrum and mixing products (Task 11)",
-  "1141fdef348883354522ba074d9c5898c3febaf2529f5230ddcfc2aadaa30f13": "Single-tone output power at \\(f_0\\), \\(2f_0\\), and \\(3f_0\\) for multiple input levels",
+  "1141fdef348883354522ba074d9c5898c3febaf2529f5230ddcfc2aadaa30f13": {
+    "caption": "Single-tone output power at \\(f_0\\), \\(2f_0\\), and \\(3f_0\\) for multiple input levels",
+    "alt": "Single-tone output power at f 0, 2f 0, and 3f 0 for multiple input levels"
+  },
   "d975eaabed7ddc76d5746c1e5babab7996cf72ac8ff31c1906b31869dcc789b4": "Two-tone output power and third-order intermodulation products at low input level",
   "9d94b9e29cb4c6d15eca7e1143e98e9a587bb0d95596f0b23e9313284b285b50": "|S11| vs. feedback reactance (common-gate)",
   "2fe6de25d7ac8447e23f680bc1b14e8dfe998d42209fadbbb099bac9a266bb0b": "Stability factors vs. feedback reactance",

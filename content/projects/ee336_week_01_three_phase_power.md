@@ -60,7 +60,7 @@ Consider the following balanced 3-phase system with a Δ-connected load:
 For a **delta-connected** load, the phase voltage equals the line-to-line voltage—this is the critical relationship that distinguishes Δ from Y configurations:
 
 $$
-V_{phase} = V_{LL} \quad \text{(for Δ)}
+V_{phase} = V_{LL} \quad \text{(for }\Delta\text{)}
 $$
 
 In contrast, for a Y-connected load: $$V_{phase} = V_{LL}/\sqrt{3}$$

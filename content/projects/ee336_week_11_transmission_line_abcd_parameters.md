@@ -101,7 +101,7 @@ For our **100-mile line**, we use the **nominal π-model** where the total serie
 For a line of length $\ell = 100$ miles:
 
 $$
-R_{total} = R \cdot \ell = (10 \times 10^{-3}) \cdot 100 = 1 \text{ Ω}
+R_{total} = R \cdot \ell = (10 \times 10^{-3}) \cdot 100 = 1 \;\Omega
 $$
 
 $$
@@ -127,12 +127,12 @@ B = Z_{series} = R_{total} + j\omega L_{total}
 $$
 
 $$
-B = 1 + j(120\pi)(1) = 1 + j376.99 \text{ Ω}
+B = 1 + j(120\pi)(1) = 1 + j376.99 \;\Omega
 $$
 
 ### Step 4: Convert to Polar Form {#step-4-convert-to-polar-form}
 $$
-|B| = \sqrt{R^2 + (\omega L)^2} = \sqrt{1^2 + 376.99^2} = 377.00 \text{ Ω}
+|B| = \sqrt{R^2 + (\omega L)^2} = \sqrt{1^2 + 376.99^2} = 377.00 \;\Omega
 $$
 
 $$
@@ -143,7 +143,7 @@ $$
 
 ## Final Answer {#final-answer}
 $$
-\boxed{B = 1 + j377 \approx 377 \angle 89.85° \text{ Ω}}
+\boxed{B = 1 + j377 \approx 377 \angle 89.85° \;\Omega}
 $$
 
 <div class="row">

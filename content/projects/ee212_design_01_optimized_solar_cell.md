@@ -100,7 +100,7 @@ A simple sizing exercise estimates how many modules would be required to offset 
 - With **~5 sun-hours/day**, energy per module: **~1.17 kWh/day**
 - Modules required: **~29** to offset ~33.3 kWh/day
 
-A more realistic installed-cost estimate (including hardware + labor) is then derived using a Massachusetts \($/W\) reference and the 30% federal ITC (see report for the full walk-through).
+A more realistic installed-cost estimate (including hardware + labor) is then derived using a Massachusetts \(\$/W\) reference and the 30% federal ITC (see report for the full walk-through).
 
 ---
 

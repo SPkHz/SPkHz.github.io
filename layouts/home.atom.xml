@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="{{ site.BaseURL }}">
 <title>{{ site.Title | htmlEscape }}</title><id>{{ site.BaseURL }}</id>
 <link rel="self" href="{{ "feed.xml" | absURL }}"/><link rel="alternate" href="{{ site.BaseURL }}"/>
 {{ $posts := first hugo.Data.sitedetails.feed_limit hugo.Data.siteindex.groups.posts }}
 {{ with index $posts 0 }}<updated>{{ .date }}</updated>{{ end }}
 <author><name>{{ hugo.Data.sitedetails.name | htmlEscape }}</name></author>
+{{ $articles := dict }}
+{{ range where site.RegularPages "Params.collection" "posts" -}}
+{{ $articles = merge $articles (dict .RelPermalink .) }}
+{{- end }}
 {{ range $posts -}}
+{{ $article := index $articles .url }}
 <entry><title>{{ .title | htmlEscape }}</title><id>{{ .url | absURL }}</id><link rel="alternate" href="{{ .url | absURL }}"/>
 <published>{{ .date }}</published><updated>{{ .date }}</updated><summary>{{ .description | htmlEscape }}</summary>
-{{ with site.GetPage .url }}<content type="html">{{ partial "article-body.html" . | htmlEscape }}</content>{{ end }}
+{{ with $article }}<content type="html">{{ partial "article-body.html" . | htmlEscape }}</content>{{ else }}{{ errorf "Feed article missing for %s" .url }}{{ end }}
 </entry>
 {{- end }}
 </feed>

@@ -39,7 +39,7 @@
 
 ## Objectives {#objectives}
 1. Modify the common-source amplifier (from Lab 04) by adding **drain-to-gate negative feedback**.
-2. Adjust the bias network so the circuit operates at the specified DC current (handout target: **$I\_{Total}=1\,\mathrm{mA}$**).
+2. Adjust the bias network so the circuit operates at the specified DC current (handout target: **$I_{Total}=1\,\mathrm{mA}$**).
 3. Measure the amplifier’s frequency response and extract:
    - midband gain $|G_v(\mathrm{mid})|$
    - cutoff frequencies $f_L$, $f_H$

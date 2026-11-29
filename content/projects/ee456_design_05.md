@@ -32,22 +32,22 @@
 **Author:** Steven Placzek  
 **Date:** 2025-05-08  
 **Frequency:** 8 GHz  
-**Device / Bias:** ATF-33143 GaAs pHEMT @ \(V*{DS} = 4\ \text{V}\), \(I*{DS} = 80\ \text{mA}\)  
+**Device / Bias:** ATF-33143 GaAs pHEMT @ \(V_{DS} = 4\ \text{V}\), \(I_{DS} = 80\ \text{mA}\)  
 **Tooling:** MATLAB (Touchstone I/O, indefinite-admittance conversion, parameter sweeps)
 
-This project follows the **negative-resistance oscillator workflow**: convert the device to **common-gate**, add **gate feedback reactance** to drive the input toward instability, then synthesize **termination** and **resonator** networks (ideal transmission lines) to realize target reflection coefficients and verify the resulting \(\Gamma*{\text{in}}\) and \(Z*{\text{in}}\) at 8 GHz.
+This project follows the **negative-resistance oscillator workflow**: convert the device to **common-gate**, add **gate feedback reactance** to drive the input toward instability, then synthesize **termination** and **resonator** networks (ideal transmission lines) to realize target reflection coefficients and verify the resulting \(\Gamma_{\text{in}}\) and \(Z_{\text{in}}\) at 8 GHz.
 
 ---
 
 ## Design Targets {#design-targets}
 - \(f_0 = 8\ \text{GHz}\), \(Z_0 = 50\ \Omega\)
 - **Convert** common-source S-parameters → **common-gate**
-- **Optimize** gate feedback reactance \(X*B\) to maximize \(\lvert S*{11}\rvert\) (common-gate)
+- **Optimize** gate feedback reactance \(X_B\) to maximize \(\lvert S_{11}\rvert\) (common-gate)
 - **Replace** \(X_B\) with an **ideal short-circuited transmission-line stub**
 - **Synthesize:**
   - **Drain termination network** to realize \(\Gamma_T\)
   - **Source resonator network** to realize \(\Gamma_R\)
-- **Verify** \(\Gamma*{\text{in}}\) and \(Z*{\text{in}}\) with the termination attached
+- **Verify** \(\Gamma_{\text{in}}\) and \(Z_{\text{in}}\) with the termination attached
 
 Core relationship used for verification:
 
@@ -90,24 +90,24 @@ $$
 
 |  Parameter  | Magnitude |  Phase  |
 | :---------: | :-------: | :-----: |
-| \(S\_{11}\) |  0.7373   | +84.18° |
-| \(S\_{12}\) |  0.1486   | −33.05° |
-| \(S\_{21}\) |  1.7979   | −22.87° |
-| \(S\_{22}\) |  0.2815   | +83.13° |
+| \(S_{11}\) |  0.7373   | +84.18° |
+| \(S_{12}\) |  0.1486   | −33.05° |
+| \(S_{21}\) |  1.7979   | −22.87° |
+| \(S_{22}\) |  0.2815   | +83.13° |
 
 **Common-gate S-parameters @ 8 GHz:**
 
 |  Parameter  | Magnitude |  Phase  |
 | :---------: | :-------: | :-----: |
-| \(S\_{11}\) |  1.0823   | −17.95° |
-| \(S\_{12}\) |  0.9455   | −26.68° |
-| \(S\_{21}\) |  1.9676   | +96.82° |
-| \(S\_{22}\) |  1.3885   | +81.73° |
+| \(S_{11}\) |  1.0823   | −17.95° |
+| \(S_{12}\) |  0.9455   | −26.68° |
+| \(S_{21}\) |  1.9676   | +96.82° |
+| \(S_{22}\) |  1.3885   | +81.73° |
 
 ---
 
 ## Task 2 — Optimum Gate Feedback Reactance {#task-2--optimum-gate-feedback-reactance}
-A parametric sweep of \(X*B \in [-300, +300]\ \Omega\) was used to maximize \(\lvert S*{11}\rvert\) in common-gate configuration.
+A parametric sweep of \(X_B \in [-300, +300]\ \Omega\) was used to maximize \(\lvert S_{11}\rvert\) in common-gate configuration.
 
 ### Feedback Analysis {#feedback-analysis}
 The feedback admittance matrix added to the common-gate Y-matrix:
@@ -137,10 +137,10 @@ $$
 
 |  Parameter  | Magnitude |  Phase   |
 | :---------: | :-------: | :------: |
-| \(S\_{11}\) |  1.2295   | +17.05°  |
-| \(S\_{12}\) |  1.2486   | −12.55°  |
-| \(S\_{21}\) |  1.4692   | +123.23° |
-| \(S\_{22}\) |  1.4487   | +102.96° |
+| \(S_{11}\) |  1.2295   | +17.05°  |
+| \(S_{12}\) |  1.2486   | −12.55°  |
+| \(S_{21}\) |  1.4692   | +123.23° |
+| \(S_{22}\) |  1.4487   | +102.96° |
 
 ---
 
@@ -154,7 +154,7 @@ $$
 Z_{\text{SC}} = jZ_0 \tan(\theta_x)
 $$
 
-Setting \(Z\_{\text{SC}} = jX_B\):
+Setting \(Z_{\text{SC}} = jX_B\):
 
 $$
 \theta_x = \arctan\left(\frac{X_B}{Z_0}\right) = \arctan\left(\frac{130}{50}\right)
@@ -276,13 +276,13 @@ $$
 ## Results Summary {#results-summary}
 | Parameter               |                       Value | Notes                                            |
 | :---------------------- | --------------------------: | :----------------------------------------------- |
-| \(X_B\)                 |                       130 Ω | Maximizes \(\lvert S\_{11}\rvert\) (common-gate) |
+| \(X_B\)                 |                       130 Ω | Maximizes \(\lvert S_{11}\rvert\) (common-gate) |
 | \(L_B\)                 |                    2.586 nH | Equivalent lumped inductance                     |
 | \(\theta_x\)            |         0.3672 rad (21.04°) | Feedback stub electrical length                  |
 | \(\Gamma_T\)            |  \(0.5000 \angle 162.019°\) | Drain termination reflection coefficient         |
-| \(Z\_{\text{in}}\)      |                   146.305 Ω | With termination attached                        |
-| \(\Gamma\_{\text{in}}\) |  \(0.8403 \angle -17.172°\) | With termination attached                        |
-| \(\tilde{Z}\_R\)        |                    8.8188 Ω | Extracted term (course method)                   |
+| \(Z_{\text{in}}\)      |                   146.305 Ω | With termination attached                        |
+| \(\Gamma_{\text{in}}\) |  \(0.8403 \angle -17.172°\) | With termination attached                        |
+| \(\tilde{Z}_R\)        |                    8.8188 Ω | Extracted term (course method)                   |
 | \(\Gamma_R\)            | \(0.7500 \angle -127.733°\) | Source resonator reflection coefficient          |
 
 ---
@@ -318,22 +318,22 @@ $$
 ## Design Methodology {#design-methodology}
 The oscillator design follows the **negative-resistance** approach:
 
-1. **Device configuration:** Common-gate topology naturally provides higher \(\lvert S\_{11}\rvert\) than common-source, facilitating the required instability.
+1. **Device configuration:** Common-gate topology naturally provides higher \(\lvert S_{11}\rvert\) than common-source, facilitating the required instability.
 
-2. **Feedback optimization:** Inductive feedback at the gate increases \(\lvert S\_{11}\rvert\) beyond unity, creating negative resistance at the input port.
+2. **Feedback optimization:** Inductive feedback at the gate increases \(\lvert S_{11}\rvert\) beyond unity, creating negative resistance at the input port.
 
-3. **Termination network:** The drain termination presents \(\Gamma*T\) such that when combined with device S-parameters, \(\Gamma*{\text{in}}\) has sufficient magnitude for oscillation.
+3. **Termination network:** The drain termination presents \(\Gamma_T\) such that when combined with device S-parameters, \(\Gamma_{\text{in}}\) has sufficient magnitude for oscillation.
 
 4. **Resonator network:** Must satisfy both conditions:
-   - **Start-up:** \(\lvert\Gamma\_{\text{in}} \cdot \Gamma_R\rvert > 1\)
-   - **Resonance:** \(\angle(\Gamma\_{\text{in}} \cdot \Gamma_R) = 0°\)
+   - **Start-up:** \(\lvert\Gamma_{\text{in}} \cdot \Gamma_R\rvert > 1\)
+   - **Resonance:** \(\angle(\Gamma_{\text{in}} \cdot \Gamma_R) = 0°\)
 
 ---
 
 ## Repository Contents {#repository-contents}
 - **MATLAB synthesis scripts:** indefinite-Y conversion, feedback sweep, stability metrics, \(\Gamma\) sweeps
 - **Touchstone file(s):** ATF-33143 S-parameters at the specified bias
-- **Exported figures:** \(\lvert S\_{11}\rvert\) sweep, stability factors, \(\Gamma\) sweeps/contours
+- **Exported figures:** \(\lvert S_{11}\rvert\) sweep, stability factors, \(\Gamma\) sweeps/contours
 
 ---
 

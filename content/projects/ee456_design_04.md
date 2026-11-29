@@ -36,7 +36,7 @@
 **Author:** Steven Placzek
 **Date:** 2025-05-02 09:08:12-0500
 
-This project designs a **Maximum-Available-Gain (MAG)** amplifier at **\(f_0 = 8\ \text{GHz}\)** by choosing **\(\Gamma*S = \Gamma*{MS}\)** and **\(\Gamma*L = \Gamma*{ML}\)** (simultaneous conjugate match) for a pHEMT device, then implementing **transmission-line + shunt-stub matching networks** in **Keysight ADS** and validating the small-signal behavior with an independent **MATLAB** cascade model.
+This project designs a **Maximum-Available-Gain (MAG)** amplifier at **\(f_0 = 8\ \text{GHz}\)** by choosing **\(\Gamma_S = \Gamma_{MS}\)** and **\(\Gamma_L = \Gamma_{ML}\)** (simultaneous conjugate match) for a pHEMT device, then implementing **transmission-line + shunt-stub matching networks** in **Keysight ADS** and validating the small-signal behavior with an independent **MATLAB** cascade model.
 
 ## Design setup {#design-setup}
 - **Center frequency:** \(f_0 = 8.0\ \text{GHz}\) (swept **7.5–8.5 GHz**)
@@ -46,8 +46,8 @@ This project designs a **Maximum-Available-Gain (MAG)** amplifier at **\(f_0 = 8
 ## MAG solution (target reflection coefficients) {#mag-solution-target-reflection-coefficients}
 | Quantity     |                          Value (polar) | Notes                      |
 | ------------ | -------------------------------------: | -------------------------- |
-| \(\Gamma_S\) |     \(0.8495\ \angle\ -88.9039^\circ\) | chosen as \(\Gamma\_{MS}\) |
-| \(\Gamma_L\) |    \(0.4978\ \angle\ -179.4924^\circ\) | chosen as \(\Gamma\_{ML}\) |
+| \(\Gamma_S\) |     \(0.8495\ \angle\ -88.9039^\circ\) | chosen as \(\Gamma_{MS}\) |
+| \(\Gamma_L\) |    \(0.4978\ \angle\ -179.4924^\circ\) | chosen as \(\Gamma_{ML}\) |
 | \(G_T\)      | \(8.3146\ \text{W/W}\) (**9.1984 dB**) | MAG operating point        |
 
 {{< figure "assets/img/ee456/design04/01_mag_design_specs.png" "892ff3d74439df41f15a6e5e5d97b8cddae973bee89229e357ba85e67cb008fe" "lazy" >}}
@@ -58,10 +58,10 @@ The input and output matches were realized with **50 Ω transmission-line sectio
 ### Electrical lengths at \(f_0\) {#electrical-lengths-at-f_0}
 | Network |           Electrical length (deg) | Element type | Stub termination |
 | ------- | --------------------------------: | ------------ | ---------------- |
-| IMN     |  \(\theta\_{I1} = 17.2506^\circ\) | TRL          | —                |
-| IMN     | \(\theta\_{I2} = 118.5310^\circ\) | shunt stub   | short            |
-| OMN     |  \(\theta\_{O1} = 48.9375^\circ\) | TRL          | —                |
-| OMN     |  \(\theta\_{O2} = 29.8200^\circ\) | shunt stub   | open             |
+| IMN     |  \(\theta_{I1} = 17.2506^\circ\) | TRL          | —                |
+| IMN     | \(\theta_{I2} = 118.5310^\circ\) | shunt stub   | short            |
+| OMN     |  \(\theta_{O1} = 48.9375^\circ\) | TRL          | —                |
+| OMN     |  \(\theta_{O2} = 29.8200^\circ\) | shunt stub   | open             |
 
 {{< figure "assets/img/ee456/design04/14_transmission_lines.png" "d77d721da7d6725b2672a55e2ee685efad09d261a9d6e28b20d2881c16435a98" "lazy" >}}
 
@@ -121,8 +121,8 @@ The MATLAB cascade model (ABCD/T conversions + S-parameter interpolation) and AD
 | ----------------------- | --------------: |
 | \(G_T\) (small-signal)  |   **9.1984 dB** |
 | \(G_T\) at 1 dB comp    |   **8.1858 dB** |
-| \(P\_{in,1\text{dB}}\)  |  **5.9500 dBm** |
-| \(P\_{out,1\text{dB}}\) | **14.1358 dBm** |
+| \(P_{in,1\text{dB}}\)  |  **5.9500 dBm** |
+| \(P_{out,1\text{dB}}\) | **14.1358 dBm** |
 
 {{< figure "assets/img/ee456/design04/03_1db_compression_table2.png" "4727628845268de0e16b9dad606a004184f22cf35d347334ca8b322b7625739c" "lazy" >}}
 
@@ -134,8 +134,8 @@ The MATLAB cascade model (ABCD/T conversions + S-parameter interpolation) and AD
 ### Two-tone intermodulation + IP3 {#two-tone-intermodulation--ip3}
 | Metric                     |                                Value |
 | -------------------------- | -----------------------------------: |
-| \(P\_{out}(\mathrm{IP3})\) | 25.6176 dBm (LSB), 25.8347 dBm (USB) |
-| \(P\_{in}(\mathrm{IP3})\)  | 16.5620 dBm (LSB), 16.8225 dBm (USB) |
+| \(P_{out}(\mathrm{IP3})\) | 25.6176 dBm (LSB), 25.8347 dBm (USB) |
+| \(P_{in}(\mathrm{IP3})\)  | 16.5620 dBm (LSB), 16.8225 dBm (USB) |
 
 {{< figure "assets/img/ee456/design04/06_ip3_table5.png" "77f7c2a27321846932e1c99bf9a8f0100051ab1d0518bb3122b73499bb2826fd" "lazy" >}}
 

@@ -73,7 +73,7 @@ $$
 A_v(\text{mid}) \approx \frac{R_2}{R_1 + R_2}
 $$
 
-With \(R*1 = R_2\), the \_first-order intuition* is \(A_v(\text{mid})\approx 0.5\) (≈ −6.02 dB). The full network (exact nodal analysis) predicts a slightly smaller midband gain due to loading interaction between \(C_1\) and \(C_2\).
+With \(R_1 = R_2\), the \_first-order intuition* is \(A_v(\text{mid})\approx 0.5\) (≈ −6.02 dB). The full network (exact nodal analysis) predicts a slightly smaller midband gain due to loading interaction between \(C_1\) and \(C_2\).
 
 ### Corner-frequency estimates {#corner-frequency-estimates}
 A useful estimate for the band edges comes from the effective resistance each capacitor “sees” in its limiting regime:
@@ -153,7 +153,7 @@ The filter was built directly on the **Analog Discovery Studio protoboard** and 
 | Metric | Calculated | Simulated | Measured | Units |
 | ------------------- | --------------: | --------: | -------: | ------- | ------- | --- |
 | \(A_v(\text{mid})\) | 485.6895 | 485.6895 | 483.2372 | mV/V |
-| {{< texspan "IHwgQV92KFx0ZXh0e21pZH0pIHwgXF97ZEJ9" >}} | −6.2728 | −6.2728 | −6.3168 | dB |
+| {{< texspan "IHwgQV92KFx0ZXh0e21pZH0pIHwgX3tkQn0=" >}} | −6.2728 | −6.2728 | −6.3168 | dB |
 | \(f_L\) | 136.1683 | 136.1683 | 131.6514 | Hz |
 | \(f_0\) | 1.1708 | 1.1708 | 1.0906 | kHz |
 | \(f_H\) | 10.0661 | 10.0661 | 9.8537 | kHz |

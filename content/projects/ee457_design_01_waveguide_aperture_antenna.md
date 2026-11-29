@@ -52,7 +52,7 @@ Key outcomes (HFSS results):
 | Metric | Result | Notes |
 | --------------------------------------------- | ------------------------------------: | ------------------------------ | ---------------------------- | --------------------------------------- |
 | Aperture reflection (unmatched) @ 14&nbsp;GHz | {{< texspan "IHwgXEdhbW1hX0wgfCA9IDAuMjU2XGFuZ2xlIC04OC4xN15cY2lyYw==" >}} | Return loss \(\approx 11.8\,\text{dB}\) |
-| Matched return loss @ 14&nbsp;GHz | \(S\_{11} \approx -35.06\,\text{dB}\) | {{< texspan "IHwgXEdhbW1hIHwgXGFwcHJveCAwLjAxNzc=" >}} |
+| Matched return loss @ 14&nbsp;GHz | \(S_{11} \approx -35.06\,\text{dB}\) | {{< texspan "IHwgXEdhbW1hIHwgXGFwcHJveCAwLjAxNzc=" >}} |
 | \(-20\,\text{dB}\) return-loss bandwidth | 13.3–14.8&nbsp;GHz | BW = 1.5&nbsp;GHz (≈10.7% FBW) |
 | Peak realized gain @ 14&nbsp;GHz | 6.87&nbsp;dB | Broadside |
 | 3&nbsp;dB beamwidth (E-plane) | 123.93° | Principal-plane cut |
@@ -79,11 +79,11 @@ The starting point is a **WR-62 waveguide section** with an open aperture radiat
 At the design frequency (14&nbsp;GHz), HFSS reports the aperture reflection coefficient:
 
 \[
-\Gamma*L = 0.256\angle (-88.17^\circ)
+\Gamma_L = 0.256\angle (-88.17^\circ)
 \]
 so the unmatched return loss is:
 \[
-\text{RL} = -20\log*{10}(|\Gamma_L|) \approx 11.8\,\text{dB}.
+\text{RL} = -20\log_{10}(|\Gamma_L|) \approx 11.8\,\text{dB}.
 \]
 
 <div class="row">
@@ -110,7 +110,7 @@ so the unmatched return loss is:
 A **two-section transformer** is used:
 
 1. A short line section of length \(d_1\) to rotate the normalized impedance to the real axis.
-2. A quarter-wave transformer section of length \(d*2=\lambda_g/4\) with characteristic impedance \(Z*{02}\).
+2. A quarter-wave transformer section of length \(d_2=\lambda_g/4\) with characteristic impedance \(Z_{02}\).
 
 ### Converting HFSS \(\Gamma_L\) to impedance {#converting-hfss-gamma_l-to-impedance}
 Using normalized impedance \(z\) and the standard mapping:
@@ -128,7 +128,7 @@ z_L \approx 0.8907 - j0.4878
 (consistent with the Smith chart marker).
 
 ### Guided wavelength and section lengths {#guided-wavelength-and-section-lengths}
-For WR-62, the broadwall dimension is \(a\approx 15.7988\,\text{mm}\), so the TE\(\_{10}\) cutoff is:
+For WR-62, the broadwall dimension is \(a\approx 15.7988\,\text{mm}\), so the TE\(_{10}\) cutoff is:
 
 \[
 f_c = \frac{c}{2a}.
@@ -150,7 +150,7 @@ Using the project’s final synthesis values:
 The resulting transformer impedance (from the real impedance at \(d_1\)) is:
 
 \[
-Z\_{02} \approx 394.31\,\Omega.
+Z_{02} \approx 394.31\,\Omega.
 \]
 
 <div class="row">
@@ -238,7 +238,7 @@ Gain versus \(\theta\) for two principal cuts at 14&nbsp;GHz.
 ## Reproducibility notes {#reproducibility-notes}
 If you are recreating the project locally:
 
-- **HFSS**: start from the baseline open-ended WR-62 model, then add the two matching sections using \(d*1\), \(d_2\), and the geometry needed to realize \(Z*{02}\).
-- **MATLAB**: compute \(z*L\) from \(\Gamma_L\), solve for \(d_1\) such that \(\Im\{z(d_1)\}=0\), then set \(d_2=\lambda_g/4\) and \(Z*{02}=Z_0\sqrt{\Re\{z(d_1)\}}\).
+- **HFSS**: start from the baseline open-ended WR-62 model, then add the two matching sections using \(d_1\), \(d_2\), and the geometry needed to realize \(Z_{02}\).
+- **MATLAB**: compute \(z_L\) from \(\Gamma_L\), solve for \(d_1\) such that \(\Im\{z(d_1)\}=0\), then set \(d_2=\lambda_g/4\) and \(Z_{02}=Z_0\sqrt{\Re\{z(d_1)\}}\).
 
 ---

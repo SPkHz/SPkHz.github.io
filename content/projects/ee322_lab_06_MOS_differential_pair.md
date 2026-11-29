@@ -67,10 +67,10 @@ The main goal is to quantify how differential signaling improves **common-mode r
 
 **Nominal circuit parameters** (per lab handout):
 
-- \(V*{DD} = +12\,\text{V}\), \(V*{SS} = -12\,\text{V}\)
+- \(V_{DD} = +12\,\text{V}\), \(V_{SS} = -12\,\text{V}\)
 - \(R_D = 18\,\text{k}\Omega\) (two resistors)
-- \(R\_{CS} = 10\,\text{k}\Omega\)
-- \(V*{I1} = V*{I2} = 0\,\text{V}\) for the DC operating point
+- \(R_{CS} = 10\,\text{k}\Omega\)
+- \(V_{I1} = V_{I2} = 0\,\text{V}\) for the DC operating point
 
 ---
 
@@ -79,7 +79,7 @@ The main goal is to quantify how differential signaling improves **common-mode r
 | --------------- | -------: | :---: |
 | \(R_D\) (left)  |   18.025 |  kΩ   |
 | \(R_D\) (right) |   17.975 |  kΩ   |
-| \(R\_{CS}\)     |    9.839 |  kΩ   |
+| \(R_{CS}\)     |    9.839 |  kΩ   |
 
 ---
 
@@ -89,12 +89,12 @@ The DC operating point was measured at the drain and source nodes and compared a
 | Device | Quantity | Simulated | Measured | Units |
 | ------ | -------- | --------: | -------: | :---: | ----- | --- |
 | Q1 | \(I_D\) | 562.943 | 483.141 | µA |
-| Q1 | {{< texspan "IHwgVlxfe09WfSB8IA==" >}} | 1.407 | 1.141 | V |
+| Q1 | {{< texspan "IHwgVl97T1Z9IHwg" >}} | 1.407 | 1.141 | V |
 | Q1 | \(V_G\) | 0.000 | 0.000 | V |
 | Q1 | \(V_D\) | 3.063 | 2.896 | V |
 | Q1 | \(V_S\) | -1.891 | -1.820 | V |
 | Q2 | \(I_D\) | 558.043 | 524.011 | µA |
-| Q2 | {{< texspan "IHwgVlxfe09WfSB8IA==" >}} | 1.407 | 1.140 | V |
+| Q2 | {{< texspan "IHwgVl97T1Z9IHwg" >}} | 1.407 | 1.140 | V |
 | Q2 | \(V_G\) | 0.000 | 0.000 | V |
 | Q2 | \(V_D\) | 2.060 | 2.011 | V |
 | Q2 | \(V_S\) | -1.700 | -1.819 | V |
@@ -106,7 +106,7 @@ The DC operating point was measured at the drain and source nodes and compared a
 For a differential pair, the small-signal metrics of interest are:
 
 - **Differential gain** \(A_d\)
-- **Common-mode gain** \(A\_{cm}\)
+- **Common-mode gain** \(A_{cm}\)
 - **Common-mode rejection ratio** (CMRR)
 
 The CMRR is defined as:
@@ -116,8 +116,8 @@ $$
 $$
 
 ### Measurement modes {#measurement-modes}
-- **Differential input:** equal-amplitude sinusoids applied to \(v*{I1}\) and \(v*{I2}\), **180° out of phase**, with both generators synchronized and properly biased.
-- **Common-mode input:** identical sinusoids applied to \(v*{I1}\) and \(v*{I2}\), **in phase**, synchronized and biased.
+- **Differential input:** equal-amplitude sinusoids applied to \(v_{I1}\) and \(v_{I2}\), **180° out of phase**, with both generators synchronized and properly biased.
+- **Common-mode input:** identical sinusoids applied to \(v_{I1}\) and \(v_{I2}\), **in phase**, synchronized and biased.
 
 ---
 
@@ -127,8 +127,8 @@ $$
 | ----------- | --------: | -------: | :---: |
 | \(A_d\)     |     6.018 |    6.205 |  V/V  |
 | \(A_d\)     |    15.580 |   15.801 |  dB   |
-| \(A\_{cm}\) |     0.840 |    0.499 |  V/V  |
-| \(A\_{cm}\) |    -1.515 |   -5.924 |  dB   |
+| \(A_{cm}\) |     0.840 |    0.499 |  V/V  |
+| \(A_{cm}\) |    -1.515 |   -5.924 |  dB   |
 | CMRR        |    17.104 |   21.724 |  dB   |
 
 ### Differential output (\(V_Y - V_X\)) {#differential-output-v_y---v_x}
@@ -136,8 +136,8 @@ $$
 | ----------- | --------: | -------: | :---: |
 | \(A_d\)     |    12.020 |   12.024 |  V/V  |
 | \(A_d\)     |    21.598 |   21.578 |  dB   |
-| \(A\_{cm}\) |     0.001 |    0.053 |  V/V  |
-| \(A\_{cm}\) |   -61.379 |  -26.760 |  dB   |
+| \(A_{cm}\) |     0.001 |    0.053 |  V/V  |
+| \(A_{cm}\) |   -61.379 |  -26.760 |  dB   |
 | CMRR        |    59.872 |   48.328 |  dB   |
 
 <div class="row">
@@ -159,7 +159,7 @@ $$
 \text{If } v_x = v_s + v_n \text{ and } v_y = -v_s + v_n, \quad (v_y - v_x) = -2v_s.
 $$
 
-Any **common-mode disturbance** \(v*n\) that couples similarly onto both nodes cancels in the subtraction. Practical limitations (finite device mismatch, finite tail resistance, measurement resolution, generator alignment, etc.) keep \(A*{cm}\) from reaching zero in the lab.
+Any **common-mode disturbance** \(v_n\) that couples similarly onto both nodes cancels in the subtraction. Practical limitations (finite device mismatch, finite tail resistance, measurement resolution, generator alignment, etc.) keep \(A_{cm}\) from reaching zero in the lab.
 
 ---
 
@@ -172,8 +172,8 @@ $$
 
 The normalized plots below illustrate:
 
-- **Current steering:** \(I*{D1}\) increases while \(I*{D2}\) decreases as \(\Delta v\_{in}\) becomes positive.
-- **Transconductance:** \(g*m\) peaks near \(\Delta v*{in}=0\) and falls toward 0 as one device approaches cutoff.
+- **Current steering:** \(I_{D1}\) increases while \(I_{D2}\) decreases as \(\Delta v_{in}\) becomes positive.
+- **Transconductance:** \(g_m\) peaks near \(\Delta v_{in}=0\) and falls toward 0 as one device approaches cutoff.
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">

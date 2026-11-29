@@ -42,7 +42,7 @@ This project designs a **personalized "virtual hearing aid" audio equalizer** us
 The audiogram is represented by key loss points (dB) and then smoothed using **PCHIP interpolation** with a small ±200 Hz padding around each point to avoid sharp transitions. Gains are mapped from loss in dB to linear amplitude via:
 
 \[
-G*{\text{linear}} = 10^{(\text{Loss}*{dB}/20)}
+G_{\text{linear}} = 10^{(\text{Loss}_{dB}/20)}
 \]
 
 | Frequency (Hz) | Loss (dB) |

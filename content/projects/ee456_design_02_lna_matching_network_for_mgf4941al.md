@@ -34,7 +34,7 @@
 **Tools:** Keysight ADS (circuit verification) + MATLAB (Touchstone workflows, Smith chart synthesis, S-parameter comparison)  
 **Frequency:** \(f_0 = 15~\text{GHz}\) (sweep ~14–16 GHz)
 
-Design Project 02 for EE-456 (RF & mm-Wave Active Circuits): a **15 GHz LNA matching design** for the **MGF4941AL InGaAs HEMT** at **\(V\_{DS}=2~\text{V}\)** and **\(I\_{DS}=10~\text{mA}\)**.
+Design Project 02 for EE-456 (RF & mm-Wave Active Circuits): a **15 GHz LNA matching design** for the **MGF4941AL InGaAs HEMT** at **\(V_{DS}=2~\text{V}\)** and **\(I_{DS}=10~\text{mA}\)**.
 
 Unlike a pure max-gain match, this design targets the _intersection_ of constraints: **transducer gain**, **noise figure**, and **input/output VSWR**, then validates the final solution independently in **MATLAB** and **Keysight ADS**.
 
@@ -78,8 +78,8 @@ At \(15~\text{GHz}\), the selected terminations are:
 
 **Electrical lengths (open-stub TL networks):**
 
-- **IMN:** \(\theta*{I1}=43.25^\circ\) (series TL), \(\theta*{I2}=10.42^\circ\) (open shunt stub)
-- **OMN:** \(\theta*{O1}=31.26^\circ\) (series TL), \(\theta*{O2}=53.52^\circ\) (open shunt stub)
+- **IMN:** \(\theta_{I1}=43.25^\circ\) (series TL), \(\theta_{I2}=10.42^\circ\) (open shunt stub)
+- **OMN:** \(\theta_{O1}=31.26^\circ\) (series TL), \(\theta_{O2}=53.52^\circ\) (open shunt stub)
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">

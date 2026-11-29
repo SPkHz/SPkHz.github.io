@@ -85,9 +85,9 @@ This project models and optimizes a **planar, single-junction silicon solar cell
 
 Efficiency is computed in the standard way:
 \[
-\eta = \frac{J*{sc} V*{oc} FF}{P*{in}}
+\eta = \frac{J_{sc} V_{oc} FF}{P_{in}}
 \]
-with \(P*{in}\) set by the AM1.5 illumination condition used in the simulation.
+with \(P_{in}\) set by the AM1.5 illumination condition used in the simulation.
 
 ---
 

@@ -59,8 +59,8 @@ Selected terminations at 15 GHz:
 
 Matching network electrical lengths (open-stub TL networks):
 
-- **IMN:** \(\theta*{I1}=43.25^\circ\), \(\theta*{I2}=10.42^\circ\)
-- **OMN:** \(\theta*{O1}=31.26^\circ\), \(\theta*{O2}=53.52^\circ\)
+- **IMN:** \(\theta_{I1}=43.25^\circ\), \(\theta_{I2}=10.42^\circ\)
+- **OMN:** \(\theta_{O1}=31.26^\circ\), \(\theta_{O2}=53.52^\circ\)
 
 ---
 

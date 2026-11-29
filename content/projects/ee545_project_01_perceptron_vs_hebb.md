@@ -82,10 +82,10 @@ A single-layer perceptron is trained on the same inputs. Targets are mapped to \
 ---
 
 ## A useful analytic shortcut (why both methods look similar) {#a-useful-analytic-shortcut-why-both-methods-look-similar}
-With only two training prototypes \(\mathbf{x}\_E\) and \(\mathbf{x}\_F\), the Hebb solution becomes:
+With only two training prototypes \(\mathbf{x}_E\) and \(\mathbf{x}_F\), the Hebb solution becomes:
 
 \[
-\mathbf{w} = \mathbf{x}\_E - \mathbf{x}\_F, \qquad b = (+1) + (-1) = 0.
+\mathbf{w} = \mathbf{x}_E - \mathbf{x}_F, \qquad b = (+1) + (-1) = 0.
 \]
 
 In this dataset, **all 6 differing pixels are +1 in E and −1 in F**, so \(\mathbf{w}\) is sparse: it is nonzero _only_ on those 6 locations.

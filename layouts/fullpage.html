@@ -11,7 +11,15 @@
 {{ else }}
 {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
 {{ end }}
-{{ if .Params.toc }}<nav class="toc" aria-label="Contents" id="table-of-contents">{{ .TableOfContents }}</nav>{{ end }}
+{{ if .Params.toc }}
+{{ $toc := .TableOfContents }}
+{{ range $id, $label := .Params.toc_math_labels }}
+  {{ $anchor := printf "<a href=%q>" (printf "#%s" $id) }}
+  {{ $pattern := printf "%s[^<]*</a>" $anchor }}
+  {{ $toc = replaceRE $pattern (printf "%s%s</a>" $anchor ($label | htmlEscape)) $toc }}
+{{ end }}
+<nav class="toc" aria-label="Contents" id="table-of-contents">{{ $toc | safeHTML }}</nav>
+{{ end }}
 {{ partial "article-body.html" . }}
 </article>
 {{ if eq .Params.collection "posts" }}

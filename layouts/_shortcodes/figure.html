@@ -1,4 +1,12 @@
-{{- $title := or (index hugo.Data.captions (.Get 1)) (.Get 1) -}}
+{{- $entry := or (index hugo.Data.captions (.Get 1)) (.Get 1) -}}
+{{- $title := $entry -}}
+{{- $alt := "" -}}
+{{- if reflect.IsMap $entry -}}
+  {{- $title = $entry.caption -}}
+  {{- $alt = $entry.alt -}}
+{{- else -}}
+  {{- $alt = $title | plainify -}}
+{{- end -}}
 {{- $caption := .Page.RenderString $title -}}
 {{- $loading := "lazy" -}}{{- if gt (len .Params) 2 -}}{{- $loading = .Get 2 -}}{{- end -}}
-{{- partial "picture.html" (dict "resource" (.Get 0) "caption" $caption "alt" ($title | plainify) "loading" $loading) -}}
+{{- partial "picture.html" (dict "resource" (.Get 0) "caption" $caption "alt" $alt "loading" $loading) -}}

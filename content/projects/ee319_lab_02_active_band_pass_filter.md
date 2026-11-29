@@ -1,12 +1,9 @@
 {
   "title": "Active Band-Pass Filter Measurement and Analysis",
   "url": "/projects/ee319_lab_02_active_band_pass_filter/",
-  "layout": "page",
-  "kindlabel": "projects",
+  "layout": "fullpage",
+  "collection": "projects",
   "description": "Measurement + modeling of a 2nd-order active band-pass filter (LM741). Bode sweep (10 Hz–100 kHz), time-domain validation, and harmonic/spectrum analysis (MATLAB + LTspice + Digilent WaveForms).",
-  "toc": false,
-  "inline": false,
-  "date": "2024-10-01T00:11:30-0400",
   "topics": [
     "active band-pass filter",
     "second-order filter",
@@ -17,11 +14,20 @@
     "analog discovery",
     "matlab"
   ],
-  "hero": "assets/img/ee319/lab-02/thumbnail.png"
+  "groups": [
+    "coursework"
+  ],
+  "toc": false,
+  "importance": "6178927185569738",
+  "inline": false,
+  "featured": false,
+  "old_heading": "",
+  "nav_title": "Active Band-Pass Filter Measurement and Analysis",
+  "date": "2024-10-01T00:11:30-04:00",
+  "preview": "assets/img/ee319/lab-02/thumbnail.png"
 }
 
-## Overview
-
+## Overview {#overview}
 **Course:** EE-319 Electronics Lab I (WNEU • Fall 2024)  
 **Lab:** #02 — Measurements  
 **Focus:** Active band-pass filter characterization (magnitude/phase, time-domain, and frequency spectrum)
@@ -36,8 +42,7 @@ This lab builds and characterizes a 2nd-order **active band-pass filter** using 
 
 ---
 
-## Circuit
-
+## Circuit {#circuit}
 Component values used in the build:
 
 - R1 = 1 kΩ
@@ -49,7 +54,7 @@ Component values used in the build:
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-10 mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/schematic_active_bpf.png" "3559281fd91c9cc5196cd84497918da1165acbbdcb6433b889ad57f6af3bde50" >}}
+    {{< figure "assets/img/ee319/lab-02/schematic_active_bpf.png" "3559281fd91c9cc5196cd84497918da1165acbbdcb6433b889ad57f6af3bde50" "eager" >}}
   </div>
 </div>
 
@@ -64,27 +69,26 @@ A compact transfer-function form (idealized):
 
 ---
 
-## Bode sweep (10 Hz → 100 kHz)
-
+## Bode sweep (10 Hz → 100 kHz) {#bode-sweep-10-hz--100-khz}
 
 
   
-{{< figure "assets/img/ee319/lab-02/measured_bode_waveforms.png" "f671c9b41f0dc8cee62568f62f7af21ecf210e5abf1a00b6fb9f684f24e8b02b" >}}
+{{< figure "assets/img/ee319/lab-02/measured_bode_waveforms.png" "f671c9b41f0dc8cee62568f62f7af21ecf210e5abf1a00b6fb9f684f24e8b02b" "eager" >}}
 
   
-{{< figure "assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated.png" "3312544f6468d233d301206806cdec22376bb120fdc8ad10344121805ec3bed3" >}}
+{{< figure "assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated.png" "3312544f6468d233d301206806cdec22376bb120fdc8ad10344121805ec3bed3" "eager" >}}
 
   
-{{< figure "assets/img/ee319/lab-02/bode_phase_measured_vs_calculated.png" "620e12a2ee3caea3c725fcce245acdf2d62639798c90029fd4859a24174b4f2f" >}}
+{{< figure "assets/img/ee319/lab-02/bode_phase_measured_vs_calculated.png" "620e12a2ee3caea3c725fcce245acdf2d62639798c90029fd4859a24174b4f2f" "eager" >}}
 
   
-{{< figure "assets/img/ee319/lab-02/bode_magnitude_key_frequencies.png" "080ad9c4428357562a804a687e8f34c1371bfcc6ff3668b9309a6259d5723fe2" >}}
+{{< figure "assets/img/ee319/lab-02/bode_magnitude_key_frequencies.png" "080ad9c4428357562a804a687e8f34c1371bfcc6ff3668b9309a6259d5723fe2" "eager" >}}
 
   
-{{< figure "assets/img/ee319/lab-02/bode_magnitude_matlab.jpg" "a39344b6d457e1cd90f5c6b0b18a38035cd7252a6c8916be7f6d1b28ea8339c0" >}}
+{{< figure "assets/img/ee319/lab-02/bode_magnitude_matlab.jpg" "a39344b6d457e1cd90f5c6b0b18a38035cd7252a6c8916be7f6d1b28ea8339c0" "eager" >}}
 
   
-{{< figure "assets/img/ee319/lab-02/bode_phase_matlab.jpg" "4c033356cb9414eb209d57d940456d00a2aa5747744094b728bf23bd736a0dbd" >}}
+{{< figure "assets/img/ee319/lab-02/bode_phase_matlab.jpg" "4c033356cb9414eb209d57d940456d00a2aa5747744094b728bf23bd736a0dbd" "eager" >}}
 
 
 
@@ -95,8 +99,7 @@ A compact transfer-function form (idealized):
 
 ---
 
-## Extracted band-pass parameters
-
+## Extracted band-pass parameters {#extracted-band-pass-parameters}
 The table below summarizes the key filter metrics (calculated vs LTspice vs measured). For readability, fL/f0/fH are shown in kHz.
 
 | Metric | Calculated | LTspice | Measured | Units | Calc vs LTspice (% diff) | Calc vs Measured (% diff) |
@@ -111,19 +114,18 @@ The table below summarizes the key filter metrics (calculated vs LTspice vs meas
 
 ---
 
-## Time-domain validation at key frequencies
-
+## Time-domain validation at key frequencies {#time-domain-validation-at-key-frequencies}
 Measured v_i(t) and v_o(t) at fL, f0, and fH.
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/scope_fl.png" "f249b7c6d577f856fdd8d034a292b9bc3cfb13c624607732b56517e07efe612d" >}}
+    {{< figure "assets/img/ee319/lab-02/scope_fl.png" "f249b7c6d577f856fdd8d034a292b9bc3cfb13c624607732b56517e07efe612d" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/scope_f0.png" "fdbc9b9d722fdfd76f834a6c4ee881d4abd8768b1f54a618b1dbbb77c9d34631" >}}
+    {{< figure "assets/img/ee319/lab-02/scope_f0.png" "fdbc9b9d722fdfd76f834a6c4ee881d4abd8768b1f54a618b1dbbb77c9d34631" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/scope_fh.png" "3b31a089a038e94370b8eaa287792b8ffde9f4ed2ea74201d6f6b496deea52e3" >}}
+    {{< figure "assets/img/ee319/lab-02/scope_fh.png" "3b31a089a038e94370b8eaa287792b8ffde9f4ed2ea74201d6f6b496deea52e3" "eager" >}}
   </div>
 </div>
 
@@ -133,24 +135,22 @@ Measured v_i(t) and v_o(t) at fL, f0, and fH.
 
 ---
 
-## Square-wave test at 1.5 kHz
-
+## Square-wave test at 1.5 kHz {#square-wave-test-at-15-khz}
 A 1 V input square wave at 1.5 kHz is strongly band-limited by the filter, producing a waveform that resembles a sine with transient droop/rounding at each transition.
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-10 mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/scope_square_1p5khz.png" "4e0dd9964e236a32b416015a8f157bcf1602e36d4953285aa3101a3bb5bd667e" >}}
+    {{< figure "assets/img/ee319/lab-02/scope_square_1p5khz.png" "4e0dd9964e236a32b416015a8f157bcf1602e36d4953285aa3101a3bb5bd667e" "eager" >}}
   </div>
 </div>
 
-### Spectrum (input vs output)
-
+### Spectrum (input vs output) {#spectrum-input-vs-output}
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/spectrum_vi.png" "e16ba67f0a44adcb619b2b5d464e5f6a620529ac5da55dd30c2c08ac4f0df484" >}}
+    {{< figure "assets/img/ee319/lab-02/spectrum_vi.png" "e16ba67f0a44adcb619b2b5d464e5f6a620529ac5da55dd30c2c08ac4f0df484" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/spectrum_vo.png" "ba773d539aa6643480194d8262e3530d50d58a9d2f7b39c9ebada754208c18dd" >}}
+    {{< figure "assets/img/ee319/lab-02/spectrum_vo.png" "ba773d539aa6643480194d8262e3530d50d58a9d2f7b39c9ebada754208c18dd" "eager" >}}
   </div>
 </div>
 
@@ -212,45 +212,42 @@ A 1 V input square wave at 1.5 kHz is strongly band-limited by the filter, produ
 
 ---
 
-## LTspice (sanity-check simulation)
-
+## LTspice (sanity-check simulation) {#ltspice-sanity-check-simulation}
 LTspice was used as a simulation cross-check (AC + transient) against the bench measurements and MATLAB model.
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/ltspice_schematic.jpg" "f770f3f013ce1c9a0d6cf25f0a406ff4f91ab2ab960b06d1677e074287f790b5" >}}
+    {{< figure "assets/img/ee319/lab-02/ltspice_schematic.jpg" "f770f3f013ce1c9a0d6cf25f0a406ff4f91ab2ab960b06d1677e074287f790b5" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/ltspice_bode.jpg" "9a3605394e7091cede58ebd3085cee3b9f9baa9d93e2d9ecece39b81c221bc21" >}}
+    {{< figure "assets/img/ee319/lab-02/ltspice_bode.jpg" "9a3605394e7091cede58ebd3085cee3b9f9baa9d93e2d9ecece39b81c221bc21" "eager" >}}
   </div>
 </div>
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/ltspice_transient_schematic.jpg" "de1c0f3cdfe823ec5f0274ddc95209f2047da881201fb69c270a2dde127e1f64" >}}
+    {{< figure "assets/img/ee319/lab-02/ltspice_transient_schematic.jpg" "de1c0f3cdfe823ec5f0274ddc95209f2047da881201fb69c270a2dde127e1f64" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/ltspice_transient_vi_vo.jpg" "47b291d5c7f9077dca8d3c3ba0118afa8ffd3b319a61dc6cd0952da3b59a786b" >}}
+    {{< figure "assets/img/ee319/lab-02/ltspice_transient_vi_vo.jpg" "47b291d5c7f9077dca8d3c3ba0118afa8ffd3b319a61dc6cd0952da3b59a786b" "eager" >}}
   </div>
 </div>
 
 ---
 
-## Appendix (extra captures)
-
+## Appendix (extra captures) {#appendix-extra-captures}
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/scope_10hz.jpg" "af368dfcc847050509c44f7a849910d8b0cecfd2c3101aacd15c928a8a6b10f6" >}}
+    {{< figure "assets/img/ee319/lab-02/scope_10hz.jpg" "af368dfcc847050509c44f7a849910d8b0cecfd2c3101aacd15c928a8a6b10f6" "lazy" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee319/lab-02/scope_100khz.jpg" "cb05182fb04fcf1eba9e4bf0761cc0423ef5380d641eb733ed0ed0f314050ab9" >}}
+    {{< figure "assets/img/ee319/lab-02/scope_100khz.jpg" "cb05182fb04fcf1eba9e4bf0761cc0423ef5380d641eb733ed0ed0f314050ab9" "lazy" >}}
   </div>
 </div>
 
 ---
 
-## Reproducibility
-
+## Reproducibility {#reproducibility}
 If you want to reproduce the plots on your own machine:
 
 - MATLAB script: `EE_319_Lab_02_Placzek_fT_1500_Hz.m`

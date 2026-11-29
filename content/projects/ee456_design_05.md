@@ -1,12 +1,9 @@
 {
   "title": "Design of an 8 GHz Oscillator using Negative-Resistance (ATF-33143)",
   "url": "/projects/ee456_design_05/",
-  "layout": "page",
-  "kindlabel": "projects",
+  "layout": "fullpage",
+  "collection": "projects",
   "description": "Negative-resistance oscillator synthesis at 8 GHz using common-gate conversion, feedback-reactance optimization, and transmission-line termination/resonator networks (MATLAB • Touchstone).",
-  "toc": false,
-  "inline": false,
-  "date": "2025-05-08",
   "topics": [
     "negative-resistance oscillator",
     "8ghz",
@@ -16,11 +13,20 @@
     "transmission-line matching",
     "matlab"
   ],
-  "hero": "assets/img/ee456/design05/thumbnail.png"
+  "groups": [
+    "coursework"
+  ],
+  "toc": false,
+  "importance": "543198617",
+  "inline": false,
+  "featured": false,
+  "old_heading": "",
+  "nav_title": "Design of an 8 GHz Oscillator using Negative-Resistance (ATF-33143)",
+  "date": "2025-05-08T00:00:00",
+  "preview": "assets/img/ee456/design05/thumbnail.png"
 }
 
-## Overview
-
+## Overview {#overview}
 **Course:** EE-456 RF & Microwave Active Circuit Design  
 **Project:** Design Project 05 — 8 GHz Negative-Resistance Oscillator  
 **Author:** Steven Placzek  
@@ -33,8 +39,7 @@ This project follows the **negative-resistance oscillator workflow**: convert th
 
 ---
 
-## Design Targets
-
+## Design Targets {#design-targets}
 - \(f_0 = 8\ \text{GHz}\), \(Z_0 = 50\ \Omega\)
 - **Convert** common-source S-parameters → **common-gate**
 - **Optimize** gate feedback reactance \(X*B\) to maximize \(\lvert S*{11}\rvert\) (common-gate)
@@ -52,12 +57,10 @@ $$
 
 ---
 
-## Task 1 — Common-Source → Common-Gate Conversion
-
+## Task 1 — Common-Source → Common-Gate Conversion {#task-1--common-source--common-gate-conversion}
 Starting from the ATF-33143 Touchstone file (common-source), the device was converted to **common-gate** using the **indefinite admittance matrix** method.
 
-### Conversion Method
-
+### Conversion Method {#conversion-method}
 First, compute the 2-port Y-parameters from common-source S-parameters:
 
 $$
@@ -82,8 +85,7 @@ $$
 \mathbf{S}_{\text{CG}} = (\mathbf{I} - Z_0\mathbf{Y}_{\text{CG}})(\mathbf{I} + Z_0\mathbf{Y}_{\text{CG}})^{-1}
 $$
 
-### Results
-
+### Results {#results}
 **Common-source S-parameters @ 8 GHz (from Touchstone):**
 
 |  Parameter  | Magnitude |  Phase  |
@@ -104,12 +106,10 @@ $$
 
 ---
 
-## Task 2 — Optimum Gate Feedback Reactance
-
+## Task 2 — Optimum Gate Feedback Reactance {#task-2--optimum-gate-feedback-reactance}
 A parametric sweep of \(X*B \in [-300, +300]\ \Omega\) was used to maximize \(\lvert S*{11}\rvert\) in common-gate configuration.
 
-### Feedback Analysis
-
+### Feedback Analysis {#feedback-analysis}
 The feedback admittance matrix added to the common-gate Y-matrix:
 
 $$
@@ -122,8 +122,7 @@ $$
 \mathbf{Y}_{\text{total}} = \mathbf{Y}_{\text{CG}} + \mathbf{Y}_{\text{FB}}
 $$
 
-### Optimum Result
-
+### Optimum Result {#optimum-result}
 $$
 \boxed{X_{B,\text{opt}} = +130\ \Omega}
 $$
@@ -145,12 +144,10 @@ $$
 
 ---
 
-## Task 3 — Transmission-Line Feedback Implementation
-
+## Task 3 — Transmission-Line Feedback Implementation {#task-3--transmission-line-feedback-implementation}
 The optimum reactance was realized using an **ideal short-circuited stub** (\(Z_0 = 50\ \Omega\)).
 
-### Stub Design
-
+### Stub Design {#stub-design}
 For a short-circuited stub, the input impedance is:
 
 $$
@@ -163,8 +160,7 @@ $$
 \theta_x = \arctan\left(\frac{X_B}{Z_0}\right) = \arctan\left(\frac{130}{50}\right)
 $$
 
-### Results
-
+### Results {#results-1}
 $$
 \boxed{\theta_x = 0.3672\ \text{rad} = 21.04°}
 $$
@@ -183,12 +179,10 @@ _(Physical length depends on actual propagation velocity if implemented on a sub
 
 ---
 
-## Task 4 — Drain Termination Network
-
+## Task 4 — Drain Termination Network {#task-4--drain-termination-network}
 A transmission-line termination network (series-line + shunt shorted-stub) was synthesized to realize the target reflection coefficient.
 
-### Network Topology
-
+### Network Topology {#network-topology}
 ```
          θ_T2
           ┃
@@ -198,14 +192,12 @@ A transmission-line termination network (series-line + shunt shorted-stub) was s
          ═╧═ (SC)
 ```
 
-### Target
-
+### Target {#target}
 $$
 \boxed{\Gamma_T = 0.5000 \angle 162.019°}
 $$
 
-### Synthesis
-
+### Synthesis {#synthesis}
 Convert to normalized impedance:
 
 $$
@@ -220,12 +212,10 @@ Using single-stub matching, the series line rotates the load admittance on the S
 
 ---
 
-## Task 5 — Source Resonator Network
-
+## Task 5 — Source Resonator Network {#task-5--source-resonator-network}
 A transmission-line resonator network (series-line + shunt open-stub) was synthesized to realize the conjugate match condition.
 
-### Network Topology
-
+### Network Topology {#network-topology-1}
 ```
          θ_R2
           ┃
@@ -235,14 +225,12 @@ A transmission-line resonator network (series-line + shunt open-stub) was synthe
           ○ (OC)
 ```
 
-### Target
-
+### Target {#target-1}
 $$
 \boxed{\Gamma_R = 0.7500 \angle -127.733°}
 $$
 
-### Open-Stub Susceptance
-
+### Open-Stub Susceptance {#open-stub-susceptance}
 For an open-circuited stub:
 
 $$
@@ -255,16 +243,14 @@ $$
 
 ---
 
-## Task 6 — Verification with Termination Attached
-
+## Task 6 — Verification with Termination Attached {#task-6--verification-with-termination-attached}
 With the termination network connected to the feedback-enhanced common-gate device, the input reflection coefficient is computed using:
 
 $$
 \Gamma_{\text{in}} = S_{11} + \frac{S_{12} S_{21} \Gamma_T}{1 - S_{22} \Gamma_T}
 $$
 
-### Final Results
-
+### Final Results {#final-results}
 $$
 \boxed{\Gamma_{\text{in}} = 0.8403 \angle -17.172°}
 $$
@@ -287,8 +273,7 @@ $$
 
 ---
 
-## Results Summary
-
+## Results Summary {#results-summary}
 | Parameter               |                       Value | Notes                                            |
 | :---------------------- | --------------------------: | :----------------------------------------------- |
 | \(X_B\)                 |                       130 Ω | Maximizes \(\lvert S\_{11}\rvert\) (common-gate) |
@@ -302,29 +287,35 @@ $$
 
 ---
 
-## Plots
-
+## Plots {#plots}
 
 
   
-{{< figure "assets/img/ee456/design05/s11_vs_xb.png" "9d94b9e29cb4c6d15eca7e1143e98e9a587bb0d95596f0b23e9313284b285b50" >}}
+
+    {{< figure "assets/img/ee456/design05/s11_vs_xb.png" "9d94b9e29cb4c6d15eca7e1143e98e9a587bb0d95596f0b23e9313284b285b50" "eager" >}}
+  
 
   
-{{< figure "assets/img/ee456/design05/stability_vs_xb.png" "2fe6de25d7ac8447e23f680bc1b14e8dfe998d42209fadbbb099bac9a266bb0b" >}}
+
+    {{< figure "assets/img/ee456/design05/stability_vs_xb.png" "2fe6de25d7ac8447e23f680bc1b14e8dfe998d42209fadbbb099bac9a266bb0b" "eager" >}}
+  
 
   
-{{< figure "assets/img/ee456/design05/gammaT_contours.png" "8f29a3bc4dc6421a99f9ccc35845b90c3df40110ef5cb1ee3bc4c1a09bb54f93" >}}
+
+    {{< figure "assets/img/ee456/design05/gammaT_contours.png" "8f29a3bc4dc6421a99f9ccc35845b90c3df40110ef5cb1ee3bc4c1a09bb54f93" "eager" >}}
+  
 
   
-{{< figure "assets/img/ee456/design05/gammaT_contours_raw.png" "2dcecc40bd502860617b0bac9765b37c063969039cf51ae2f4b729dc8b5aa8e9" >}}
+
+    {{< figure "assets/img/ee456/design05/gammaT_contours_raw.png" "2dcecc40bd502860617b0bac9765b37c063969039cf51ae2f4b729dc8b5aa8e9" "eager" >}}
+  
 
 
 
 
 ---
 
-## Design Methodology
-
+## Design Methodology {#design-methodology}
 The oscillator design follows the **negative-resistance** approach:
 
 1. **Device configuration:** Common-gate topology naturally provides higher \(\lvert S\_{11}\rvert\) than common-source, facilitating the required instability.
@@ -339,14 +330,12 @@ The oscillator design follows the **negative-resistance** approach:
 
 ---
 
-## Repository Contents
-
+## Repository Contents {#repository-contents}
 - **MATLAB synthesis scripts:** indefinite-Y conversion, feedback sweep, stability metrics, \(\Gamma\) sweeps
 - **Touchstone file(s):** ATF-33143 S-parameters at the specified bias
 - **Exported figures:** \(\lvert S\_{11}\rvert\) sweep, stability factors, \(\Gamma\) sweeps/contours
 
 ---
 
-## Notes
-
+## Notes {#notes}
 A complete oscillator design would additionally check the start-up/phase conditions (magnitude and phase closure around the loop). This page documents the synthesis steps and extracted \(\Gamma/Z\) results at 8 GHz. The **indefinite admittance matrix** technique cleanly converts between device configurations without re-measurement, while **transmission-line implementations** provide practical realizability at microwave frequencies.

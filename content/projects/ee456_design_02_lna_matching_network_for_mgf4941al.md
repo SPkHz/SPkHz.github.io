@@ -1,11 +1,9 @@
 {
   "title": "15 GHz Low-Noise Amplifier Input/Output Matching Network Design",
   "url": "/projects/ee456_design_02_lna_matching_network_for_mgf4941al/",
-  "layout": "page",
-  "kindlabel": "projects",
+  "layout": "fullpage",
+  "collection": "projects",
   "description": "15 GHz LNA IMN/OMN for the MGF4941AL (VDS = 2 V, IDS = 10 mA). Joint gain/NF/VSWR optimization with MATLAB + Keysight ADS cross-verification.",
-  "toc": false,
-  "inline": false,
   "topics": [
     "lna matching",
     "mgf4941al",
@@ -16,11 +14,19 @@
     "keysight ads",
     "matlab"
   ],
-  "hero": "assets/img/ee456/design02/Stab_Cirs.png"
+  "groups": [
+    "coursework"
+  ],
+  "toc": false,
+  "importance": "877106395259590",
+  "inline": false,
+  "featured": false,
+  "old_heading": "",
+  "nav_title": "15 GHz Low-Noise Amplifier Input/Output Matching Network Design",
+  "preview": "assets/img/ee456/design02/Stab_Cirs.png"
 }
 
-## Overview
-
+## Overview {#overview}
 **Course:** EE-456 Microwave Active Circuits
 **Project:** Design Project 02 - 15 GHz LNA Matching Network Design
 **Author:** Steven Placzek
@@ -42,19 +48,21 @@ The design flow is simple: start from device **S-parameters + noise parameters**
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee456/design02/ADS_Complete_Schematic.png" "ee6aef5ecd67e62a3b9f0e783cef03bafe84183d2674b7ee2f53a163e7a73b20" >}}
+    {{< figure "assets/img/ee456/design02/ADS_Complete_Schematic.png" "ee6aef5ecd67e62a3b9f0e783cef03bafe84183d2674b7ee2f53a163e7a73b20" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee456/design02/Stab_Cirs.png" "75e3480d7abbf4aa9a7f5b3ccae2c9543993e9417c1cd5eb181fbe4f4cdb58df" >}}
+    {{< figure "assets/img/ee456/design02/Stab_Cirs.png" "75e3480d7abbf4aa9a7f5b3ccae2c9543993e9417c1cd5eb181fbe4f4cdb58df" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee456/design02/Gamma_A_and_Gamma_S.png" "64f749a6614eadf9f6bb590f20ca4feed83c4ef2e311f759dba4931edd159576" >}}
+    {{< figure "assets/img/ee456/design02/Gamma_A_and_Gamma_S.png" "64f749a6614eadf9f6bb590f20ca4feed83c4ef2e311f759dba4931edd159576" "eager" >}}
   </div>
 </div>
+
 
 {{< caption >}}
 Final layout and selection logic: \(\Gamma_S\) and \(\Gamma_L\) are chosen from the feasible gain–NF–stability intersection, then realized with compact single-stub transmission-line networks (IMN + OMN).
 {{< /caption >}}
+
 
 At \(15~\text{GHz}\), the selected terminations are:
 
@@ -75,13 +83,13 @@ At \(15~\text{GHz}\), the selected terminations are:
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee456/design02/S21_dB---ADSvsMtLb.jpg" "614f648bd9f3d524721b55a587d6f1ed08784e3810f44b12832f1dcfb909444a" >}}
+    {{< figure "assets/img/ee456/design02/S21_dB---ADSvsMtLb.jpg" "614f648bd9f3d524721b55a587d6f1ed08784e3810f44b12832f1dcfb909444a" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee456/design02/NF_ADSvsMtLB.jpg" "06ca6a4a3ad9158a0349f6000adc0f54c32f5798134905323eed5fb4830d4059" >}}
+    {{< figure "assets/img/ee456/design02/NF_ADSvsMtLB.jpg" "06ca6a4a3ad9158a0349f6000adc0f54c32f5798134905323eed5fb4830d4059" "eager" >}}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {{< figure "assets/img/ee456/design02/VSWR_OMN__ADSvsMtLb.jpg" "4d997dddfcbd420a1fcd511821e6bcc1343958e962471ae7a66aa271e2b50ec3" >}}
+    {{< figure "assets/img/ee456/design02/VSWR_OMN__ADSvsMtLb.jpg" "4d997dddfcbd420a1fcd511821e6bcc1343958e962471ae7a66aa271e2b50ec3" "eager" >}}
   </div>
 </div>
 

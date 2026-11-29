@@ -2,10 +2,16 @@
   "title": "Articles",
   "url": "/articles/",
   "layout": "articles",
-  "kindlabel": "pages",
+  "collection": "pages",
   "description": "",
+  "topics": [],
+  "groups": [],
   "toc": false,
-  "inline": false
+  "importance": "",
+  "inline": false,
+  "featured": false,
+  "old_heading": "",
+  "nav_title": "Articles"
 }
 
-Design write-ups, coursework summaries, and engineering deep dives.
+

@@ -6,7 +6,7 @@
     - LTspice
     - Python
   img: "" # e.g., /assets/img/projects/ee322-portfolio.jpg
-  view: "https://spkhz.github.io/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio/"
+  view: "/projects/ee322_final_lab_portfolio/"
   source: "https://github.com/SPkHz/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio"
   featured: true
 

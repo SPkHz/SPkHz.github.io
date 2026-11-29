@@ -208,7 +208,7 @@ $$
 y_T = \frac{1}{z_T}
 $$
 
-Using single-stub matching, the series line rotates the load admittance on the Smith chart, and the shunt stub cancels the susceptance. The network parameters were determined via contour sweeps over \((θ*{T1}, θ*{T2})\) design space (see plots below).
+Using single-stub matching, the series line rotates the load admittance on the Smith chart, and the shunt stub cancels the susceptance. The network parameters were determined via contour sweeps over \((θ_{T1}, θ_{T2})\) design space (see plots below).
 
 ---
 

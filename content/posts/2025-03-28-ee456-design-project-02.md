@@ -23,7 +23,7 @@
   "featured": false,
   "old_heading": "",
   "nav_title": "15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization",
-  "date": "2024-03-28T09:24:48-05:00",
+  "date": "2025-03-28T09:24:48-05:00",
   "preview": "assets/img/ee456/design02/ADS_Complete_Schematic.png"
 }
 

@@ -12,7 +12,7 @@
 {{ .Content }}
 <div class="cards">
 {{ range where hugo.Data.projects "featured" true }}
-<section class="card"><h3>{{ .title }}</h3><p>{{ .summary }}</p>
+<section class="card">{{ if .featured_image }}{{ partial "picture.html" (dict "resource" (strings.TrimPrefix "/" .img) "alt" .title) }}{{ end }}<h3>{{ .title }}</h3><p>{{ .summary }}</p>
 <p class="tags">{{ range .tags }}<span>{{ . }}</span> {{ end }}</p>
 <p>{{ with .view }}<a href="{{ . }}"{{ if hasPrefix . "https://" }} target="_blank" rel="noopener noreferrer"{{ end }}>View</a> {{ end }}{{ with .source }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Source</a>{{ end }}</p>
 </section>

@@ -17,7 +17,7 @@
   "subtitle": "Electrical Engineer"
 }
 
-I am an Electrical Engineering student (graduating May 16th, 2026) specializing in RF/microwave circuit design, digital signal processing, and embedded systems. Experienced with industry-standard tools (Keysight ADS, LTspice, MATLAB/Simulink) and delivering comprehensive technical documentation with reproducible results.
+I am an Electrical Engineer (B.S.E., graduated May 16th, 2026) specializing in RF/microwave circuit design, digital signal processing, and embedded systems. Experienced with industry-standard tools (Keysight ADS, LTspice, MATLAB/Simulink) and delivering comprehensive technical documentation with reproducible results.
 
 <div class="d-flex flex-wrap about-actions">
   <a class="btn btn-primary btn-sm" href="/projects/">Projects</a>

@@ -191,7 +191,7 @@ The graded notebook indicates the intention of Experiment 3 is **\(R_{sig}=1\,\t
 Because \(R_{sig}\) only affects the **input attenuation** (not the bias point), the corrected RL-sweep values are obtained by removing the extra 0.5 divider:
 
 - \(G_{v,\text{corrected}} \approx 2\,G_{v,\text{raw}}\)
-- \(|G_v|*{dB,\text{corrected}} = |G_v|*{dB,\text{raw}} + 6.02\,\text{dB}\)
+- \(|G_v|_{dB,\text{corrected}} = |G_v|_{dB,\text{raw}} + 6.02\,\text{dB}\)
 
 ### Corrected simulated results {#corrected-simulated-results}
 | \(R_L\) | \(G_v\) (V/V) |     {{< texspan "IHwgICAgIEdfdiB8IA==" >}} (dB) | Phase |

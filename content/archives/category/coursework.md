@@ -20,6 +20,7 @@
     "/blog/2025/ee336-week-12-trl-voltage-regulation-and-surge-impedance-loading-detailed-announcement/",
     "/blog/2025/ee336-week-11-transmission-line-abcd-parameters-detailed-announcement/",
     "/blog/2025/ee336-week-10-gauss-seidel-power-flow-analysis-detailed-announcement/",
+    "/blog/2024/ee456-design-project-02/",
     "/blog/2025/ee456-design-02-lna-matching-network-for-mgf4941al-detailed-announcement/",
     "/blog/2025/ee336-week-09-generator-power-xfer-droop-detailed-announcement/",
     "/blog/2025/ee336-week-06-induction-motor-phasor-analysis-detailed-announcement/",
@@ -42,7 +43,6 @@
     "/blog/2024/ee319-lab-02-active-band-pass-filter-detailed-announcement/",
     "/blog/2024/ee319-lab-01-low-pass-filter-detailed-announcement/",
     "/blog/2024/ee319-lab-01-band-pass-filter-detailed-announcement/",
-    "/blog/2024/ee319-lab-01-high-pass-filter-detailed-announcement/",
-    "/blog/2024/ee456-design-project-02/"
+    "/blog/2024/ee319-lab-01-high-pass-filter-detailed-announcement/"
   ]
 }

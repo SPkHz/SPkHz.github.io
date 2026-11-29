@@ -811,6 +811,32 @@
         "read_mins": 1
       },
       {
+        "url": "/blog/2024/ee456-design-project-02/",
+        "title": "15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization",
+        "date": "2025-03-28T09:24:48-05:00",
+        "date_display": "2025-03-28",
+        "kind": "posts",
+        "description": "",
+        "preview": "assets/img/ee456/design02/ADS_Complete_Schematic.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "microwave",
+          "lna",
+          "noise-figure",
+          "matching-networks",
+          "smith-chart",
+          "ads",
+          "matlab"
+        ],
+        "importance": "",
+        "summary": "",
+        "read_mins": 2
+      },
+      {
         "url": "/blog/2025/ee456-design-02-lna-matching-network-for-mgf4941al-detailed-announcement/",
         "title": "15 GHz Low-Noise Amplifier Input/Output Matching Network Design",
         "date": "2025-03-28T08:24:00-05:00",
@@ -1286,32 +1312,6 @@
         "importance": "",
         "summary": "",
         "read_mins": 1
-      },
-      {
-        "url": "/blog/2024/ee456-design-project-02/",
-        "title": "15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization",
-        "date": "2024-03-28T09:24:48-05:00",
-        "date_display": "2024-03-28",
-        "kind": "posts",
-        "description": "",
-        "preview": "assets/img/ee456/design02/ADS_Complete_Schematic.png",
-        "featured": false,
-        "groups": [
-          "coursework"
-        ],
-        "topics": [
-          "rf",
-          "microwave",
-          "lna",
-          "noise-figure",
-          "matching-networks",
-          "smith-chart",
-          "ads",
-          "matlab"
-        ],
-        "importance": "",
-        "summary": "",
-        "read_mins": 2
       }
     ],
     "projects": [
@@ -1829,8 +1829,8 @@
       {
         "url": "/projects/ee319-lab-06/",
         "title": "Measuring the Non-Ideal Characteristics of an Operational Amplifier (LM741 Op-Amp)",
-        "date": "2025-11-26T09:43:21-05:00",
-        "date_display": "2025-11-26",
+        "date": "2024-12-03T09:43:21-05:00",
+        "date_display": "2024-12-03",
         "kind": "projects",
         "description": "Non-ideal op-amp characteristics measured in LTspice—offset voltage, input bias currents, slew rate, and gain-bandwidth product.",
         "preview": "assets/img/ee319/lab-06/cover-bode-3db.jpg",
@@ -3597,8 +3597,8 @@
     "/blog/2024/ee456-design-project-02/": {
       "url": "/blog/2024/ee456-design-project-02/",
       "title": "15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization",
-      "date": "2024-03-28T09:24:48-05:00",
-      "date_display": "2024-03-28",
+      "date": "2025-03-28T09:24:48-05:00",
+      "date_display": "2025-03-28",
       "kind": "posts",
       "description": "",
       "preview": "assets/img/ee456/design02/ADS_Complete_Schematic.png",
@@ -3931,8 +3931,8 @@
     "/projects/ee319-lab-06/": {
       "url": "/projects/ee319-lab-06/",
       "title": "Measuring the Non-Ideal Characteristics of an Operational Amplifier (LM741 Op-Amp)",
-      "date": "2025-11-26T09:43:21-05:00",
-      "date_display": "2025-11-26",
+      "date": "2024-12-03T09:43:21-05:00",
+      "date_display": "2024-12-03",
       "kind": "projects",
       "description": "Non-ideal op-amp characteristics measured in LTspice—offset voltage, input bias currents, slew rate, and gain-bandwidth product.",
       "preview": "assets/img/ee319/lab-06/cover-bode-3db.jpg",

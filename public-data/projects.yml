@@ -72,6 +72,7 @@
     - FIR
     - MATLAB
   img: "/assets/img/ee302/design01/Filterbank_Design1_Responses_V2.png"
+  featured_image: true
   view: "/projects/ee302_design_01_fir_filterbank_for_hearing_aid/"
   source: ""
   featured: true

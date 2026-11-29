@@ -30,7 +30,7 @@
 **Course:** EE-456 Microwave Active Circuits
 **Project:** Design Project 02 - 15 GHz LNA Matching Network Design
 **Author:** Steven Placzek
-**Date:** 2024-11-18 9:00 AM
+**Date:** 2025-03-28 9:00 AM
 **Tools:** Keysight ADS (circuit verification) + MATLAB (Touchstone workflows, Smith chart synthesis, S-parameter comparison)  
 **Frequency:** \(f_0 = 15~\text{GHz}\) (sweep ~14–16 GHz)
 

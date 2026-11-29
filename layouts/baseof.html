@@ -13,6 +13,7 @@
 {{ with .Params.preview }}{{ with resources.Get . }}<meta property="og:image" content="{{ .Permalink }}">{{ else }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}{{ end }}
 {{ end }}
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
 {{ if not site.Params.privatePreview }}<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">{{ end }}
 <script defer src="/assets/color-mode.js"></script>
 </head>
@@ -21,8 +22,8 @@
 <header class="site-header">
 <nav aria-label="Main navigation">
 <div class="nav-links">
-{{ if .IsHome }}{{ with hugo.Data.socials.email }}<a class="header-email" href="mailto:{{ . }}" title="Email" aria-label="Send email">Email</a>{{ end }}{{ end }}
-<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a>
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a>{{ if .IsHome }}{{ with hugo.Data.socials.email }}<a class="header-email" href="mailto:{{ . }}" title="Email" aria-label="Send email">Email</a>{{ end }}{{ end }}
 </div>
 <button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
 </nav>

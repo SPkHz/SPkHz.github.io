@@ -65,14 +65,28 @@ The input and output matches were realized with **50 Ω transmission-line sectio
 
 ### Smith-chart and ADS implementations
 
-<div class="gallery" role="group" aria-label="Image gallery" tabindex="0">
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/08_imn_smith_1.png" "149b75a2a7eec6457ee73b7c3989d3f1c3d10ba369227f8ce268cba940deed27" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/09_imn_smith_2.png" "ae07e15a8a147363d7e28ae8562ce1380be25f7c0540e65247bd9703edfe63f7" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/10_imn_ads_schematic.png" "e1fda01170e717ee4caaf04645843c0837dae7981123d2d5f965c074a300f176" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/11_omn_smith_1.png" "8145dc90d83cafcf5ff91c5e6b3f66e900244e2d3de1fdaeed12e0001001027b" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/12_omn_smith_2.png" "8df5ebb6f8cfa6163dfda57a2efdec6f54e1dec05a2992930615f7f776e038c3" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/13_omn_ads_schematic.png" "bff082164f86b34e95ddd3f0bf85c6919cd0fa7a74cbec0404ec8aa33b57dd99" >}}</div>
-</div>
+
+
+  
+{{< figure "assets/img/ee456/design04/08_imn_smith_1.png" "149b75a2a7eec6457ee73b7c3989d3f1c3d10ba369227f8ce268cba940deed27" >}}
+
+  
+{{< figure "assets/img/ee456/design04/09_imn_smith_2.png" "ae07e15a8a147363d7e28ae8562ce1380be25f7c0540e65247bd9703edfe63f7" >}}
+
+  
+{{< figure "assets/img/ee456/design04/10_imn_ads_schematic.png" "e1fda01170e717ee4caaf04645843c0837dae7981123d2d5f965c074a300f176" >}}
+
+  
+{{< figure "assets/img/ee456/design04/11_omn_smith_1.png" "8145dc90d83cafcf5ff91c5e6b3f66e900244e2d3de1fdaeed12e0001001027b" >}}
+
+  
+{{< figure "assets/img/ee456/design04/12_omn_smith_2.png" "8df5ebb6f8cfa6163dfda57a2efdec6f54e1dec05a2992930615f7f776e038c3" >}}
+
+  
+{{< figure "assets/img/ee456/design04/13_omn_ads_schematic.png" "bff082164f86b34e95ddd3f0bf85c6919cd0fa7a74cbec0404ec8aa33b57dd99" >}}
+
+
+
 
 {{< figure "assets/img/ee456/design04/07_matching_network_layout.png" "7aa9535faa3fb45f2e7be31870a47d24c16fd53a4435c2562e71e82632427c38" >}}
 
@@ -82,12 +96,22 @@ The input and output matches were realized with **50 Ω transmission-line sectio
 
 The MATLAB cascade model (ABCD/T conversions + S-parameter interpolation) and ADS simulations agree essentially exactly at the design point.
 
-<div class="gallery" role="group" aria-label="Image gallery" tabindex="0">
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/16_compare_s21.png" "d35340a71674bc9acea2ba63aefff0423887b480e59907508e49cca7a47d56b6" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/17_compare_s11.png" "f6aef58574fbe176a77f7b9f7f7b15ce8ba8621aeae2c18e95dc4e48f00c1e87" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/18_compare_s22.png" "e15fcf388f200ab762aa9f3eb7e0d093d6d9ec5fec48cfaea36478e5021ab5b6" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee456/design04/19_compare_sij.png" "1723b8ed320ea50e339516eff07168a1d1e3886fef78f54f41c00a3ba2ad543d" >}}</div>
-</div>
+
+
+  
+{{< figure "assets/img/ee456/design04/16_compare_s21.png" "d35340a71674bc9acea2ba63aefff0423887b480e59907508e49cca7a47d56b6" >}}
+
+  
+{{< figure "assets/img/ee456/design04/17_compare_s11.png" "f6aef58574fbe176a77f7b9f7f7b15ce8ba8621aeae2c18e95dc4e48f00c1e87" >}}
+
+  
+{{< figure "assets/img/ee456/design04/18_compare_s22.png" "e15fcf388f200ab762aa9f3eb7e0d093d6d9ec5fec48cfaea36478e5021ab5b6" >}}
+
+  
+{{< figure "assets/img/ee456/design04/19_compare_sij.png" "1723b8ed320ea50e339516eff07168a1d1e3886fef78f54f41c00a3ba2ad543d" >}}
+
+
+
 
 {{< figure "assets/img/ee456/design04/20_ads_small_signal_results.png" "a122265896b75953bc326a424e56d6453047df53fdfaa25ca76397bac1003fa0" >}}
 

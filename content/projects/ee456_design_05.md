@@ -304,20 +304,22 @@ $$
 
 ## Plots
 
-<div class="gallery" role="group" aria-label="Image gallery" tabindex="0">
-  <div class="gallery-item">
-    {{< figure "assets/img/ee456/design05/s11_vs_xb.png" "9d94b9e29cb4c6d15eca7e1143e98e9a587bb0d95596f0b23e9313284b285b50" >}}
-  </div>
-  <div class="gallery-item">
-    {{< figure "assets/img/ee456/design05/stability_vs_xb.png" "2fe6de25d7ac8447e23f680bc1b14e8dfe998d42209fadbbb099bac9a266bb0b" >}}
-  </div>
-  <div class="gallery-item">
-    {{< figure "assets/img/ee456/design05/gammaT_contours.png" "8f29a3bc4dc6421a99f9ccc35845b90c3df40110ef5cb1ee3bc4c1a09bb54f93" >}}
-  </div>
-  <div class="gallery-item">
-    {{< figure "assets/img/ee456/design05/gammaT_contours_raw.png" "2dcecc40bd502860617b0bac9765b37c063969039cf51ae2f4b729dc8b5aa8e9" >}}
-  </div>
-</div>
+
+
+  
+{{< figure "assets/img/ee456/design05/s11_vs_xb.png" "9d94b9e29cb4c6d15eca7e1143e98e9a587bb0d95596f0b23e9313284b285b50" >}}
+
+  
+{{< figure "assets/img/ee456/design05/stability_vs_xb.png" "2fe6de25d7ac8447e23f680bc1b14e8dfe998d42209fadbbb099bac9a266bb0b" >}}
+
+  
+{{< figure "assets/img/ee456/design05/gammaT_contours.png" "8f29a3bc4dc6421a99f9ccc35845b90c3df40110ef5cb1ee3bc4c1a09bb54f93" >}}
+
+  
+{{< figure "assets/img/ee456/design05/gammaT_contours_raw.png" "2dcecc40bd502860617b0bac9765b37c063969039cf51ae2f4b729dc8b5aa8e9" >}}
+
+
+
 
 ---
 

@@ -115,17 +115,19 @@ f_H = \frac{1}{\pi R C_1}
 
 Scope captures show the expected behavior: near-constant attenuation \(\approx 0.5\) at low frequency, \(\approx -45^\circ\) around \(f_H\), and strong attenuation with phase approaching \(-90^\circ\) at high frequency.
 
-<div class="gallery" role="group" aria-label="Image gallery" tabindex="0">
-  <div class="gallery-item">
-    {{< figure "assets/img/ee319/lab-01/lpf/scope-10Hz.png" "a8cbd69687c807fbb0d67af2a09c1b51318c3f205dbb91ba00db6ac805c72f3a" >}}
-  </div>
-  <div class="gallery-item">
-    {{< figure "assets/img/ee319/lab-01/lpf/scope-fH.png" "15d161e000ff973d83bd65b77a14c31d31ff024b8f7f1f4a57a6ea52eafd0103" >}}
-  </div>
-  <div class="gallery-item">
-    {{< figure "assets/img/ee319/lab-01/lpf/scope-100kHz.png" "8980f6a20617633a4e955ed8fbc35716b8de32b8a3fbdbda8d31e5c7da95453d" >}}
-  </div>
-</div>
+
+
+  
+{{< figure "assets/img/ee319/lab-01/lpf/scope-10Hz.png" "a8cbd69687c807fbb0d67af2a09c1b51318c3f205dbb91ba00db6ac805c72f3a" >}}
+
+  
+{{< figure "assets/img/ee319/lab-01/lpf/scope-fH.png" "15d161e000ff973d83bd65b77a14c31d31ff024b8f7f1f4a57a6ea52eafd0103" >}}
+
+  
+{{< figure "assets/img/ee319/lab-01/lpf/scope-100kHz.png" "8980f6a20617633a4e955ed8fbc35716b8de32b8a3fbdbda8d31e5c7da95453d" >}}
+
+
+
 
 ---
 

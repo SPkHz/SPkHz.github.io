@@ -66,14 +66,28 @@ A compact transfer-function form (idealized):
 
 ## Bode sweep (10 Hz → 100 kHz)
 
-<div class="gallery" role="group" aria-label="Image gallery" tabindex="0">
-  <div class="gallery-item">{{< figure "assets/img/ee319/lab-02/measured_bode_waveforms.png" "f671c9b41f0dc8cee62568f62f7af21ecf210e5abf1a00b6fb9f684f24e8b02b" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated.png" "3312544f6468d233d301206806cdec22376bb120fdc8ad10344121805ec3bed3" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee319/lab-02/bode_phase_measured_vs_calculated.png" "620e12a2ee3caea3c725fcce245acdf2d62639798c90029fd4859a24174b4f2f" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee319/lab-02/bode_magnitude_key_frequencies.png" "080ad9c4428357562a804a687e8f34c1371bfcc6ff3668b9309a6259d5723fe2" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee319/lab-02/bode_magnitude_matlab.jpg" "a39344b6d457e1cd90f5c6b0b18a38035cd7252a6c8916be7f6d1b28ea8339c0" >}}</div>
-  <div class="gallery-item">{{< figure "assets/img/ee319/lab-02/bode_phase_matlab.jpg" "4c033356cb9414eb209d57d940456d00a2aa5747744094b728bf23bd736a0dbd" >}}</div>
-</div>
+
+
+  
+{{< figure "assets/img/ee319/lab-02/measured_bode_waveforms.png" "f671c9b41f0dc8cee62568f62f7af21ecf210e5abf1a00b6fb9f684f24e8b02b" >}}
+
+  
+{{< figure "assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated.png" "3312544f6468d233d301206806cdec22376bb120fdc8ad10344121805ec3bed3" >}}
+
+  
+{{< figure "assets/img/ee319/lab-02/bode_phase_measured_vs_calculated.png" "620e12a2ee3caea3c725fcce245acdf2d62639798c90029fd4859a24174b4f2f" >}}
+
+  
+{{< figure "assets/img/ee319/lab-02/bode_magnitude_key_frequencies.png" "080ad9c4428357562a804a687e8f34c1371bfcc6ff3668b9309a6259d5723fe2" >}}
+
+  
+{{< figure "assets/img/ee319/lab-02/bode_magnitude_matlab.jpg" "a39344b6d457e1cd90f5c6b0b18a38035cd7252a6c8916be7f6d1b28ea8339c0" >}}
+
+  
+{{< figure "assets/img/ee319/lab-02/bode_phase_matlab.jpg" "4c033356cb9414eb209d57d940456d00a2aa5747744094b728bf23bd736a0dbd" >}}
+
+
+
 
 <div class="caption">
   Bode magnitude/phase across 10 Hz–100 kHz. The clean plots are regenerated directly from the WaveForms CSV export and compared to the ideal transfer function.

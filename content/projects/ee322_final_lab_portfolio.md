@@ -36,13 +36,9 @@ This project is my **EE-322 (Electrical Engineering Lab II)** final portfolio: a
 
 ## Quick Links
 
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">
-    <a class="btn btn-outline-primary btn-sm" href="https://spkhz.github.io/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio/" target="_blank" rel="noopener">Interactive Viewer</a>
-    
-    <a class="btn btn-outline-dark btn-sm" href="https://github.com/spkhz/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio" target="_blank" rel="noopener">Source Repo</a>
-  </div>
-</div>
+
+<p><a href="https://spkhz.github.io/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio/" target="_blank" rel="noopener noreferrer">Interactive Viewer</a> · <a href="https://github.com/SPkHz/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio/" target="_blank" rel="noopener noreferrer">Source Repo</a></p>
+
 
 > **Note:** Update the GitHub link if your repo name/username differs.  
 > For the PDF button to work, place the PDF at: `assets/pdf/ee322/EE_322_Final_Lab_Portfolio_Placzek.pdf`
@@ -204,7 +200,7 @@ If you want the entire document visible directly on this page, put the PDF at:
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    <p class="pdf-unavailable">The portfolio PDF is unavailable in this pilot. Use the viewer or source repository link above.</p>
+    
   </div>
 </div>
 

@@ -3,7 +3,6 @@ locale = "en-us"
 title = "SPkHz | Engineering portfolio"
 contentDir = "content"
 dataDir = "public-data"
-resourceDir = "/work/resources"
 disableKinds = ["taxonomy", "term", "rss", "section", "404"]
 enableGitInfo = false
 enableRobotsTXT = false

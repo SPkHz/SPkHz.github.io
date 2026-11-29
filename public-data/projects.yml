@@ -1,0 +1,77 @@
+- title: "EE-322 Electrical Engineering Lab II — Final Portfolio"
+  summary: "MOSFET analog circuit labs with LTspice simulations and Python-based analysis."
+  tags:
+    - Analog
+    - MOSFETs
+    - LTspice
+    - Python
+  img: "" # e.g., /assets/img/projects/ee322-portfolio.jpg
+  view: "https://spkhz.github.io/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio/"
+  source: "https://github.com/SPkHz/EE-322-Electrical-Engineering-Lab-II--Final-Portfolio"
+  featured: true
+
+# Template for new entries:
+# - title: "..."
+#   summary: "..."
+#   tags: [RF, DSP, MATLAB]
+#   img: "/assets/img/projects/thumbnail.jpg"  # 16:9 aspect ratio recommended
+#   view: "https://spkhz.github.io/REPO-NAME/"
+#   source: "https://github.com/SPkHz/REPO-NAME"
+#   featured: false
+
+- title: "Vector Network Analyzer Basics & S-Parameter De-Embedding"
+  summary: "VNA measurements of LPF/HPF frequency response with 2x-thru de-embedding."
+  tags:
+    - VNA
+    - S-parameters
+    - De-embedding
+    - Python
+  img: ""
+  view: "/projects/ee322_lab_08_de-embedding_s-parameters/"
+  source: ""
+  featured: true
+
+- title: "MAG Amplifier Design & Nonlinear Verification (8 GHz)"
+  summary: "8 GHz pHEMT MAG amplifier with TL matching, 1 dB compression, and two-tone IP3."
+  tags:
+    - RF
+    - Amplifier
+    - Matching
+    - ADS
+  img: ""
+  view: "/projects/ee456_design_04/"
+  source: ""
+  featured: true
+
+- title: "MOS Differential Pair with Current Mirror Load"
+  summary: "Differential-to-single-ended MOS amp with CMRR analysis using ALD1105."
+  tags:
+    - Analog
+    - MOSFETs
+    - CMRR
+  img: ""
+  view: "/projects/ee322_lab_07_MOS_differential_pair_with_current_mirror_load/"
+  source: ""
+  featured: true
+
+- title: "Satellite Tracking Control"
+  summary: "Discrete-time state-space controller for receiver positioning, validated in Simulink."
+  tags:
+    - Control
+    - State-space
+    - MATLAB
+  img: ""
+  view: "/projects/ee470_design_01_servomotor_control_sys/"
+  source: ""
+  featured: true
+
+- title: "Audiogram-Tuned FIR Filter Bank"
+  summary: "Personalized FIR filter-bank audio equalizer from patient audiograms."
+  tags:
+    - DSP
+    - FIR
+    - MATLAB
+  img: "/assets/img/ee302/design01/Filterbank_Design1_Responses_V2.png"
+  view: "/projects/ee302_design_01_fir_filterbank_for_hearing_aid/"
+  source: ""
+  featured: true

@@ -1,0 +1,16 @@
+{{ $post := .post }}
+<article class="card article-card"><a href="{{ $post.url }}">
+{{ with $post.preview }}{{ partial "picture.html" (dict "resource" . "alt" "") }}{{ end }}
+{{ if .featured }}<p>Featured</p>{{ end }}
+<h3>{{ $post.title }}</h3></a><p>{{ $post.description }}</p>
+<p>{{ if .featured }}{{ $post.read_mins }} min read · {{ substr $post.date_display 0 4 }}{{ else }}{{ (time.AsTime $post.date).Format "Jan 02, 2006" }} · {{ $post.read_mins }} min read{{ end }}</p>
+{{ if not .featured }}
+{{ $topics := slice }}
+{{ range $post.topics }}{{ $topics = $topics | append (dict "type" "tag" "name" .) }}{{ end }}
+{{ range $post.groups }}{{ $topics = $topics | append (dict "type" "category" "name" .) }}{{ end }}
+<div class="tags">{{ range first 3 $topics }}{{ partial "topic.html" . }} {{ end }}
+{{ if gt (len $topics) 3 }}<details><summary>+{{ sub (len $topics) 3 }} more</summary>
+{{ range after 3 $topics }}{{ partial "topic.html" . }} {{ end }}</details>{{ end }}
+<a href="/blog/{{ substr $post.date_display 0 4 }}/">{{ substr $post.date_display 0 4 }}</a></div>
+{{ end }}
+</article>

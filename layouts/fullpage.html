@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article>
+{{ with .Params.redirect_target }}<p><a href="{{ . }}">Continue to the updated address</a>.</p>{{ end }}
+<h1{{ with .Params.old_heading }} id="{{ . }}"{{ end }}>{{ .Title }}</h1>
+{{ if in (slice "posts" "news") .Params.collection }}
+<p class="byline">Created on <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "January 02, 2006" }}</time>{{ with .Params.by_author }} by {{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}{{ end }}
+{{ with .Params.last_updated }}, last updated on {{ (time.AsTime .).Format "January 02, 2006" }}{{ end }}{{ with .Params.post_meta }} • {{ . }}{{ end }}</p>
+<p class="tags">{{ if eq .Params.collection "posts" }}<a href="/blog/{{ .Date.Year }}/">{{ .Date.Year }}</a>{{ else }}{{ .Date.Year }}{{ end }}
+{{ range .Params.topics }} {{ partial "topic.html" (dict "type" "tag" "name" .) }}{{ end }}
+{{ range .Params.groups }} {{ partial "topic.html" (dict "type" "category" "name" .) }}{{ end }}</p>
+{{ else }}
+{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+{{ end }}
+{{ if .Params.toc }}<nav class="toc" aria-label="Contents" id="table-of-contents">{{ .TableOfContents }}</nav>{{ end }}
+{{ partial "article-body.html" . }}
+</article>
+{{ if eq .Params.collection "posts" }}
+<nav class="related" aria-label="Related articles"><h2>Related articles</h2>
+<ul>{{ range first 5 (where (where hugo.Data.siteindex.groups.posts "url" "ne" .RelPermalink) "groups" "intersect" .Params.groups) }}
+<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul></nav>
+{{ end }}
+{{ end }}

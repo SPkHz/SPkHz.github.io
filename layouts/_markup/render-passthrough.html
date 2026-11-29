@@ -1,13 +1,1 @@
-{{- $opts := dict "displayMode" (eq .Type "block") -}}
-{{- with try (transform.ToMath .Inner $opts) -}}
-  {{- with .Err -}}
-    {{- if eq hugo.Environment "math-errors" -}}
-      {{- warnf "PILOT_MATH %s %q %s" $.Position $.Inner . -}}
-      <span class="math-error" data-math-error="true" role="note">{{ $.Inner }}</span>
-    {{- else -}}
-      {{- errorf "PILOT_MATH %s %q %s" $.Position $.Inner . -}}
-    {{- end -}}
-  {{- else -}}
-    {{- .Value -}}
-  {{- end -}}
-{{- end -}}
+{{- partial "to-math.html" (dict "tex" .Inner "display" (eq .Type "block") "position" .Position) -}}

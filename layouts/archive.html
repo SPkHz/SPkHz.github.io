@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p>an archive of posts {{ if eq .Params.archive_type "year" }}from this year{{ else if eq .Params.archive_type "category" }}in this category{{ else }}with this tag{{ end }}</p>
+{{ $entries := slice }}
+{{ range .Params.members }}{{ with index hugo.Data.siteindex.meta . }}{{ $entries = $entries | append . }}{{ end }}{{ end }}
+{{ partial "post-table.html" $entries }}
+{{ end }}

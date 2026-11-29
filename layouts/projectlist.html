@@ -1,0 +1,15 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p>
+{{ $projects := hugo.Data.siteindex.groups.projects }}
+{{ range $category := hugo.Data.sitedetails.project_categories }}
+  {{ $matching := where $projects "groups" "intersect" (slice $category) }}
+  {{ with $matching }}<section><h2 id="{{ $category }}">{{ $category }}</h2>
+  <div class="cards">
+  {{ range . }}
+  <article class="card"><a href="{{ .url }}">
+  {{ with .preview }}{{ partial "picture.html" (dict "resource" . "alt" "") }}{{ end }}<h3>{{ .title }}</h3></a>
+  <p>{{ .description }}</p></article>
+  {{ end }}
+  </div></section>{{ end }}
+{{ end }}
+{{ end }}

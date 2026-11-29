@@ -1,0 +1,12 @@
+{{- with try (transform.ToMath .tex (dict "displayMode" .display)) -}}
+  {{- with .Err -}}
+    {{- if eq hugo.Environment "math-fallback" -}}
+      {{- warnf "SITE_MATH %s %q %s" $.position $.tex . -}}
+      <span class="math-error" data-math-error="true">{{ $.tex }}</span>
+    {{- else -}}
+      {{- errorf "SITE_MATH %s %q %s" $.position $.tex . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

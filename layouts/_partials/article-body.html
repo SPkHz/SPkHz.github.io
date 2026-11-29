@@ -1,0 +1,1 @@
+{{- replaceRE `(<t[dh]) style="text-align: (left|center|right)"` `$1 class="align-$2"` .Content | safeHTML -}}

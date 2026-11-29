@@ -1,5 +1,26 @@
 {{ define "main" }}
-<section class="intro"><h1>Engineering portfolio</h1><p class="lede">Lab measurements, circuit design, simulation, and technical articles.</p>
-<p><a href="/articles/">Browse the pilot articles</a></p></section>
-{{ partial "project-index.html" . }}
+<section class="intro"><h1>{{ hugo.Data.sitedetails.name }}</h1>
+<p class="tagline">{{ .Params.tagline }}</p>
+<p>{{ .Params.subtitle }}</p>
+<div class="profile">
+{{ with .Params.profile }}{{ partial "picture.html" (dict "resource" . "alt" "KiCad PCB layout for an RF/microwave main board" "loading" "eager") }}{{ end }}
+<div><p><strong>Connect</strong></p>
+<p><a href="https://github.com/{{ hugo.Data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+<p><a href="mailto:{{ hugo.Data.socials.email }}">Email</a></p></div>
+</div>
+</section>
+{{ .Content }}
+<div class="cards">
+{{ range where hugo.Data.projects "featured" true }}
+<section class="card"><h3>{{ .title }}</h3><p>{{ .summary }}</p>
+<p class="tags">{{ range .tags }}<span>{{ . }}</span> {{ end }}</p>
+<p>{{ with .view }}<a href="{{ . }}"{{ if hasPrefix . "https://" }} target="_blank" rel="noopener noreferrer"{{ end }}>View</a> {{ end }}{{ with .source }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Source</a>{{ end }}</p>
+</section>
+{{ end }}
+</div>
+<p>Full list: <a href="/projects/">Projects</a></p>
+<h2><a href="/news/">news</a></h2>
+{{ partial "news-table.html" (first hugo.Data.sitedetails.news_limit (where site.RegularPages "Params.collection" "news").ByDate.Reverse) }}
+<h2><a href="/articles/">latest posts</a></h2>
+{{ partial "post-table.html" (first hugo.Data.sitedetails.post_limit hugo.Data.siteindex.groups.posts) }}
 {{ end }}

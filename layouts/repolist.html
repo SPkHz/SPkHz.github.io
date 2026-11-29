@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p>
+<h2 id="github-users">GitHub users</h2>
+<ul>{{ range hugo.Data.repositories.github_users }}<li><a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></li>{{ end }}</ul>
+<h2 id="github-repositories">GitHub Repositories</h2>
+<ul>{{ range hugo.Data.repositories.github_repos }}<li><a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></li>{{ end }}</ul>
+{{ end }}

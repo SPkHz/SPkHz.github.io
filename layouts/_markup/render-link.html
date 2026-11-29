@@ -1,0 +1,3 @@
+{{- $dest := .Destination -}}
+{{- $parsed := urls.Parse $dest -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and $parsed.Host (ne $parsed.Host "spkhz.github.io") }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text }}</a>

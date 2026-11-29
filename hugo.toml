@@ -1,6 +1,6 @@
 baseURL = "https://spkhz.github.io/"
 locale = "en-us"
-title = "SPkHz | Engineering portfolio"
+title = "Steven Placzek, Electrical Engineer"
 contentDir = "content"
 dataDir = "public-data"
 disableKinds = ["taxonomy", "term", "rss", "section", "404"]
@@ -28,7 +28,8 @@ enable = true
 [markup.goldmark.extensions.passthrough.delimiters]
 block = [['\[', '\]'], ['$$', '$$']]
 inline = [['\(', '\)'], ['$', '$']]
+[markup.goldmark.parser.attribute]
+block = true
+title = true
 [markup.highlight]
 noClasses = false
-[params]
-pilot = true

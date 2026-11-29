@@ -1,0 +1,5 @@
+{{- $key := .name | lower | replaceRE "[^a-z0-9]+" "-" | strings.TrimSuffix "-" -}}
+{{- $route := printf "/blog/%s/%s/" .type $key -}}
+{{- if index hugo.Data.sitedetails.archive_paths $route -}}
+<a href="{{- $route -}}">{{ .name }}</a>
+{{- else -}}{{ .name }}{{- end -}}

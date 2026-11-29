@@ -3,23 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }}{{ if not .IsHome }} · SPkHz{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}Engineering projects and technical articles.{{ end }}">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with hugo.Data.sitedetails }}{{ .description }}{{ end }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{ with .Description }}<meta property="og:description" content="{{ . }}">{{ end }}
+{{ if not site.Params.privatePreview }}<meta property="og:title" content="{{ .Title }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with .Params.topics }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+{{ with .Params.preview }}{{ with resources.Get . }}<meta property="og:image" content="{{ .Permalink }}">{{ else }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}{{ end }}
+{{ end }}
 <link rel="stylesheet" href="/assets/pilot.css">
 {{ if not site.Params.privatePreview }}<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">{{ end }}
 <script defer src="/assets/color-mode.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><nav aria-label="Main navigation"><a href="/">SPkHz</a><a href="/articles/">Articles</a>
+<header class="site-header"><nav aria-label="Main navigation"><a href="/">{{ site.Title }}</a><a href="/articles/">Articles</a><a href="/code/">Code</a><a href="/projects/">Projects</a><a href="/contact/">Contact</a>
 <button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button></nav></header>
 <main id="main-content">{{ block "main" . }}{{ end }}</main>
 <footer>
-<p>Engineering portfolio · Static pilot</p>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
 {{ if not site.Params.privatePreview }}<form id="newsletter" aria-describedby="newsletter-status"><fieldset disabled>
 <legend>Newsletter</legend><label>Email <input type="email" name="email" autocomplete="email"></label>
-<button type="submit" disabled>Subscribe</button></fieldset><p id="newsletter-status">Subscriptions are disabled in this pilot.</p></form>{{ end }}
+<button type="submit" disabled>Subscribe</button></fieldset><p id="newsletter-status">Subscriptions are disabled.</p></form>{{ end }}
 </footer>
 </body>
 </html>

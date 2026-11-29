@@ -1,0 +1,4 @@
+<table class="entries"><tbody>
+{{ range . }}<tr><th scope="row"><time datetime="{{ .date_display }}">{{ (time.AsTime .date).Format "Jan 02, 2006" }}</time></th>
+<td><a href="{{ .url }}">{{ .title }}</a></td></tr>{{ end }}
+</tbody></table>

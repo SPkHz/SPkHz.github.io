@@ -1,4 +1,12 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1><p class="lede">{{ .Content | plainify }}</p>
-{{ partial "project-index.html" . }}
+<h1>{{ hugo.Data.sitedetails.articles_title }}</h1>
+<h2 class="lede">{{ hugo.Data.sitedetails.articles_description }}</h2>
+<p class="tags">{{ range $i, $name := hugo.Data.sitedetails.display_tags }}{{ if $i }} • {{ end }}{{ partial "topic.html" (dict "type" "tag" "name" $name) }}{{ end }}
+{{ range hugo.Data.sitedetails.display_categories }} • {{ partial "topic.html" (dict "type" "category" "name" .) }}{{ end }}</p>
+{{ $posts := hugo.Data.siteindex.groups.posts }}
+{{ with where $posts "featured" true }}<section>
+<h2>Featured Projects</h2><div class="cards">
+{{ range . }}{{ partial "article-card.html" (dict "post" . "featured" true) }}{{ end }}
+</div></section>{{ end }}
+<section aria-label="Articles">{{ range $posts }}{{ partial "article-card.html" (dict "post" .) }}{{ end }}</section>
 {{ end }}

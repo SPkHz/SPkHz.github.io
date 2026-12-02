@@ -486,5 +486,65 @@
   "0b90e1379549f895b9a4a402dac58f6b0bda42aea727b81472b2bec93ad88a4c": "Silicon photonic MZI with an integrated thermal phase shifter",
   "ee955c3ce24eacdb7089a37fe9be4ee941910d6d6a05ded6c6801f1ecd8c9354": "DC tuning curve: interferometric output vs heater power",
   "15f2db07fe9a52a2695f4487b71c8de005fd435e381b1a1c3d5b631c225f34df": "Small-signal gain (normalized): f3dB ~ 12 kHz",
-  "c1c3234c33bdd09aa4f81597cddc1df9ba9c7996086b9068f8e2a8cc4a3c8aa6": "Small-signal phase lag (relative)"
+  "c1c3234c33bdd09aa4f81597cddc1df9ba9c7996086b9068f8e2a8cc4a3c8aa6": "Small-signal phase lag (relative)",
+  "bac573041b4607bad96b8a88190c0a1dbb0257e883824011d4dff24519918290": {
+    "caption": "Lumped-ladder transmission response plotted across the passband and stopband",
+    "alt": "Lumped-ladder transmission response plotted across the passband and stopband"
+  },
+  "0ab03bdf80e27e8088d80fa29a1eba31e42dd71cc822493aabd0ad2ff656d395": {
+    "caption": "Momentum layout-model transmission response with the passband and stopband markers",
+    "alt": "Momentum layout-model transmission response with the passband and stopband markers"
+  },
+  "29ce984ec781bda1c65d26d52ca95804d83a738273e6ce90988694f8cf8a47b6": {
+    "caption": "Transmission-response overlay for the lumped, ideal coupled-line, and two microstrip models",
+    "alt": "Transmission-response overlay for the lumped, ideal coupled-line, and two microstrip models"
+  },
+  "f9c056439be73f083c9266ed7de5f872e8eb64157efe7d6eb22a5999000f6b85": {
+    "caption": "System diagram showing the external power transmitter, implant receive coil and switch, and external reader",
+    "alt": "System diagram showing the external power transmitter, implant receive coil and switch, and external reader"
+  },
+  "253540ffd6af56f8625fc60d47ed2e6d80a1ecb68c0bd6a3029db6f9db424674": {
+    "caption": "Overlaid normalized step responses of the original proportional and final full-state controllers",
+    "alt": "Overlaid normalized step responses of the original proportional and final full-state controllers"
+  },
+  "88b102c5d4b5d000084fb7d458aad561b74e848e50916df5a0ff65aec9bd57be": {
+    "caption": "Through-port magnitude of the ideal, stripline and microstrip couplers across the frequency sweep",
+    "alt": "Through-port magnitude of the ideal, stripline and microstrip couplers across the frequency sweep"
+  },
+  "5753ab2772a46edf2cda2acfa3c8093691403c8d978e5a66935e7585f4bf75fc": {
+    "caption": "Transmission magnitudes of the ideal Butterworth and Chebyshev transformer designs",
+    "alt": "Transmission magnitudes of the ideal Butterworth and Chebyshev transformer designs"
+  },
+  "b6b7a85d72e38658bfb94e40334eb874e976a0b93ee8d4cb84c70e41f64dfe9b": {
+    "caption": "Positive pulse simulation showing system responses, true and estimated states, and the input and output traces",
+    "alt": "Positive pulse simulation showing system responses, true and estimated states, and the input and output traces"
+  },
+  "5ce455011c1647af51b6d28c1e4c7f87c23c9ec703dcf6002443085e3d390ff2": {
+    "caption": "Full-wave model of the coaxial-fed microstrip patch and its surrounding simulation volume",
+    "alt": "Full-wave model of the coaxial-fed microstrip patch and its surrounding simulation volume"
+  },
+  "79042b8b4645639ca724c47ab51606c8ddebbd6103dbd2746513d3b53668d534": {
+    "caption": "Full two-port waveguide and inductive-iris filter geometry",
+    "alt": "Full two-port waveguide and inductive-iris filter geometry"
+  },
+  "9e61e7fe9517cc21eff47fd620dce038479cf2a1a41582a5239ae60a5c7c14b3": {
+    "caption": "Final full-wave input-reflection sweep with the resonance and bandwidth markers",
+    "alt": "Final full-wave input-reflection sweep with the resonance and bandwidth markers"
+  },
+  "77f7124556c7c3d13d45e4312de5028425b05c437f09482a987eb63168a4ac54": {
+    "caption": "Polar plot of total simulated gain from the final two-feed patch model",
+    "alt": "Polar plot of total simulated gain from the final two-feed patch model"
+  },
+  "b20a5ddba7f66b743742595456b770d322e2db72f34d304cfda3823ef77cd670": {
+    "caption": "Input-reflection traces from the parameter sweep of the earlier patch unit-cell model",
+    "alt": "Input-reflection traces from the parameter sweep of the earlier patch unit-cell model"
+  },
+  "0680e92972910c8523a0ca213986ac9006bc644244309ac99d930eafecbc1311": {
+    "caption": "Simulated E-plane gain traces from the circular waveguide antenna",
+    "alt": "Simulated E-plane gain traces from the circular waveguide antenna"
+  },
+  "68f18494405ac6541f1bf45dac733e002dcfb00ebbc71a730ece9f4992b702e9": {
+    "caption": "Final inset-fed patch geometry inside the full-wave simulation boundary",
+    "alt": "Final inset-fed patch geometry inside the full-wave simulation boundary"
+  }
 }

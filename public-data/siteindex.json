@@ -2737,6 +2737,317 @@
         "read_mins": 3,
         "priority": 64198247165515853,
         "source_order": "_projects/ee319_lab_01_low_pass_filter.md"
+      },
+      {
+        "url": "/projects/ee414_design_01_stepped_impedance_lowpass_filter/",
+        "title": "Seventh-Order Stepped-Impedance Chebyshev Lowpass Filter",
+        "date": "2026-03-03T12:00:00-05:00",
+        "date_display": "2026-03-03",
+        "kind": "projects",
+        "description": "A Chebyshev lowpass design compared as a lumped ladder, stepped transmission lines, and microstrip circuit and layout models.",
+        "preview": "assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "filters"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee414_design_01_stepped_impedance_lowpass_filter.md"
+      },
+      {
+        "url": "/projects/ee414_design_02_coupled_line_bandpass_filter/",
+        "title": "8 GHz Coupled-Line Bandpass Filter on Duroid 6010",
+        "date": "2026-03-18T12:00:00-04:00",
+        "date_display": "2026-03-18",
+        "kind": "projects",
+        "description": "A Chebyshev coupled-line filter compared from lumped synthesis through optimized microstrip simulation.",
+        "preview": "assets/img/ee414/ee414_design_02_coupled_line_bandpass_filter/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "filters"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee414_design_02_coupled_line_bandpass_filter.md"
+      },
+      {
+        "url": "/projects/ee440_capstone_wireless_power_transfer_and_telemetry/",
+        "title": "Wireless Power Transfer and Telemetry for Battery-less Medical Implantable Devices",
+        "date": "2026-04-22T12:00:00-04:00",
+        "date_display": "2026-04-22",
+        "kind": "projects",
+        "description": "A proof of concept that separates inductive power transfer from reflected Bluetooth Low Energy telemetry.",
+        "preview": "assets/img/ee440/ee440_capstone_wireless_power_transfer_and_telemetry/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "telemetry",
+          "capstone"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee440_capstone_wireless_power_transfer_and_telemetry.md"
+      },
+      {
+        "url": "/projects/ee425_project_01_servo_state_feedback/",
+        "title": "State-Feedback Pole-Placement Control of a DC Servo Motor",
+        "date": "2026-04-27T12:00:00-04:00",
+        "date_display": "2026-04-27",
+        "kind": "projects",
+        "description": "A pole-placement design for a position servo, checked against the original proportional controller and its motor command.",
+        "preview": "assets/img/ee425/ee425_project_01_servo_state_feedback/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "control systems",
+          "state-space"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee425_project_01_servo_state_feedback.md"
+      },
+      {
+        "url": "/projects/ee414_design_05_coupled_line_directional_coupler/",
+        "title": "Coupled-Line Directional Coupler",
+        "date": "2026-04-29T12:00:00-04:00",
+        "date_display": "2026-04-29",
+        "kind": "projects",
+        "description": "A directional coupler synthesized from its even- and odd-mode impedances and compared in stripline and microstrip.",
+        "preview": "assets/img/ee414/ee414_design_05_coupled_line_directional_coupler/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "couplers"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee414_design_05_coupled_line_directional_coupler.md"
+      },
+      {
+        "url": "/projects/ee414_design_04_quarter_wave_impedance_transformer/",
+        "title": "Multi-Section Quarter-Wave Impedance Transformer",
+        "date": "2026-04-30T12:00:00-04:00",
+        "date_display": "2026-04-30",
+        "kind": "projects",
+        "description": "Butterworth and Chebyshev matching networks compared with a microstrip verification of the Chebyshev design.",
+        "preview": "assets/img/ee414/ee414_design_04_quarter_wave_impedance_transformer/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "impedance-matching"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee414_design_04_quarter_wave_impedance_transformer.md"
+      },
+      {
+        "url": "/projects/ee425_project_02_servo_state_observer/",
+        "title": "Full-State Observer Design for a DC Servo Motor",
+        "date": "2026-05-01T12:00:00-04:00",
+        "date_display": "2026-05-01",
+        "kind": "projects",
+        "description": "A full-order servo observer verified with signed inputs and a noisy measured output.",
+        "preview": "assets/img/ee425/ee425_project_02_servo_state_observer/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "control systems",
+          "state-space"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee425_project_02_servo_state_observer.md"
+      },
+      {
+        "url": "/projects/ee615_design_01_coaxial_fed_patch_antenna/",
+        "title": "1.575 GHz Coaxial-Fed Microstrip Patch Antenna",
+        "date": "2026-05-06T12:00:00-04:00",
+        "date_display": "2026-05-06",
+        "kind": "projects",
+        "description": "A probe-fed patch designed with a cavity model and tuned for resonance and impedance match.",
+        "preview": "assets/img/ee615/ee615_design_01_coaxial_fed_patch_antenna/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "antenna"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee615_design_01_coaxial_fed_patch_antenna.md"
+      },
+      {
+        "url": "/projects/ee414_design_03_waveguide_iris_bandpass_filter/",
+        "title": "WR42 Waveguide Inductive-Iris Bandpass Filter",
+        "date": "2026-05-07T12:00:00-04:00",
+        "date_display": "2026-05-07",
+        "kind": "projects",
+        "description": "A waveguide filter synthesized from a Chebyshev prototype and checked with lossless and copper full-wave models.",
+        "preview": "assets/img/ee414/ee414_design_03_waveguide_iris_bandpass_filter/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "filters",
+          "waveguide"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee414_design_03_waveguide_iris_bandpass_filter.md"
+      },
+      {
+        "url": "/projects/ee615_design_02_edge_fed_patch_antenna/",
+        "title": "1.575 GHz Edge-Fed Microstrip Patch Antenna",
+        "date": "2026-05-07T12:00:00-04:00",
+        "date_display": "2026-05-07",
+        "kind": "projects",
+        "description": "An edge-fed patch with a quarter-wave transformer between the feed and the patch edge.",
+        "preview": "assets/img/ee615/ee615_design_02_edge_fed_patch_antenna/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "antenna"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee615_design_02_edge_fed_patch_antenna.md"
+      },
+      {
+        "url": "/projects/ee615_design_04_coaxial_fed_rhcp_patch/",
+        "title": "1.575 GHz Coax-Fed RHCP Microstrip Patch",
+        "date": "2026-05-07T12:00:00-04:00",
+        "date_display": "2026-05-07",
+        "kind": "projects",
+        "description": "A two-feed patch designed for quadrature excitation, with a documented polarization discrepancy in the final exports.",
+        "preview": "assets/img/ee615/ee615_design_04_coaxial_fed_rhcp_patch/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "antenna"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee615_design_04_coaxial_fed_rhcp_patch.md"
+      },
+      {
+        "url": "/projects/ee615_design_05_infinite_patch_array/",
+        "title": "2D Infinite Array of Coax-Fed Patch Antennas",
+        "date": "2026-05-07T12:00:00-04:00",
+        "date_display": "2026-05-07",
+        "kind": "projects",
+        "description": "A periodic patch unit-cell model compared through frequency sweeps and E- and H-plane scans.",
+        "preview": "assets/img/ee615/ee615_design_05_infinite_patch_array/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "antenna",
+          "arrays"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee615_design_05_infinite_patch_array.md"
+      },
+      {
+        "url": "/projects/ee615_design_00_circular_waveguide_antenna/",
+        "title": "Open-Ended Circular Waveguide Antenna",
+        "date": "2026-05-08T12:00:00-04:00",
+        "date_display": "2026-05-08",
+        "kind": "projects",
+        "description": "An open-ended circular waveguide with a probe feed, checked for impedance match, gain and beamwidth.",
+        "preview": "assets/img/ee615/ee615_design_00_circular_waveguide_antenna/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "antenna"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee615_design_00_circular_waveguide_antenna.md"
+      },
+      {
+        "url": "/projects/ee615_design_03_inset_fed_patch_antenna/",
+        "title": "1.575 GHz Inset-Fed Microstrip Patch Antenna",
+        "date": "2026-05-08T12:00:00-04:00",
+        "date_display": "2026-05-08",
+        "kind": "projects",
+        "description": "An inset-fed patch whose dimensions and feed position are refined through full-wave simulation.",
+        "preview": "assets/img/ee615/ee615_design_03_inset_fed_patch_antenna/figure-1.png",
+        "featured": false,
+        "groups": [
+          "coursework"
+        ],
+        "topics": [
+          "rf",
+          "antenna"
+        ],
+        "importance": "1",
+        "summary": "",
+        "read_mins": 1,
+        "priority": 1,
+        "source_order": "content/projects/ee615_design_03_inset_fed_patch_antenna.md"
       }
     ],
     "pages": [

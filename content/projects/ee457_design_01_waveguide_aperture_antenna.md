@@ -50,7 +50,7 @@ This design project models a **WR-62 open-ended rectangular waveguide** radiatin
 Key outcomes (HFSS results):
 
 | Metric | Result | Notes |
-| --------------------------------------------- | ------------------------------------: | ------------------------------ | ---------------------------- | --------------------------------------- |
+| --------------------------------------------- | ------------------------------------: | ------------------------------ |
 | Aperture reflection (unmatched) @ 14&nbsp;GHz | {{< texspan "IHwgXEdhbW1hX0wgfCA9IDAuMjU2XGFuZ2xlIC04OC4xN15cY2lyYw==" >}} | Return loss \(\approx 11.8\,\text{dB}\) |
 | Matched return loss @ 14&nbsp;GHz | \(S_{11} \approx -35.06\,\text{dB}\) | {{< texspan "IHwgXEdhbW1hIHwgXGFwcHJveCAwLjAxNzc=" >}} |
 | \(-20\,\text{dB}\) return-loss bandwidth | 13.3–14.8&nbsp;GHz | BW = 1.5&nbsp;GHz (≈10.7% FBW) |

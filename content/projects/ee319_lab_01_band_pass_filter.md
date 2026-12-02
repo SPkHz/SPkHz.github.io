@@ -151,7 +151,7 @@ The filter was built directly on the **Analog Discovery Studio protoboard** and 
 
 ### Key numeric results {#key-numeric-results}
 | Metric | Calculated | Simulated | Measured | Units |
-| ------------------- | --------------: | --------: | -------: | ------- | ------- | --- |
+| ------------------- | --------------: | --------: | -------: | ------- |
 | \(A_v(\text{mid})\) | 485.6895 | 485.6895 | 483.2372 | mV/V |
 | {{< texspan "IHwgQV92KFx0ZXh0e21pZH0pIHwgX3tkQn0=" >}} | −6.2728 | −6.2728 | −6.3168 | dB |
 | \(f_L\) | 136.1683 | 136.1683 | 131.6514 | Hz |

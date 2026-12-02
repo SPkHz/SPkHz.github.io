@@ -192,7 +192,7 @@ Two HFSS models were created:
 
 ## Results summary (HFSS) {#results-summary-hfss}
 | Metric | 1×8 array | 8×8 array | Units |
-| :------------------------ | --------------: | --------------: | :------ | --- | ------- | ------------------ | --- |
+| :------------------------ | --------------: | --------------: | :------ |
 | Peak gain (linear) | 34.70 | 272.42 | W/W |
 | Peak gain | 15.40 | 24.35 | dB |
 | 10-dB beamwidth (E-plane) | 11.24 | 11.26 | degrees |

@@ -174,7 +174,7 @@ $Q_2$ was implemented as **4×** the width of $Q_1$ by wiring **four NMOS device
 
 ### Operating point summary (Simulated vs. Measured) {#operating-point-summary-simulated-vs-measured-1}
 | Quantity | Simulated | Measured | Units |
-| ----------------- | --------: | -------: | ----- | ----- | --- |
+| ----------------- | --------: | -------: | ----- |
 | $R$ | 1.254 | 1.0361 | kΩ |
 | $V_{GS1}$ | 1.980 | 1.985 | V |
 | $V_{DS1}$ | 1.980 | 1.985 | V |

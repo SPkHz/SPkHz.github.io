@@ -130,7 +130,7 @@ $$
 
 ### Extracted metrics (measured) {#extracted-metrics-measured}
 | Quantity | Measured value |
-| ---------------- | ----------------: | --------- | -------- |
+| ---------------- | ----------------: |
 | {{< texspan "IHwgR192KFxtYXRocm17bWlkfSkgfCA=" >}} (V/V) | 3.05 V/V |
 | {{< texspan "IHwgR192KFxtYXRocm17bWlkfSkgfCA=" >}} (dB) | 9.67 dB |
 | $f_L$ | 79.8 Hz |

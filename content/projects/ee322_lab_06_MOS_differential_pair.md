@@ -87,7 +87,7 @@ The main goal is to quantify how differential signaling improves **common-mode r
 The DC operating point was measured at the drain and source nodes and compared against LTspice.
 
 | Device | Quantity | Simulated | Measured | Units |
-| ------ | -------- | --------: | -------: | :---: | ----- | --- |
+| ------ | -------- | --------: | -------: | :---: |
 | Q1 | \(I_D\) | 562.943 | 483.141 | µA |
 | Q1 | {{< texspan "IHwgVl97T1Z9IHwg" >}} | 1.407 | 1.141 | V |
 | Q1 | \(V_G\) | 0.000 | 0.000 | V |

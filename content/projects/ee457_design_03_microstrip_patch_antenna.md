@@ -38,7 +38,7 @@ This project designs and simulates a **3 GHz coaxial-fed rectangular microstrip 
 
 ## Requirements (assignment targets) {#requirements-assignment-targets}
 | Item | Target |
-| --------------------- | ------------------------------------------------------------------------ | ------- | ------------------- |
+| --------------------- | ------------------------------------------------------------------------ |
 | Center frequency | 3.0 GHz |
 | Substrate | FR4, $h = 1.5748\,\text{mm}$, $\varepsilon_r = 4.4$, $\tan\delta = 0.02$ |
 | Patch width guideline | $W \approx 1.5\,L_e$ |

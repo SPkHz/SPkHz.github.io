@@ -93,7 +93,7 @@ The table below consolidates:
 - **Measured** operating point values recorded in the **graded** notebook.
 
 | Device | Quantity | Simulated | Measured | Units |
-| ------------------- | -------: | --------: | -------: | --------------- | ------- | --- |
+| ------------------- | -------: | --------: | -------: | --------------- |
 | Q1 (NMOS) | \(I_D\) | 494.0 | 482.750 | \(\mu\text{A}\) |
 | | {{< texspan "IHwgVl97T1Z9IHwg" >}} | 1.299 | 1.296\* | V |
 | | \(V_G\) | 1.872 | 1.869 | V |
@@ -166,7 +166,7 @@ The LTspice values below are slightly higher (≈32.8 dB), consistent with model
 ## Experiment 2 — Gain sensitivity to \(R_{sig}\) (\(R_L = 10\,\text{M}\Omega\)) {#experiment-2--gain-sensitivity-to-r_sig-r_l--10textmomega}
 ### Simulated results {#simulated-results}
 | \(R_{sig}\) | \(G_v\) (V/V) |     {{< texspan "IHwgICAgIEdfdiB8IA==" >}} (dB) | Phase |
-| -----------: | ------------: | -----: | ------: | ------- | ----- |
+| -----------: | ------------: | -----: | ------: |
 |        10 MΩ |       -21.900 | 26.809 | ≈ -180° |
 |       100 kΩ |       -43.366 | 32.743 | ≈ -180° |
 |        10 kΩ |       -43.756 | 32.821 | ≈ -180° |
@@ -195,7 +195,7 @@ Because \(R_{sig}\) only affects the **input attenuation** (not the bias point),
 
 ### Corrected simulated results {#corrected-simulated-results}
 | \(R_L\) | \(G_v\) (V/V) |     {{< texspan "IHwgICAgIEdfdiB8IA==" >}} (dB) | Phase |
-| ------: | ------------: | -----: | ------: | ------- | ----- |
+| ------: | ------------: | -----: | ------: |
 |   10 MΩ |       -43.800 | 32.829 | ≈ -180° |
 |  100 kΩ |       -27.885 | 28.907 | ≈ -180° |
 |   10 kΩ |        -6.480 | 16.232 | ≈ -180° |

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State-Feedback Pole-Placement Control of a DC Servo Motor · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A pole-placement design for a position servo, checked against the original proportional controller and its motor command.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee425_project_01_servo_state_feedback/">
+<meta property="og:description" content="A pole-placement design for a position servo, checked against the original proportional controller and its motor command.">
+<meta property="og:title" content="State-Feedback Pole-Placement Control of a DC Servo Motor">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee425_project_01_servo_state_feedback/">
+<meta name="keywords" content="control systems, state-space">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee425/ee425_project_01_servo_state_feedback/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>State-Feedback Pole-Placement Control of a DC Servo Motor</h1>
+
+<p class="lede">A pole-placement design for a position servo, checked against the original proportional controller and its motor command.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-425 — Linear Systems Theory<br>
+<strong>Project:</strong> Project 01<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-04-27<br>
+<strong>Tools:</strong> MATLAB and Simulink</p>
+<p>The report models the motor with position and angular velocity as states. It uses position and tachometer voltages to relate the mathematical state-feedback gains to the physical measured signals. The desired poles come from an overshoot target and a peak-time target chosen with the simulated motor command in view.</p>
+<h2 id="design-requirements">Design requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Design basis</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Pre-amplifier setting</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>Model</td>
+					<td>Position and angular velocity</td>
+			</tr>
+			<tr>
+					<td>Controller</td>
+					<td>Full-state feedback, compared with original proportional feedback</td>
+			</tr>
+			<tr>
+					<td>Verification</td>
+					<td>Simulated response and motor input voltage</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="pole-placement-and-response">Pole placement and response</h2>
+<p>With plant matrices and the selected state-feedback gain, the model uses the closed-loop state matrix</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>c</mi></msub><mo>=</mo><mi>A</mi><mo>−</mo><mi>B</mi><mi>K</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">A_c = A - BK.</annotation></semantics></math></span><p>The original and final responses are normalized to their final value. The settling time measured in the simulation is distinct from the analytical second-order estimate of 0.055485 s.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Controller</th>
+					<th class="align-right">Overshoot (%)</th>
+					<th class="align-right">Simulated settling time (s)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Original proportional feedback</td>
+					<td class="align-right">3.843120</td>
+					<td class="align-right">0.177531</td>
+			</tr>
+			<tr>
+					<td>Final full-state feedback</td>
+					<td class="align-right">1.000000</td>
+					<td class="align-right">0.045553</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee425/ee425_project_01_servo_state_feedback/figure-1_hu_d703bfe4c9086a64.webp 480w, /assets/img/ee425/ee425_project_01_servo_state_feedback/figure-1_hu_ab754bc5e1f9adce.webp 800w, /assets/img/ee425/ee425_project_01_servo_state_feedback/figure-1_hu_4e75e9caf33b00f5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee425/ee425_project_01_servo_state_feedback/figure-1.png" width="1386" height="936" alt="Overlaid normalized step responses of the original proportional and final full-state controllers" loading="lazy" decoding="async">
+</picture><figcaption>Overlaid normalized step responses of the original proportional and final full-state controllers</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee425/EE425_Project_01_Placzek.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

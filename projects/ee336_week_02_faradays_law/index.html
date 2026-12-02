@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_02_faradays_law/">
+<meta property="og:description" content="Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis">
+<meta property="og:title" content="Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_02_faradays_law/">
+<meta name="keywords" content="faradays law, synchronous speed, phasor analysis, generator fundamentals, power systems">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-02/problem4_phasor.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis</h1>
+
+<p class="lede">Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis</p>
+
+
+<h2 id="course-information">Course Information</h2>
+<p><strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Assignment:</strong> Week 2 Assignment<br>
+<strong>Date:</strong> January 31, 2025<br>
+<strong>Author:</strong> Steven Placzek</p>
+<hr>
+<h2 id="problem-1-faradays-law-and-induced-voltage">Problem 1: Faraday&rsquo;s Law and Induced Voltage</h2>
+<h3 id="problem-statement">Problem Statement</h3>
+<p>Consider a conductive loop in a time-varying magnetic field </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>B</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec{B}</annotation></semantics></math></span><p>. Given Faraday&rsquo;s Law:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∮</mo><mover accent="true"><mi>E</mi><mo>⃗</mo></mover><mo>⋅</mo><mi>d</mi><mover accent="true"><mi>l</mi><mo>⃗</mo></mover><mo>=</mo><mo>−</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>∬</mo><mover accent="true"><mi>B</mi><mo>⃗</mo></mover><mo>⋅</mo><mi>d</mi><mover accent="true"><mi>S</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\oint \vec{E} \cdot d\vec{l} = -\frac{d}{dt} \iint \vec{B} \cdot d\vec{S}</annotation></semantics></math></span><p>Draw the time-domain voltage </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V(t)</annotation></semantics></math></span><p> with correct phase with respect to </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B(t)</annotation></semantics></math></span><p>, and draw the phasor </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>V</mi><mo>~</mo></mover></mrow><annotation encoding="application/x-tex">\tilde{V}</annotation></semantics></math></span><p> with correct phase with respect to phasor </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>B</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec{B}</annotation></semantics></math></span><p>.</p>
+<h3 id="solution">Solution</h3>
+<p>For a sinusoidal magnetic field with period </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">T = 6</annotation></semantics></math></span><p> seconds:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>B</mi><mn>0</mn></msub><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B(t) = B_0 \sin(\omega t)</annotation></semantics></math></span><p>where the angular frequency is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>T</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>6</mn></mfrac><mo>=</mo><mfrac><mi>π</mi><mn>3</mn></mfrac><mtext> rad/s</mtext></mrow><annotation encoding="application/x-tex">\omega = \frac{2\pi}{T} = \frac{2\pi}{6} = \frac{\pi}{3} \text{ rad/s}</annotation></semantics></math></span><p>Therefore:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>B</mi><mn>0</mn></msub><mi>sin</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>3</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">B(t) = B_0 \sin\left(\frac{\pi t}{3}\right)</annotation></semantics></math></span><p>By Faraday&rsquo;s Law, the induced voltage is the negative time derivative of the magnetic flux. Assuming the flux is proportional to the magnetic field:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>V</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mrow><mi>d</mi><mi mathvariant="normal">Φ</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>∝</mo><mo>−</mo><mfrac><mrow><mi>d</mi><mi>B</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mi>B</mi><mn>0</mn></msub><mi>π</mi></mrow><mn>3</mn></mfrac><mi>cos</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>3</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tilde{V}(t) = -\frac{d\Phi}{dt} \propto -\frac{dB}{dt} = -\frac{B_0 \pi}{3} \cos\left(\frac{\pi t}{3}\right)</annotation></semantics></math></span><p>This can be rewritten using the identity </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>θ</mi><mo>−</mo><mn>90</mn><mi mathvariant="normal">°</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-\cos(\theta) = \sin(\theta - 90°)</annotation></semantics></math></span><p>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>V</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∝</mo><mi>sin</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mn>3</mn></mfrac><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tilde{V}(t) \propto \sin\left(\frac{\pi t}{3} - \frac{\pi}{2}\right)</annotation></semantics></math></span><p><strong>Key Observation:</strong> The induced voltage <strong>lags</strong> the magnetic field by <strong>90°</strong>.</p>
+<div class="row justify-content-center">
+    <div class="col-sm-10 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-02/problem1_waveforms_hu_35a997317315c0be.webp 480w, /assets/img/ee336/assignment-02/problem1_waveforms_hu_b880d95d3f9436ce.webp 800w, /assets/img/ee336/assignment-02/problem1_waveforms_hu_2652d09b1b6da022.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-02/problem1_waveforms.png" width="1477" height="875" alt="Problem 1 Waveforms" loading="eager" decoding="async">
+        </picture><figcaption>Problem 1 Waveforms</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Time-domain representation showing B(t) (dashed) and V(t) (solid blue). Note the 90° phase lag of V(t) relative to B(t).
+</div>
+<div class="row justify-content-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-02/problem1_phasor_hu_7cdad3eb654bf1a2.webp 480w, /assets/img/ee336/assignment-02/problem1_phasor_hu_86c01b6716db57bd.webp 800w, /assets/img/ee336/assignment-02/problem1_phasor_hu_6c6f05505c2483b2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-02/problem1_phasor.png" width="1124" height="869" alt="Problem 1 Phasor" loading="eager" decoding="async">
+        </picture><figcaption>Problem 1 Phasor</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Phasor diagram showing the 90° phase relationship between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>B</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec{B}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>V</mi><mo>~</mo></mover></mrow><annotation encoding="application/x-tex">\tilde{V}</annotation></semantics></math></span>. The voltage phasor lags the magnetic field phasor by 90°.</p>
+</div>
+
+<hr>
+<h2 id="problem-2-synchronous-generator-speed">Problem 2: Synchronous Generator Speed</h2>
+<h3 id="problem-statement-1">Problem Statement</h3>
+<p>What is the mechanical speed in RPM of a 2-pole synchronous generator?</p>
+<h3 id="solution-1">Solution</h3>
+<p>The synchronous speed of an AC machine is given by:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mi>f</mi></mrow><mi>P</mi></mfrac></mrow><annotation encoding="application/x-tex">N_s = \frac{120 f}{P}</annotation></semantics></math></span><p>where:</p>
+<ul>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">N_s</annotation></semantics></math></span>= synchronous speed (RPM)</li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span>= electrical frequency (Hz)</li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>= number of poles</li>
+</ul>
+<p>Assuming the standard North American grid frequency of </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">f = 60</annotation></semantics></math></span><p> Hz:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>60</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>7200</mn><mn>2</mn></mfrac><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>3600</mn><mtext> RPM</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">N_s = \frac{120 \times 60}{2} = \frac{7200}{2} = \boxed{3600 \text{ RPM}}</annotation></semantics></math></span><hr>
+<h2 id="problem-3-minimum-number-of-poles">Problem 3: Minimum Number of Poles</h2>
+<h3 id="problem-statement-2">Problem Statement</h3>
+<p>Consider that due to vibration issues, a turbine has a maximum speed of 1,000 RPM. What is the minimum number of poles that a synchronous machine must have to be able to use this turbine as its prime mover?</p>
+<h3 id="solution-2">Solution</h3>
+<p>Rearranging the synchronous speed equation to solve for the number of poles:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mn>120</mn><mi>f</mi></mrow><msub><mi>N</mi><mi>s</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">P = \frac{120 f}{N_s}</annotation></semantics></math></span><h4 id="for-60-hz-system-north-america">For 60 Hz System (North America)</h4>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>60</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>7.2</mn></mrow><annotation encoding="application/x-tex">P = \frac{120 \times 60}{1000} = 7.2</annotation></semantics></math></span><p>Since the number of poles must be an <strong>even integer</strong>, we round up:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub><mo>=</mo><mn>8</mn><mtext> poles at </mtext><mn>60</mn><mtext> Hz</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{P_{\min} = 8 \text{ poles at } 60 \text{ Hz}}</annotation></semantics></math></span><p>This gives an actual synchronous speed of:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>60</mn></mrow><mn>8</mn></mfrac><mo>=</mo><mn>900</mn><mtext> RPM</mtext><mo>≤</mo><mn>1000</mn><mtext> RPM</mtext><mi mathvariant="normal">✓</mi></mrow><annotation encoding="application/x-tex">N_s = \frac{120 \times 60}{8} = 900 \text{ RPM} \leq 1000 \text{ RPM} \checkmark</annotation></semantics></math></span><h4 id="for-50-hz-system-europeasia">For 50 Hz System (Europe/Asia)</h4>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>50</mn></mrow><mn>1000</mn></mfrac><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">P = \frac{120 \times 50}{1000} = 6</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub><mo>=</mo><mn>6</mn><mtext> poles at </mtext><mn>50</mn><mtext> Hz</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{P_{\min} = 6 \text{ poles at } 50 \text{ Hz}}</annotation></semantics></math></span><p>This gives an actual synchronous speed of:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>50</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mn>1000</mn><mtext> RPM</mtext><mo>≤</mo><mn>1000</mn><mtext> RPM</mtext><mi mathvariant="normal">✓</mi></mrow><annotation encoding="application/x-tex">N_s = \frac{120 \times 50}{6} = 1000 \text{ RPM} \leq 1000 \text{ RPM} \checkmark</annotation></semantics></math></span><table>
+	<thead>
+			<tr>
+					<th class="align-center"># of Poles</th>
+					<th class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">N_s</annotation></semantics></math></span> at 60 Hz (RPM)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">2</td>
+					<td class="align-center">3600</td>
+			</tr>
+			<tr>
+					<td class="align-center">4</td>
+					<td class="align-center">1800</td>
+			</tr>
+			<tr>
+					<td class="align-center">6</td>
+					<td class="align-center">1200</td>
+			</tr>
+			<tr>
+					<td class="align-center"><strong>8</strong></td>
+					<td class="align-center"><strong>900</strong> ✓</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="problem-4-synchronous-generator-phasor-diagram">Problem 4: Synchronous Generator Phasor Diagram</h2>
+<h3 id="problem-statement-3">Problem Statement</h3>
+<p>Consider the following model of a synchronous generator connected to a load </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{Z}_L</annotation></semantics></math></span><p> where:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>45</mn><mi mathvariant="normal">°</mi><mo stretchy="false">)</mo><mo>+</mo><mi>j</mi><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>45</mn><mi mathvariant="normal">°</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mn>45</mn><mi mathvariant="normal">°</mi><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\tilde{Z}_L = |\tilde{Z}_L| \cos(45°) + j|\tilde{Z}_L| \sin(45°) = |\tilde{Z}_L| \angle 45° \, \Omega</annotation></semantics></math></span><p>Using phasor </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{V}_t</annotation></semantics></math></span><p> as reference, draw the remaining phasors </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g</annotation></semantics></math></span><p>, </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{I}_a</annotation></semantics></math></span><p>, and </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">jX_s\tilde{I}_a</annotation></semantics></math></span><p> with correct phase and reasonable magnitudes.</p>
+<div class="row justify-content-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-02/generator_circuit_hu_2ce195b803b7bd03.webp 480w, /assets/img/ee336/assignment-02/generator_circuit_hu_f499ff392c577984.webp 800w, /assets/img/ee336/assignment-02/generator_circuit_hu_ceee42a25dde9111.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-02/generator_circuit.png" width="1085" height="727" alt="Generator Circuit" loading="eager" decoding="async">
+        </picture><figcaption>Generator Circuit</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Synchronous generator equivalent circuit with internal EMF <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g</annotation></semantics></math></span>, synchronous reactance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">jX_s</annotation></semantics></math></span>, and load impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{Z}_L</annotation></semantics></math></span>.</p>
+</div>
+
+<h3 id="solution-3">Solution</h3>
+<p><strong>Step 1: Establish the reference</strong></p>
+<p>Let </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>t</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\tilde{V}_t = |V_t| \angle 0°</annotation></semantics></math></span><p> (terminal voltage along the positive real axis)</p>
+<p><strong>Step 2: Find the armature current</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub><mo>=</mo><mfrac><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>t</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mn>45</mn><mi mathvariant="normal">°</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mi mathvariant="normal">∠</mi><mo>−</mo><mn>45</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\tilde{I}_a = \frac{\tilde{V}_t}{\tilde{Z}_L} = \frac{|V_t| \angle 0°}{|\tilde{Z}_L| \angle 45°} = \frac{|V_t|}{|\tilde{Z}_L|} \angle -45°</annotation></semantics></math></span><p>The current <strong>lags</strong> the terminal voltage by 45° (lagging power factor load).</p>
+<p><strong>Step 3: Find the voltage drop across synchronous reactance</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub><mo>=</mo><msub><mi>X</mi><mi>s</mi></msub><mi mathvariant="normal">∠</mi><mn>90</mn><mi mathvariant="normal">°</mi><mo>⋅</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mo>−</mo><mn>45</mn><mi mathvariant="normal">°</mi><mo>=</mo><msub><mi>X</mi><mi>s</mi></msub><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mn>45</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">jX_s \tilde{I}_a = X_s \angle 90° \cdot |\tilde{I}_a| \angle -45° = X_s |\tilde{I}_a| \angle 45°</annotation></semantics></math></span><p>This voltage is <strong>90° ahead</strong> of the armature current.</p>
+<p><strong>Step 4: Apply KVL to find the internal EMF</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mo>=</mo><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g = \tilde{V}_t + jX_s \tilde{I}_a</annotation></semantics></math></span><p>The internal EMF leads the terminal voltage by the power angle </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><p>.</p>
+<div class="row justify-content-center">
+    <div class="col-sm-10 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-02/problem4_phasor_hu_d3fc4feba7149772.webp 480w, /assets/img/ee336/assignment-02/problem4_phasor_hu_cfa0b180b389572f.webp 800w, /assets/img/ee336/assignment-02/problem4_phasor_hu_995852707f405124.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-02/problem4_phasor.png" width="1473" height="888" alt="Problem 4 Phasor Diagram" loading="eager" decoding="async">
+        </picture><figcaption>Problem 4 Phasor Diagram</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Phasor diagram for the synchronous generator with a load impedance of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∠</mi><mn>45</mn><mi mathvariant="normal">°</mi><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\tilde{Z}_L = |\tilde{Z}_L| \angle 45°\, \Omega</annotation></semantics></math></span>. The terminal voltage is the reference, current lags by 45°, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">jX_s\tilde{I}_a</annotation></semantics></math></span> leads the current by 90°.</p>
+</div>
+
+<hr>
+<h2 id="problem-5-generator-operating-conditions-analysis">Problem 5: Generator Operating Conditions Analysis</h2>
+<h3 id="problem-statement-4">Problem Statement</h3>
+<p>Consider a generator model operating under two different loading conditions represented by the following phasor diagrams:</p>
+<div class="row justify-content-center">
+    <div class="col-sm-12 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-02/problem5_conditions_hu_dce7474f33f06ebe.webp 480w, /assets/img/ee336/assignment-02/problem5_conditions_hu_1c5b38521cab201c.webp 800w, /assets/img/ee336/assignment-02/problem5_conditions_hu_b8ab6a0852a568e6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-02/problem5_conditions.png" width="2073" height="651" alt="Problem 5 Conditions" loading="eager" decoding="async">
+        </picture><figcaption>Problem 5 Conditions</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Phasor diagrams for Condition A (underexcited) and Condition B (overexcited) generator operation.
+</div>
+<p>Which condition(s):</p>
+<ul>
+<li>Supply real power?</li>
+<li>Supply reactive power?</li>
+<li>Are underexcited?</li>
+<li>Supplies more real power than the other?</li>
+</ul>
+<h3 id="solution-4">Solution</h3>
+<h4 id="real-power-analysis">Real Power Analysis</h4>
+<p>Real power transfer from the generator is given by:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>E</mi><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><msub><mi>X</mi><mi>s</mi></msub></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P = \frac{|E_g||V_t|}{X_s} \sin(\delta)</annotation></semantics></math></span><p>where </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><p> is the power angle (angle between </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g</annotation></semantics></math></span><p> and </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{V}_t</annotation></semantics></math></span><p>).</p>
+<p><strong>Both conditions A and B supply real power</strong> because </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta &gt; 0</annotation></semantics></math></span><p> in both cases (</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g</annotation></semantics></math></span><p> leads </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{V}_t</annotation></semantics></math></span><p>).</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>Real Power: Conditions A and B</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{Real Power: Conditions A and B}}</annotation></semantics></math></span><h4 id="reactive-power-analysis">Reactive Power Analysis</h4>
+<p>Reactive power depends on the relative magnitudes of </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g|</annotation></semantics></math></span><p> and </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{V}_t|</annotation></semantics></math></span><p>:</p>
+<ul>
+<li><strong>Condition A:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g| &lt; |\tilde{V}_t|</annotation></semantics></math></span>— The generator <strong>absorbs</strong> reactive power (appears as a lagging load to the system)</li>
+<li><strong>Condition B:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g| &gt; |\tilde{V}_t|</annotation></semantics></math></span>— The generator <strong>supplies</strong> reactive power (appears as a leading load to the system)</li>
+</ul>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>Supplies Reactive Power: Condition B</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{Supplies Reactive Power: Condition B}}</annotation></semantics></math></span><h4 id="excitation-state">Excitation State</h4>
+<p>The excitation state is determined by comparing </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g|</annotation></semantics></math></span><p> to </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{V}_t|</annotation></semantics></math></span><p>:</p>
+<ul>
+<li><strong>Underexcited:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g| &lt; |\tilde{V}_t|</annotation></semantics></math></span></li>
+<li><strong>Overexcited:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g| &gt; |\tilde{V}_t|</annotation></semantics></math></span></li>
+</ul>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>Underexcited: Condition A</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{Underexcited: Condition A}}</annotation></semantics></math></span><h4 id="comparison-of-real-power">Comparison of Real Power</h4>
+<p>Since </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>∝</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P \propto \sin(\delta)</annotation></semantics></math></span><p> and observing that </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mi>B</mi></msub><mo>&gt;</mo><msub><mi>δ</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">\delta_B &gt; \delta_A</annotation></semantics></math></span><p>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>B</mi></msub><mo>&gt;</mo><msub><mi>P</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">P_B &gt; P_A</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>More Real Power: Condition B</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{More Real Power: Condition B}}</annotation></semantics></math></span><h3 id="summary-table">Summary Table</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Property</th>
+					<th class="align-center">Condition A</th>
+					<th class="align-center">Condition B</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Supplies Real Power</td>
+					<td class="align-center">✓</td>
+					<td class="align-center">✓</td>
+			</tr>
+			<tr>
+					<td class="align-left">Supplies Reactive Power</td>
+					<td class="align-center">✗ (absorbs)</td>
+					<td class="align-center">✓</td>
+			</tr>
+			<tr>
+					<td class="align-left">Underexcited</td>
+					<td class="align-center">✓</td>
+					<td class="align-center">✗</td>
+			</tr>
+			<tr>
+					<td class="align-left">More Real Power</td>
+					<td class="align-center">✗</td>
+					<td class="align-center">✓</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="key-concepts-summary">Key Concepts Summary</h2>
+<ol>
+<li>
+<p><strong>Faraday&rsquo;s Law:</strong> Induced voltage is the negative time derivative of magnetic flux, creating a 90° phase lag between voltage and magnetic field.</p>
+</li>
+<li>
+<p><strong>Synchronous Speed:</strong> </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mi>f</mi></mrow><mi>P</mi></mfrac></mrow><annotation encoding="application/x-tex">N_s = \frac{120f}{P}</annotation></semantics></math></span><p> — Speed is inversely proportional to the number of poles.</p>
+</li>
+<li>
+<p><strong>Pole Count:</strong> Must be an even integer; for speed-limited prime movers, more poles reduce the required speed.</p>
+</li>
+<li>
+<p><strong>Phasor Relationships in Generators:</strong></p>
+<ul>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mo>=</mo><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g = \tilde{V}_t + jX_s\tilde{I}_a</annotation></semantics></math></span></li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">jX_s\tilde{I}_a</annotation></semantics></math></span>always leads
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{I}_a</annotation></semantics></math></span>by 90°</li>
+</ul>
+</li>
+<li>
+<p><strong>Generator Excitation:</strong></p>
+<ul>
+<li>Overexcited (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g| &gt; |\tilde{V}_t|</annotation></semantics></math></span>): Supplies reactive power</li>
+<li>Underexcited (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|\tilde{E}_g| &lt; |\tilde{V}_t|</annotation></semantics></math></span>): Absorbs reactive power</li>
+</ul>
+</li>
+<li>
+<p><strong>Power Angle:</strong> The angle </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><p> between </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>E</mi><mo>~</mo></mover><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{E}_g</annotation></semantics></math></span><p> and </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{V}_t</annotation></semantics></math></span><p> determines real power transfer; larger </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span><p> means more real power (up to stability limits).</p>
+</li>
+</ol>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

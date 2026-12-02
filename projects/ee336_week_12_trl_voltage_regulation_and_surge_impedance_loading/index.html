@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmission Line Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Voltage regulation and surge impedance loading analysis for power transmission lines (MATLAB/Python • Two-port networks • SIL concepts).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_12_trl_voltage_regulation_and_surge_impedance_loading/">
+<meta property="og:description" content="Voltage regulation and surge impedance loading analysis for power transmission lines (MATLAB/Python • Two-port networks • SIL concepts).">
+<meta property="og:title" content="Transmission Line Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_12_trl_voltage_regulation_and_surge_impedance_loading/">
+<meta name="keywords" content="transmission line, voltage regulation, surge impedance loading, two-port network, power systems">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-12/two_port_model.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Transmission Line Analysis</h1>
+
+<p class="lede">Voltage regulation and surge impedance loading analysis for power transmission lines (MATLAB/Python • Two-port networks • SIL concepts).</p>
+
+
+<p>This assignment analyzes <strong>transmission line voltage regulation</strong> and <strong>surge impedance loading (SIL)</strong> using two-port network models. The problems explore how ABCD parameters relate sending and receiving-end quantities, and how load magnitude relative to SIL affects voltage profiles.</p>
+<p><strong>Course:</strong> EE-336 Electrical Energy Systems<br>
+<strong>Assignment:</strong> Week 12 (HW10)<br>
+<strong>Date:</strong> April 14, 2025<br>
+<strong>Author:</strong> Steven Placzek</p>
+<hr>
+<h2 id="problem-1-transmission-line-voltage-regulation">Problem 1: Transmission Line Voltage Regulation</h2>
+<h3 id="problem-statement">Problem Statement</h3>
+<p>A transmission line&rsquo;s sending-end and receiving-end quantities are related by ABCD parameters:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>S</mi></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>S</mi></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>A</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>B</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>C</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>D</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>R</mi></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>R</mi></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\begin{bmatrix} \tilde{V}_S \\ \tilde{I}_S \end{bmatrix} =
+\begin{bmatrix} A &amp; B \\ C &amp; D \end{bmatrix}
+\begin{bmatrix} \tilde{V}_R \\ \tilde{I}_R \end{bmatrix}
+</annotation></semantics></math></span><p>Given parameters:</p>
+<ul>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi>D</mi><mo>=</mo><mn>0.97</mn><mi mathvariant="normal">∠</mi><mn>0.2</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">A = D = 0.97\angle 0.2°</annotation></semantics></math></span></li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mn>68</mn><mi mathvariant="normal">∠</mi><mn>88</mn><mi mathvariant="normal">°</mi><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">B = 68\angle 88° \, \Omega</annotation></semantics></math></span></li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mi mathvariant="normal">∠</mi><mn>90</mn><mi mathvariant="normal">°</mi><mtext> </mtext><mi>S</mi></mrow><annotation encoding="application/x-tex">C = 1 \times 10^{-3}\angle 90° \, S</annotation></semantics></math></span></li>
+</ul>
+<p>For a load of <strong>500 MW</strong> at <strong>0.99 power factor lagging</strong> and <strong>330 kV</strong>, calculate the <strong>voltage regulation percent</strong>.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-12/two_port_model_hu_8ff7c018bfa517bf.webp 480w, /assets/img/ee336/assignment-12/two_port_model_hu_385f67f3a1c1dd58.webp 800w, /assets/img/ee336/assignment-12/two_port_model_hu_dd4b7c4e9ac77f29.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-12/two_port_model.png" width="1776" height="876" alt="Transmission Line Two-Port Model" loading="eager" decoding="async">
+        </picture><figcaption>Transmission Line Two-Port Model</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Two-port network representation of a transmission line with ABCD parameters relating sending and receiving-end voltage/current phasors.
+</div>
+<h3 id="solution">Solution</h3>
+<p><strong>Step 1: Calculate the receiving-end current</strong></p>
+<p>For a three-phase load:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mo>=</mo><mfrac><mi>P</mi><mrow><msqrt><mn>3</mn></msqrt><mo>⋅</mo><mi>p</mi><mi>f</mi><mo>⋅</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mi mathvariant="normal">∠</mi><mo>−</mo><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mi>p</mi><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\tilde{I}_{R,FL} = \frac{P}{\sqrt{3} \cdot pf \cdot |V_{R,FL}|} \angle -\cos^{-1}(pf)
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>500</mn><mtext> MW</mtext></mrow><mrow><msqrt><mn>3</mn></msqrt><mo>×</mo><mn>0.99</mn><mo>×</mo><mn>330</mn><mtext> kV</mtext></mrow></mfrac><mo>=</mo><mn>884</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>8.11</mn><mi mathvariant="normal">°</mi><mtext> A</mtext></mrow><annotation encoding="application/x-tex">
+\tilde{I}_{R,FL} = \frac{500 \text{ MW}}{\sqrt{3} \times 0.99 \times 330 \text{ kV}} = 884\angle -8.11° \text{ A}
+</annotation></semantics></math></span><p><strong>Step 2: Calculate the sending-end voltage</strong></p>
+<p>Using the two-port relationship </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>S</mi></msub><mo>=</mo><mi>A</mi><mo>⋅</mo><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>R</mi></msub><mo>+</mo><mi>B</mi><mo>⋅</mo><msub><mover accent="true"><mi>I</mi><mo>~</mo></mover><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{V}_S = A \cdot \tilde{V}_R + B \cdot \tilde{I}_R</annotation></semantics></math></span><p>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>S</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>0.97</mn><mi mathvariant="normal">∠</mi><mn>0.2</mn><mi mathvariant="normal">°</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>330</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi><mtext> kV</mtext><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>68</mn><mi mathvariant="normal">∠</mi><mn>88</mn><mi mathvariant="normal">°</mi><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>884</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>8.11</mn><mi mathvariant="normal">°</mi><mtext> A</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\tilde{V}_S = (0.97\angle 0.2°)(330\angle 0° \text{ kV}) + (68\angle 88° \, \Omega)(884\angle -8.11° \text{ A})
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>S</mi></msub><mo>=</mo><mn>320.1</mn><mi mathvariant="normal">∠</mi><mn>0.2</mn><mi mathvariant="normal">°</mi><mo>+</mo><mn>60.1</mn><mi mathvariant="normal">∠</mi><mn>79.89</mn><mi mathvariant="normal">°</mi><mo>=</mo><mn>336.1</mn><mi mathvariant="normal">∠</mi><mn>10.3</mn><mi mathvariant="normal">°</mi><mtext> kV</mtext></mrow><annotation encoding="application/x-tex">
+\tilde{V}_S = 320.1\angle 0.2° + 60.1\angle 79.89° = 336.1\angle 10.3° \text{ kV}
+</annotation></semantics></math></span><p><strong>Step 3: Calculate no-load receiving-end voltage</strong></p>
+<p>At no load (</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>R</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I_R = 0</annotation></semantics></math></span><p>), the receiving-end voltage becomes:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mrow><mi>R</mi><mo separator="true">,</mo><mi>N</mi><mi>L</mi></mrow></msub><mo>=</mo><mfrac><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>S</mi></msub><mi>A</mi></mfrac><mo>=</mo><mfrac><mrow><mn>336.1</mn><mi mathvariant="normal">∠</mi><mn>10.3</mn><mi mathvariant="normal">°</mi></mrow><mrow><mn>0.97</mn><mi mathvariant="normal">∠</mi><mn>0.2</mn><mi mathvariant="normal">°</mi></mrow></mfrac><mo>=</mo><mn>346.5</mn><mi mathvariant="normal">∠</mi><mn>10.1</mn><mi mathvariant="normal">°</mi><mtext> kV</mtext></mrow><annotation encoding="application/x-tex">
+\tilde{V}_{R,NL} = \frac{\tilde{V}_S}{A} = \frac{336.1\angle 10.3°}{0.97\angle 0.2°} = 346.5\angle 10.1° \text{ kV}
+</annotation></semantics></math></span><p><strong>Step 4: Calculate voltage regulation</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mi>V</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>N</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>−</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">
+\%VR = \frac{|V_{R,NL}| - |V_{R,FL}|}{|V_{R,FL}|} \times 100\%
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mi>V</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mn>346.5</mn><mo>−</mo><mn>330</mn></mrow><mn>330</mn></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>5</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\%VR = \frac{346.5 - 330}{330} \times 100\% = \boxed{5\%}
+</annotation></semantics></math></span><div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-12/phasor_diagram_hu_b0cc60e8ca83379.webp 480w, /assets/img/ee336/assignment-12/phasor_diagram_hu_9dbf34800b743800.webp 800w, /assets/img/ee336/assignment-12/phasor_diagram_hu_cd415f6e93f03255.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-12/phasor_diagram.png" width="1473" height="662" alt="Voltage Phasor Diagram" loading="eager" decoding="async">
+        </picture><figcaption>Voltage Phasor Diagram</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Phasor diagram showing the relationship between full-load receiving voltage (V<sub>R,FL</sub>), sending voltage (V<sub>S</sub>), and no-load receiving voltage magnitude (|V<sub>R,NL</sub>|). The voltage regulation represents the percentage increase in |V<sub>R</sub>| when load is removed.
+</div>
+<hr>
+<h2 id="problem-2-surge-impedance-loading-comparison">Problem 2: Surge Impedance Loading Comparison</h2>
+<h3 id="problem-statement-1">Problem Statement</h3>
+<p>Consider two 115 kV transmission lines:</p>
+<ul>
+<li><strong>Line 1:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub><mo>=</mo><mn>400</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">Z_c = 400 \, \Omega</annotation></semantics></math></span>, carrying 35 MW</li>
+<li><strong>Line 2:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub><mo>=</mo><mn>350</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">Z_c = 350 \, \Omega</annotation></semantics></math></span>, carrying 36 MW</li>
+</ul>
+<p><strong>(a)</strong> Which line will have higher receiving-end voltage magnitude </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_R|</annotation></semantics></math></span><p>, assuming the same </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_S|</annotation></semantics></math></span><p> for both lines?</p>
+<p><strong>(b)</strong> Which line is more heavily loaded relative to its SIL?</p>
+<h3 id="solution-1">Solution</h3>
+<p><strong>Surge Impedance Loading (SIL)</strong> is defined as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mi>I</mi><mi>L</mi><mo>=</mo><mfrac><msup><mi>V</mi><mn>2</mn></msup><msub><mi>Z</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">
+SIL = \frac{V^2}{Z_c}
+</annotation></semantics></math></span><p>where </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><p> is the line-to-line voltage and </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">Z_c</annotation></semantics></math></span><p> is the characteristic (surge) impedance.</p>
+<p><strong>Calculate SIL for each line:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mi>I</mi><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>115</mn><mtext> kV</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>400</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mfrac><mn>13225</mn><mn>400</mn></mfrac><mo>=</mo><mn>33</mn><mtext> MW</mtext></mrow><annotation encoding="application/x-tex">
+SIL_1 = \frac{(115 \text{ kV})^2}{400 \, \Omega} = \frac{13225}{400} = 33 \text{ MW}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mi>I</mi><msub><mi>L</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>115</mn><mtext> kV</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>350</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mfrac><mn>13225</mn><mn>350</mn></mfrac><mo>=</mo><mn>38</mn><mtext> MW</mtext></mrow><annotation encoding="application/x-tex">
+SIL_2 = \frac{(115 \text{ kV})^2}{350 \, \Omega} = \frac{13225}{350} = 38 \text{ MW}
+</annotation></semantics></math></span><div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-12/sil_comparison_hu_95bb26f9447246b3.webp 480w, /assets/img/ee336/assignment-12/sil_comparison_hu_ec0f5b3308acce2.webp 800w, /assets/img/ee336/assignment-12/sil_comparison_hu_4d79dcece488ed79.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-12/sil_comparison.png" width="1476" height="1020" alt="SIL Comparison" loading="eager" decoding="async">
+        </picture><figcaption>SIL Comparison</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Comparison of Surge Impedance Loading (SIL) and actual load for both transmission lines. Line 1 is overloaded (106.1% of SIL) while Line 2 is underloaded (94.7% of SIL).
+</div>
+<h3 id="part-a-receiving-end-voltage-comparison">Part (a): Receiving-End Voltage Comparison</h3>
+<p>The voltage profile along a transmission line depends on the load relative to SIL:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Condition</th>
+					<th class="align-left">Voltage Profile</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Load &lt; SIL</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∥</mi><mo>&gt;</mo><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_R\| &gt; \|V_S\|</annotation></semantics></math></span> (voltage rise)</td>
+			</tr>
+			<tr>
+					<td class="align-left">Load = SIL</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∥</mi><mo>=</mo><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_R\| = \|V_S\|</annotation></semantics></math></span> (flat profile)</td>
+			</tr>
+			<tr>
+					<td class="align-left">Load &gt; SIL</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∥</mi><mo>&lt;</mo><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_R\| &lt; \|V_S\|</annotation></semantics></math></span> (voltage drop)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Comparing loads to SIL:</p>
+<ul>
+<li><strong>Line 1:</strong> Load (35 MW) &gt; SIL₁ (33 MW) → <strong>Overloaded</strong> →
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_R| &lt; |V_S|</annotation></semantics></math></span></li>
+<li><strong>Line 2:</strong> Load (36 MW) &lt; SIL₂ (38 MW) → <strong>Underloaded</strong> →
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_R| &gt; |V_S|</annotation></semantics></math></span></li>
+</ul>
+<p><strong>Answer:</strong> </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>Line 2</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{Line 2}}</annotation></semantics></math></span><p> has the higher receiving-end voltage magnitude.</p>
+<h3 id="part-b-loading-relative-to-sil">Part (b): Loading Relative to SIL</h3>
+<p>Calculate the load-to-SIL ratio for each line:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mtext>Load</mtext><mn>1</mn></msub><mrow><mi>S</mi><mi>I</mi><msub><mi>L</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mn>35</mn><mn>33</mn></mfrac><mo>=</mo><mn>1.061</mn><mo>=</mo><mn>106.1</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">
+\frac{\text{Load}_1}{SIL_1} = \frac{35}{33} = 1.061 = 106.1\%
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mtext>Load</mtext><mn>2</mn></msub><mrow><mi>S</mi><mi>I</mi><msub><mi>L</mi><mn>2</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mn>36</mn><mn>38</mn></mfrac><mo>=</mo><mn>0.947</mn><mo>=</mo><mn>94.7</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">
+\frac{\text{Load}_2}{SIL_2} = \frac{36}{38} = 0.947 = 94.7\%
+</annotation></semantics></math></span><p><strong>Answer:</strong> </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mtext>Line 1</mtext></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\text{Line 1}}</annotation></semantics></math></span><p> is more heavily loaded relative to its SIL.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-12/voltage_profile_hu_74637f043ced8f0c.webp 480w, /assets/img/ee336/assignment-12/voltage_profile_hu_de54a8c62bbeab51.webp 800w, /assets/img/ee336/assignment-12/voltage_profile_hu_2c3be82b710c7e53.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-12/voltage_profile.png" width="1623" height="1030" alt="Voltage Profile vs Load" loading="eager" decoding="async">
+        </picture><figcaption>Voltage Profile vs Load</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Voltage ratio |V<sub>R</sub>|/|V<sub>S</sub>| as a function of load relative to SIL. Line 1 (red circle) operates in the overloaded region, experiencing voltage drop. Line 2 (green triangle) operates in the underloaded region, experiencing voltage rise.
+</div>
+<hr>
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="voltage-regulation">Voltage Regulation</h3>
+<p>Voltage regulation quantifies the change in receiving-end voltage from no-load to full-load conditions:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mi>V</mi><mi>R</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>N</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>−</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">
+\%VR = \frac{|V_{R,NL}| - |V_{R,FL}|}{|V_{R,FL}|} \times 100\%
+</annotation></semantics></math></span><p>A lower voltage regulation indicates better voltage stability under varying load conditions. Typical values for transmission lines range from 3-10%.</p>
+<h3 id="surge-impedance-loading-sil">Surge Impedance Loading (SIL)</h3>
+<p>SIL represents the &ldquo;natural&rdquo; loading of a transmission line where reactive power generation by line capacitance equals reactive power absorption by line inductance. At SIL:</p>
+<ul>
+<li>No net reactive power flow</li>
+<li>Flat voltage profile (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>S</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_R| = |V_S|</annotation></semantics></math></span>)</li>
+<li>Maximum power transfer efficiency</li>
+</ul>
+<p>Operating <strong>below SIL</strong> causes the line to act as a capacitive reactive source (Ferranti effect), while operating <strong>above SIL</strong> causes the line to absorb reactive power, resulting in voltage drop.</p>
+<hr>
+<h2 id="summary-of-results">Summary of Results</h2>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Problem</th>
+					<th class="align-left">Quantity</th>
+					<th class="align-left">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">1</td>
+					<td class="align-left">Receiving-end current <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>F</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{R,FL}</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>884</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>8.11</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">884\angle -8.11°</annotation></semantics></math></span> A</td>
+			</tr>
+			<tr>
+					<td class="align-left">1</td>
+					<td class="align-left">Sending-end voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>336.1</mn><mi mathvariant="normal">∠</mi><mn>10.3</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">336.1\angle 10.3°</annotation></semantics></math></span> kV</td>
+			</tr>
+			<tr>
+					<td class="align-left">1</td>
+					<td class="align-left">No-load receiving voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mrow><mi>R</mi><mo separator="true">,</mo><mi>N</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_{R,NL}\|</annotation></semantics></math></span></td>
+					<td class="align-left">346.5 kV</td>
+			</tr>
+			<tr>
+					<td class="align-left">1</td>
+					<td class="align-left"><strong>Voltage Regulation</strong></td>
+					<td class="align-left"><strong>5%</strong></td>
+			</tr>
+			<tr>
+					<td class="align-left">2</td>
+					<td class="align-left">SIL₁ (Line 1)</td>
+					<td class="align-left">33 MW</td>
+			</tr>
+			<tr>
+					<td class="align-left">2</td>
+					<td class="align-left">SIL₂ (Line 2)</td>
+					<td class="align-left">38 MW</td>
+			</tr>
+			<tr>
+					<td class="align-left">2(a)</td>
+					<td class="align-left"><strong>Higher <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>R</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_R\|</annotation></semantics></math></span></strong></td>
+					<td class="align-left"><strong>Line 2</strong></td>
+			</tr>
+			<tr>
+					<td class="align-left">2(b)</td>
+					<td class="align-left"><strong>More heavily loaded</strong></td>
+					<td class="align-left"><strong>Line 1</strong></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="references">References</h2>
+<ol>
+<li>Glover, J.D., Overbye, T.J., &amp; Sarma, M.S. (2017). <em>Power System Analysis and Design</em> (6th ed.). Cengage Learning.</li>
+<li>Bergen, A.R., &amp; Vittal, V. (2000). <em>Power Systems Analysis</em> (2nd ed.). Prentice Hall.</li>
+</ol>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

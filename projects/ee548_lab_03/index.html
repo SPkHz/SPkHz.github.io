@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mueller-Stokes Polarization-Dependent Loss (PDL) Measurement with Fringe Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="4-state Mueller–Stokes PDL characterization (1520–1530 nm) and fringe/FSR interpretation for a silicon-photonic DUT.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_lab_03/">
+<meta property="og:description" content="4-state Mueller–Stokes PDL characterization (1520–1530 nm) and fringe/FSR interpretation for a silicon-photonic DUT.">
+<meta property="og:title" content="Mueller-Stokes Polarization-Dependent Loss (PDL) Measurement with Fringe Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_lab_03/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/lab-03/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Mueller-Stokes Polarization-Dependent Loss (PDL) Measurement with Fringe Analysis</h1>
+
+<p class="lede">4-state Mueller–Stokes PDL characterization (1520–1530 nm) and fringe/FSR interpretation for a silicon-photonic DUT.</p>
+
+
+<p>This lab characterizes <strong>polarization-dependent loss (PDL)</strong> for a silicon-photonic device under test (DUT) by sweeping wavelength in the C-band while cycling the input state-of-polarization (SOP) through four calibrated states. In addition to the PDL result itself, the measured transmission traces show clear <strong>spectral fringes</strong> whose <strong>free spectral range (FSR)</strong> can be used to infer an effective cavity/path length and to diagnose parasitic reflections.</p>
+<hr>
+<h2 id="at-a-glance">At a glance</h2>
+<ul>
+<li><strong>Course:</strong> EE-548 Silicon Photonics</li>
+<li><strong>Lab date:</strong> 2025-09-18</li>
+<li><strong>Topic:</strong> Polarization-Dependent Loss (PDL) measurement using a 4-state Mueller–Stokes method</li>
+<li><strong>Wavelength sweep:</strong> 1520–1530 nm (0.001 nm step)</li>
+<li><strong>Equipment:</strong> Santec TSL-550 (TLS), Santec PCU-110 (polarization controller), Santec MPM-210/MPM-211 (multi-channel power meter)</li>
+<li><strong>Key outcomes:</strong>
+<ul>
+<li>Large, broadband <strong>PDL ~ 14–15 dB</strong> across 1520–1530 nm (strong polarization sensitivity)</li>
+<li>Clear wavelength-periodic ripple; measured <strong>FSR ≈ 0.2088 nm</strong> (Input/Through) and <strong>FSR ≈ 0.1239 nm</strong> (Cross)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="definitions-used">Definitions used</h2>
+<p>The measurement software reports insertion loss relative to the monitored input power.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">IL(dB)  = 10 log10(Pout / Pin)
+</span></span><span class="line"><span class="cl">PDL(dB) = ILmax − ILmin
+</span></span></code></pre></div><ul>
+<li><strong>ILmax / ILmin</strong> are the insertion-loss values corresponding to the SOPs that yield the <strong>maximum</strong> and <strong>minimum</strong> transmission, respectively.</li>
+<li><strong>PDL</strong> is therefore the spread between best-case and worst-case transmission caused solely by polarization.</li>
+</ul>
+<blockquote>
+<p>Note on sign convention: many instruments report IL as a negative number (because Pout &lt; Pin). In that case, a value like −30 dB corresponds to 30 dB loss.</p>
+</blockquote>
+<hr>
+<h2 id="muellerstokes-4-state-method-overview">Mueller–Stokes 4-state method (overview)</h2>
+<p>Instead of continuously scrambling polarization, the lab uses a <strong>4-state measurement</strong> commonly described in standards like <strong>IEC 61300-3-12</strong>:</p>
+<ol>
+<li>Launch <strong>four known input SOPs</strong> (e.g., LH, LV, +45° linear, RHC).</li>
+<li>Record transmitted power at each wavelength for each SOP.</li>
+<li>Use Mueller/Stokes relations to estimate the device transmission extremes, yielding:
+<ul>
+<li><strong>ILmax(λ)</strong> (best transmission / least loss)</li>
+<li><strong>ILmin(λ)</strong> (worst transmission / most loss)</li>
+</ul>
+</li>
+<li>Compute <strong>PDL(λ) = ILmax(λ) − ILmin(λ)</strong>.</li>
+</ol>
+<p>This method is efficient (few SOP states per wavelength) while still estimating the true polarization-dependent extremes.</p>
+<hr>
+<h2 id="experimental-setup">Experimental setup</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-03/setup_diagram_hu_836474df6fe69f88.webp 480w, /assets/img/ee548/lab-03/setup_diagram_hu_eb19d889c85a4ad0.webp 800w, /assets/img/ee548/lab-03/setup_diagram_hu_7c22d8bede9f12de.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-03/setup_diagram.png" width="2970" height="930" alt="PDL measurement setup (block diagram)" loading="eager" decoding="async">
+    </picture><figcaption>PDL measurement setup (block diagram)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Tunable laser sweeps wavelength, polarization controller steps through 4 SOP states, and the power meter records wavelength-resolved transmission for multiple DUT ports (normalized by an internal reference photodiode).
+</div>
+<p><strong>Acquisition details (instrument-controlled):</strong></p>
+<ul>
+<li>Sweep range: <strong>1520 nm → 1530 nm</strong></li>
+<li>Step size: <strong>0.001 nm</strong></li>
+<li>Polarization states: <strong>LH, LV, +45° linear, RHC</strong> (4-state method)</li>
+<li>Laser power: <strong>0 dBm</strong></li>
+</ul>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="insertion-loss-vs-wavelength">Insertion loss vs wavelength</h3>
+<p>The plots below show the measured insertion loss traces versus wavelength for the <strong>Input</strong>, <strong>Through</strong>, and <strong>Cross</strong> ports. Two views are shown:</p>
+<ul>
+<li><strong>Full sweep (1520–1530 nm):</strong> overall baseline and ripple</li>
+<li><strong>Zoom (1524.5–1525.5 nm):</strong> fringe periodicity (FSR)</li>
+</ul>
+<div class="row">
+  <div class="col-sm-12 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-03/il_input_through_cross_full_and_zoom_hu_b51b4bae81aa655.webp 480w, /assets/img/ee548/lab-03/il_input_through_cross_full_and_zoom_hu_55012c94fa167065.webp 800w, /assets/img/ee548/lab-03/il_input_through_cross_full_and_zoom_hu_255f60b66d0e930b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-03/il_input_through_cross_full_and_zoom.png" width="1000" height="800" alt="Insertion loss vs wavelength (full &#43; zoom)" loading="eager" decoding="async">
+    </picture><figcaption>Insertion loss vs wavelength (full + zoom)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Transmission is strongly wavelength-periodic (fringes), which is consistent with interferometric behavior or parasitic Fabry–Perot reflections in the measurement chain.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-03/il_input_through_cross_full_range_hu_7b712e99861660cc.webp 480w, /assets/img/ee548/lab-03/il_input_through_cross_full_range_hu_a24e7469b18fa93.webp 800w, /assets/img/ee548/lab-03/il_input_through_cross_full_range_hu_afd578cb9e0b687.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-03/il_input_through_cross_full_range.png" width="1000" height="385" alt="Full range (1520–1530 nm)" loading="eager" decoding="async">
+    </picture><figcaption>Full range (1520–1530 nm)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-03/il_input_through_cross_zoomed_hu_fb3d7a4c9968800c.webp 480w, /assets/img/ee548/lab-03/il_input_through_cross_zoomed_hu_46989996247f2c5b.webp 800w, /assets/img/ee548/lab-03/il_input_through_cross_zoomed_hu_f327ce6ccca0ae34.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-03/il_input_through_cross_zoomed.png" width="1000" height="400" alt="Zoom (1524.5–1525.5 nm)" loading="eager" decoding="async">
+    </picture><figcaption>Zoom (1524.5–1525.5 nm)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The zoomed view makes the FSR easy to measure by locating consecutive minima (valleys) and averaging their wavelength spacing.
+</div>
+<p><strong>Corrections applied from the graded version:</strong> the above figures are <strong>insertion-loss traces</strong> for the <strong>Input/Through/Cross</strong> ports (not PDL plots). Any references to &ldquo;Channels 1–3&rdquo; in draft captions were replaced with the actual port names used in the plots. The discussion was also updated to reflect the clearly visible <strong>fringes/FSR</strong> behavior rather than describing the spectrum as featureless.</p>
+<hr>
+<h3 id="pdl-magnitude-summary">PDL magnitude (summary)</h3>
+<p>The DUT is highly polarization sensitive. The lab report shows that PDL stays near <strong>14–15 dB</strong> across the sweep, implying a best-to-worst transmission ratio on the order of:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Power ratio ≈ 10^(PDL/10)  →  15 dB ≈ 31.6×
+</span></span></code></pre></div><p>An example point from the report:</p>
+<ul>
+<li>ILmax ≈ −23.0 dB and ILmin ≈ −37.6 dB → PDL ≈ 14.6 dB (about 28.8× power swing)</li>
+</ul>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-03/pdl_reported_range_hu_d6537f418ff98fcc.webp 480w, /assets/img/ee548/lab-03/pdl_reported_range_hu_1d066aee6ead0a11.webp 800w, /assets/img/ee548/lab-03/pdl_reported_range_hu_87d33976120116a4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-03/pdl_reported_range.png" width="2400" height="800" alt="Reported PDL range across the 1520–1530 nm sweep" loading="eager" decoding="async">
+    </picture><figcaption>Reported PDL range across the 1520–1530 nm sweep</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Summary view of the reported PDL level per port across the measured band. (This figure is derived from the numerical ranges stated in the graded report write-up.)
+</div>
+<hr>
+<h2 id="fringe-analysis-fsr--effective-cavity-length">Fringe analysis: FSR → effective cavity length</h2>
+<p>The wavelength-periodic ripple can be summarized by its <strong>free spectral range</strong> (FSR). The graded report measured:</p>
+<ul>
+<li>FSR(Input) ≈ FSR(Through) ≈ <strong>0.2088 nm</strong></li>
+<li>FSR(Cross) ≈ <strong>0.1239 nm</strong></li>
+</ul>
+<p>To convert from wavelength spacing to frequency spacing around a center wavelength λ0:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Δν ≈ (c / λ0^2) · Δλ
+</span></span></code></pre></div><p>Using λ0 ≈ 1525 nm (midpoint of the 1520–1530 nm sweep):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Port</th>
+					<th class="align-right">FSR Δλ (nm)</th>
+					<th class="align-right">Δν (GHz) @ 1525 nm</th>
+					<th class="align-right">L (mm) if ng = 1.46</th>
+					<th class="align-right">L (mm) if ng = 4.0</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Input</td>
+					<td class="align-right">0.2088</td>
+					<td class="align-right">26.92</td>
+					<td class="align-right">3.81</td>
+					<td class="align-right">1.39</td>
+			</tr>
+			<tr>
+					<td>Through</td>
+					<td class="align-right">0.2088</td>
+					<td class="align-right">26.92</td>
+					<td class="align-right">3.81</td>
+					<td class="align-right">1.39</td>
+			</tr>
+			<tr>
+					<td>Cross</td>
+					<td class="align-right">0.1239</td>
+					<td class="align-right">15.97</td>
+					<td class="align-right">6.43</td>
+					<td class="align-right">2.35</td>
+			</tr>
+	</tbody>
+</table>
+<p>(Using 1550 nm instead changes Δν by only a few percent.)</p>
+<p>Length is estimated using a simple Fabry–Perot-style relationship:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">FSR ≈ c / (2 ng L)  →  L ≈ c / (2 ng FSR)
+</span></span></code></pre></div><p><strong>Interpretation:</strong></p>
+<ul>
+<li>The equality <strong>FSR(Input) ≈ FSR(Through)</strong> suggests a shared dominant cavity/path.</li>
+<li>The smaller FSR at the <strong>Cross</strong> port indicates a <strong>longer effective optical length</strong> (either due to routing, port-specific reflections, or a different dominant etalon).</li>
+</ul>
+<hr>
+<h2 id="discussion-and-takeaways">Discussion and takeaways</h2>
+<ul>
+<li><strong>High PDL (~15 dB) is expected in many silicon-photonic waveguides</strong> because the structure is typically optimized for TE-like modes; TM-like modes can suffer weaker confinement and higher loss.</li>
+<li><strong>The ripple/FSR behavior is a useful diagnostic.</strong> Fringe spacing at different ports can reveal whether a common parasitic cavity dominates, or whether a particular port introduces extra reflections/length.</li>
+<li><strong>Measurement hygiene matters:</strong> angled/low-reflection terminations, stable fiber handling, and (when possible) polarization-maintaining alignment reduce artifacts and improve the reliability of PDL inference.</li>
+</ul>
+<hr>
+<h2 id="reproducibility-notes-analysis-workflow">Reproducibility notes (analysis workflow)</h2>
+<p>The instrument software logs wavelength-resolved results (including ILmin, ILmax, ILavg, and PDL) to CSV. A simple Python workflow can:</p>
+<ol>
+<li>Load the CSV columns of interest.</li>
+<li>Plot IL and PDL versus wavelength.</li>
+<li>Compute FSR by detecting consecutive valleys in the transmission trace.</li>
+</ol>
+<p>Example FSR helper (valley-based):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">scipy.signal</span> <span class="kn">import</span> <span class="n">find_peaks</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">fsr_from_valleys</span><span class="p">(</span><span class="n">wavelength_nm</span><span class="p">,</span> <span class="n">il_db</span><span class="p">,</span> <span class="n">prominence</span><span class="o">=</span><span class="mf">0.1</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;&#34;&#34;Return mean valley-to-valley spacing in nm.&#34;&#34;&#34;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">idx</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">find_peaks</span><span class="p">(</span><span class="o">-</span><span class="n">il_db</span><span class="p">,</span> <span class="n">prominence</span><span class="o">=</span><span class="n">prominence</span><span class="p">)</span>  <span class="c1"># valleys are peaks of -il_db</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&#34;nan&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">wavelength_nm</span><span class="p">[</span><span class="n">idx</span><span class="p">])))</span>
+</span></span></code></pre></div><hr>
+<h2 id="references">References</h2>
+<ul>
+<li>IEC 61300-3-12 (Mueller–Stokes 4-state PDL measurement method)</li>
+<li>B. E. A. Saleh and M. C. Teich, <em>Fundamentals of Photonics</em>, 3rd ed.</li>
+<li>VIAVI Solutions, “Polarization-Dependent Loss (PDL) Measurement Theory” (white paper)</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

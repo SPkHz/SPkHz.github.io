@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Induction Motor Slip Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Induction motor fundamentals — slip, synchronous speed, and rotor frequency calculations for 2-pole motors.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_05_generators/">
+<meta property="og:description" content="Induction motor fundamentals — slip, synchronous speed, and rotor frequency calculations for 2-pole motors.">
+<meta property="og:title" content="Induction Motor Slip Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_05_generators/">
+<meta name="keywords" content="induction motor, slip calculation, rotor frequency, synchronous speed, power systems">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-05/slip_vs_speed.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Induction Motor Slip Analysis</h1>
+
+<p class="lede">Induction motor fundamentals — slip, synchronous speed, and rotor frequency calculations for 2-pole motors.</p>
+
+
+<p>This assignment explores the fundamental operating principles of <strong>three-phase induction motors</strong>, focusing on the relationships between <strong>slip</strong>, <strong>synchronous speed</strong>, <strong>rotor speed</strong>, and <strong>rotor voltage frequency</strong>. The problems analyze a 2-pole induction motor at two key operating conditions: startup and steady-state operation.</p>
+<p><strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Date:</strong> 2025-02-16<br>
+<strong>Author:</strong> Steven Placzek</p>
+<hr>
+<h2 id="key-equations">Key Equations</h2>
+<p>The behavior of an induction motor is governed by a few fundamental relationships:</p>
+<div class="row justify-content-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-05/key_equations_hu_2b4e6e0a05788d75.webp 480w, /assets/img/ee336/assignment-05/key_equations_hu_f146e8940a3c3cbd.webp 800w, /assets/img/ee336/assignment-05/key_equations_hu_26bad00c5d8daf2e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-05/key_equations.png" width="1480" height="1030" alt="Induction Motor Key Equations" loading="eager" decoding="async">
+    </picture><figcaption>Induction Motor Key Equations</figcaption></figure>
+  </div>
+</div>
+<p>For a <strong>2-pole motor</strong> connected to a <strong>60 Hz</strong> supply:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>60</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>3600</mn><mtext> RPM</mtext></mrow><annotation encoding="application/x-tex">
+n_{sync} = \frac{120 \times 60}{2} = 3600 \text{ RPM}
+</annotation></semantics></math></span><hr>
+<h2 id="problem-1-motor-at-startup">Problem 1: Motor at Startup</h2>
+<p><strong>Scenario:</strong> A 2-pole induction motor is connected to an electrical source, but the rotor has not yet begun to rotate.</p>
+<h3 id="part-a-synchronous-frequency">Part (a): Synchronous Frequency</h3>
+<p>The synchronous frequency equals the <strong>line frequency</strong> of the AC supply:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>60</mn><mtext> Hz</mtext></mrow><annotation encoding="application/x-tex">
+f_{sync} = 60 \text{ Hz}
+</annotation></semantics></math></span><p>The corresponding synchronous speed is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>120</mn><mo>⋅</mo><mi>f</mi></mrow><mi>p</mi></mfrac><mo>=</mo><mfrac><mrow><mn>120</mn><mo>×</mo><mn>60</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>3600</mn><mtext> RPM</mtext></mrow><annotation encoding="application/x-tex">
+n_{sync} = \frac{120 \cdot f}{p} = \frac{120 \times 60}{2} = 3600 \text{ RPM}
+</annotation></semantics></math></span><h3 id="part-b-rotor-voltage-frequency">Part (b): Rotor Voltage Frequency</h3>
+<p>At startup, the rotor is <strong>stationary</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n_{rot} = 0</annotation></semantics></math></span>), so the slip is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>−</mo><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub></mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mrow><mn>3600</mn><mo>−</mo><mn>0</mn></mrow><mn>3600</mn></mfrac><mo>=</mo><mn>1.0</mn><mtext> (100%)</mtext></mrow><annotation encoding="application/x-tex">
+s = \frac{n_{sync} - n_{rot}}{n_{sync}} = \frac{3600 - 0}{3600} = 1.0 \text{ (100\%)}
+</annotation></semantics></math></span><p>The rotor voltage frequency is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>=</mo><mi>s</mi><mo>⋅</mo><msub><mi>f</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>1.0</mn><mo>×</mo><mn>60</mn><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>60</mn><mtext> Hz</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+f_{rotor} = s \cdot f_{sync} = 1.0 \times 60 = \boxed{60 \text{ Hz}}
+</annotation></semantics></math></span><p><strong>Physical interpretation:</strong> At startup, the rotating magnetic field sweeps past the stationary rotor at full synchronous speed. The rotor conductors experience the full rate of flux change, inducing voltages at the same frequency as the stator supply.</p>
+<h3 id="part-c-slip-percentage">Part (c): Slip Percentage</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>−</mo><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub></mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi><mo>=</mo><mfrac><mrow><mn>3600</mn><mo>−</mo><mn>0</mn></mrow><mn>3600</mn></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>100</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+s = \frac{n_{sync} - n_{rot}}{n_{sync}} \times 100\% = \frac{3600 - 0}{3600} \times 100\% = \boxed{100\%}
+</annotation></semantics></math></span><hr>
+<h2 id="problem-2-motor-at-steady-state-5-slip">Problem 2: Motor at Steady-State (5% Slip)</h2>
+<p><strong>Scenario:</strong> The same induction motor is now operating at no-load steady-state with a slip of 5%.</p>
+<h3 id="part-a-rotor-speed">Part (a): Rotor Speed</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3600</mn><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.05</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3600</mn><mo>×</mo><mn>0.95</mn><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>3420</mn><mtext> RPM</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+n_{rot} = n_{sync}(1 - s) = 3600 \times (1 - 0.05) = 3600 \times 0.95 = \boxed{3420 \text{ RPM}}
+</annotation></semantics></math></span><h3 id="part-b-rotor-voltage-frequency-1">Part (b): Rotor Voltage Frequency</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>=</mo><mi>s</mi><mo>⋅</mo><msub><mi>f</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub><mo>=</mo><mn>0.05</mn><mo>×</mo><mn>60</mn><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>3</mn><mtext> Hz</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+f_{rotor} = s \cdot f_{sync} = 0.05 \times 60 = \boxed{3 \text{ Hz}}
+</annotation></semantics></math></span><p><strong>Physical interpretation:</strong> At 5% slip, the rotor is nearly keeping up with the rotating magnetic field. The relative speed between the field and rotor is small, so the rotor conductors experience a slowly varying flux, resulting in a low-frequency induced voltage.</p>
+<h3 id="part-c-effect-of-adding-load">Part (c): Effect of Adding Load</h3>
+<p>When mechanical load is added to the motor:</p>
+<ul>
+<li>The rotor <strong>slows down</strong> to develop more electromagnetic torque</li>
+<li>This <strong>increases the slip</strong> (larger difference between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{sync}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{rot}</annotation></semantics></math></span>)</li>
+<li>Greater slip means more induced rotor current and thus more torque</li>
+</ul>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Load</mtext><mo>↑</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub><mo>↓</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>s</mi><mo>↑</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mtext>Torque</mtext><mo>↑</mo></mrow><annotation encoding="application/x-tex">
+\text{Load} \uparrow \implies n_{rot} \downarrow \implies s \uparrow \implies \text{Torque} \uparrow
+</annotation></semantics></math></span><p><strong>Answer:</strong> Slip percentage will <strong>increase</strong> when load is added.</p>
+<hr>
+<h2 id="visualizations">Visualizations</h2>
+<h3 id="rotor-speed-vs-slip">Rotor Speed vs. Slip</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-05/slip_vs_speed_hu_4c0ad25aa79248d4.webp 480w, /assets/img/ee336/assignment-05/slip_vs_speed_hu_24d26537165ed431.webp 800w, /assets/img/ee336/assignment-05/slip_vs_speed_hu_ee9cb31584d9d106.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-05/slip_vs_speed.png" width="1480" height="880" alt="Rotor Speed vs Slip" loading="eager" decoding="async">
+    </picture><figcaption>Rotor Speed vs Slip</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The rotor speed decreases linearly with increasing slip. At s = 0 (impossible in practice), the rotor would match synchronous speed. At s = 100% (startup), the rotor is stationary.
+</div>
+<h3 id="rotor-frequency-vs-slip">Rotor Frequency vs. Slip</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-05/slip_vs_rotor_freq_hu_ba0fa6eb60b8c6f4.webp 480w, /assets/img/ee336/assignment-05/slip_vs_rotor_freq_hu_f8db7d31d3a95e31.webp 800w, /assets/img/ee336/assignment-05/slip_vs_rotor_freq_hu_13dce780603a4cee.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-05/slip_vs_rotor_freq.png" width="1480" height="880" alt="Rotor Frequency vs Slip" loading="eager" decoding="async">
+    </picture><figcaption>Rotor Frequency vs Slip</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The rotor voltage frequency is directly proportional to slip. At startup (s = 100%), rotor frequency equals stator frequency. During normal operation (s ≈ 2–5%), rotor frequency is just a few Hz.
+</div>
+<h3 id="torque-speed-characteristic">Torque-Speed Characteristic</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-05/torque_speed_curve_hu_6f14af095ab816b6.webp 480w, /assets/img/ee336/assignment-05/torque_speed_curve_hu_60f083ca64d043fa.webp 800w, /assets/img/ee336/assignment-05/torque_speed_curve_hu_5a3caeddb2a31a17.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-05/torque_speed_curve.png" width="1480" height="880" alt="Torque-Speed Characteristic" loading="eager" decoding="async">
+    </picture><figcaption>Torque-Speed Characteristic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The torque-speed curve shows the stable operating region (green shading). As load increases, the motor moves left along this curve—speed decreases and slip increases to produce more torque.
+</div>
+<hr>
+<h2 id="problem-summary">Problem Summary</h2>
+<div class="row justify-content-center">
+  <div class="col-sm-12 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-05/problem_summary_hu_5527831c5cac3b15.webp 480w, /assets/img/ee336/assignment-05/problem_summary_hu_b8b37501c5687da0.webp 800w, /assets/img/ee336/assignment-05/problem_summary_hu_19f53f982cd7262c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-05/problem_summary.png" width="1657" height="867" alt="Problem Summary Diagram" loading="eager" decoding="async">
+    </picture><figcaption>Problem Summary Diagram</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="results-summary">Results Summary</h2>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-center">Problem 1 (Startup)</th>
+					<th class="align-center">Problem 2 (5% Slip)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Rotor Speed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{rot}</annotation></semantics></math></span></td>
+					<td class="align-center">0 RPM</td>
+					<td class="align-center">3420 RPM</td>
+			</tr>
+			<tr>
+					<td class="align-left">Slip <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></td>
+					<td class="align-center">100%</td>
+					<td class="align-center">5%</td>
+			</tr>
+			<tr>
+					<td class="align-left">Rotor Frequency <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{rotor}</annotation></semantics></math></span></td>
+					<td class="align-center">60 Hz</td>
+					<td class="align-center">3 Hz</td>
+			</tr>
+			<tr>
+					<td class="align-left">Synchronous Speed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi>s</mi><mi>y</mi><mi>n</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{sync}</annotation></semantics></math></span></td>
+					<td class="align-center">3600 RPM</td>
+					<td class="align-center">3600 RPM</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ol>
+<li>
+<p><strong>Synchronous speed</strong> depends only on line frequency and number of poles—it&rsquo;s independent of load.</p>
+</li>
+<li>
+<p><strong>Slip</strong> is the fundamental quantity that determines motor performance:</p>
+<ul>
+<li>Higher slip → Higher rotor frequency → More induced voltage → More torque</li>
+<li>Typical operating slip for induction motors: 2–5%</li>
+</ul>
+</li>
+<li>
+<p><strong>Rotor frequency</strong> at normal operation is very low (a few Hz), which explains why rotor reactance (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mrow><mi>r</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub><msub><mi>L</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">X_2 = 2\pi f_{rotor} L_2</annotation></semantics></math></span>) is often negligible compared to rotor resistance during steady-state operation.</p>
+</li>
+<li>
+<p><strong>Load response:</strong> Induction motors are self-regulating—adding load causes the rotor to slow down just enough to induce the additional current needed for the required torque.</p>
+</li>
+</ol>
+<hr>
+<h2 id="notes">Notes</h2>
+<p>This analysis assumes a standard 60 Hz power system (typical in North America). For 50 Hz systems (Europe, Asia), synchronous speeds would be proportionally lower (e.g., 3000 RPM for a 2-pole motor).</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

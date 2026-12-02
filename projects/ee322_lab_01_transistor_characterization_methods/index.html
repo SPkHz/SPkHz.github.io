@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transistor Characterization Techniques · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Extracting NMOS SPICE parameters (VTn, KN, VA) from automated SMU sweeps &#43; Python analysis.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_01_transistor_characterization_methods/">
+<meta property="og:description" content="Extracting NMOS SPICE parameters (VTn, KN, VA) from automated SMU sweeps &#43; Python analysis.">
+<meta property="og:title" content="Transistor Characterization Techniques">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_01_transistor_characterization_methods/">
+<meta name="keywords" content="mosfet characterization, spice parameter extraction, vt, kn, va, smu sweeps, python analysis, curve fitting">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-01/plot_exp1_id_vs_vds.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Transistor Characterization Techniques</h1>
+
+<p class="lede">Extracting NMOS SPICE parameters (VTn, KN, VA) from automated SMU sweeps &#43; Python analysis.</p>
+
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 01 &ndash; Transistor Characterization Techniques</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-01-16 10:30:00-05:00</li>
+<li><strong>Tools:</strong> LTspice • Python • MATLAB • LaTeX</li>
+</ul>
+<p>This page documents <strong>Lab 01 (2025-01-16)</strong> for <strong>EE-322 — Electrical Engineering Lab II</strong>.</p>
+<p><strong>Objective.</strong> Characterize an NMOS transistor by extracting key Level-1/SPICE-style parameters:</p>
+<ul>
+<li><strong>Threshold voltage:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span></li>
+<li><strong>Transconductance parameter:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span> (square-law gain factor)</li>
+<li><strong>Early voltage:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">V_A</annotation></semantics></math></span> (channel-length modulation)</li>
+</ul>
+<p>The device under test is the <strong>ALD1106</strong> quad matched <strong>N-channel enhancement-mode MOSFET array</strong>. The body node (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>V</mi><mo>−</mo></msup></mrow><annotation encoding="application/x-tex">V^-</annotation></semantics></math></span>) must be tied to the <strong>lowest potential</strong> for NMOS operation.</p>
+<hr>
+<h2 id="device-and-bench-setup">Device and Bench Setup</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/ald1106_pinout_hu_e1c12752f54c70e3.webp 480w, /assets/img/ee322/lab-01/ald1106_pinout_hu_95e983a99f932640.webp 800w, /assets/img/ee322/lab-01/ald1106_pinout_hu_ae48c5b8223d0ce9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/ald1106_pinout.png" width="1656" height="658" alt="ALD1106 pinout and internal schematic" loading="eager" decoding="async">
+    </picture><figcaption>ALD1106 pinout and internal schematic</figcaption></figure>
+  </div>
+</div>
+<h3 id="instruments">Instruments</h3>
+<ul>
+<li><strong>Rohde &amp; Schwarz NGU401 SMU</strong> (source/measure)</li>
+<li><strong>Keithley programmable power supply</strong> (fixed bias for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span>)</li>
+<li><strong>Keithley DMM</strong> (DC current measurement during the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span>–<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> sweep)</li>
+<li><strong>Python</strong> scripts (SCPI control, live plotting, CSV logging)</li>
+</ul>
+<hr>
+<h2 id="experiment-1--i_d-vs-v_ds-family-of-curves">Experiment 1 — <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> (Family of Curves)</h2>
+<p><strong>Goal.</strong> Sweep <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> while stepping <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> to generate a family of output characteristics.</p>
+<p><strong>Sweep plan</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span>: 0 → 8 V in <strong>0.1 V steps</strong></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span>: <strong>1 V, 2 V, 3 V, 4 V</strong> (set by the power supply)</li>
+</ul>
+<p><strong>Measurement roles</strong></p>
+<ul>
+<li>SMU: sources <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> and measures <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> (and the actual <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span>)</li>
+<li>Power supply: sets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span></li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/exp1_wiring_hu_5a0519dc90d5a8ff.webp 480w, /assets/img/ee322/lab-01/exp1_wiring_hu_34dc95f6ac74bdba.webp 800w, /assets/img/ee322/lab-01/exp1_wiring_hu_24a87bfeaa7db098.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/exp1_wiring.png" width="2088" height="750" alt="Experiment 1 wiring diagram" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 1 wiring diagram</figcaption></figure>
+  </div>
+</div>
+<h3 id="result--output-characteristics">Result — Output Characteristics</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/plot_exp1_id_vs_vds_hu_cf96e55647dd31a1.webp 480w, /assets/img/ee322/lab-01/plot_exp1_id_vs_vds_hu_8b19558a5427d930.webp 800w, /assets/img/ee322/lab-01/plot_exp1_id_vs_vds_hu_c282078bb56f8fd6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/plot_exp1_id_vs_vds.png" width="1700" height="1100" alt="Measured ID–VDS curves (VGS stepped)" loading="eager" decoding="async">
+    </picture><figcaption>Measured ID–VDS curves (VGS stepped)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="experiment-2--i_d-vs-v_gs-transfer-curves">Experiment 2 — <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> (Transfer Curves)</h2>
+<p><strong>Goal.</strong> Sweep <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> while stepping <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> to generate a family of transfer curves.</p>
+<p><strong>Sweep plan</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span>: 0 → 4 V in <strong>0.1 V steps</strong></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span>: <strong>4 V, 5 V, 6 V</strong> (set by the power supply)</li>
+</ul>
+<blockquote>
+<p>Correction note (graded-version cleanup): the acquisition script comment line that said “200 mV” is incorrect; the data here uses <strong>0.1 V (100 mV)</strong> steps.</p>
+</blockquote>
+<p><strong>Measurement roles</strong></p>
+<ul>
+<li>SMU: sources <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> and reports the actual <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span></li>
+<li>Power supply: sets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span></li>
+<li>DMM: measures <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> (DC current)</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/exp2_wiring_hu_fc67d73a901ef2c8.webp 480w, /assets/img/ee322/lab-01/exp2_wiring_hu_d0f4e3f7e306894c.webp 800w, /assets/img/ee322/lab-01/exp2_wiring_hu_1c2db1016ccc309e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/exp2_wiring.png" width="2104" height="850" alt="Experiment 2 wiring diagram" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 2 wiring diagram</figcaption></figure>
+  </div>
+</div>
+<h3 id="result--transfer-characteristics">Result — Transfer Characteristics</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/plot_exp2_id_vs_vgs_hu_94f4b074e110535d.webp 480w, /assets/img/ee322/lab-01/plot_exp2_id_vs_vgs_hu_87bcf3eef7f54751.webp 800w, /assets/img/ee322/lab-01/plot_exp2_id_vs_vgs_hu_d59929706a33980a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/plot_exp2_id_vs_vgs.png" width="1700" height="1100" alt="Measured ID–VGS curves (VDS stepped)" loading="eager" decoding="async">
+    </picture><figcaption>Measured ID–VGS curves (VDS stepped)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="postlab-analysis">Post‑Lab Analysis</h2>
+<p>The measured sweeps were logged to CSV and then processed in Python to:</p>
+<ol>
+<li>Re-plot the two curve families (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span>–<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span>–<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span>)</li>
+<li>Fit <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>I</mi><mi>D</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{I_D}</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span></strong> to extract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span></li>
+<li>Fit <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span></strong> in saturation to extract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">V_A</annotation></semantics></math></span></li>
+</ol>
+<p>A compact CSV summary of the extracted parameters is included here:</p>
+<ul>
+<li><a href="/assets/img/ee322/lab-01/extracted_parameters.csv">Download: extracted_parameters.csv</a>
+</li>
+</ul>
+<hr>
+<h2 id="parameter-extraction">Parameter Extraction</h2>
+<h3 id="1-extracting-v_tn-and-k_n-from-sqrti_d-vs-v_gs">1) Extracting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>I</mi><mi>D</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{I_D}</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span></h3>
+<p>Assuming the NMOS is biased in saturation and follows the square-law model (ignoring mobility degradation and with channel-length modulation treated as a small perturbation):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>≈</mo><mfrac><msub><mi>K</mi><mi>N</mi></msub><mn>2</mn></mfrac><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+I_D \approx \frac{K_N}{2}\,(V_{GS}-V_{Tn})^2
+</annotation></semantics></math></span><p>Taking the square root gives a linear relationship:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><msub><mi>I</mi><mi>D</mi></msub></msqrt><mo>=</mo><munder><munder><msqrt><mfrac><msub><mi>K</mi><mi>N</mi></msub><mn>2</mn></mfrac></msqrt><mo stretchy="true">⏟</mo></munder><mi>m</mi></munder><mtext> </mtext><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>+</mo><munder><munder><mrow><mo fence="true">(</mo><mo>−</mo><msqrt><mfrac><msub><mi>K</mi><mi>N</mi></msub><mn>2</mn></mfrac></msqrt><mtext> </mtext><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><mo fence="true">)</mo></mrow><mo stretchy="true">⏟</mo></munder><mi>b</mi></munder></mrow><annotation encoding="application/x-tex">
+\sqrt{I_D} = \underbrace{\sqrt{\frac{K_N}{2}}}_{m}\,V_{GS} + \underbrace{\left(-\sqrt{\frac{K_N}{2}}\,V_{Tn}\right)}_{b}
+</annotation></semantics></math></span><p>So from a line fit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>I</mi><mi>D</mi></msub></msqrt><mo>=</mo><mi>m</mi><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\sqrt{I_D}=mV_{GS}+b</annotation></semantics></math></span>:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><mo>=</mo><mo>−</mo><mi>b</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">V_{Tn} = -b/m</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub><mo>=</mo><mn>2</mn><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K_N = 2m^2</annotation></semantics></math></span></li>
+</ul>
+<p><strong>Fit region used:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>≥</mo><mn>1.0</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_{GS} \ge 1.0\,\mathrm{V}</annotation></semantics></math></span> (to avoid the near-threshold/subthreshold region).</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/plot_sqrtid_vs_vgs_fit_hu_6fc7675b29927f1c.webp 480w, /assets/img/ee322/lab-01/plot_sqrtid_vs_vgs_fit_hu_be408583fe6ed2ca.webp 800w, /assets/img/ee322/lab-01/plot_sqrtid_vs_vgs_fit_hu_d995cc84d7028359.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/plot_sqrtid_vs_vgs_fit.png" width="1700" height="1100" alt="sqrt(ID)–VGS with linear fits" loading="eager" decoding="async">
+    </picture><figcaption>sqrt(ID)–VGS with linear fits</figcaption></figure>
+  </div>
+</div>
+<p><strong>Per-curve results (by fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span>):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> (V)</th>
+					<th class="align-right">Extracted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span> (V)</th>
+					<th class="align-right">Extracted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>A/V<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span>)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">4</td>
+					<td class="align-right">0.5891</td>
+					<td class="align-right">522.2</td>
+			</tr>
+			<tr>
+					<td class="align-right">5</td>
+					<td class="align-right">0.5884</td>
+					<td class="align-right">528.6</td>
+			</tr>
+			<tr>
+					<td class="align-right">6</td>
+					<td class="align-right">0.5870</td>
+					<td class="align-right">533.9</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Summary (mean ± 1σ across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>4</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">V_{DS}=4,5,6</annotation></semantics></math></span> V):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Mean</th>
+					<th class="align-right">Std. Dev.</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span></td>
+					<td class="align-right">0.5882 V</td>
+					<td class="align-right">0.0011 V</td>
+					<td>linear fit of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>I</mi><mi>D</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{I_D}</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span></td>
+					<td class="align-right">528.2 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>A/V<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span></td>
+					<td class="align-right">5.85 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>A/V<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span></td>
+					<td>using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>K</mi><mi>N</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">I_D = (K_N/2)(V_{GS}-V_{Tn})^2</annotation></semantics></math></span></td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>Unit correction note: the lab handout table lists units for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span> as “<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>A/V”, but the square-law parameter has units of <strong>A/V<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span></strong> (or <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>A/V<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span></strong>).</p>
+</blockquote>
+<hr>
+<h3 id="2-extracting-v_a-from-i_d-vs-v_ds-saturation-region">2) Extracting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">V_A</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> vs. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span> (Saturation Region)</h3>
+<p>In saturation with channel-length modulation:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo stretchy="false">)</mo><mo>≈</mo><msub><mi>I</mi><mrow><mi>D</mi><mo separator="true">,</mo><mtext>sat</mtext></mrow></msub><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><msub><mi>V</mi><mi>A</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+I_D(V_{DS}) \approx I_{D,\text{sat}}\left(1+\frac{V_{DS}}{V_A}\right)
+</annotation></semantics></math></span><p>Rewriting as a line in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS}</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>≈</mo><mi>a</mi><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>+</mo><mi>c</mi><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msub><mi>V</mi><mi>A</mi></msub><mo>=</mo><mfrac><mi>c</mi><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">
+I_D \approx aV_{DS}+c
+\quad\Rightarrow\quad
+V_A = \frac{c}{a}
+</annotation></semantics></math></span><p><strong>Fit region used:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>≥</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">V_{DS} \ge 4\,\mathrm{V}</annotation></semantics></math></span> for every <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> curve (deep saturation for all curves).</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-01/plot_early_voltage_extraction_hu_5569502595497265.webp 480w, /assets/img/ee322/lab-01/plot_early_voltage_extraction_hu_145f11260c5f2649.webp 800w, /assets/img/ee322/lab-01/plot_early_voltage_extraction_hu_b60f66d581179d98.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-01/plot_early_voltage_extraction.png" width="2100" height="1500" alt="Early voltage extraction (linear fits in saturation)" loading="eager" decoding="async">
+    </picture><figcaption>Early voltage extraction (linear fits in saturation)</figcaption></figure>
+  </div>
+</div>
+<p><strong>Extracted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">V_A</annotation></semantics></math></span> values (by fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span>):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span> (V)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">V_A</annotation></semantics></math></span> (V)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">1</td>
+					<td class="align-right">65.27</td>
+			</tr>
+			<tr>
+					<td class="align-right">2</td>
+					<td class="align-right">74.13</td>
+			</tr>
+			<tr>
+					<td class="align-right">3</td>
+					<td class="align-right">96.02</td>
+			</tr>
+			<tr>
+					<td class="align-right">4</td>
+					<td class="align-right">133.06</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility Notes</h2>
+<ul>
+<li>
+<p>The acquisition scripts use <strong>SCPI commands</strong> to:</p>
+<ul>
+<li>reset instruments,</li>
+<li>set voltage/current compliance,</li>
+<li>step the swept voltage,</li>
+<li>query measured voltage and current,</li>
+<li>log to a <strong>wide CSV</strong> with a column MultiIndex (one pair of columns per bias value).</li>
+</ul>
+</li>
+<li>
+<p>The analysis is straightforward in pandas:</p>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># MultiIndex columns: (bias_label, field)</span>
+</span></span><span class="line"><span class="cl"><span class="n">df_vds</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;NMOS_Parametric_Sweep.csv&#39;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">df_vgs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">&#39;VGS_NMOS_Parametric_Sweep.csv&#39;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Example: pull one curve</span>
+</span></span><span class="line"><span class="cl"><span class="n">vds</span> <span class="o">=</span> <span class="n">df_vds</span><span class="p">[(</span><span class="s1">&#39;VGS=4.00V&#39;</span><span class="p">,</span><span class="s1">&#39;VDS&#39;</span><span class="p">)]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">id_a</span> <span class="o">=</span> <span class="n">df_vds</span><span class="p">[(</span><span class="s1">&#39;VGS=4.00V&#39;</span><span class="p">,</span><span class="s1">&#39;Current&#39;</span><span class="p">)]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Example: linear fit (returns slope, intercept)</span>
+</span></span><span class="line"><span class="cl"><span class="n">m</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">vds</span><span class="p">,</span> <span class="n">id_a</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span></span></code></pre></div><hr>
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>The extracted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">V_A</annotation></semantics></math></span> values are <strong>large</strong> (tens to &gt;100 V), which is consistent with <strong>weak channel-length modulation</strong> (small output conductance) in saturation.</li>
+<li>The <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>I</mi><mi>D</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{I_D}</annotation></semantics></math></span> linear fits show very high linearity over the selected region, but the extracted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span> can shift slightly depending on what portion of the curve is treated as “most linear.” A more advanced model would include:
+<ul>
+<li>mobility degradation at higher <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS}</annotation></semantics></math></span>,</li>
+<li>explicit channel-length modulation during the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{Tn}</annotation></semantics></math></span>/<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">K_N</annotation></semantics></math></span> fit,</li>
+<li>temperature drift (if applicable).</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

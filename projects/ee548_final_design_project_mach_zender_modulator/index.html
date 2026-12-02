@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrier-Depletion Silicon Photonic Mach-Zehnder Modulator Design · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Carrier-depletion silicon MZM in 220 nm SOI (Tidy3D MODE &#43; CHARGE) meeting Vπ, ER, IL, and RC bandwidth specifications.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_final_design_project_mach_zender_modulator/">
+<meta property="og:description" content="Carrier-depletion silicon MZM in 220 nm SOI (Tidy3D MODE &#43; CHARGE) meeting Vπ, ER, IL, and RC bandwidth specifications.">
+<meta property="og:title" content="Carrier-Depletion Silicon Photonic Mach-Zehnder Modulator Design">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_final_design_project_mach_zender_modulator/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/design-01/mzm_schematic.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Carrier-Depletion Silicon Photonic Mach-Zehnder Modulator Design</h1>
+
+<p class="lede">Carrier-depletion silicon MZM in 220 nm SOI (Tidy3D MODE &#43; CHARGE) meeting Vπ, ER, IL, and RC bandwidth specifications.</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#project-objective-and-specifications">Project objective and specifications</a>
+      <ul>
+        <li><a href="#target-specifications">Target specifications</a></li>
+      </ul>
+    </li>
+    <li><a href="#system-level-architecture">System-level architecture</a></li>
+    <li><a href="#device-geometry">Device geometry</a></li>
+    <li><a href="#task-1--waveguide-mode-analysis">Task 1 — Waveguide mode analysis</a></li>
+    <li><a href="#task-2--pn-junction-and-carrier-depletion">Task 2 — PN junction and carrier depletion</a>
+      <ul>
+        <li><a href="#doping-strategy">Doping strategy</a></li>
+        <li><a href="#charge-solver-results">Charge solver results</a></li>
+      </ul>
+    </li>
+    <li><a href="#task-3--voltage-dependent-optical-response">Task 3 — Voltage-dependent optical response</a></li>
+    <li><a href="#task-4--length-optimization-and-performance-metrics">Task 4 — Length optimization and performance metrics</a>
+      <ul>
+        <li><a href="#length-selection">Length selection</a></li>
+        <li><a href="#final-transmission-response">Final transmission response</a></li>
+        <li><a href="#electrical-parasitics-and-rc-bandwidth">Electrical parasitics and RC bandwidth</a></li>
+      </ul>
+    </li>
+    <li><a href="#final-results-and-specification-compliance">Final results and specification compliance</a>
+      <ul>
+        <li><a href="#summary-table">Summary table</a></li>
+        <li><a href="#operating-point-used-for-bandwidth-calculation">Operating point used for bandwidth calculation</a></li>
+      </ul>
+    </li>
+    <li><a href="#design-takeaways">Design takeaways</a>
+      <ul>
+        <li><a href="#potential-improvements">Potential improvements</a></li>
+      </ul>
+    </li>
+    <li><a href="#files-and-reproducibility">Files and reproducibility</a></li>
+  </ul>
+</nav></nav>
+
+<p><strong>Course:</strong> EE-548 Silicon Photonics<br>
+<strong>Deliverable:</strong> Final Design Project 01 (<strong>2025-12-15</strong>)<br>
+<strong>Topic:</strong> Carrier-depletion <strong>Mach–Zehnder Modulator (MZM)</strong> in a silicon rib waveguide at <strong>λ = 1.55 µm</strong><br>
+<strong>Tools:</strong> <strong>Tidy3D</strong> (MODE + CHARGE solvers), Python/Jupyter</p>
+<hr>
+<h2 id="project-objective-and-specifications">Project objective and specifications</h2>
+<p>Design a silicon photonic MZM using a <strong>reverse-biased lateral pn junction</strong> to deplete carriers from the guided mode and induce a voltage-controlled phase shift.</p>
+<h3 id="target-specifications">Target specifications</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Requirement</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">V_\pi</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\le 5</annotation></semantics></math></span> V</td>
+					<td>evaluated at <strong>IL = 0.5 dB threshold</strong></td>
+			</tr>
+			<tr>
+					<td>Peak insertion loss (IL)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\le 0.5</annotation></semantics></math></span> dB</td>
+					<td>ON-state optical loss budget</td>
+			</tr>
+			<tr>
+					<td>Extinction ratio (ER)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\ge 20</annotation></semantics></math></span> dB</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">E</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow></msub><mo>−</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathrm{ER}=P_\mathrm{max}-P_\mathrm{min}</annotation></semantics></math></span> in dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{\mathrm{3dB}}</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\ge 1</annotation></semantics></math></span> GHz</td>
+					<td><strong>RC-limited</strong> estimate with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mn>50</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{\mathrm{sig}}=50\,\Omega</annotation></semantics></math></span></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="system-level-architecture">System-level architecture</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/mzm_schematic_hu_e332a35a84eae499.webp 480w, /assets/img/ee548/design-01/mzm_schematic_hu_1ecf319280cf897d.webp 800w, /assets/img/ee548/design-01/mzm_schematic_hu_3539e725081895a5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/mzm_schematic.png" width="1900" height="1066" alt="Mach–Zehnder modulator architecture" loading="eager" decoding="async">
+    </picture><figcaption>Mach–Zehnder modulator architecture</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  A <b>2×2 coupler → two arms → 2×2 coupler</b> interferometer. One arm contains a <b>carrier-depletion phase shifter</b> (reverse-biased pn junction), while the other arm serves as a reference.
+</div>
+<p>The MZI optical output intensity is modeled (including arm loss) as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>I</mi><mtext>out</mtext></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mrow><mo fence="true">∣</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><msub><mi>β</mi><mn>1</mn></msub><mi>L</mi><mo>−</mo><mfrac><msub><mi>α</mi><mn>1</mn></msub><mn>2</mn></mfrac><mi>L</mi></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><msub><mi>β</mi><mn>2</mn></msub><mi>L</mi><mo>−</mo><mfrac><msub><mi>α</mi><mn>2</mn></msub><mn>2</mn></mfrac><mi>L</mi></mrow></msup><mo fence="true">∣</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">
+|I_\text{out}| = \frac{1}{4}\left| e^{-j\beta_1 L - \frac{\alpha_1}{2}L} + e^{-j\beta_2 L - \frac{\alpha_2}{2}L} \right|^2
+</annotation></semantics></math></span><p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><msub><mi>k</mi><mn>0</mn></msub><mtext> </mtext><mi mathvariant="normal">ℜ</mi><mo stretchy="false">{</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\beta = k_0\,\Re\{n_{\mathrm{eff}}\}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> is derived from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℑ</mi><mo stretchy="false">{</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\Im\{n_{\mathrm{eff}}\}</annotation></semantics></math></span>.</p>
+<hr>
+<h2 id="device-geometry">Device geometry</h2>
+<p><strong>Platform:</strong> 220 nm SOI rib waveguide with 100 nm slab<br>
+<strong>Assigned waveguide width:</strong> 540 nm<br>
+<strong>Metal contact placement:</strong> ≥ 1.0 µm from the optical mode center (used: <strong>1.15 µm</strong>) to suppress metal absorption.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Waveguide width</td>
+					<td class="align-right">540 nm</td>
+			</tr>
+			<tr>
+					<td>Rib height</td>
+					<td class="align-right">220 nm</td>
+			</tr>
+			<tr>
+					<td>Slab thickness</td>
+					<td class="align-right">100 nm</td>
+			</tr>
+			<tr>
+					<td>Contact-to-core spacing</td>
+					<td class="align-right">1.15 µm</td>
+			</tr>
+			<tr>
+					<td>Operating wavelength</td>
+					<td class="align-right">1.55 µm</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="task-1--waveguide-mode-analysis">Task 1 — Waveguide mode analysis</h2>
+<p>The fundamental <strong>TE mode</strong> is solved using the MODE eigenmode solver.</p>
+<ul>
+<li>Extracted effective index: <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo>≈</mo><mn>2.822</mn></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}} \approx 2.822</annotation></semantics></math></span></strong></li>
+<li>Verified that the optical field at the metal interface satisfies <strong>≥ 30 dB attenuation</strong> to avoid significant metal loss.</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/Task_1_Plots_hu_fdadfb11f0835f0c.webp 480w, /assets/img/ee548/design-01/Task_1_Plots_hu_34c203859d113e11.webp 800w, /assets/img/ee548/design-01/Task_1_Plots_hu_dbb1d2fde297f534.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/Task_1_Plots.png" width="2929" height="1175" alt="Task 1 — Fundamental TE mode (linear and dB)" loading="eager" decoding="async">
+    </picture><figcaption>Task 1 — Fundamental TE mode (linear and dB)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Left:</b> TE-mode intensity on a linear scale (strong confinement in the rib). <b>Right:</b> dB-scale field map showing >30 dB attenuation at the metal contact locations.
+</div>
+<hr>
+<h2 id="task-2--pn-junction-and-carrier-depletion">Task 2 — PN junction and carrier depletion</h2>
+<h3 id="doping-strategy">Doping strategy</h3>
+<p>A <strong>symmetric lateral pn junction</strong> is formed across the waveguide core.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Region</th>
+					<th class="align-right">Concentration</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>p (Na)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mn>17</mn></msup><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></mrow><annotation encoding="application/x-tex">1\times10^{17}\ \mathrm{cm^{-3}}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>n (Nd)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mn>17</mn></msup><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></mrow><annotation encoding="application/x-tex">1\times10^{17}\ \mathrm{cm^{-3}}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>p++ / n++ contacts</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup><mtext> </mtext><mrow><mi mathvariant="normal">c</mi><msup><mi mathvariant="normal">m</mi><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></mrow><annotation encoding="application/x-tex">1\times10^{19}\ \mathrm{cm^{-3}}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Junction offset</td>
+					<td class="align-right">0 nm (centered)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Design intent:</p>
+<ul>
+<li><strong>Low core doping</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">10^{17}</annotation></semantics></math></span> cm⁻³) reduces <strong>free-carrier absorption (FCA)</strong> and helps meet the IL constraint.</li>
+<li>A <strong>centered junction</strong> maximizes overlap between the depletion region and the optical mode.</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/Task_2_Doping_Profile_hu_2f66434680ba986b.webp 480w, /assets/img/ee548/design-01/Task_2_Doping_Profile_hu_3398a836491f8afe.webp 800w, /assets/img/ee548/design-01/Task_2_Doping_Profile_hu_115305e3d73573b2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/Task_2_Doping_Profile.png" width="3600" height="1050" alt="Task 2 — Doping profile" loading="eager" decoding="async">
+    </picture><figcaption>Task 2 — Doping profile</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Left:</b> Full device doping map (including heavily doped contacts). <b>Right:</b> Zoom of the waveguide region showing a centered lateral pn junction.
+</div>
+<h3 id="charge-solver-results">Charge solver results</h3>
+<p>Reverse bias expands the depletion region and <strong>sweeps carriers out of the waveguide core</strong>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/electron_density_distribution_hu_9a1a300030248201.webp 480w, /assets/img/ee548/design-01/electron_density_distribution_hu_7e1f80d58aed6167.webp 800w, /assets/img/ee548/design-01/electron_density_distribution_hu_7f2f6f3d76cac6e4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/electron_density_distribution.png" width="4200" height="1200" alt="Electron density vs bias" loading="eager" decoding="async">
+    </picture><figcaption>Electron density vs bias</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Electron density (log scale) at 0 V, 2.5 V, and 5 V reverse bias. The depletion boundary moves laterally with bias.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/hole_density_distribution_hu_9ab3e9c9fbbe1caa.webp 480w, /assets/img/ee548/design-01/hole_density_distribution_hu_3cccfce601492792.webp 800w, /assets/img/ee548/design-01/hole_density_distribution_hu_426e1c56808d9669.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/hole_density_distribution.png" width="4200" height="1200" alt="Hole density vs bias" loading="eager" decoding="async">
+    </picture><figcaption>Hole density vs bias</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Hole density (log scale) at 0 V, 2.5 V, and 5 V reverse bias. Symmetric depletion behavior is consistent with a centered junction.
+</div>
+<hr>
+<h2 id="task-3--voltage-dependent-optical-response">Task 3 — Voltage-dependent optical response</h2>
+<p>Carrier depletion changes both:</p>
+<ul>
+<li>the <strong>real part</strong> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}}</annotation></semantics></math></span> (phase modulation), and</li>
+<li>the <strong>imaginary part</strong> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}}</annotation></semantics></math></span> (absorption / loss).</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/n_eff_components_hu_97da27f084826861.webp 480w, /assets/img/ee548/design-01/n_eff_components_hu_cca2cc52961520a3.webp 800w, /assets/img/ee548/design-01/n_eff_components_hu_f6a01497aef2d0cf.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/n_eff_components.png" width="3600" height="1200" alt="Effective index and loss vs voltage" loading="eager" decoding="async">
+    </picture><figcaption>Effective index and loss vs voltage</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p><b>Left:</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℜ</mi><mo stretchy="false">{</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\Re\{n_{\mathrm{eff}}\}</annotation></semantics></math></span> increases with reverse bias as carriers are depleted (plasma dispersion). <b>Right:</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℑ</mi><mo stretchy="false">{</mo><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\Im\{n_{\mathrm{eff}}\}</annotation></semantics></math></span> decreases as FCA reduces.</p>
+</div>
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/Loss_dB_per_cm_vs_voltage_hu_4fe6fbce1c610280.webp 480w, /assets/img/ee548/design-01/Loss_dB_per_cm_vs_voltage_hu_63475c08e8be3688.webp 800w, /assets/img/ee548/design-01/Loss_dB_per_cm_vs_voltage_hu_6cdef796f6e29e9f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/Loss_dB_per_cm_vs_voltage.png" width="2100" height="1200" alt="Propagation loss vs voltage" loading="eager" decoding="async">
+    </picture><figcaption>Propagation loss vs voltage</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/permittivity_change_hu_847ed5cc46aba12f.webp 480w, /assets/img/ee548/design-01/permittivity_change_hu_db0cf9f95763fd9d.webp 800w, /assets/img/ee548/design-01/permittivity_change_hu_be90ff556ab34ca9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/permittivity_change.png" width="3000" height="1200" alt="Permittivity change visualization" loading="eager" decoding="async">
+    </picture><figcaption>Permittivity change visualization</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Additional views: waveguide propagation loss decreases with bias (lower FCA), and the permittivity perturbation is localized around the depleted junction region.
+</div>
+<hr>
+<h2 id="task-4--length-optimization-and-performance-metrics">Task 4 — Length optimization and performance metrics</h2>
+<h3 id="length-selection">Length selection</h3>
+<p>A length sweep is used to choose a phase-shifter length that yields strong extinction at 0 V while preserving bandwidth.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/Length_Sweep_hu_4053a023451b7b51.webp 480w, /assets/img/ee548/design-01/Length_Sweep_hu_7380e12cdb961c31.webp 800w, /assets/img/ee548/design-01/Length_Sweep_hu_d464c6f73e22d3cb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/Length_Sweep.png" width="2400" height="1500" alt="MZI transmission vs voltage for multiple lengths" loading="eager" decoding="async">
+    </picture><figcaption>MZI transmission vs voltage for multiple lengths</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Transmission response vs voltage for several candidate lengths. Longer phase shifters reduce required voltage for a given phase shift, but increase capacitance and reduce <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{\mathrm{3dB}}</annotation></semantics></math></span>.</p>
+</div>
+
+<p><strong>Selected phase-shifter length:</strong> <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">L = 0.90</annotation></semantics></math></span> cm</strong></p>
+<h3 id="final-transmission-response">Final transmission response</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/Final_Intensity_Plot_with_ER_IL_hu_15de6ff61290a202.webp 480w, /assets/img/ee548/design-01/Final_Intensity_Plot_with_ER_IL_hu_dde32aa37a0a8a.webp 800w, /assets/img/ee548/design-01/Final_Intensity_Plot_with_ER_IL_hu_b571a91cc69579aa.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/Final_Intensity_Plot_with_ER_IL.png" width="2400" height="1500" alt="Final MZI transmission curve with ER and IL threshold" loading="eager" decoding="async">
+    </picture><figcaption>Final MZI transmission curve with ER and IL threshold</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Final MZI transmission curve (selected <b>L = 0.90 cm</b>). The IL threshold is set at <b>−0.5 dB</b>. The measured <b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">V_\pi</annotation></semantics></math></span></b> is the voltage from the transmission minimum to the IL threshold crossing. ER is the dB difference between peak and minimum.</p>
+</div>
+
+<h3 id="electrical-parasitics-and-rc-bandwidth">Electrical parasitics and RC bandwidth</h3>
+<p>The pn junction capacitance per unit length decreases with reverse bias. At the operating point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><msub><mi>V</mi><mi>π</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V=V_\pi/2</annotation></semantics></math></span>, the extracted capacitance is used to estimate the <strong>RC-limited</strong> electrical bandwidth:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mtext>device</mtext></msub><mo>≈</mo><msub><mi>C</mi><mi>j</mi></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mi>π</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi>L</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>f</mi><mrow><mn>3</mn><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi></mrow></msub><msub><mi>C</mi><mtext>device</mtext></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+C_\text{device} \approx C_j(V_\pi/2)\,L,\qquad
+f_{\mathrm{3dB}} \approx \frac{1}{2\pi R_{\mathrm{sig}} C_\text{device}}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/design-01/capacitance_vs_voltage_hu_d4801749379c68a4.webp 480w, /assets/img/ee548/design-01/capacitance_vs_voltage_hu_29be46068599b21e.webp 800w, /assets/img/ee548/design-01/capacitance_vs_voltage_hu_d3b45fd3c7506c35.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/design-01/capacitance_vs_voltage.png" width="2400" height="1500" alt="Junction capacitance vs reverse bias" loading="eager" decoding="async">
+    </picture><figcaption>Junction capacitance vs reverse bias</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Junction capacitance per cm extracted from the CHARGE solver. Capacitance decreases as the depletion width increases.
+</div>
+<hr>
+<h2 id="final-results-and-specification-compliance">Final results and specification compliance</h2>
+<h3 id="summary-table">Summary table</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Achieved</th>
+					<th class="align-right">Spec</th>
+					<th class="align-center">Pass?</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">V_\pi</annotation></semantics></math></span> (at IL threshold)</td>
+					<td class="align-right"><strong>3.952 V</strong></td>
+					<td class="align-right">≤ 5.0 V</td>
+					<td class="align-center">✅</td>
+			</tr>
+			<tr>
+					<td>Peak IL</td>
+					<td class="align-right"><strong>0.302 dB</strong></td>
+					<td class="align-right">≤ 0.5 dB</td>
+					<td class="align-center">✅</td>
+			</tr>
+			<tr>
+					<td>ER</td>
+					<td class="align-right"><strong>22.69 dB</strong></td>
+					<td class="align-right">≥ 20 dB</td>
+					<td class="align-center">✅</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{\mathrm{3dB}}</annotation></semantics></math></span> (RC-limited)</td>
+					<td class="align-right"><strong>2.245 GHz</strong></td>
+					<td class="align-right">≥ 1 GHz</td>
+					<td class="align-center">✅</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Derived figure-of-merit:</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub><mo>⋅</mo><mi>L</mi><mo>=</mo><mn>3.56</mn><mtext> </mtext><mrow><mi mathvariant="normal">V</mi><mo>⋅</mo><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">V_\pi\cdot L = 3.56\ \mathrm{V\cdot cm}</annotation></semantics></math></span> (single-arm phase shifter, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">L=0.90</annotation></semantics></math></span> cm)</li>
+</ul>
+<h3 id="operating-point-used-for-bandwidth-calculation">Operating point used for bandwidth calculation</h3>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1.98</mn></mrow><annotation encoding="application/x-tex">V_\pi/2 = 1.98</annotation></semantics></math></span> V</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>j</mi></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mi>π</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>1.575</mn><mtext> </mtext><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">F</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">C_j(V_\pi/2) \approx 1.575\ \mathrm{pF/cm}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mtext>device</mtext></msub><mo>≈</mo><mn>1.418</mn><mtext> </mtext><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">F</mi></mrow></mrow><annotation encoding="application/x-tex">C_\text{device} \approx 1.418\ \mathrm{pF}</annotation></semantics></math></span> (for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">L=0.90</annotation></semantics></math></span> cm)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mn>50</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo>⇒</mo><msub><mi>f</mi><mrow><mn>3</mn><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub><mo>≈</mo><mn>2.245</mn></mrow><annotation encoding="application/x-tex">R_{\mathrm{sig}} = 50\,\Omega \Rightarrow f_{\mathrm{3dB}} \approx 2.245</annotation></semantics></math></span> GHz</li>
+</ul>
+<hr>
+<h2 id="design-takeaways">Design takeaways</h2>
+<ul>
+<li><strong>Low symmetric doping</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mn>17</mn></msup></mrow><annotation encoding="application/x-tex">10^{17}</annotation></semantics></math></span> cm⁻³) is effective for meeting the IL budget, while still providing sufficient phase shift when paired with a longer phase shifter.</li>
+<li>The chosen <strong>9 mm</strong> device length balances:
+<ul>
+<li>lower <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">V_\pi</annotation></semantics></math></span> (longer device),</li>
+<li>reduced bandwidth (larger capacitance), and</li>
+<li>ON-state loss (reduced FCA with depletion).</li>
+</ul>
+</li>
+</ul>
+<h3 id="potential-improvements">Potential improvements</h3>
+<ul>
+<li><strong>Asymmetric doping</strong> or <strong>junction offset optimization</strong> could reduce <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub><mo>⋅</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">V_\pi\cdot L</annotation></semantics></math></span> while preserving IL.</li>
+<li>A more complete RF model (series resistance, electrode geometry, traveling-wave effects) would refine the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{\mathrm{3dB}}</annotation></semantics></math></span> estimate beyond a lumped RC approximation.</li>
+</ul>
+<hr>
+<h2 id="files-and-reproducibility">Files and reproducibility</h2>
+<p>This page is built from the finalized (graded) simulation outputs:</p>
+<ul>
+<li>MODE solver results (TE mode, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">n_{\mathrm{eff}}</annotation></semantics></math></span>)</li>
+<li>CHARGE solver results (carrier distributions, capacitance)</li>
+<li>Python/Jupyter post-processing (MZI transfer function, ER/IL/Vπ extraction, RC bandwidth)</li>
+</ul>
+<p>If you want this page to link to your notebook/report directly, place your PDFs/notebooks in your repo (e.g., <code>assets/pdf/ee548/design-01/</code>) and add links here.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

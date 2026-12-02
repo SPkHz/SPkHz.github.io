@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupled-Line Directional Coupler · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A directional coupler synthesized from its even- and odd-mode impedances and compared in stripline and microstrip.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee414_design_05_coupled_line_directional_coupler/">
+<meta property="og:description" content="A directional coupler synthesized from its even- and odd-mode impedances and compared in stripline and microstrip.">
+<meta property="og:title" content="Coupled-Line Directional Coupler">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee414_design_05_coupled_line_directional_coupler/">
+<meta name="keywords" content="rf, couplers">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee414/ee414_design_05_coupled_line_directional_coupler/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Coupled-Line Directional Coupler</h1>
+
+<p class="lede">A directional coupler synthesized from its even- and odd-mode impedances and compared in stripline and microstrip.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-414 — Microwave Engineering<br>
+<strong>Project:</strong> Design Project 05<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-04-29<br>
+<strong>Tools:</strong> MATLAB, ADS, and LineCalc</p>
+<p>The design uses a symmetric pair of coupled transmission lines. Closed-form synthesis sets the even- and odd-mode impedances, and the presentation compares the ideal model with separate stripline and microstrip realizations.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Center frequency</td>
+					<td>5 GHz</td>
+			</tr>
+			<tr>
+					<td>Coupling magnitude</td>
+					<td>10 dB</td>
+			</tr>
+			<tr>
+					<td>Sweep</td>
+					<td>3 to 7 GHz</td>
+			</tr>
+			<tr>
+					<td>Reference impedance</td>
+					<td>50 Ω</td>
+			</tr>
+			<tr>
+					<td>Port-line electrical length</td>
+					<td>75° at the center frequency</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="coupling-and-directivity">Coupling and directivity</h2>
+<p>Both physical models approach the specified coupling at the center frequency. The stripline model&rsquo;s symmetry gives substantially higher isolation and directivity. The uncompensated microstrip model maintains similar coupling with weaker isolation.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Model</th>
+					<th class="align-right">Coupling magnitude (dB)</th>
+					<th class="align-right">Directivity (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Ideal</td>
+					<td class="align-right">10.0000</td>
+					<td class="align-right">Infinite analytically</td>
+			</tr>
+			<tr>
+					<td>Stripline</td>
+					<td class="align-right">10.0952</td>
+					<td class="align-right">46.9488</td>
+			</tr>
+			<tr>
+					<td>Microstrip</td>
+					<td class="align-right">10.1803</td>
+					<td class="align-right">9.2952</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee414/ee414_design_05_coupled_line_directional_coupler/figure-1_hu_6419d4ca6800be3e.webp 480w, /assets/img/ee414/ee414_design_05_coupled_line_directional_coupler/figure-1_hu_15a136c17015a29d.webp 800w, /assets/img/ee414/ee414_design_05_coupled_line_directional_coupler/figure-1_hu_1d3dc2622fc54fa1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee414/ee414_design_05_coupled_line_directional_coupler/figure-1.png" width="1036" height="605" alt="Through-port magnitude of the ideal, stripline and microstrip couplers across the frequency sweep" loading="lazy" decoding="async">
+</picture><figcaption>Through-port magnitude of the ideal, stripline and microstrip couplers across the frequency sweep</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee414/EE_414_Design_Project_05_Placzek__PrintedSubmittedVersion.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

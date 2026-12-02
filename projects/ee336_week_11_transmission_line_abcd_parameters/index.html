@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmission Line ABCD Parameters · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="100-mile transmission line analysis using two-port ABCD parameters and the nominal π-model (60 Hz power system).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_11_transmission_line_abcd_parameters/">
+<meta property="og:description" content="100-mile transmission line analysis using two-port ABCD parameters and the nominal π-model (60 Hz power system).">
+<meta property="og:title" content="Transmission Line ABCD Parameters">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_11_transmission_line_abcd_parameters/">
+<meta name="keywords" content="transmission line, abcd parameters, nominal pi model, power systems, two-port network">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-11/phasor_diagram_B.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Transmission Line ABCD Parameters</h1>
+
+<p class="lede">100-mile transmission line analysis using two-port ABCD parameters and the nominal π-model (60 Hz power system).</p>
+
+
+<p>This assignment analyzes a <strong>100-mile transmission line</strong> using <strong>two-port ABCD parameters</strong>. Given the per-unit-length electrical parameters, we determine the <strong>B parameter</strong> (series impedance) of the transmission line model, which relates sending-end and receiving-end voltages and currents.</p>
+<p><strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Assignment:</strong> HW#9 (Week 11)<br>
+<strong>Date:</strong> April 14, 2025<br>
+<strong>Author:</strong> Steven Placzek</p>
+<hr>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>Consider a 100-mile transmission line operating at 60 Hz with the following per-unit-length parameters:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-center">Symbol</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Series Inductance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10 \times 10^{-3}</annotation></semantics></math></span> H/mi</td>
+			</tr>
+			<tr>
+					<td class="align-left">Series Resistance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10 \times 10^{-3}</annotation></semantics></math></span> Ω/mi</td>
+			</tr>
+			<tr>
+					<td class="align-left">Shunt Capacitance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10 \times 10^{-6}</annotation></semantics></math></span> F/mi</td>
+			</tr>
+	</tbody>
+</table>
+<p>Given the two-port ABCD parameter relationships between sending-end and receiving-end quantities:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub><mo>=</mo><mi>A</mi><mo>⋅</mo><msub><mi>V</mi><mi>R</mi></msub><mo>+</mo><mi>B</mi><mo>⋅</mo><msub><mi>I</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">
+V_S = A \cdot V_R + B \cdot I_R
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>S</mi></msub><mo>=</mo><mi>C</mi><mo>⋅</mo><msub><mi>V</mi><mi>R</mi></msub><mo>+</mo><mi>D</mi><mo>⋅</mo><msub><mi>I</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">
+I_S = C \cdot V_R + D \cdot I_R
+</annotation></semantics></math></span><p><strong>Question:</strong> What is the quantity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span>?</p>
+<hr>
+<h2 id="transmission-line-classification">Transmission Line Classification</h2>
+<p>Transmission lines are classified by electrical length, which determines the appropriate circuit model:</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-11/line_classification_hu_77ff98ac0b83aae3.webp 480w, /assets/img/ee336/assignment-11/line_classification_hu_57023fef7dd4a665.webp 800w, /assets/img/ee336/assignment-11/line_classification_hu_950849ce47bba39b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-11/line_classification.png" width="1780" height="730" alt="Transmission Line Classification" loading="eager" decoding="async">
+    </picture><figcaption>Transmission Line Classification</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Transmission line classification by length. Our 100-mile line falls in the <b>medium-length</b> category, where the nominal π-model provides adequate accuracy.
+</div>
+<p>For our <strong>100-mile line</strong>, we use the <strong>nominal π-model</strong> where the total series impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> directly equals the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> parameter.</p>
+<hr>
+<h2 id="circuit-model-nominal-π-representation">Circuit Model: Nominal π Representation</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-11/pi_model_circuit_hu_a225e8edf2c99d54.webp 480w, /assets/img/ee336/assignment-11/pi_model_circuit_hu_4ae0b6d18a5ddcf1.webp 800w, /assets/img/ee336/assignment-11/pi_model_circuit_hu_568848c3f453abc9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-11/pi_model_circuit.png" width="1774" height="917" alt="Nominal π-Model Circuit" loading="eager" decoding="async">
+    </picture><figcaption>Nominal π-Model Circuit</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The nominal π-model for a medium-length transmission line. Series elements (R, L) are lumped at the center, while shunt capacitance is split between sending and receiving ends.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-11/abcd_block_diagram_hu_c6f427e434d2f6b5.webp 480w, /assets/img/ee336/assignment-11/abcd_block_diagram_hu_d7b7ac9b018a42d.webp 800w, /assets/img/ee336/assignment-11/abcd_block_diagram_hu_c4886efbf61ff6b2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-11/abcd_block_diagram.png" width="1301" height="730" alt="ABCD Parameter Block Diagram" loading="eager" decoding="async">
+    </picture><figcaption>ABCD Parameter Block Diagram</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Two-port ABCD parameter representation relating sending-end quantities (V<sub>S</sub>, I<sub>S</sub>) to receiving-end quantities (V<sub>R</sub>, I<sub>R</sub>).
+</div>
+<hr>
+<h2 id="solution">Solution</h2>
+<h3 id="step-1-calculate-total-line-parameters">Step 1: Calculate Total Line Parameters</h3>
+<p>For a line of length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\ell = 100</annotation></semantics></math></span> miles:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>R</mi><mo>⋅</mo><mi mathvariant="normal">ℓ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo stretchy="false">)</mo><mo>⋅</mo><mn>100</mn><mo>=</mo><mn>1</mn><mtext>  </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">
+R_{total} = R \cdot \ell = (10 \times 10^{-3}) \cdot 100 = 1 \;\Omega
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>L</mi><mo>⋅</mo><mi mathvariant="normal">ℓ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo stretchy="false">)</mo><mo>⋅</mo><mn>100</mn><mo>=</mo><mn>1</mn><mtext> H</mtext></mrow><annotation encoding="application/x-tex">
+L_{total} = L \cdot \ell = (10 \times 10^{-3}) \cdot 100 = 1 \text{ H}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>C</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>C</mi><mo>⋅</mo><mi mathvariant="normal">ℓ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo><mo>⋅</mo><mn>100</mn><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mtext> F</mtext><mo>=</mo><mn>1</mn><mtext> mF</mtext></mrow><annotation encoding="application/x-tex">
+C_{total} = C \cdot \ell = (10 \times 10^{-6}) \cdot 100 = 10^{-3} \text{ F} = 1 \text{ mF}
+</annotation></semantics></math></span><h3 id="step-2-calculate-angular-frequency">Step 2: Calculate Angular Frequency</h3>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">f = 60</annotation></semantics></math></span> Hz:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mo>=</mo><mn>2</mn><mi>π</mi><mo stretchy="false">(</mo><mn>60</mn><mo stretchy="false">)</mo><mo>=</mo><mn>120</mn><mi>π</mi><mo>≈</mo><mn>376.99</mn><mtext> rad/s</mtext></mrow><annotation encoding="application/x-tex">
+\omega = 2\pi f = 2\pi(60) = 120\pi \approx 376.99 \text{ rad/s}
+</annotation></semantics></math></span><h3 id="step-3-determine-b-parameter">Step 3: Determine B Parameter</h3>
+<p>For short and medium-length transmission lines, the <strong>B parameter equals the total series impedance</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mi>Z</mi><mrow><mi>s</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>L</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+B = Z_{series} = R_{total} + j\omega L_{total}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">(</mo><mn>120</mn><mi>π</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>376.99</mn><mtext>  </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">
+B = 1 + j(120\pi)(1) = 1 + j376.99 \;\Omega
+</annotation></semantics></math></span><h3 id="step-4-convert-to-polar-form">Step 4: Convert to Polar Form</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>B</mi><mi mathvariant="normal">∣</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>L</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><msup><mn>376.99</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>377.00</mn><mtext>  </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">
+|B| = \sqrt{R^2 + (\omega L)^2} = \sqrt{1^2 + 376.99^2} = 377.00 \;\Omega
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>B</mi><mo>=</mo><msup><mrow><mi>tan</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>ω</mi><mi>L</mi></mrow><mi>R</mi></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><msup><mrow><mi>tan</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo fence="true">(</mo><mfrac><mn>376.99</mn><mn>1</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>89.85</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">
+\angle B = \tan^{-1}\left(\frac{\omega L}{R}\right) = \tan^{-1}\left(\frac{376.99}{1}\right) = 89.85°
+</annotation></semantics></math></span><hr>
+<h2 id="final-answer">Final Answer</h2>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>377</mn><mo>≈</mo><mn>377</mn><mi mathvariant="normal">∠</mi><mn>89.85</mn><mi mathvariant="normal">°</mi><mtext>  </mtext><mi mathvariant="normal">Ω</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{B = 1 + j377 \approx 377 \angle 89.85° \;\Omega}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-11/phasor_diagram_B_hu_30b22fcc09793b20.webp 480w, /assets/img/ee336/assignment-11/phasor_diagram_B_hu_f1103b8d8d8c1339.webp 800w, /assets/img/ee336/assignment-11/phasor_diagram_B_hu_3be85c13d3925177.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-11/phasor_diagram_B.png" width="851" height="1330" alt="Phasor Diagram for B Parameter" loading="eager" decoding="async">
+    </picture><figcaption>Phasor Diagram for B Parameter</figcaption></figure>
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-11/abcd_parameters_table_hu_aa7620412e19dbfd.webp 480w, /assets/img/ee336/assignment-11/abcd_parameters_table_hu_24ce5fd01be70336.webp 800w, /assets/img/ee336/assignment-11/abcd_parameters_table_hu_9b014d81ac1a18d1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-11/abcd_parameters_table.png" width="1491" height="1030" alt="ABCD Parameters Summary" loading="eager" decoding="async">
+    </picture><figcaption>ABCD Parameters Summary</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Left:</b> Phasor diagram showing the B parameter as the vector sum of resistance (real) and inductive reactance (imaginary). <b>Right:</b> Summary table of all ABCD parameters for the nominal π-model.
+</div>
+<hr>
+<h2 id="physical-interpretation">Physical Interpretation</h2>
+<p>The <strong>B parameter</strong> has units of impedance (Ω) and represents the <strong>voltage drop per unit current</strong> through the transmission line. Key observations:</p>
+<ul>
+<li><strong>Magnitude:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>B</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>377</mn></mrow><annotation encoding="application/x-tex">|B| = 377</annotation></semantics></math></span> Ω indicates significant series impedance over 100 miles</li>
+<li><strong>Angle:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mi>B</mi><mo>=</mo><mn>89.85</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\angle B = 89.85°</annotation></semantics></math></span> shows the line is <strong>highly inductive</strong> (X &raquo; R)</li>
+<li>The near-90° angle is characteristic of high-voltage transmission lines where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi><mo>≫</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\omega L \gg R</annotation></semantics></math></span></li>
+</ul>
+<p>The large imaginary component (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mn>377</mn></mrow><annotation encoding="application/x-tex">j377</annotation></semantics></math></span> Ω) versus the small real component (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> Ω) yields an <strong>X/R ratio of ~377</strong>, typical for long-distance power transmission.</p>
+<hr>
+<h2 id="complete-abcd-parameters-nominal-π-model">Complete ABCD Parameters (Nominal π-Model)</h2>
+<p>For completeness, the full set of ABCD parameters for the nominal π-model are:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Parameter</th>
+					<th class="align-center">Formula</th>
+					<th class="align-left">Expression</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mi>Z</mi><mi>Y</mi></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1 + \frac{ZY}{2}</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>377</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>j</mi><mn>0.377</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">A = 1 + \frac{(1+j377)(j0.377)}{2}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>377</mn></mrow><annotation encoding="application/x-tex">B = 1 + j377</annotation></semantics></math></span> Ω</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi>Z</mi><mi>Y</mi></mrow><mn>4</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y\left(1 + \frac{ZY}{4}\right)</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">(</mo><mi>j</mi><mn>0.377</mn><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>377</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>j</mi><mn>0.377</mn><mo stretchy="false">)</mo></mrow><mn>4</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">C = (j0.377)\left(1 + \frac{(1+j377)(j0.377)}{4}\right)</annotation></semantics></math></span> S</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mi>Z</mi><mi>Y</mi></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1 + \frac{ZY}{2}</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">D = A</annotation></semantics></math></span> (symmetric line)</td>
+			</tr>
+	</tbody>
+</table>
+<p>Where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>j</mi><mi>ω</mi><msub><mi>C</mi><mrow><mi>t</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mi>j</mi><mo stretchy="false">(</mo><mn>376.99</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mi>j</mi><mn>0.377</mn></mrow><annotation encoding="application/x-tex">Y = j\omega C_{total} = j(376.99)(10^{-3}) = j0.377</annotation></semantics></math></span> S</p>
+<hr>
+<h2 id="model-comparison">Model Comparison</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-11/B_parameter_comparison_hu_526dbd22cf8c3c84.webp 480w, /assets/img/ee336/assignment-11/B_parameter_comparison_hu_e63440ae00d28a49.webp 800w, /assets/img/ee336/assignment-11/B_parameter_comparison_hu_f9b067d3c7ced62a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-11/B_parameter_comparison.png" width="2080" height="1277" alt="B Parameter Model Comparison" loading="eager" decoding="async">
+    </picture><figcaption>B Parameter Model Comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Comparison between short line approximation and exact (distributed parameter) model. For a 100-mile line at 60 Hz, the lumped-parameter approximation is acceptable for most power system studies.
+</div>
+<hr>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ol>
+<li>
+<p><strong>Line Classification Matters:</strong> A 100-mile line is &ldquo;medium length&rdquo; — long enough to require the π-model, but short enough that lumped parameters remain accurate.</p>
+</li>
+<li>
+<p><strong>B = Series Impedance:</strong> For short/medium lines, the B parameter directly equals the total series impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>R</mi><mo>+</mo><mi>j</mi><mi>ω</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">Z = R + j\omega L</annotation></semantics></math></span>.</p>
+</li>
+<li>
+<p><strong>Highly Inductive:</strong> Power transmission lines have X/R ratios &raquo; 1, making the B parameter nearly purely imaginary.</p>
+</li>
+<li>
+<p><strong>Units:</strong> B has units of ohms (Ω), relating voltage to current: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub><mo>=</mo><mi>A</mi><msub><mi>V</mi><mi>R</mi></msub><mo>+</mo><mi>B</mi><msub><mi>I</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">V_S = AV_R + BI_R</annotation></semantics></math></span>.</p>
+</li>
+</ol>
+<hr>
+<h2 id="notes">Notes</h2>
+<p>This analysis assumes a balanced three-phase system represented by per-phase equivalent circuit. Real transmission lines may require more detailed modeling including:</p>
+<ul>
+<li>Corona losses at high voltages</li>
+<li>Skin effect at higher frequencies</li>
+<li>Temperature-dependent resistance</li>
+<li>Transposition for balanced inductance</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

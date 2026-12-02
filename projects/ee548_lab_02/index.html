@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring Polarization Dependent Loss (PDL) in Silicon Photonic Waveguides · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="All-States polarization sweep on a silicon photonic waveguide chip (1550 nm), with and without a fiber amplifier.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_lab_02/">
+<meta property="og:description" content="All-States polarization sweep on a silicon photonic waveguide chip (1550 nm), with and without a fiber amplifier.">
+<meta property="og:title" content="Measuring Polarization Dependent Loss (PDL) in Silicon Photonic Waveguides">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_lab_02/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/lab-02/hero.jpg">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Measuring Polarization Dependent Loss (PDL) in Silicon Photonic Waveguides</h1>
+
+<p class="lede">All-States polarization sweep on a silicon photonic waveguide chip (1550 nm), with and without a fiber amplifier.</p>
+
+
+<p><strong>Course:</strong> EE-548 Silicon Photonics<br>
+<strong>Lab:</strong> 02 (dated 2025-09-11)<br>
+<strong>Topic:</strong> Polarization Dependent Loss (PDL) using the <strong>All-States</strong> method</p>
+<hr>
+<h2 id="overview">Overview</h2>
+<p>Polarization Dependent Loss (PDL) is the <em>variation in insertion loss with polarization state</em> for a device under test (DUT). In silicon photonics, PDL commonly comes from <strong>waveguide and coupler asymmetry</strong>, <strong>stress/birefringence</strong>, and <strong>polarization-dependent coupling</strong>.</p>
+<p>This lab measures the DUT’s PDL by sweeping many polarization states and recording transmitted power.</p>
+<p><strong>Two setups were compared</strong>:</p>
+<ul>
+<li><strong>Setup A:</strong> All-States method (no amplifier)</li>
+<li><strong>Setup B:</strong> All-States method <strong>with a fiber amplifier</strong> to keep measurements within the power meter’s dynamic range</li>
+</ul>
+<hr>
+<h2 id="background">Background</h2>
+<h3 id="definition-pdl">Definition: PDL</h3>
+<p>Let the transmitted power during a polarization sweep reach a maximum and minimum:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">P</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">L</mi><mtext> </mtext><mo stretchy="false">(</mo><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">)</mo><mo>−</mo><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\mathrm{PDL\ (dB)} = P_{\max}(\mathrm{dBm}) - P_{\min}(\mathrm{dBm})
+</annotation></semantics></math></span><p>This works because dBm is already logarithmic (a difference in dBm is a ratio in linear power).</p>
+<h3 id="why-the-amplifier-matters">Why the amplifier matters</h3>
+<p>Large total loss (insertion loss + PDL excursions) can push the detected signal toward the <strong>noise floor</strong> and/or outside the meter’s calibrated range. Adding an amplifier <em>does not change the DUT’s PDL</em>—it simply shifts the received power upward so that <strong>both maxima and minima are measurable</strong>.</p>
+<hr>
+<h2 id="experimental-setup">Experimental setup</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/setup_block_diagram_hu_f08c92dbc7edbf01.webp 480w, /assets/img/ee548/lab-02/setup_block_diagram_hu_638cfd8c11818964.webp 800w, /assets/img/ee548/lab-02/setup_block_diagram_hu_dc55d3742c2460ac.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/setup_block_diagram.png" width="2000" height="600" alt="Block diagram for Setup A and Setup B" loading="eager" decoding="async">
+    </picture><figcaption>Block diagram for Setup A and Setup B</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Setup A measures the DUT directly. Setup B inserts a fiber amplifier to keep the received signal inside the power meter’s usable dynamic range.
+</div>
+<div class="row">
+  <div class="col-sm-7 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/waveguide_chip_hu_4f74adb7c4efa35.webp 480w, /assets/img/ee548/lab-02/waveguide_chip_hu_d954bef5f9d37b93.webp 800w, /assets/img/ee548/lab-02/waveguide_chip_hu_2358fe51df9b3b6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/waveguide_chip.jpg" width="1800" height="1350" alt="Silicon photonic waveguide DUT" loading="eager" decoding="async">
+    </picture><figcaption>Silicon photonic waveguide DUT</figcaption></figure>
+  </div>
+  <div class="col-sm-5 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/setup1_poincare_hu_46666d532765d796.webp 480w, /assets/img/ee548/lab-02/setup1_poincare_hu_7f5f255b421702f.webp 800w, /assets/img/ee548/lab-02/setup1_poincare_hu_b3ee6e88843e338e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/setup1_poincare.png" width="1009" height="667" alt="Polarization sweep coverage (Poincaré sphere)" loading="eager" decoding="async">
+    </picture><figcaption>Polarization sweep coverage (Poincaré sphere)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The polarization controller was manually swept to cover many states (broad coverage on the Poincaré sphere). High DOP indicates a well-defined polarization state during the sweep.
+</div>
+<hr>
+<h2 id="raw-instrument-captures">Raw instrument captures</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/setup1_power_meter_hu_56d3d453f15479b3.webp 480w, /assets/img/ee548/lab-02/setup1_power_meter_hu_4c02a3c31837236a.webp 800w, /assets/img/ee548/lab-02/setup1_power_meter_hu_81e8cdcda1add72f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/setup1_power_meter.png" width="801" height="530" alt="Setup A power meter trace (no amplifier)" loading="eager" decoding="async">
+    </picture><figcaption>Setup A power meter trace (no amplifier)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/setup2_power_meter_hu_caf98b2a30dbb29a.webp 480w, /assets/img/ee548/lab-02/setup2_power_meter_hu_59bfa3e68f292229.webp 800w, /assets/img/ee548/lab-02/setup2_power_meter_hu_41661cc33e6ce74e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/setup2_power_meter.png" width="838" height="860" alt="Setup B power meter trace (with amplifier)" loading="eager" decoding="async">
+    </picture><figcaption>Setup B power meter trace (with amplifier)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The received power varies strongly with polarization state, indicating significant PDL. With the amplifier enabled (Setup B), the trace is shifted upward and remains within the meter’s readable range.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/setup2_poincare_hu_ca7d75c230c43335.webp 480w, /assets/img/ee548/lab-02/setup2_poincare_hu_7ade3ddfa8f8a1f9.webp 800w, /assets/img/ee548/lab-02/setup2_poincare_hu_bf99a24b8bc6139a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/setup2_poincare.png" width="1012" height="666" alt="Setup B polarization sweep coverage (Poincaré sphere)" loading="eager" decoding="async">
+    </picture><figcaption>Setup B polarization sweep coverage (Poincaré sphere)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="results-digitized-from-screenshots">Results (digitized from screenshots)</h2>
+<p>Because the power meter screenshots are continuous traces (not exported CSV), the curves were <strong>digitized</strong> in Python and re-plotted to extract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\max}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\min}</annotation></semantics></math></span>, and PDL.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/pdl_setupA_digitized_hu_652557ea5d77b5f8.webp 480w, /assets/img/ee548/lab-02/pdl_setupA_digitized_hu_6c4437e81180573f.webp 800w, /assets/img/ee548/lab-02/pdl_setupA_digitized_hu_33e89a0bd7191f1d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/pdl_setupA_digitized.png" width="1542" height="615" alt="Setup A digitized trace with Pmax/Pmin" loading="eager" decoding="async">
+    </picture><figcaption>Setup A digitized trace with Pmax/Pmin</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/pdl_setupB_digitized_hu_3cfd1110c3563663.webp 480w, /assets/img/ee548/lab-02/pdl_setupB_digitized_hu_1b1348d3614eb16.webp 800w, /assets/img/ee548/lab-02/pdl_setupB_digitized_hu_f25e592010289e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/pdl_setupB_digitized.png" width="1560" height="615" alt="Setup B digitized trace with Pmax/Pmin" loading="eager" decoding="async">
+    </picture><figcaption>Setup B digitized trace with Pmax/Pmin</figcaption></figure>
+  </div>
+</div>
+<h3 id="summary-table">Summary table</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Setup</th>
+					<th>Condition</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\max}</annotation></semantics></math></span> (dBm)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\min}</annotation></semantics></math></span> (dBm)</th>
+					<th class="align-right">PDL (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>A</td>
+					<td>No amplifier</td>
+					<td class="align-right">-28.21</td>
+					<td class="align-right">-47.23</td>
+					<td class="align-right"><strong>19.02</strong></td>
+			</tr>
+			<tr>
+					<td>B</td>
+					<td>With amplifier</td>
+					<td class="align-right">-9.83</td>
+					<td class="align-right">-27.78</td>
+					<td class="align-right"><strong>17.95</strong></td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/pdl_comparison_hu_c5a944721c34b6cb.webp 480w, /assets/img/ee548/lab-02/pdl_comparison_hu_fd6fd8f8e374491b.webp 800w, /assets/img/ee548/lab-02/pdl_comparison_hu_224a8e4c807f949e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/pdl_comparison.png" width="1035" height="585" alt="PDL comparison" loading="eager" decoding="async">
+    </picture><figcaption>PDL comparison</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-02/power_distribution_hu_60e5b6c2718effee.webp 480w, /assets/img/ee548/lab-02/power_distribution_hu_63db59e09888974b.webp 800w, /assets/img/ee548/lab-02/power_distribution_hu_25f5d9b9d7147add.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-02/power_distribution.png" width="1035" height="585" alt="Distribution of received power over polarization sweep" loading="eager" decoding="async">
+    </picture><figcaption>Distribution of received power over polarization sweep</figcaption></figure>
+  </div>
+</div>
+<p><strong>Interpretation:</strong> The measured PDL is similar across both setups (within a couple dB), which is expected because the amplifier primarily improves <strong>measurement dynamic range</strong> and <strong>SNR</strong> rather than altering the DUT’s polarization dependence.</p>
+<blockquote>
+<p>Note: These values are approximate because the trace was digitized from screenshots. For highest accuracy, export the power meter data directly and compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\max}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\min}</annotation></semantics></math></span> from the exported dataset.</p>
+</blockquote>
+<hr>
+<h2 id="discussion">Discussion</h2>
+<h3 id="what-changes-between-setups">What changes between setups?</h3>
+<ul>
+<li><strong>Setup A (no amp):</strong> The received power can dip close to the meter’s lower measurable range, increasing uncertainty in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\min}</annotation></semantics></math></span>.</li>
+<li><strong>Setup B (with amp):</strong> The amplifier shifts the entire trace upward, improving confidence in both maxima and minima and reducing the chance of <em>clipping</em> or <em>flooring</em>.</li>
+</ul>
+<h3 id="why-pdl-can-be-large-in-silicon-photonics">Why PDL can be large in silicon photonics</h3>
+<p>Even nominally “single-mode” silicon waveguides can show polarization sensitivity because:</p>
+<ul>
+<li>TE and TM modes see different effective indices and confinement.</li>
+<li>Asymmetric cross-sections and sidewall roughness create birefringence and differential scattering.</li>
+<li>Couplers (grating couplers, edge couplers, tapers) can be strongly polarization selective.</li>
+</ul>
+<hr>
+<h2 id="post-lab-questions">Post-lab questions</h2>
+<p><strong>1) What physical asymmetries give rise to PDL?</strong><br>
+Geometric asymmetry (waveguide cross-section, bends, tapers), fabrication non-uniformity (sidewall roughness), stress-induced birefringence, and polarization-selective coupling structures (especially grating couplers).</p>
+<p><strong>2) Why can insertion loss + PDL push the signal below detection?</strong><br>
+Insertion loss reduces the baseline power; PDL adds additional polarization-dependent attenuation. The combined worst-case loss can push <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">P_{\min}</annotation></semantics></math></span> near the detector noise floor or below the meter’s specified range.</p>
+<p><strong>3) How does a fiber amplifier affect measurement and reliability?</strong><br>
+It boosts the optical power so the power meter reads within a higher-confidence region (better SNR, less quantization/threshold effects). The main tradeoffs are added ASE noise, potential saturation, and the need to keep the amplifier operating in a linear region.</p>
+<p><strong>4) Why is dynamic range important in photonics experiments?</strong><br>
+If the instrument cannot accurately measure the full range of the signal (especially minima), then computed metrics like PDL become biased. Understanding dynamic range prevents “hidden clipping” at the top and “flooring” at the bottom.</p>
+<hr>
+<h2 id="assets">Assets</h2>
+<p>Place the provided images in:</p>
+<pre tabindex="0"><code>assets/img/ee548/lab-02/
+</code></pre><p>Used on this page:</p>
+<ul>
+<li><code>hero.jpg</code></li>
+<li><code>setup_block_diagram.png</code></li>
+<li><code>waveguide_chip.jpg</code></li>
+<li><code>setup1_poincare.png</code>, <code>setup2_poincare.png</code></li>
+<li><code>setup1_power_meter.png</code>, <code>setup2_power_meter.png</code></li>
+<li><code>pdl_setupA_digitized.png</code>, <code>pdl_setupB_digitized.png</code></li>
+<li><code>pdl_comparison.png</code>, <code>power_distribution.png</code></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.575 GHz Edge-Fed Microstrip Patch Antenna · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="An edge-fed patch with a quarter-wave transformer between the feed and the patch edge.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee615_design_02_edge_fed_patch_antenna/">
+<meta property="og:description" content="An edge-fed patch with a quarter-wave transformer between the feed and the patch edge.">
+<meta property="og:title" content="1.575 GHz Edge-Fed Microstrip Patch Antenna">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee615_design_02_edge_fed_patch_antenna/">
+<meta name="keywords" content="rf, antenna">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee615/ee615_design_02_edge_fed_patch_antenna/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>1.575 GHz Edge-Fed Microstrip Patch Antenna</h1>
+
+<p class="lede">An edge-fed patch with a quarter-wave transformer between the feed and the patch edge.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-615 — Antenna Theory and Design<br>
+<strong>Project:</strong> Design Project 02<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-05-07<br>
+<strong>Tools:</strong> MATLAB and HFSS</p>
+<p>This patch brings the feed to the radiating element along the substrate. A quarter-wave transformer matches the feed line to the patch-edge impedance. The coaxial launch transitions to a grounded coplanar waveguide before the microstrip feed.</p>
+<h2 id="design-targets">Design targets</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Operating frequency</td>
+					<td>1.575 GHz</td>
+			</tr>
+			<tr>
+					<td>Substrate</td>
+					<td>Duroid 5880</td>
+			</tr>
+			<tr>
+					<td>Substrate thickness</td>
+					<td>1.5748 mm</td>
+			</tr>
+			<tr>
+					<td>Input reflection at the operating frequency</td>
+					<td>At or below −27.5 dB</td>
+			</tr>
+			<tr>
+					<td>Frequency sweep</td>
+					<td>1.5 to 1.65 GHz in 0.5 MHz steps</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="calculated-dimensions-and-simulation">Calculated dimensions and simulation</h2>
+<p>The calculation sets the patch length and width and estimates the patch-edge impedance for the matching section. The final full-wave exports show the reflection notch near the operating frequency, and the accompanying radiation-pattern plot shows the radiated response.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Calculated quantity</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Physical patch length</td>
+					<td class="align-right">62.4985 mm</td>
+			</tr>
+			<tr>
+					<td>Patch width</td>
+					<td class="align-right">96.2468 mm</td>
+			</tr>
+			<tr>
+					<td>Patch-edge resistance</td>
+					<td class="align-right">162.4616 Ω</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee615/ee615_design_02_edge_fed_patch_antenna/figure-1_hu_968f022b593716de.webp 480w, /assets/img/ee615/ee615_design_02_edge_fed_patch_antenna/figure-1_hu_d93a025f7dad43e6.webp 800w, /assets/img/ee615/ee615_design_02_edge_fed_patch_antenna/figure-1_hu_f0b599f9109bd11b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee615/ee615_design_02_edge_fed_patch_antenna/figure-1.png" width="1161" height="540" alt="Final full-wave input-reflection sweep with the resonance and bandwidth markers" loading="lazy" decoding="async">
+</picture><figcaption>Final full-wave input-reflection sweep with the resonance and bandwidth markers</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee615/EE_615_Design_Project_02_Placzek_Presentation.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

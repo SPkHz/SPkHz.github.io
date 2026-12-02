@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De-Embedding Device S-Parameters from Vector Network Analyzer Measurments · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Vector Network Analyzer (VNA) measurements of LPF/HPF frequency response with 2x-thru de-embedding (Touchstone • Python • SciPy).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_08_de-embedding_s-parameters/">
+<meta property="og:description" content="Vector Network Analyzer (VNA) measurements of LPF/HPF frequency response with 2x-thru de-embedding (Touchstone • Python • SciPy).">
+<meta property="og:title" content="De-Embedding Device S-Parameters from Vector Network Analyzer Measurments">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_08_de-embedding_s-parameters/">
+<meta name="keywords" content="vna, s-parameter de-embedding, 2x-thru, touchstone, python, scipy, lpf hpf measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-08/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>De-Embedding Device S-Parameters from Vector Network Analyzer Measurments</h1>
+
+<p class="lede">Vector Network Analyzer (VNA) measurements of LPF/HPF frequency response with 2x-thru de-embedding (Touchstone • Python • SciPy).</p>
+
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 08 &ndash; Vector Network Analyzer Basics and S-Parameter De-Embedding</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-04-28</li>
+<li><strong>Tools:</strong> Keysight P9371A VNA • Keysight ECal • RF demo board (LPF/HPF) • Python (NumPy/SciPy/Matplotlib) • Touchstone (.s1p/.s2p)</li>
+</ul>
+<hr>
+<p>This lab focused on using a <strong>Vector Network Analyzer (VNA)</strong> to measure <strong>S-parameters</strong> and then applying <strong>de-embedding</strong> to remove the measurement fixture’s influence from the results.</p>
+<p>Two devices on an RF demo board were characterized over a <strong>1–60 MHz</strong> sweep:</p>
+<ul>
+<li><strong>Low‑Pass Filter (LPF)</strong> section of the demo board</li>
+<li><strong>High‑Pass Filter (HPF)</strong> section of the demo board</li>
+</ul>
+<p>The main deliverable was a repeatable workflow that:</p>
+<ol>
+<li>Loads VNA-exported <strong>Touchstone</strong> data.</li>
+<li>Converts the measured <strong>S-parameters</strong> into a cascaded form (<strong>chain-scattering / T-parameters</strong>).</li>
+<li>Uses a <strong>2x‑Thru</strong> fixture measurement to estimate <strong>half‑fixtures</strong> via a matrix square root.</li>
+<li>Removes the fixture halves from both sides of the DUT measurement.</li>
+<li>Plots and compares <strong>raw vs. de‑embedded</strong> responses.</li>
+</ol>
+<blockquote>
+<p><strong>Correction applied:</strong> An initial draft computed <code>thru_half</code> but did not use it. This page uses the <strong>Thru</strong> measurement directly (2x‑thru / half‑fixture method), so the fixture’s transmission line effects are actually removed.</p>
+</blockquote>
+<hr>
+<h2 id="measurement-setup">Measurement Setup</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/setup_overview_hu_dcf755a947bd96e5.webp 480w, /assets/img/ee322/lab-08/setup_overview_hu_f4128dc82e8679e0.webp 800w, /assets/img/ee322/lab-08/setup_overview_hu_9f1132dfedd6f077.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/setup_overview.png" width="1666" height="1240" alt="Lab hardware overview (VNA &#43; ECal &#43; RF demo board)" loading="eager" decoding="async">
+    </picture><figcaption>Lab hardware overview (VNA + ECal + RF demo board)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Keysight P9371A VNA with ECal module and RF demo board sections used for the LPF/HPF measurements.
+</div>
+<h3 id="calibration--reference-measurements">Calibration / reference measurements</h3>
+<p>The dataset includes fixture reference structures measured on the same sweep grid:</p>
+<ul>
+<li><strong>Open</strong> (reflection standard)</li>
+<li><strong>Short</strong> (reflection standard)</li>
+<li><strong>Thru</strong> (2‑port “fixture + fixture” path)</li>
+</ul>
+<p>For the de‑embedding shown on this page, the <strong>Thru</strong> measurement is treated as a <strong>2x‑thru</strong> structure:</p>
+<ul>
+<li><code>Thru ≈ Fixture_half ∘ Fixture_half</code></li>
+</ul>
+<hr>
+<h2 id="theory-snapshot">Theory Snapshot</h2>
+<p>A VNA measures the cascaded network it “sees” between its two ports:</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/measurement_topology_hu_95dd91acf3da98e8.webp 480w, /assets/img/ee322/lab-08/measurement_topology_hu_a660df3ce291153.webp 800w, /assets/img/ee322/lab-08/measurement_topology_hu_37efdbd076741b56.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/measurement_topology.png" width="813" height="567" alt="Measured network = fixture &#43; DUT &#43; fixture" loading="lazy" decoding="async">
+    </picture><figcaption>Measured network = fixture + DUT + fixture</figcaption></figure>
+  </div>
+</div>
+<h3 id="s-parameters">S-parameters</h3>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/sparameter_directions_hu_ad1082cd5f642dc8.webp 480w, /assets/img/ee322/lab-08/sparameter_directions_hu_b77c36357f06b665.webp 800w, /assets/img/ee322/lab-08/sparameter_directions_hu_6a05ac63621eb4b9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/sparameter_directions.png" width="642" height="392" alt="2-port S-parameter definition" loading="lazy" decoding="async">
+    </picture><figcaption>2-port S-parameter definition</figcaption></figure>
+  </div>
+</div>
+<h3 id="cascading-via-chain-scattering-t-parameters">Cascading via chain-scattering (T) parameters</h3>
+<p>S-parameters do <strong>not</strong> cascade by simple matrix multiplication. To cascade/de-cascade fixture networks, we convert to <strong>T</strong> (chain-scattering) parameters:</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/s_to_t_conversion_hu_8d38c2245f308102.webp 480w, /assets/img/ee322/lab-08/s_to_t_conversion_hu_a356c091a0afe46d.webp 800w, /assets/img/ee322/lab-08/s_to_t_conversion_hu_76975efa7eff42d2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/s_to_t_conversion.png" width="709" height="357" alt="S → T conversion" loading="lazy" decoding="async">
+    </picture><figcaption>S → T conversion</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/deembed_equation_hu_ec1fde6d5a12049b.webp 480w, /assets/img/ee322/lab-08/deembed_equation_hu_60e150ce87db82e3.webp 800w, /assets/img/ee322/lab-08/deembed_equation_hu_81725edb019b876f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/deembed_equation.png" width="428" height="68" alt="De-embedding in the T-domain" loading="lazy" decoding="async">
+    </picture><figcaption>De-embedding in the T-domain</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/t_to_s_conversion_hu_58301fd51f308639.webp 480w, /assets/img/ee322/lab-08/t_to_s_conversion_hu_26477b6dae598610.webp 800w, /assets/img/ee322/lab-08/t_to_s_conversion_hu_e77db69d1dcb9fe7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/t_to_s_conversion.png" width="674" height="361" alt="T → S conversion" loading="lazy" decoding="async">
+    </picture><figcaption>T → S conversion</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The conversion relationships used in the Python workflow (matching the lab handout). After de-embedding in the T-domain, we convert back to S-parameters for plotting.
+</div>
+<hr>
+<h2 id="data-processing-workflow">Data Processing Workflow</h2>
+<h3 id="1-load-touchstone-data">1) Load Touchstone data</h3>
+<ul>
+<li><code>Thru.s2p</code> (fixture + fixture)</li>
+<li><code>lpf.s2p</code> (fixture + LPF + fixture)</li>
+<li><code>hpf.s2p</code> (fixture + HPF + fixture)</li>
+</ul>
+<blockquote>
+<p><strong>Note (data hygiene):</strong> some VNA exports may contain placeholder values for <code>S12</code>/<code>S22</code> if only forward terms were enabled during capture. In this dataset, the LPF + Thru files include placeholder reverse terms, so the processing step enforces a <strong>reciprocal/symmetric</strong> two-port model (<code>S12 = S21</code>, <code>S22 = S11</code>) before the T‑conversion.</p>
+</blockquote>
+<h3 id="2-2x-thru-de-embedding-steps">2) 2x-thru de-embedding steps</h3>
+<p>For each frequency point:</p>
+<ol>
+<li>Convert <code>S_thru → T_thru</code></li>
+<li>Compute half‑fixture: <code>T_half = sqrtm(T_thru)</code></li>
+<li>Convert measured DUT network: <code>S_meas → T_meas</code></li>
+<li>De‑embed: <code>T_dut = inv(T_half) · T_meas · inv(T_half)</code></li>
+<li>Convert back: <code>T_dut → S_dut</code></li>
+</ol>
+<hr>
+<h2 id="results--lowpass-filter-lpf">Results — Low‑Pass Filter (LPF)</h2>
+<p>Key metrics extracted from the de‑embedded response:</p>
+<ul>
+<li><strong>Passband insertion loss (1–10 MHz, mean):</strong> ~<strong>−0.09 dB</strong></li>
+<li><strong>−3 dB cutoff frequency:</strong> <strong>~24.84 MHz</strong></li>
+<li><strong>Stopband attenuation at 60 MHz:</strong> ~<strong>−21.8 dB</strong></li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/lpf_s21_raw_vs_deembedded_hu_feacf1494d1dde7b.webp 480w, /assets/img/ee322/lab-08/lpf_s21_raw_vs_deembedded_hu_827fb50f6d5afc9b.webp 800w, /assets/img/ee322/lab-08/lpf_s21_raw_vs_deembedded_hu_b56909e36d0ff3dd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/lpf_s21_raw_vs_deembedded.png" width="1880" height="1199" alt="LPF S21 (raw vs de-embedded)" loading="eager" decoding="async">
+    </picture><figcaption>LPF S21 (raw vs de-embedded)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/lpf_s11_raw_vs_deembedded_hu_6cf35c06309a1d41.webp 480w, /assets/img/ee322/lab-08/lpf_s11_raw_vs_deembedded_hu_727b4d4066e7bbd3.webp 800w, /assets/img/ee322/lab-08/lpf_s11_raw_vs_deembedded_hu_f7cd1b5c86f8c2e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/lpf_s11_raw_vs_deembedded.png" width="1880" height="1199" alt="LPF S11 (raw vs de-embedded)" loading="eager" decoding="async">
+    </picture><figcaption>LPF S11 (raw vs de-embedded)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  LPF transmission (S21) and input reflection (S11) before and after 2x‑thru de‑embedding.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-7 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/lpf_s11_complex_plane_hu_8bb29dfa0cc3d465.webp 480w, /assets/img/ee322/lab-08/lpf_s11_complex_plane_hu_eefcb96dd7e44866.webp 800w, /assets/img/ee322/lab-08/lpf_s11_complex_plane_hu_e4ea999c6c5db85a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/lpf_s11_complex_plane.png" width="1385" height="1368" alt="LPF S11 complex plane" loading="lazy" decoding="async">
+    </picture><figcaption>LPF S11 complex plane</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Complex-plane view of S11 (unit circle reference). De‑embedding shifts the apparent reflection trajectory by removing the fixture contribution.
+</div>
+<hr>
+<h2 id="results--highpass-filter-hpf">Results — High‑Pass Filter (HPF)</h2>
+<p>Within the <strong>1–60 MHz</strong> sweep, the HPF is still in its rising transition region (the board’s HPF corner is higher than this sweep), so a <strong>−3 dB corner is not observed</strong> in the captured data.</p>
+<p>A practical summary from the measured sweep:</p>
+<ul>
+<li><strong>S21 @ 1 MHz:</strong> ~<strong>−93 dB</strong> (deep attenuation)</li>
+<li><strong>S21 @ 60 MHz:</strong> ~<strong>−9.4 dB</strong> (still attenuated)</li>
+<li><strong>S21 crosses −10 dB:</strong> ~<strong>58.4 MHz</strong></li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/hpf_s21_raw_vs_deembedded_hu_f2dabd5599ae3dd3.webp 480w, /assets/img/ee322/lab-08/hpf_s21_raw_vs_deembedded_hu_485260ab8db8ebfd.webp 800w, /assets/img/ee322/lab-08/hpf_s21_raw_vs_deembedded_hu_9fb41fafa03acbf4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/hpf_s21_raw_vs_deembedded.png" width="1880" height="1199" alt="HPF S21 (raw vs de-embedded)" loading="eager" decoding="async">
+    </picture><figcaption>HPF S21 (raw vs de-embedded)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/hpf_s11_raw_vs_deembedded_hu_9f382d10ca736849.webp 480w, /assets/img/ee322/lab-08/hpf_s11_raw_vs_deembedded_hu_3eacf6355d612dc3.webp 800w, /assets/img/ee322/lab-08/hpf_s11_raw_vs_deembedded_hu_92eb4ed6804cff7c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/hpf_s11_raw_vs_deembedded.png" width="1890" height="1199" alt="HPF S11 (raw vs de-embedded)" loading="eager" decoding="async">
+    </picture><figcaption>HPF S11 (raw vs de-embedded)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  HPF transmission (S21) and input reflection (S11) before and after 2x‑thru de‑embedding.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-7 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/hpf_s11_complex_plane_hu_986399e58af4b6f.webp 480w, /assets/img/ee322/lab-08/hpf_s11_complex_plane_hu_306fd8af0eb3e668.webp 800w, /assets/img/ee322/lab-08/hpf_s11_complex_plane_hu_9be351cc49ba919.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/hpf_s11_complex_plane.png" width="1354" height="1368" alt="HPF S11 complex plane" loading="lazy" decoding="async">
+    </picture><figcaption>HPF S11 complex plane</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="ads-crosscheck-optional">ADS Cross‑Check (Optional)</h2>
+<p>The same Touchstone files can be imported into ADS and de‑embedded using its built‑in <strong>De_Embed2</strong> block.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/ads_LPF_OST_S21_hu_38c2172371762b64.webp 480w, /assets/img/ee322/lab-08/ads_LPF_OST_S21_hu_21b9c9a3758415d8.webp 800w, /assets/img/ee322/lab-08/ads_LPF_OST_S21_hu_d29aea194faf2b83.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/ads_LPF_OST_S21.png" width="1700" height="1052" alt="ADS: LPF de-embedded S21" loading="lazy" decoding="async">
+    </picture><figcaption>ADS: LPF de-embedded S21</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-08/ads_De_Embedded_vs_Embed_1_hu_fec16264c2b083a.webp 480w, /assets/img/ee322/lab-08/ads_De_Embedded_vs_Embed_1_hu_6d6bd22cf44f0e00.webp 800w, /assets/img/ee322/lab-08/ads_De_Embedded_vs_Embed_1_hu_65f83f481dc690f5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-08/ads_De_Embedded_vs_Embed_1.png" width="1226" height="980" alt="ADS: Smith chart comparison" loading="lazy" decoding="async">
+    </picture><figcaption>ADS: Smith chart comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Example ADS outputs using the same measurement data.
+</div>
+<hr>
+<h2 id="reproducibility-python">Reproducibility (Python)</h2>
+<p>The following snippet shows the core of the processing pipeline used to generate the plots on this page (Touchstone parsing omitted for brevity):</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">scipy.linalg</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># S is a complex 2x2 matrix at one frequency:</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># S = [[S11, S12],</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#      [S21, S22]]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">s_to_t</span><span class="p">(</span><span class="n">S</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S11</span><span class="p">,</span> <span class="n">S12</span><span class="p">,</span> <span class="n">S21</span><span class="p">,</span> <span class="n">S22</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">S</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">det</span> <span class="o">=</span> <span class="n">S11</span><span class="o">*</span><span class="n">S22</span> <span class="o">-</span> <span class="n">S12</span><span class="o">*</span><span class="n">S21</span>
+</span></span><span class="line"><span class="cl">    <span class="n">T11</span> <span class="o">=</span> <span class="o">-</span><span class="n">det</span><span class="o">/</span><span class="n">S21</span>
+</span></span><span class="line"><span class="cl">    <span class="n">T12</span> <span class="o">=</span>  <span class="n">S11</span><span class="o">/</span><span class="n">S21</span>
+</span></span><span class="line"><span class="cl">    <span class="n">T21</span> <span class="o">=</span> <span class="o">-</span><span class="n">S22</span><span class="o">/</span><span class="n">S21</span>
+</span></span><span class="line"><span class="cl">    <span class="n">T22</span> <span class="o">=</span>  <span class="mf">1.0</span><span class="o">/</span><span class="n">S21</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">T11</span><span class="p">,</span> <span class="n">T12</span><span class="p">],</span> <span class="p">[</span><span class="n">T21</span><span class="p">,</span> <span class="n">T22</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">t_to_s</span><span class="p">(</span><span class="n">T</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">T11</span><span class="p">,</span> <span class="n">T12</span><span class="p">,</span> <span class="n">T21</span><span class="p">,</span> <span class="n">T22</span> <span class="o">=</span> <span class="n">T</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">T</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S21</span> <span class="o">=</span> <span class="mf">1.0</span><span class="o">/</span><span class="n">T22</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S11</span> <span class="o">=</span> <span class="n">T12</span><span class="o">/</span><span class="n">T22</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S22</span> <span class="o">=</span> <span class="o">-</span><span class="n">T21</span><span class="o">/</span><span class="n">T22</span>
+</span></span><span class="line"><span class="cl">    <span class="n">S12</span> <span class="o">=</span> <span class="p">(</span><span class="n">T11</span><span class="o">*</span><span class="n">T22</span> <span class="o">-</span> <span class="n">T12</span><span class="o">*</span><span class="n">T21</span><span class="p">)</span><span class="o">/</span><span class="n">T22</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">S11</span><span class="p">,</span> <span class="n">S12</span><span class="p">],</span> <span class="p">[</span><span class="n">S21</span><span class="p">,</span> <span class="n">S22</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 2x-thru de-embedding for one frequency point</span>
+</span></span><span class="line"><span class="cl"><span class="n">T_thru</span> <span class="o">=</span> <span class="n">s_to_t</span><span class="p">(</span><span class="n">S_thru</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">T_half</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">sqrtm</span><span class="p">(</span><span class="n">T_thru</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">T_meas</span> <span class="o">=</span> <span class="n">s_to_t</span><span class="p">(</span><span class="n">S_measured</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">T_dut</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">T_half</span><span class="p">)</span> <span class="o">@</span> <span class="n">T_meas</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">T_half</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">S_dut</span>  <span class="o">=</span> <span class="n">t_to_s</span><span class="p">(</span><span class="n">T_dut</span><span class="p">)</span>
+</span></span></code></pre></div><hr>
+<h2 id="files">Files</h2>
+<p>Measurement files used (Touchstone):</p>
+<ul>
+<li><code>Open.s2p</code>, <code>short.s2p</code>, <code>Thru.s2p</code></li>
+<li><code>lpf.s2p</code>, <code>hpf.s2p</code></li>
+</ul>
+<p>Generated artifacts (this page):</p>
+<ul>
+<li>All plots and figures are stored under <code>assets/img/ee322/lab-08/</code>.</li>
+</ul>
+<hr>
+<h2 id="references">References</h2>
+<ul>
+<li>IEEE 370-2020: <em>Standard for Electrical Characterization of Printed Circuit Board and Related Interconnects at Frequencies up to 50 GHz</em>.</li>
+<li>Additional background papers on de-embedding and fixture removal are included in the lab’s source package.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

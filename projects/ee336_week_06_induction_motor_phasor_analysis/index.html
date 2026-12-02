@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Induction Motor Phasor Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Phasor diagram analysis of induction motor equivalent circuit at multiple operating points (MATLAB • Python • Complex Impedance Analysis).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_06_induction_motor_phasor_analysis/">
+<meta property="og:description" content="Phasor diagram analysis of induction motor equivalent circuit at multiple operating points (MATLAB • Python • Complex Impedance Analysis).">
+<meta property="og:title" content="Induction Motor Phasor Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_06_induction_motor_phasor_analysis/">
+<meta name="keywords" content="induction motor, phasor analysis, equivalent circuit, slip, torque, matlab, complex impedance">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-06/phasor_all_points.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Induction Motor Phasor Analysis</h1>
+
+<p class="lede">Phasor diagram analysis of induction motor equivalent circuit at multiple operating points (MATLAB • Python • Complex Impedance Analysis).</p>
+
+
+<p>This assignment analyzes an <strong>induction motor per-phase equivalent circuit</strong> by computing and visualizing <strong>phasor diagrams</strong> for stator voltage (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\bar{V}_s</annotation></semantics></math></span>), air-gap voltage (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\bar{V}_r</annotation></semantics></math></span>), and load voltage (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\bar{V}_L</annotation></semantics></math></span>) at four different operating points on the motor&rsquo;s speed-torque characteristic curve.</p>
+<p><strong>Author:</strong> Steven Placzek<br>
+<strong>Course:</strong> EE-336 Electrical Energy Systems<br>
+<strong>Date:</strong> March 4, 2025<br>
+<strong>Tools:</strong> MATLAB, Python (<code>numpy</code>, <code>matplotlib</code>)</p>
+<hr>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>Given an induction motor with the following <strong>per-phase equivalent circuit parameters</strong>:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-center">Symbol</th>
+					<th class="align-right">Value</th>
+					<th class="align-left">Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Stator Resistance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">R_s</annotation></semantics></math></span></td>
+					<td class="align-right">0.5 Ω</td>
+					<td class="align-left">Winding resistance</td>
+			</tr>
+			<tr>
+					<td class="align-left">Stator Reactance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">X_s</annotation></semantics></math></span></td>
+					<td class="align-right">1.0 Ω</td>
+					<td class="align-left">Leakage reactance</td>
+			</tr>
+			<tr>
+					<td class="align-left">Magnetizing Reactance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">X_m</annotation></semantics></math></span></td>
+					<td class="align-right">25 Ω</td>
+					<td class="align-left">Core magnetization</td>
+			</tr>
+			<tr>
+					<td class="align-left">Rotor Resistance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">R_r</annotation></semantics></math></span></td>
+					<td class="align-right">0.6 Ω</td>
+					<td class="align-left">Referred to stator</td>
+			</tr>
+			<tr>
+					<td class="align-left">Rotor Reactance</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">X_r</annotation></semantics></math></span></td>
+					<td class="align-right">1.2 Ω</td>
+					<td class="align-left">Referred to stator</td>
+			</tr>
+			<tr>
+					<td class="align-left">Stator Voltage</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">V_s</annotation></semantics></math></span></td>
+					<td class="align-right">220 V</td>
+					<td class="align-left">Phase voltage</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/equivalent_circuit_hu_dd43bb85e62c77bc.webp 480w, /assets/img/ee336/assignment-06/equivalent_circuit_hu_13661cafef05bd7e.webp 800w, /assets/img/ee336/assignment-06/equivalent_circuit_hu_31ae67509a4a3a6c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/equivalent_circuit.png" width="1456" height="528" alt="Induction Motor Equivalent Circuit" loading="eager" decoding="async">
+        </picture><figcaption>Induction Motor Equivalent Circuit</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Per-phase equivalent circuit of the induction motor with stator impedance (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">R_s + jX_s</annotation></semantics></math></span>), magnetizing branch (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><msub><mi>X</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">jX_m</annotation></semantics></math></span>), and rotor branch (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>r</mi></msub><mi mathvariant="normal">/</mi><mi>s</mi><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">R_r/s + jX_r</annotation></semantics></math></span>).</p>
+</div>
+
+<hr>
+<h2 id="operating-points-on-speed-torque-curve">Operating Points on Speed-Torque Curve</h2>
+<p>The speed-torque curve defines four operating points with different <strong>slip values</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>):</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Operating Point</th>
+					<th class="align-center">Slip (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>)</th>
+					<th class="align-left">Operating Condition</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><strong>A</strong></td>
+					<td class="align-center">0.80</td>
+					<td class="align-left">Near stall (high slip, low speed)</td>
+			</tr>
+			<tr>
+					<td class="align-center"><strong>B</strong></td>
+					<td class="align-center">0.15</td>
+					<td class="align-left">Loaded operation</td>
+			</tr>
+			<tr>
+					<td class="align-center"><strong>C</strong></td>
+					<td class="align-center">0.05</td>
+					<td class="align-left">Light load</td>
+			</tr>
+			<tr>
+					<td class="align-center"><strong>D</strong></td>
+					<td class="align-center">0.01</td>
+					<td class="align-left">Near no-load (low slip, high speed)</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/speed_torque_curve_hu_8dfa2d0c91e411ef.webp 480w, /assets/img/ee336/assignment-06/speed_torque_curve_hu_77bdf1124f6a697d.webp 800w, /assets/img/ee336/assignment-06/speed_torque_curve_hu_a745d106243b7fec.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/speed_torque_curve.png" width="1742" height="782" alt="Speed-Torque Characteristic Curve" loading="eager" decoding="async">
+        </picture><figcaption>Speed-Torque Characteristic Curve</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Induction motor speed-torque curve showing operating points A (stall region), B (peak torque), C (normal operation), and D (no-load).
+</div>
+<hr>
+<h2 id="circuit-analysis-method">Circuit Analysis Method</h2>
+<p>The equivalent circuit is solved using <strong>complex impedance analysis</strong>. For each slip value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mi>r</mi></msub><mo>=</mo><mfrac><msub><mi>R</mi><mi>r</mi></msub><mi>s</mi></mfrac><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>r</mi></msub><mspace width="1em"/><mtext>(rotor branch impedance)</mtext></mrow><annotation encoding="application/x-tex">
+Z_r = \frac{R_r}{s} + jX_r \quad \text{(rotor branch impedance)}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mtext>parallel</mtext></msub><mo>=</mo><mfrac><mrow><mi>j</mi><msub><mi>X</mi><mi>m</mi></msub><mo>⋅</mo><msub><mi>Z</mi><mi>r</mi></msub></mrow><mrow><mi>j</mi><msub><mi>X</mi><mi>m</mi></msub><mo>+</mo><msub><mi>Z</mi><mi>r</mi></msub></mrow></mfrac><mspace width="1em"/><mtext>(magnetizing || rotor)</mtext></mrow><annotation encoding="application/x-tex">
+Z_{\text{parallel}} = \frac{jX_m \cdot Z_r}{jX_m + Z_r} \quad \text{(magnetizing || rotor)}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mtext>total</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>R</mi><mi>s</mi></msub><mo>+</mo><mi>j</mi><msub><mi>X</mi><mi>s</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>Z</mi><mtext>parallel</mtext></msub></mrow><annotation encoding="application/x-tex">
+Z_{\text{total}} = (R_s + jX_s) + Z_{\text{parallel}}
+</annotation></semantics></math></span><p>The <strong>stator current</strong> and <strong>voltages</strong> are then:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>I</mi><mo>ˉ</mo></mover><mi>s</mi></msub><mo>=</mo><mfrac><msub><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover><mi>s</mi></msub><msub><mi>Z</mi><mtext>total</mtext></msub></mfrac><mo separator="true">,</mo><mspace width="1em"/><msub><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover><mi>r</mi></msub><mo>=</mo><msub><mover accent="true"><mi>I</mi><mo>ˉ</mo></mover><mi>s</mi></msub><mo>⋅</mo><msub><mi>Z</mi><mtext>parallel</mtext></msub><mo separator="true">,</mo><mspace width="1em"/><msub><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover><mi>L</mi></msub><mo>=</mo><msub><mover accent="true"><mi>I</mi><mo>ˉ</mo></mover><mi>r</mi></msub><mo>⋅</mo><mfrac><msub><mi>R</mi><mi>r</mi></msub><mi>s</mi></mfrac></mrow><annotation encoding="application/x-tex">
+\bar{I}_s = \frac{\bar{V}_s}{Z_{\text{total}}}, \quad
+\bar{V}_r = \bar{I}_s \cdot Z_{\text{parallel}}, \quad
+\bar{V}_L = \bar{I}_r \cdot \frac{R_r}{s}
+</annotation></semantics></math></span><hr>
+<h2 id="part-1-phasor-diagrams-for-each-operating-point">Part 1: Phasor Diagrams for Each Operating Point</h2>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/phasor_op_A_hu_5e9ec47be4251e50.webp 480w, /assets/img/ee336/assignment-06/phasor_op_A_hu_6f5d43dbecfc1e81.webp 800w, /assets/img/ee336/assignment-06/phasor_op_A_hu_46c666679b0c6fa2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/phasor_op_A.png" width="1234" height="1179" alt="Operating Point A (s=0.80)" loading="eager" decoding="async">
+        </picture><figcaption>Operating Point A (s=0.80)</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/phasor_op_B_hu_9c0447bbb4caa498.webp 480w, /assets/img/ee336/assignment-06/phasor_op_B_hu_27ffb227deefb98a.webp 800w, /assets/img/ee336/assignment-06/phasor_op_B_hu_818b1e499c949d9d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/phasor_op_B.png" width="1234" height="1179" alt="Operating Point B (s=0.15)" loading="eager" decoding="async">
+        </picture><figcaption>Operating Point B (s=0.15)</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p><b>Left:</b> Operating Point A (high slip) — large stator current with significant phase lag; <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">V_L</annotation></semantics></math></span> is small due to high rotor current. <b>Right:</b> Operating Point B (loaded) — moderate current with balanced voltage distribution.</p>
+</div>
+
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/phasor_op_C_hu_7ee620da5aac9420.webp 480w, /assets/img/ee336/assignment-06/phasor_op_C_hu_445a096e8f7459ad.webp 800w, /assets/img/ee336/assignment-06/phasor_op_C_hu_46cabe7290584f8f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/phasor_op_C.png" width="1234" height="1179" alt="Operating Point C (s=0.05)" loading="eager" decoding="async">
+        </picture><figcaption>Operating Point C (s=0.05)</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/phasor_op_D_hu_106ffef06d971210.webp 480w, /assets/img/ee336/assignment-06/phasor_op_D_hu_49d14ec5f37583d0.webp 800w, /assets/img/ee336/assignment-06/phasor_op_D_hu_800f1e6e7433d1e3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/phasor_op_D.png" width="1234" height="1179" alt="Operating Point D (s=0.01)" loading="eager" decoding="async">
+        </picture><figcaption>Operating Point D (s=0.01)</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p><b>Left:</b> Operating Point C (light load) — smaller current, voltages converging toward <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">V_s</annotation></semantics></math></span>. <b>Right:</b> Operating Point D (no-load) — minimum current, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>r</mi></msub><mo>≈</mo><msub><mi>V</mi><mi>L</mi></msub><mo>≈</mo><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">V_r \approx V_L \approx V_s</annotation></semantics></math></span>.</p>
+</div>
+
+<h3 id="combined-phasor-diagram">Combined Phasor Diagram</h3>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-10 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/phasor_all_points_hu_9d57ed8347e871de.webp 480w, /assets/img/ee336/assignment-06/phasor_all_points_hu_5486769e7d6aabff.webp 800w, /assets/img/ee336/assignment-06/phasor_all_points_hu_99157c12f5529ea3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/phasor_all_points.png" width="1693" height="1479" alt="Combined Phasor Diagram" loading="eager" decoding="async">
+        </picture><figcaption>Combined Phasor Diagram</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Overlay of all four operating points showing the progression of phasor magnitudes and angles as slip decreases from stall (A) to no-load (D).
+</div>
+<hr>
+<h2 id="part-2-stator-current-magnitude-analysis">Part 2: Stator Current Magnitude Analysis</h2>
+<p><strong>Question:</strong> Which operating point has the largest stator current magnitude <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>I</mi><mi>s</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|I_s\|</annotation></semantics></math></span>?</p>
+<p><strong>Answer: Operating Point A</strong> (slip = 0.80) has the <strong>largest stator current</strong> at <strong>89.20 A</strong>.</p>
+<h3 id="physical-interpretation">Physical Interpretation</h3>
+<p>At <strong>high slip</strong> (low rotor speed), the effective rotor impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>r</mi></msub><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">R_r/s</annotation></semantics></math></span> becomes <strong>small</strong>, causing:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>As </mtext><mi>s</mi><mo>↑</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mfrac><msub><mi>R</mi><mi>r</mi></msub><mi>s</mi></mfrac><mo>↓</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msub><mi>Z</mi><mtext>total</mtext></msub><mo>↓</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi mathvariant="normal">∣</mi><msub><mi>I</mi><mi>s</mi></msub><mi mathvariant="normal">∣</mi><mo>↑</mo></mrow><annotation encoding="application/x-tex">
+\text{As } s \uparrow \implies \frac{R_r}{s} \downarrow \implies Z_{\text{total}} \downarrow \implies |I_s| \uparrow
+</annotation></semantics></math></span><p>This explains why <strong>inrush current at startup</strong> (when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s = 1</annotation></semantics></math></span>) can be 5-8× the rated full-load current.</p>
+<h3 id="numerical-results">Numerical Results</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Operating Point</th>
+					<th class="align-center">Slip</th>
+					<th class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>I</mi><mi>s</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|I_s\|</annotation></semantics></math></span> (A)</th>
+					<th class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>r</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_r\|</annotation></semantics></math></span> (V)</th>
+					<th class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mi>L</mi></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|V_L\|</annotation></semantics></math></span> (V)</th>
+					<th class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><msub><mi>I</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\angle I_s</annotation></semantics></math></span> (°)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><strong>A</strong></td>
+					<td class="align-center">0.80</td>
+					<td class="align-center"><strong>89.20</strong></td>
+					<td class="align-center">120.39</td>
+					<td class="align-center">63.81</td>
+					<td class="align-center">-61.36</td>
+			</tr>
+			<tr>
+					<td class="align-center">B</td>
+					<td class="align-center">0.15</td>
+					<td class="align-center">45.19</td>
+					<td class="align-center">178.00</td>
+					<td class="align-center">170.50</td>
+					<td class="align-center">-33.52</td>
+			</tr>
+			<tr>
+					<td class="align-center">C</td>
+					<td class="align-center">0.05</td>
+					<td class="align-center">19.27</td>
+					<td class="align-center">201.64</td>
+					<td class="align-center">200.64</td>
+					<td class="align-center">-33.39</td>
+			</tr>
+			<tr>
+					<td class="align-center">D</td>
+					<td class="align-center">0.01</td>
+					<td class="align-center">9.15</td>
+					<td class="align-center">209.79</td>
+					<td class="align-center">209.75</td>
+					<td class="align-center">-67.36</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-06/stator_current_comparison_hu_b9c0c0417431e417.webp 480w, /assets/img/ee336/assignment-06/stator_current_comparison_hu_685317b4e13265e6.webp 800w, /assets/img/ee336/assignment-06/stator_current_comparison_hu_fdd0f8da9c69c544.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-06/stator_current_comparison.png" width="1483" height="878" alt="Stator Current Comparison" loading="eager" decoding="async">
+        </picture><figcaption>Stator Current Comparison</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Bar chart comparing stator current magnitudes across operating points. The inverse relationship between slip and rotor impedance causes current to increase dramatically at high slip values.
+</div>
+<hr>
+<h2 id="key-observations">Key Observations</h2>
+<ol>
+<li>
+<p><strong>Voltage Behavior:</strong> As slip decreases (motor speeds up), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">V_r</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">V_L</annotation></semantics></math></span> approach <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">V_s</annotation></semantics></math></span> in both magnitude and phase angle.</p>
+</li>
+<li>
+<p><strong>Current Behavior:</strong> Stator current is <strong>maximum at high slip</strong> (near stall) and <strong>minimum at no-load</strong> — this is why motor protection circuits monitor startup current.</p>
+</li>
+<li>
+<p><strong>Phase Angle:</strong> The stator current lags the voltage significantly at both high and low slip, but for different reasons:</p>
+<ul>
+<li>High slip: Large reactive current through rotor inductance</li>
+<li>Low slip: Magnetizing current dominates (mostly reactive)</li>
+</ul>
+</li>
+<li>
+<p><strong>No-Load Condition (Point D):</strong> When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s \approx 0</annotation></semantics></math></span>, the rotor branch opens (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>r</mi></msub><mi mathvariant="normal">/</mi><mi>s</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">R_r/s \to \infty</annotation></semantics></math></span>), so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">I_s</annotation></semantics></math></span> becomes primarily the <strong>magnetizing current</strong> through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">X_m</annotation></semantics></math></span>.</p>
+</li>
+</ol>
+<hr>
+<h2 id="matlab-implementation">MATLAB Implementation</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="c">% Motor parameters</span>
+</span></span><span class="line"><span class="cl"><span class="n">Rs</span> <span class="p">=</span> <span class="mf">0.5</span><span class="p">;</span> <span class="n">Xs</span> <span class="p">=</span> <span class="mf">1.0</span><span class="p">;</span> <span class="n">Rr</span> <span class="p">=</span> <span class="mf">0.6</span><span class="p">;</span> <span class="n">Xr</span> <span class="p">=</span> <span class="mf">1.2</span><span class="p">;</span> <span class="n">Xm</span> <span class="p">=</span> <span class="mi">25</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">Vs</span> <span class="p">=</span> <span class="mi">220</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">Vs_complex</span> <span class="p">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">Vs</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">% Operating point slips</span>
+</span></span><span class="line"><span class="cl"><span class="n">slips</span> <span class="p">=</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="nb">i</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">slips</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">s</span> <span class="p">=</span> <span class="n">slips</span><span class="p">(</span><span class="nb">i</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Rr_s</span> <span class="p">=</span> <span class="n">Rr</span><span class="o">/</span><span class="n">s</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Zr</span> <span class="p">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">Rr_s</span><span class="p">,</span> <span class="n">Xr</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Zm</span> <span class="p">=</span> <span class="nb">complex</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">Xm</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Zs</span> <span class="p">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">Rs</span><span class="p">,</span> <span class="n">Xs</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">Z_parallel</span> <span class="p">=</span> <span class="p">(</span><span class="n">Zm</span> <span class="o">*</span> <span class="n">Zr</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">Zm</span> <span class="o">+</span> <span class="n">Zr</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Ztotal</span> <span class="p">=</span> <span class="n">Zs</span> <span class="o">+</span> <span class="n">Z_parallel</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">Is_complex</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="n">Vs_complex</span> <span class="o">/</span> <span class="n">Ztotal</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Vr_complex</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="n">Is_complex</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">*</span> <span class="n">Z_parallel</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c">% Current through rotor branch</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Ir</span> <span class="p">=</span> <span class="n">Vr_complex</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">/</span> <span class="n">Zr</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">VL_complex</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="n">Ir</span> <span class="o">*</span> <span class="nb">complex</span><span class="p">(</span><span class="n">Rr_s</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>The <strong>per-phase equivalent circuit</strong> assumes balanced three-phase operation with all core losses neglected.</li>
+<li>Real motors exhibit additional effects: saturation, skin effect, and mechanical losses.</li>
+<li>The slip values chosen represent typical points on a NEMA Design B motor characteristic.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

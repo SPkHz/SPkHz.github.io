@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articles · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Electrical engineering portfolio showcasing design projects, coursework, and research in RF wireless power transfer systems, analog, mixed-signal design, SDR signal processing, and measurement-driven project work.">
+<link rel="canonical" href="https://spkhz.github.io/articles/">
+
+<meta property="og:title" content="Articles">
+<meta property="og:url" content="https://spkhz.github.io/articles/">
+
+
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<h1>Technical Articles</h1>
+<h2 class="lede">Design write-ups, coursework summaries, and engineering deep dives.</h2>
+<p class="tags"><a href="/blog/tag/rf/">rf</a> • <a href="/blog/tag/microwave/">microwave</a> • <a href="/blog/tag/signal-processing/">signal-processing</a> • <a href="/blog/tag/control/">control</a> • <a href="/blog/tag/matching-networks/">matching-networks</a> • oscillators • amplifiers • <a href="/blog/tag/filters/">filters</a>
+ • <a href="/blog/category/coursework/">coursework</a> • Antenna Designs • millimeter-Wave Circuit Designs • Control-System Designs • Artificial Neural Network Designs • Silicon Photonic Devices • Laboratory Notebook Entries • Digital Signal Processing • Signals &amp; Systems • Written Essays &amp; Reports • Assignments &amp; Coursework • Fun</p>
+
+<section>
+<h2>Featured Projects</h2><div class="cards">
+
+<article class="card article-card"><a href="/blog/2025/ee470-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee470/Position_Full_Plot_hu_42ac76d6e7c60258.webp 480w, /assets/img/ee470/Position_Full_Plot_hu_387d7dae45a56522.webp 800w, /assets/img/ee470/Position_Full_Plot_hu_c632604e9dbc4a4c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee470/Position_Full_Plot.jpg" width="875" height="651" alt="" loading="lazy" decoding="async">
+</picture></figure>
+<p>Featured</p>
+<h3>Discrete-Time Control for Receiver Positioning and Satellite Tracking</h3></a><p>Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.</p>
+<p>5 min read · 2025</p>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-project-03/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design03/Design_Objective_hu_4f20df047aa372ce.webp 480w, /assets/img/ee456/design03/Design_Objective_hu_6281e1d5cdb97f0e.webp 800w, /assets/img/ee456/design03/Design_Objective_hu_ab59c50fdcad31d9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design03/Design_Objective.png" width="2666" height="1500" alt="" loading="lazy" decoding="async">
+</picture></figure>
+<p>Featured</p>
+<h3>Chebyshev Insertion-Loss Matching for a 10–20 GHz pHEMT Amplifier</h3></a><p></p>
+<p>2 min read · 2025</p>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_3be7b004ab43f5ae.webp 480w, /assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_3f5a1dc006ecb6f3.webp 800w, /assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_aed83e1807c0b252.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design01/ADS_all_TRL_Simulation.png" width="946" height="1051" alt="" loading="lazy" decoding="async">
+</picture></figure>
+<p>Featured</p>
+<h3>15 GHz HEMT Amplifier with IMN/OMN Synthesis and ADS/MATLAB Verification</h3></a><p></p>
+<p>2 min read · 2025</p>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee314-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_f36004e2efcfff37.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_2ec3fec356ed16ad.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_4801320bf1c0110a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots.JPG" width="3070" height="851" alt="" loading="lazy" decoding="async">
+</picture></figure>
+<p>Featured</p>
+<h3>GHz Transmission-Line Matching Networks with ADS and Microstrip Layout</h3></a><p></p>
+<p>2 min read · 2024</p>
+
+</article>
+
+</div></section>
+<section aria-label="Articles">
+<article class="card article-card"><a href="/blog/2025/ee456-design-project-05/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design05/thumbnail_hu_aad5064f62046afd.webp 480w, /assets/img/ee456/design05/thumbnail_hu_2945ce1d74a96e5b.webp 800w, /assets/img/ee456/design05/thumbnail_hu_3055d9516c9329ba.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design05/thumbnail.png" width="1280" height="720" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</h3></a><p></p>
+<p>May 08, 2025 · 2 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/oscillator/">oscillator</a> 
+<details><summary>+5 more</summary>
+<a href="/blog/tag/negative-resistance/">negative-resistance</a> <a href="/blog/tag/phemt/">phemt</a> <a href="/blog/tag/s-parameters/">s-parameters</a> <a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee212/Design_Model_hu_df873ffdf46aec8f.webp 480w, /assets/img/ee212/Design_Model_hu_7297db6bd7341c41.webp 800w, /assets/img/ee212/Design_Model_hu_739899ad62e605b0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee212/Design_Model.png" width="720" height="720" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Optimized Silicon Solar Cell Design</h3></a><p></p>
+<p>May 03, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee322-final-lab-portfolio-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee322/hero/Lab_05_Bode_Sim_Vs_Meas_Gain_Phase_hu_905414ff3dde1a4a.webp 480w, /assets/img/ee322/hero/Lab_05_Bode_Sim_Vs_Meas_Gain_Phase_hu_e8281b1d316a7f18.webp 800w, /assets/img/ee322/hero/Lab_05_Bode_Sim_Vs_Meas_Gain_Phase_hu_cf32da1766ddb9e7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee322/hero/Lab_05_Bode_Sim_Vs_Meas_Gain_Phase.png" width="1000" height="600" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</h3></a><p></p>
+<p>May 03, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-14/switch_signals_and_vload_hu_e7354cb1d5590c9c.webp 480w, /assets/img/ee336/assignment-14/switch_signals_and_vload_hu_5cb63c9cd0f3f8af.webp 800w, /assets/img/ee336/assignment-14/switch_signals_and_vload_hu_9db5053c41bd0e6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-14/switch_signals_and_vload.png" width="1775" height="1472" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Single-Phase H-Bridge Inverter Analysis</h3></a><p></p>
+<p>Apr 30, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee302-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee302/design01/design2_combined_response_hu_f637c5fa29fe079f.webp 480w, /assets/img/ee302/design01/design2_combined_response_hu_613de263a8f3b3d2.webp 800w, /assets/img/ee302/design01/design2_combined_response_hu_b2de80190e21fb19.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee302/design01/design2_combined_response.png" width="560" height="420" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</h3></a><p></p>
+<p>Apr 29, 2025 · 3 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/signal-processing/">signal-processing</a> <a href="/blog/tag/dsp/">dsp</a> <a href="/blog/tag/fir/">fir</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/filter-bank/">filter-bank</a> <a href="/blog/tag/audio/">audio</a> <a href="/blog/tag/audiogram/">audiogram</a> <a href="/blog/tag/equalization/">equalization</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee470-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee470/Position_Full_Plot_hu_42ac76d6e7c60258.webp 480w, /assets/img/ee470/Position_Full_Plot_hu_387d7dae45a56522.webp 800w, /assets/img/ee470/Position_Full_Plot_hu_c632604e9dbc4a4c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee470/Position_Full_Plot.jpg" width="875" height="651" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Discrete-Time Control for Receiver Positioning and Satellite Tracking</h3></a><p>Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.</p>
+<p>Apr 28, 2025 · 5 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/control-systems/">control-systems</a> <a href="/blog/tag/discrete-control/">discrete-control</a> <a href="/blog/tag/digital-control/">digital-control</a> 
+<details><summary>+7 more</summary>
+<a href="/blog/tag/state-space/">state-space</a> <a href="/blog/tag/pole-placement/">pole-placement</a> <a href="/blog/tag/zoh/">zoh</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/tag/simulink/">simulink</a> <a href="/blog/tag/satellite-tracking/">satellite-tracking</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee470-design-01-servomotor-control-sys-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee470/Position_Full_Plot_hu_42ac76d6e7c60258.webp 480w, /assets/img/ee470/Position_Full_Plot_hu_387d7dae45a56522.webp 800w, /assets/img/ee470/Position_Full_Plot_hu_c632604e9dbc4a4c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee470/Position_Full_Plot.jpg" width="875" height="651" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Discrete-Time Control System Design for a Satellite Receiver Servo-motor Actuator achieving Accurate Satellite-Sky Tracking</h3></a><p></p>
+<p>Apr 28, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee-456-design-project-04/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/00_cover_hu_b1d5081d83769c0.webp 480w, /assets/img/ee456/design04/00_cover_hu_34c3a9b6b3166a76.webp 800w, /assets/img/ee456/design04/00_cover_hu_ca2071d60fbc742e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/00_cover.png" width="2667" height="1500" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Design of an 8 GHz Maximum Absolute Gain (or MAG) Amplifier with Non-linear Simulations and IP3 Analysis</h3></a><p></p>
+<p>Apr 28, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/amplifier/">amplifier</a> 
+<details><summary>+8 more</summary>
+<a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/tag/mag/">mag</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/tag/keysight/">keysight</a> <a href="/blog/tag/harmonic-balance/">harmonic-balance</a> <a href="/blog/tag/ip3/">ip3</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-04-detailed-announcement/">
+
+
+<h3>Maximum-Available-Gain (MAG) Amplifier Design and Nonlinear Simulation at 8 GHz</h3></a><p></p>
+<p>Apr 28, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/mm-wave/">mm-wave</a> <a href="/blog/tag/amplifier/">amplifier</a> 
+<details><summary>+7 more</summary>
+<a href="/blog/tag/matching/">matching</a> <a href="/blog/tag/mag/">mag</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/tag/harmonic-balance/">harmonic-balance</a> <a href="/blog/tag/ip3/">ip3</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-13-boost-converter-analysis-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-13/boost_converter_circuit_hu_a7f01fd0a8786e72.webp 480w, /assets/img/ee336/assignment-13/boost_converter_circuit_hu_8f4183630d446da4.webp 800w, /assets/img/ee336/assignment-13/boost_converter_circuit_hu_4990511832d9d54b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-13/boost_converter_circuit.png" width="1270" height="838" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Boost Converter Analysis</h3></a><p></p>
+<p>Apr 21, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-project-03/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design03/Design_Objective_hu_4f20df047aa372ce.webp 480w, /assets/img/ee456/design03/Design_Objective_hu_6281e1d5cdb97f0e.webp 800w, /assets/img/ee456/design03/Design_Objective_hu_ab59c50fdcad31d9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design03/Design_Objective.png" width="2666" height="1500" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Chebyshev Insertion-Loss Matching for a 10–20 GHz pHEMT Amplifier</h3></a><p></p>
+<p>Apr 16, 2025 · 2 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/amplifier/">amplifier</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/phemt/">phemt</a> <a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/tag/chebyshev/">chebyshev</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-03-10-ghz-to-20-ghz-chebyshev-synthesis-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design03/ADS_Schematic_of_Design_hu_477659e89e76dcad.webp 480w, /assets/img/ee456/design03/ADS_Schematic_of_Design_hu_89835f00913d316d.webp 800w, /assets/img/ee456/design03/ADS_Schematic_of_Design_hu_79372c553886cd3b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design03/ADS_Schematic_of_Design.png" width="2666" height="1500" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Using Chebyshev Polynomials for the Synthesis of Impedance-Matching Networks</h3></a><p></p>
+<p>Apr 16, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-12-trl-voltage-regulation-and-surge-impedance-loading-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-12/two_port_model_hu_8ff7c018bfa517bf.webp 480w, /assets/img/ee336/assignment-12/two_port_model_hu_385f67f3a1c1dd58.webp 800w, /assets/img/ee336/assignment-12/two_port_model_hu_dd4b7c4e9ac77f29.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-12/two_port_model.png" width="1776" height="876" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Transmission Line Voltage Regulation and Surge Impedance Loading</h3></a><p></p>
+<p>Apr 14, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-11-transmission-line-abcd-parameters-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-11/phasor_diagram_B_hu_30b22fcc09793b20.webp 480w, /assets/img/ee336/assignment-11/phasor_diagram_B_hu_f1103b8d8d8c1339.webp 800w, /assets/img/ee336/assignment-11/phasor_diagram_B_hu_3be85c13d3925177.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-11/phasor_diagram_B.png" width="851" height="1330" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Transmission Line ABCD Parameters</h3></a><p></p>
+<p>Apr 14, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-10-gauss-seidel-power-flow-analysis-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-10/convergence_combined_hu_4b0bb9ceb45fefa4.webp 480w, /assets/img/ee336/assignment-10/convergence_combined_hu_a2c0e7276a48ea4d.webp 800w, /assets/img/ee336/assignment-10/convergence_combined_hu_1112678013ce5050.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-10/convergence_combined.png" width="1780" height="1480" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Iterative Gauss-Seidel Power Flow Analysis for Multi-Bus Power Networks</h3></a><p></p>
+<p>Apr 01, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee456-design-project-02/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design02/ADS_Complete_Schematic_hu_6b9c948af0bda4bf.webp 480w, /assets/img/ee456/design02/ADS_Complete_Schematic_hu_8c77039575f9e139.webp 800w, /assets/img/ee456/design02/ADS_Complete_Schematic_hu_4dde09074e9c1921.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design02/ADS_Complete_Schematic.png" width="2802" height="1147" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization</h3></a><p></p>
+<p>Mar 28, 2025 · 2 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/lna/">lna</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/noise-figure/">noise-figure</a> <a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/tag/smith-chart/">smith-chart</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-02-lna-matching-network-for-mgf4941al-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design02/Stab_Cirs_hu_12bfe55c305c60f0.webp 480w, /assets/img/ee456/design02/Stab_Cirs_hu_f734a728e1d34c09.webp 800w, /assets/img/ee456/design02/Stab_Cirs_hu_be0cf152bf522796.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design02/Stab_Cirs.png" width="1026" height="902" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>15 GHz Low-Noise Amplifier Input/Output Matching Network Design</h3></a><p></p>
+<p>Mar 28, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-09-generator-power-xfer-droop-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-09/problem1_power_angle_hu_e98fa618ad05de9e.webp 480w, /assets/img/ee336/assignment-09/problem1_power_angle_hu_5eac215b76afb1d7.webp 800w, /assets/img/ee336/assignment-09/problem1_power_angle_hu_7a83b5895dc5640.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-09/problem1_power_angle.png" width="1180" height="730" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Power Transfer &amp; Frequency Droop Analysis</h3></a><p></p>
+<p>Mar 26, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-06-induction-motor-phasor-analysis-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-06/phasor_all_points_hu_9d57ed8347e871de.webp 480w, /assets/img/ee336/assignment-06/phasor_all_points_hu_5486769e7d6aabff.webp 800w, /assets/img/ee336/assignment-06/phasor_all_points_hu_99157c12f5529ea3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-06/phasor_all_points.png" width="1693" height="1479" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Induction Motor Phasor Analysis</h3></a><p></p>
+<p>Mar 06, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_3be7b004ab43f5ae.webp 480w, /assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_3f5a1dc006ecb6f3.webp 800w, /assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_aed83e1807c0b252.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design01/ADS_all_TRL_Simulation.png" width="946" height="1051" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>15 GHz HEMT Amplifier with IMN/OMN Synthesis and ADS/MATLAB Verification</h3></a><p></p>
+<p>Feb 25, 2025 · 2 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/amplifier/">amplifier</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/hemts/">hemts</a> <a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/tag/s-parameters/">s-parameters</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee456-design-01-15ghz-gaas-hemt-amp-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design01/All_Params_vs_Frequency_ADS_ALL_TRLs_hu_b9746a7555d336a.webp 480w, /assets/img/ee456/design01/All_Params_vs_Frequency_ADS_ALL_TRLs_hu_a862de13aace96d2.webp 800w, /assets/img/ee456/design01/All_Params_vs_Frequency_ADS_ALL_TRLs_hu_ae70c49e055a8c01.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design01/All_Params_vs_Frequency_ADS_ALL_TRLs.png" width="1359" height="1283" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>15 GHz GaAs HEMT Amplifier Design</h3></a><p></p>
+<p>Feb 25, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-05-generators-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-05/slip_vs_speed_hu_4c0ad25aa79248d4.webp 480w, /assets/img/ee336/assignment-05/slip_vs_speed_hu_24d26537165ed431.webp 800w, /assets/img/ee336/assignment-05/slip_vs_speed_hu_ee9cb31584d9d106.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-05/slip_vs_speed.png" width="1480" height="880" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Induction Motor Slip Analysis</h3></a><p></p>
+<p>Feb 20, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-02-faradays-law-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-02/problem4_phasor_hu_d3fc4feba7149772.webp 480w, /assets/img/ee336/assignment-02/problem4_phasor_hu_cfa0b180b389572f.webp 800w, /assets/img/ee336/assignment-02/problem4_phasor_hu_995852707f405124.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-02/problem4_phasor.png" width="1473" height="888" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Faraday&#39;s Law, Synchronous Generator Speed, and Phasor Analysis</h3></a><p></p>
+<p>Feb 18, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/ee-336/">EE-336</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-04-autotransformer-ratings-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-04/04_power_comparison_hu_6b9b07e79abab9f6.webp 480w, /assets/img/ee336/assignment-04/04_power_comparison_hu_a101bc280fa81e9b.webp 800w, /assets/img/ee336/assignment-04/04_power_comparison_hu_625e9ee5c649d56.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-04/04_power_comparison.png" width="1479" height="782" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Autotransformer Power Rating</h3></a><p></p>
+<p>Feb 16, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-03-transformers-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-03/circuit_diagram_hu_c5d71a87e8d16ca7.webp 480w, /assets/img/ee336/assignment-03/circuit_diagram_hu_d059e63f736bcee3.webp 800w, /assets/img/ee336/assignment-03/circuit_diagram_hu_8241652013a60974.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-03/circuit_diagram.png" width="2082" height="1179" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Delta-Y Transformer Analysis</h3></a><p></p>
+<p>Feb 10, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2025/ee336-week-01-three-phase-power-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee336/assignment-01/delta_connected_circuit_hu_f0c5450e1b91573b.webp 480w, /assets/img/ee336/assignment-01/delta_connected_circuit_hu_4e294dd6f6e1d0d6.webp 800w, /assets/img/ee336/assignment-01/delta_connected_circuit_hu_9bc31799538e55ce.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee336/assignment-01/delta_connected_circuit.png" width="1334" height="1037" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Three-Phase Apparent Power</h3></a><p></p>
+<p>Jan 31, 2025 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2025/">2025</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-07-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/hero_hu_e2159b6cfe4bc2f.webp 480w, /assets/img/ee319/lab-07/hero_hu_a36b2dcc921152f6.webp 800w, /assets/img/ee319/lab-07/hero_hu_55642da2337ba60c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/hero.png" width="1600" height="900" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Differential and Instrumentation Amplifier CMRR Characterization</h3></a><p></p>
+<p>Dec 06, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/ee/">EE</a> <a href="/blog/category/319/">319</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee301-laplace-transform/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee301/ee301-lt-banner_hu_6f44400734974c8d.webp 480w, /assets/img/ee301/ee301-lt-banner_hu_7222d8f92cfb1587.webp 800w, /assets/img/ee301/ee301-lt-banner_hu_c8bbc9a44cef8e1e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee301/ee301-lt-banner.jpg" width="1598" height="470" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Laplace Transform Applications for System Analysis and Modeling</h3></a><p></p>
+<p>Dec 06, 2024 · 2 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/systems/">systems</a> <a href="/blog/tag/laplace-transform/">laplace-transform</a> <a href="/blog/tag/control/">control</a> 
+<details><summary>+4 more</summary>
+<a href="/blog/tag/stability/">stability</a> <a href="/blog/tag/modeling/">modeling</a> <a href="/blog/tag/transfer-functions/">transfer-functions</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee301-report-02-laplace-transform-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee301/ee301-lt-banner_hu_6f44400734974c8d.webp 480w, /assets/img/ee301/ee301-lt-banner_hu_7222d8f92cfb1587.webp 800w, /assets/img/ee301/ee301-lt-banner_hu_c8bbc9a44cef8e1e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee301/ee301-lt-banner.jpg" width="1598" height="470" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Laplace Transform Applications for System Analysis in Electrical Engineering</h3></a><p></p>
+<p>Dec 06, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-06-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-06/cover-bode-3db_hu_2979f47685ea75f9.webp 480w, /assets/img/ee319/lab-06/cover-bode-3db_hu_2d9402c4d18654b7.webp 800w, /assets/img/ee319/lab-06/cover-bode-3db_hu_fcc72b82016c63ae.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-06/cover-bode-3db.jpg" width="1247" height="693" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Measuring the Non-Ideal Characteristics of an Operational Amplifier (LM741)</h3></a><p></p>
+<p>Dec 03, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee301-fourier-transform/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee301/ee301-ft-banner_hu_187bce7711acd5ca.webp 480w, /assets/img/ee301/ee301-ft-banner_hu_b77680081b18f1ff.webp 800w, /assets/img/ee301/ee301-ft-banner_hu_1678d66e8d654c78.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee301/ee301-ft-banner.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Fourier Transform Applications for Signal Analysis in Engineering</h3></a><p></p>
+<p>Nov 27, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/signal-processing/">signal-processing</a> <a href="/blog/tag/fourier-transform/">fourier-transform</a> <a href="/blog/tag/spectral-analysis/">spectral-analysis</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/dsp/">dsp</a> <a href="/blog/tag/filtering/">filtering</a> <a href="/blog/tag/audio/">audio</a> <a href="/blog/tag/imaging/">imaging</a> <a href="/blog/tag/radar/">radar</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee301-report-01-fourier-transform-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee301/ee301-ft-banner_hu_187bce7711acd5ca.webp 480w, /assets/img/ee301/ee301-ft-banner_hu_b77680081b18f1ff.webp 800w, /assets/img/ee301/ee301-ft-banner_hu_1678d66e8d654c78.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee301/ee301-ft-banner.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Fourier Transform Applications for Signal Analysis in Electrical Engineering</h3></a><p></p>
+<p>Nov 27, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-05-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-05/cover_hu_668a85c642cf60ce.webp 480w, /assets/img/ee319/lab-05/cover_hu_74fbe30cc96c7bc5.webp 800w, /assets/img/ee319/lab-05/cover_hu_978e0f8b04798921.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-05/cover.png" width="1280" height="720" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Distortion Measurements of a Common-Emitter BJT Amplifier</h3></a><p></p>
+<p>Nov 26, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-04-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-04/circuit_schematic_hu_4c092c951aaad3df.webp 480w, /assets/img/ee319/lab-04/circuit_schematic_hu_8261e64b1198b55a.webp 800w, /assets/img/ee319/lab-04/circuit_schematic_hu_35ebf6afe0fa82df.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-04/circuit_schematic.png" width="2000" height="1125" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Common-Source MOSFET Amplifier Characterization</h3></a><p></p>
+<p>Nov 19, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee314-design-project-01/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_f36004e2efcfff37.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_2ec3fec356ed16ad.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_4801320bf1c0110a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots.JPG" width="3070" height="851" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>GHz Transmission-Line Matching Networks with ADS and Microstrip Layout</h3></a><p></p>
+<p>Nov 18, 2024 · 2 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/transmission-lines/">transmission-lines</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/impedance-matching/">impedance-matching</a> <a href="/blog/tag/smith-chart/">smith-chart</a> <a href="/blog/tag/microstrip/">microstrip</a> <a href="/blog/tag/s-parameters/">s-parameters</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee314-design-01-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee314/Microstrip_1_Layout_hu_ea639527851aad76.webp 480w, /assets/img/ee314/Microstrip_1_Layout_hu_2ff3a6ce4df2f572.webp 800w, /assets/img/ee314/Microstrip_1_Layout_hu_57b22f4efe7c58d5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee314/Microstrip_1_Layout.JPG" width="2942" height="1188" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Millimeter-Wave Impedance Matching Network Designs</h3></a><p></p>
+<p>Nov 18, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-03-small-signal-gain-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-03/midband-gain_hu_aca4d40f5872ea9f.webp 480w, /assets/img/ee319/lab-03/midband-gain_hu_aef2e8b4236a060d.webp 800w, /assets/img/ee319/lab-03/midband-gain_hu_44651f07c65fb169.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-03/midband-gain.png" width="2667" height="1500" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Utilizing Bode Plots to Determine Small-Signal Gain</h3></a><p></p>
+<p>Oct 15, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-02-active-band-pass-filter-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/thumbnail_hu_cf8c796a31e2ae09.webp 480w, /assets/img/ee319/lab-02/thumbnail_hu_b143805901dade3c.webp 800w, /assets/img/ee319/lab-02/thumbnail_hu_cb0016e70697ac9e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/thumbnail.png" width="1600" height="840" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Active Band-Pass Filter Measurement and Analysis</h3></a><p></p>
+<p>Oct 01, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-01-low-pass-filter-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/thumbnail_hu_2b7c825857af9c70.webp 480w, /assets/img/ee319/lab-01/lpf/thumbnail_hu_c71d02eba70b6261.webp 800w, /assets/img/ee319/lab-01/lpf/thumbnail_hu_30530a2b3bc229c9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-01/lpf/thumbnail.png" width="1200" height="675" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Low-Pass Filter Measurement and Analysis</h3></a><p></p>
+<p>Sep 04, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/category/coursework/">coursework</a> 
+
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-01-band-pass-filter-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/thumbnail_hu_d90ff33cd260ec48.webp 480w, /assets/img/ee319/lab-01/bpf/thumbnail_hu_3e2af58b613a8c8f.webp 800w, /assets/img/ee319/lab-01/bpf/thumbnail_hu_9cf274bb6a71a5f4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-01/bpf/thumbnail.png" width="1600" height="900" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>Passive RC Band-Pass Filter Measurement and Analysis</h3></a><p></p>
+<p>Sep 04, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/electronics/">electronics</a> <a href="/blog/tag/filters/">filters</a> <a href="/blog/tag/rc/">rc</a> 
+<details><summary>+6 more</summary>
+<a href="/blog/tag/band-pass/">band-pass</a> <a href="/blog/tag/bode/">bode</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/tag/ltspice/">ltspice</a> <a href="/blog/tag/digilent/">digilent</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+
+<article class="card article-card"><a href="/blog/2024/ee319-lab-01-high-pass-filter-detailed-announcement/">
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-01/hpf/thumbnail_hu_e6f01b5997a919b4.webp 480w, /assets/img/ee319/lab-01/hpf/thumbnail_hu_901733afadca6f8e.webp 800w, /assets/img/ee319/lab-01/hpf/thumbnail_hu_3c8342d69eb42672.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-01/hpf/thumbnail.jpg" width="900" height="560" alt="" loading="lazy" decoding="async">
+</picture></figure>
+
+<h3>High-Pass Filter Measurement Techniques</h3></a><p></p>
+<p>Sep 04, 2024 · 1 min read</p>
+
+
+
+
+<div class="tags"><a href="/blog/tag/circuits/">circuits</a> <a href="/blog/tag/filters/">filters</a> <a href="/blog/tag/bode-plot/">bode-plot</a> 
+<details><summary>+5 more</summary>
+<a href="/blog/tag/ltspice/">ltspice</a> <a href="/blog/tag/matlab/">matlab</a> <a href="/blog/tag/measurements/">measurements</a> <a href="/blog/tag/waveforms/">waveforms</a> <a href="/blog/category/coursework/">coursework</a> </details>
+<a href="/blog/2024/">2024</a></div>
+
+</article>
+</section>
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

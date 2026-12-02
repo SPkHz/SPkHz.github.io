@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="https://spkhz.github.io/">
+<title>Steven Placzek, Electrical Engineer</title><id>https://spkhz.github.io/</id>
+<link rel="self" href="https://spkhz.github.io/feed.xml"/><link rel="alternate" href="https://spkhz.github.io/"/>
+
+<updated>2025-05-08T23:46:00-05:00</updated>
+<author><name>Steven Placzek</name></author>
+
+
+
+<entry><title>Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</title><id>https://spkhz.github.io/blog/2025/ee456-design-project-05/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee456-design-project-05/"/>
+<published>2025-05-08T23:46:00-05:00</published><updated>2025-05-08T23:46:00-05:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I&amp;rsquo;ve published &lt;strong&gt;EE-456 (RF &amp;amp; mm-Wave Active Circuits) — Design Project 05&lt;/strong&gt;: an &lt;strong&gt;8 GHz negative-resistance oscillator&lt;/strong&gt; built around the &lt;strong&gt;Avago ATF-33143 GaAs pHEMT&lt;/strong&gt; (biased at &lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;V&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mi&gt;S&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;4&lt;/mn&gt;&lt;mtext&gt; V&lt;/mtext&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;V_{DS} = 4\ \text{V}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;, &lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;I&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;D&lt;/mi&gt;&lt;mi&gt;S&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;80&lt;/mn&gt;&lt;mtext&gt; mA&lt;/mtext&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;I_{DS} = 80\ \text{mA}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;) using &lt;strong&gt;common-gate topology with inductive gate feedback&lt;/strong&gt;.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;design-overview&#34;&gt;Design Overview&lt;/h2&gt;
+&lt;p&gt;The focus is &lt;strong&gt;oscillator synthesis via S-parameter manipulation&lt;/strong&gt;: converting the device to common-gate configuration, introducing deliberate instability through feedback, and designing transmission-line termination/resonator networks to satisfy the oscillation conditions.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Key design targets:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Oscillation frequency: 8 GHz&lt;/li&gt;
+&lt;li&gt;Optimize gate reactance
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;X&lt;/mi&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;X_B&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;to maximize
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mo stretchy=&#34;false&#34;&gt;∣&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;S&lt;/mi&gt;&lt;mn&gt;11&lt;/mn&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;∣&lt;/mo&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\lvert S_{11}\rvert&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;Synthesize termination network for target
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Γ&lt;/mi&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;0.5000&lt;/mn&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;∠&lt;/mi&gt;&lt;mn&gt;162.019&lt;/mn&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;°&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\Gamma_T = 0.5000 \angle 162.019°&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;Synthesize resonator network for target
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Γ&lt;/mi&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;0.7500&lt;/mn&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;∠&lt;/mi&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;127.733&lt;/mn&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;°&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\Gamma_R = 0.7500 \angle -127.733°&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;Verify
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mo stretchy=&#34;false&#34;&gt;∣&lt;/mo&gt;&lt;msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Γ&lt;/mi&gt;&lt;mtext&gt;in&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;⋅&lt;/mo&gt;&lt;msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Γ&lt;/mi&gt;&lt;mi&gt;R&lt;/mi&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;∣&lt;/mo&gt;&lt;mo&gt;&amp;gt;&lt;/mo&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\lvert\Gamma_{\text{in}} \cdot \Gamma_R\rvert &amp;gt; 1&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;with proper phase alignment&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;core-results&#34;&gt;Core Results&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Optimum feedback reactance:&lt;/strong&gt;&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;X&lt;/mi&gt;&lt;mrow&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;mo separator=&#34;true&#34;&gt;,&lt;/mo&gt;&lt;mtext&gt;opt&lt;/mtext&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mn&gt;130&lt;/mn&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Ω&lt;/mi&gt;&lt;mspace width=&#34;1em&#34;/&gt;&lt;mo&gt;⇒&lt;/mo&gt;&lt;mspace width=&#34;1em&#34;/&gt;&lt;msub&gt;&lt;mi&gt;L&lt;/mi&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;2.586&lt;/mn&gt;&lt;mtext&gt; nH&lt;/mtext&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+X_{B,\text{opt}} = +130\ \Omega \quad \Rightarrow \quad L_B = 2.586\ \text{nH}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;&lt;strong&gt;Verification with termination attached:&lt;/strong&gt;&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Γ&lt;/mi&gt;&lt;mtext&gt;in&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;0.8403&lt;/mn&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;∠&lt;/mi&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mn&gt;17.172&lt;/mn&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;°&lt;/mi&gt;&lt;mo separator=&#34;true&#34;&gt;,&lt;/mo&gt;&lt;mspace width=&#34;1em&#34;/&gt;&lt;msub&gt;&lt;mi&gt;Z&lt;/mi&gt;&lt;mtext&gt;in&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;146.305&lt;/mn&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Ω&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+\Gamma_{\text{in}} = 0.8403 \angle -17.172°, \quad Z_{\text{in}} = 146.305\ \Omega
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;The indefinite admittance matrix technique cleanly converts between device configurations, while parametric sweeps over feedback reactance reveal optimal operating points for maximum instability.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;whats-included&#34;&gt;What&amp;rsquo;s Included&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;MATLAB synthesis/verification scripts&lt;/li&gt;
+&lt;li&gt;Touchstone files for ATF-33143&lt;/li&gt;
+&lt;li&gt;Contour plots showing
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;Γ&lt;/mi&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;\Gamma_T&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;over the design space&lt;/li&gt;
+&lt;/ul&gt;
+&lt;figure&gt;&lt;picture&gt;
+&lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee456/design05/gammaT_contours_hu_c33c54bf75848969.webp 480w, /assets/img/ee456/design05/gammaT_contours_hu_836e2ba0b15f1ddf.webp 800w, /assets/img/ee456/design05/gammaT_contours_hu_ae3f47c111e67168.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+&lt;img src=&#34;/assets/img/ee456/design05/gammaT_contours.png&#34; width=&#34;2200&#34; height=&#34;1400&#34; alt=&#34;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+&lt;/picture&gt;&lt;figcaption&gt;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;See the &lt;a href=&#34;/projects/ee456_design_05/&#34;&gt;full project page&lt;/a&gt;
+ for detailed derivations, S-parameter tables, and network synthesis steps.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Optimized Silicon Solar Cell Design</title><id>https://spkhz.github.io/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/"/>
+<published>2025-05-03T11:22:00-04:00</published><updated>2025-05-03T11:22:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I have published a detailed announcement for &lt;strong&gt;Optimized Silicon Solar Cell Design&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Single-junction silicon PV cell optimized in ANSYS Lumerical DEVICE (AM1.5). 16.08% efficiency with Si3N4 ARC + Al contacts, plus cost and sustainability analysis.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;highlights&#34;&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Device Stack + Key Design Choices&lt;/li&gt;
+&lt;li&gt;Layer stack (modeled structure)&lt;/li&gt;
+&lt;li&gt;Doping + resistive assumptions (performance-driven)&lt;/li&gt;
+&lt;li&gt;Results (JV + Power Density)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;View the full project page here: &lt;a href=&#34;/projects/ee212_design_01_optimized_solar_cell/&#34;&gt;/projects/ee212_design_01_optimized_solar_cell/&lt;/a&gt;
+.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</title><id>https://spkhz.github.io/blog/2025/ee322-final-lab-portfolio-detailed-announcement/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee322-final-lab-portfolio-detailed-announcement/"/>
+<published>2025-05-03T07:03:00-04:00</published><updated>2025-05-03T07:03:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I have published a detailed announcement for &lt;strong&gt;eeLab II — Final Lab Portfolio&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;MOSFET characterization → amplifier design → differential pairs → VNA S-parameter de-embedding (LTspice • Python • LaTeX).&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;highlights&#34;&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Quick Links&lt;/li&gt;
+&lt;li&gt;Skills Demonstrated&lt;/li&gt;
+&lt;li&gt;Portfolio Contents&lt;/li&gt;
+&lt;li&gt;Highlights by Lab&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;View the full project page here: &lt;a href=&#34;/projects/ee322_final_lab_portfolio/&#34;&gt;/projects/ee322_final_lab_portfolio/&lt;/a&gt;
+.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Single-Phase H-Bridge Inverter Analysis</title><id>https://spkhz.github.io/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/"/>
+<published>2025-04-30T08:00:00-04:00</published><updated>2025-04-30T08:00:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I have published a detailed announcement for &lt;strong&gt;EE-336 Single-Phase H-Bridge Inverter Analysis&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;H-bridge inverter switching analysis and load voltage waveform generation (MATLAB • Power Electronics • DC-AC Conversion).&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;highlights&#34;&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Circuit Topology&lt;/li&gt;
+&lt;li&gt;Switching Logic&lt;/li&gt;
+&lt;li&gt;Given Switching Patterns&lt;/li&gt;
+&lt;li&gt;Solution: Load Voltage Waveform&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;View the full project page here: &lt;a href=&#34;/projects/ee336_week_14_h_bridge_inverter_analysis/&#34;&gt;/projects/ee336_week_14_h_bridge_inverter_analysis/&lt;/a&gt;
+.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</title><id>https://spkhz.github.io/blog/2025/ee302-design-project-01/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee302-design-project-01/"/>
+<published>2025-04-29T11:48:00-04:00</published><updated>2025-04-29T11:48:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I&amp;rsquo;ve published an &lt;strong&gt;EE-302 (Introduction to Digital Signal Processing)&lt;/strong&gt; project that designs a &lt;strong&gt;personalized audio equalizer&lt;/strong&gt; using a &lt;strong&gt;virtual FIR filterbank&lt;/strong&gt; for a &lt;strong&gt;hearing aid&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Given a user &lt;strong&gt;audiogram&lt;/strong&gt; (hearing loss vs. frequency), the goal is to synthesize a composite FIR magnitude response that applies &lt;strong&gt;frequency-dependent gain&lt;/strong&gt; to counteract the loss—ideally bringing the effective response back toward &lt;strong&gt;0 dB&lt;/strong&gt; across &lt;strong&gt;0–10 kHz&lt;/strong&gt; at &lt;strong&gt;&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;f&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;20&lt;/mn&gt;&lt;mtext&gt; kHz&lt;/mtext&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;f_s = 20~\text{kHz}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;/strong&gt;.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;core-idea-audiogram--compensation-target&#34;&gt;Core idea: audiogram → compensation target&lt;/h2&gt;
+&lt;p&gt;Audiogram loss points (in dB) are converted into a gain target and smoothed using &lt;strong&gt;PCHIP interpolation&lt;/strong&gt;, with small bandwidth padding around each point to avoid sharp transitions. Loss (dB) is mapped to linear gain via:&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;G&lt;/mi&gt;&lt;mtext&gt;linear&lt;/mtext&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msup&gt;&lt;mn&gt;10&lt;/mn&gt;&lt;mrow&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;msub&gt;&lt;mtext&gt;Loss&lt;/mtext&gt;&lt;mrow&gt;&lt;mi&gt;d&lt;/mi&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;/&lt;/mi&gt;&lt;mn&gt;20&lt;/mn&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+G_{\text{linear}} = 10^{(\text{Loss}_{dB}/20)}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;That target then drives the filter-bank synthesis.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;two-fir-filter-bank-architectures&#34;&gt;Two FIR filter-bank architectures&lt;/h2&gt;
+&lt;h3 id=&#34;design-1--wideband-overlapping-bands-fir2-n--300&#34;&gt;Design 1 — Wideband overlapping bands (fir2, N = 300)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;8 overlapping FIR bands&lt;/strong&gt; spanning 0–10 kHz&lt;/li&gt;
+&lt;li&gt;Designed using &lt;strong&gt;frequency-sampling&lt;/strong&gt; via &lt;code&gt;fir2&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Each band uses a controlled amplitude profile (plateau/triangle) and is scaled by the audiogram-derived gain&lt;/li&gt;
+&lt;li&gt;Produces a &lt;strong&gt;smoother overall correction&lt;/strong&gt;, at the cost of more filters and higher order&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;design-2--center-frequency-band-pass-bank-fir1-n--51&#34;&gt;Design 2 — Center-frequency band-pass bank (fir1, N = 51)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;5 Hamming-window band-pass FIR filters&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Designed using &lt;code&gt;fir1&lt;/code&gt;, centered near key audiogram regions&lt;/li&gt;
+&lt;li&gt;Reduced computational load with a more approximate fit to the compensation target&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;practical-validation-real-audio--spectral-analysis&#34;&gt;Practical validation: real audio + spectral analysis&lt;/h2&gt;
+&lt;p&gt;The composite FIR responses were applied to real audio (speech/music/noise). Spectral comparisons use &lt;strong&gt;Welch PSD&lt;/strong&gt; (Taylor window) to verify that energy is lifted in frequency regions associated with higher hearing-loss compensation targets.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;whats-included-in-the-repo&#34;&gt;What’s included in the repo&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;MATLAB implementations for both architectures:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;Design_1_Final.m&lt;/code&gt; (fir2-based bank)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;Design_2_Final.m&lt;/code&gt; (fir1-based bank)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Figures showing:
+&lt;ul&gt;
+&lt;li&gt;audiogram smoothing and gain target formation&lt;/li&gt;
+&lt;li&gt;individual band responses and combined compensation response&lt;/li&gt;
+&lt;li&gt;Welch spectrum comparisons (before vs after filtering)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;notes&#34;&gt;Notes&lt;/h2&gt;
+&lt;p&gt;This is a DSP design study—not a medical device. Real hearing aids must address compression, loudness growth, feedback cancellation, latency, and safety limits.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Discrete-Time Control for Receiver Positioning and Satellite Tracking</title><id>https://spkhz.github.io/blog/2025/ee470-design-project-01/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee470-design-project-01/"/>
+<published>2025-04-28T10:01:48-05:00</published><updated>2025-04-28T10:01:48-05:00</updated><summary>Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.</summary>
+<content type="html">&lt;p&gt;I&amp;rsquo;ve published &lt;strong&gt;EE-470 (Discrete Digital Computer Control Systems) - Final Design Project 01&lt;/strong&gt;: a &lt;strong&gt;discrete-time controller&lt;/strong&gt; for a &lt;strong&gt;servo-driven receiver positioning system&lt;/strong&gt; (satellite-tracking use case). The design target was a tight transient response - &lt;strong&gt;~1% overshoot&lt;/strong&gt; and &lt;strong&gt;~0.05 s peak time&lt;/strong&gt; - so the actuator can reposition quickly without hunting or ringing that would break alignment.&lt;/p&gt;
+&lt;p&gt;If you maintain alignment to a moving satellite, the control loop is the difference between &lt;em&gt;tracking&lt;/em&gt; and &lt;em&gt;chasing&lt;/em&gt;. This project is about making the digital controller behave like the continuous design &lt;strong&gt;on purpose&lt;/strong&gt;, not by luck.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;design-targets&#34;&gt;Design targets&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Plant:&lt;/strong&gt; 2nd-order servo positioning dynamics (position + velocity state model)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Controller:&lt;/strong&gt; discrete-time state feedback via &lt;strong&gt;pole placement&lt;/strong&gt; (&lt;code&gt;acker&lt;/code&gt;)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nominal sampling:&lt;/strong&gt; &lt;strong&gt;T_s = 0.01 s (100 Hz)&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Transient spec:&lt;/strong&gt; &lt;strong&gt;PO ~ 1%&lt;/strong&gt;, &lt;strong&gt;T_p ~ 0.05 s&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Validation:&lt;/strong&gt; MATLAB + Simulink, including a sampling-rate sweep (&lt;strong&gt;50 Hz -&amp;gt; 500 Hz&lt;/strong&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;system-model-plant&#34;&gt;System model (plant)&lt;/h2&gt;
+&lt;p&gt;The servo actuator was modeled from the open-loop transfer function:&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;G&lt;/mi&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mn&gt;6776.29&lt;/mn&gt;&lt;mrow&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mn&gt;48.27&lt;/mn&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+G_p(s) = \frac{6776.29}{s(s+48.27)}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;A continuous-time state-space model was constructed using states &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;x_1 = \theta&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt; and &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mover accent=&#34;true&#34;&gt;&lt;mi&gt;θ&lt;/mi&gt;&lt;mo&gt;˙&lt;/mo&gt;&lt;/mover&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;x_2 = \dot{\theta}&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;, then discretized using &lt;strong&gt;zero-order hold (ZOH)&lt;/strong&gt; for digital implementation.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;digital-control-design-discrete-pole-placement&#34;&gt;Digital control design (discrete pole placement)&lt;/h2&gt;
+&lt;p&gt;The continuous transient specs were converted into desired pole locations.&lt;/p&gt;
+&lt;p&gt;From percent overshoot and peak time:&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;ζ&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;ln&lt;/mi&gt;&lt;mo&gt;⁡&lt;/mo&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mi&gt;O&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;/&lt;/mi&gt;&lt;mn&gt;100&lt;/mn&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;msup&gt;&lt;mi&gt;π&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;msup&gt;&lt;mrow&gt;&lt;mi&gt;ln&lt;/mi&gt;&lt;mo&gt;⁡&lt;/mo&gt;&lt;/mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;P&lt;/mi&gt;&lt;mi&gt;O&lt;/mi&gt;&lt;mi mathvariant=&#34;normal&#34;&gt;/&lt;/mi&gt;&lt;mn&gt;100&lt;/mn&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+\zeta = -\frac{\ln(PO/100)}{\sqrt{\pi^2 + \ln^2(PO/100)}}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;π&lt;/mi&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;ω&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;ζ&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;mspace width=&#34;1em&#34;/&gt;&lt;mo&gt;⇒&lt;/mo&gt;&lt;mspace width=&#34;1em&#34;/&gt;&lt;msub&gt;&lt;mi&gt;ω&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mfrac&gt;&lt;mi&gt;π&lt;/mi&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;mi&gt;p&lt;/mi&gt;&lt;/msub&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;ζ&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;/mrow&gt;&lt;/mfrac&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+T_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}
+\quad\Rightarrow\quad
+\omega_n = \frac{\pi}{T_p\sqrt{1-\zeta^2}}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;Desired continuous poles:&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo separator=&#34;true&#34;&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;mi&gt;ζ&lt;/mi&gt;&lt;msub&gt;&lt;mi&gt;ω&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;mo&gt;±&lt;/mo&gt;&lt;mi&gt;j&lt;/mi&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;msub&gt;&lt;mi&gt;ω&lt;/mi&gt;&lt;mi&gt;n&lt;/mi&gt;&lt;/msub&gt;&lt;msqrt&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;ζ&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;/msqrt&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+s_{1,2} = -\zeta\omega_n \pm j\,\omega_n\sqrt{1-\zeta^2}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;Mapped into the z-plane at the chosen sample time &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;T_s&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;:&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;z&lt;/mi&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo separator=&#34;true&#34;&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;msup&gt;&lt;mi&gt;e&lt;/mi&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;mrow&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;mo separator=&#34;true&#34;&gt;,&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mrow&gt;&lt;/msub&gt;&lt;msub&gt;&lt;mi&gt;T&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;/msup&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+z_{1,2} = e^{s_{1,2}T_s}
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;State-feedback gains were computed by discrete pole placement (MATLAB &lt;code&gt;acker&lt;/code&gt;). For implementation, the controller was expressed in an output-feedback form:&lt;/p&gt;
+&lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34; display=&#34;block&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;G&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;msub&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;mo&gt;−&lt;/mo&gt;&lt;msub&gt;&lt;mi&gt;G&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mtext&gt; &lt;/mtext&gt;&lt;msub&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;r&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;
+u(k) = -G_1\,y_1(k) - G_2\,y_2(k) + r(k)
+&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;p&gt;where &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;y_1(k)&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt; is position and &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;y&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msub&gt;&lt;mo stretchy=&#34;false&#34;&gt;(&lt;/mo&gt;&lt;mi&gt;k&lt;/mi&gt;&lt;mo stretchy=&#34;false&#34;&gt;)&lt;/mo&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;y_2(k)&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt; is velocity.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;implementation-view-simulink&#34;&gt;Implementation view (Simulink)&lt;/h2&gt;
+&lt;div class=&#34;row justify-content-sm-center&#34;&gt;
+  &lt;div class=&#34;col-sm-8 mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1_hu_c507bc3ae576b42d.webp 480w, /assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1_hu_1e3ae3c026daca4e.webp 800w, /assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1_hu_3fb5ad4b941cbf34.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1.png&#34; width=&#34;2134&#34; height=&#34;1131&#34; alt=&#34;Simulink implementation (discrete controller &amp;#43; plant)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Simulink implementation (discrete controller + plant)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;col-sm-4 mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Continous_Sys_TF_hu_dcabee233026d747.webp 480w, /assets/img/ee470/Continous_Sys_TF_hu_ce9857d96f394f85.webp 800w, /assets/img/ee470/Continous_Sys_TF_hu_5c14d6c098966d4a.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Continous_Sys_TF.png&#34; width=&#34;2783&#34; height=&#34;610&#34; alt=&#34;Plant block diagram / scaling (continuous model reference)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Plant block diagram / scaling (continuous model reference)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;caption&#34;&gt;
+  Simulink was used to validate both the continuous reference design and the discrete controller behavior at the chosen sampling rate.
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;sampling-rate-sensitivity-50-hz---500-hz&#34;&gt;Sampling-rate sensitivity (50 Hz -&amp;gt; 500 Hz)&lt;/h2&gt;
+&lt;p&gt;Sampling rate is not a cosmetic setting - it changes the closed-loop behavior because the controller only updates at sample instants. This project explicitly swept sampling frequency to show how discretization artifacts appear and then disappear as &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;f&lt;/mi&gt;&lt;mi&gt;s&lt;/mi&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;f_s&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt; increases.&lt;/p&gt;
+&lt;h3 id=&#34;position-step-response-sweep&#34;&gt;Position step response sweep&lt;/h3&gt;
+&lt;div class=&#34;row&#34;&gt;
+  &lt;div class=&#34;col-sm mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Figure_1_Step_response_Pos_50Hz_hu_21ed7f29d4f645b2.webp 480w, /assets/img/ee470/Figure_1_Step_response_Pos_50Hz_hu_7156ec187f1c2bc2.webp 800w, /assets/img/ee470/Figure_1_Step_response_Pos_50Hz_hu_9a1fc79c2274cd11.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Figure_1_Step_response_Pos_50Hz.png&#34; width=&#34;2563&#34; height=&#34;1484&#34; alt=&#34;Position step response (50 Hz sampling)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Position step response (50 Hz sampling)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;col-sm mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Position_Full_Plot_hu_42ac76d6e7c60258.webp 480w, /assets/img/ee470/Position_Full_Plot_hu_387d7dae45a56522.webp 800w, /assets/img/ee470/Position_Full_Plot_hu_c632604e9dbc4a4c.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Position_Full_Plot.jpg&#34; width=&#34;875&#34; height=&#34;651&#34; alt=&#34;Position step response (100 Hz sampling)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Position step response (100 Hz sampling)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;col-sm mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Sweep_500Hz_Pos_hu_d84fda80d8044b78.webp 480w, /assets/img/ee470/Sweep_500Hz_Pos_hu_2efa57591ef1ff44.webp 800w, /assets/img/ee470/Sweep_500Hz_Pos_hu_6ef1c931d781e29d.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Sweep_500Hz_Pos.jpg&#34; width=&#34;821&#34; height=&#34;574&#34; alt=&#34;Position step response (500 Hz sampling)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Position step response (500 Hz sampling)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;caption&#34;&gt;
+  Position response sweep: increasing sampling frequency reduces discretization artifacts and improves overlay with the continuous reference.
+&lt;/div&gt;
+&lt;h3 id=&#34;velocity-step-response-sweep&#34;&gt;Velocity step response sweep&lt;/h3&gt;
+&lt;div class=&#34;row&#34;&gt;
+  &lt;div class=&#34;col-sm mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Figure_2_Step_Response_Vel_50Hz_hu_5e26aa7b55bda5fc.webp 480w, /assets/img/ee470/Figure_2_Step_Response_Vel_50Hz_hu_2ff0a91258339750.webp 800w, /assets/img/ee470/Figure_2_Step_Response_Vel_50Hz_hu_a6788756d01be870.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Figure_2_Step_Response_Vel_50Hz.png&#34; width=&#34;2570&#34; height=&#34;1484&#34; alt=&#34;Velocity step response (50 Hz sampling)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Velocity step response (50 Hz sampling)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;col-sm mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Velocity_Full_Plot_hu_78073d66cf99c7a4.webp 480w, /assets/img/ee470/Velocity_Full_Plot_hu_fc9940441c84eaf1.webp 800w, /assets/img/ee470/Velocity_Full_Plot_hu_332ccd9a1e1dbcd8.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Velocity_Full_Plot.jpg&#34; width=&#34;838&#34; height=&#34;676&#34; alt=&#34;Velocity step response (100 Hz sampling)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Velocity step response (100 Hz sampling)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+  &lt;div class=&#34;col-sm mt-3 mt-md-0&#34;&gt;
+    &lt;figure&gt;&lt;picture&gt;
+    &lt;source type=&#34;image/webp&#34; srcset=&#34;/assets/img/ee470/Sweep_500Hz_Vel_hu_be36abaa21464add.webp 480w, /assets/img/ee470/Sweep_500Hz_Vel_hu_fb1ec1e29ec65583.webp 800w, /assets/img/ee470/Sweep_500Hz_Vel_hu_45ea29355bf5ac8f.webp 1400w&#34; sizes=&#34;(max-width: 50rem) 96vw, 48rem&#34;&gt;
+    &lt;img src=&#34;/assets/img/ee470/Sweep_500Hz_Vel.jpg&#34; width=&#34;876&#34; height=&#34;631&#34; alt=&#34;Velocity step response (500 Hz sampling)&#34; loading=&#34;eager&#34; decoding=&#34;async&#34;&gt;
+    &lt;/picture&gt;&lt;figcaption&gt;Velocity step response (500 Hz sampling)&lt;/figcaption&gt;&lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&#34;caption&#34;&gt;
+  Velocity response sweep: discrete velocity feedback can amplify measurement noise in real hardware, so filtering and timing discipline matter.
+&lt;/div&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;performance-summary-100-hz-design-point&#34;&gt;Performance summary (100 Hz design point)&lt;/h2&gt;
+&lt;p&gt;At the nominal design rate (&lt;strong&gt;100 Hz&lt;/strong&gt;), the discrete controller closely matches the continuous transient performance.&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Metric&lt;/th&gt;
+					&lt;th class=&#34;align-right&#34;&gt;Continuous&lt;/th&gt;
+					&lt;th class=&#34;align-right&#34;&gt;Discrete&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Peak time&lt;/td&gt;
+					&lt;td class=&#34;align-right&#34;&gt;0.049 s&lt;/td&gt;
+					&lt;td class=&#34;align-right&#34;&gt;0.050 s&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Settling time (2%)&lt;/td&gt;
+					&lt;td class=&#34;align-right&#34;&gt;0.061 s&lt;/td&gt;
+					&lt;td class=&#34;align-right&#34;&gt;0.060 s&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Percent overshoot&lt;/td&gt;
+					&lt;td class=&#34;align-right&#34;&gt;0.98%&lt;/td&gt;
+					&lt;td class=&#34;align-right&#34;&gt;1.02%&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;hardware-feasibility-notes&#34;&gt;Hardware feasibility notes&lt;/h2&gt;
+&lt;p&gt;The report also documents what changes when you leave MATLAB:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sampling/timing:&lt;/strong&gt; interrupt-driven timing to maintain a stable 100 Hz loop (jitter shows up as phase noise in the control loop)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Noise:&lt;/strong&gt; velocity measurement filtering (derivative channels punish noise)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Limits:&lt;/strong&gt; saturation handling and anti-windup (for typical +/- 6 V drive constraints)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Deployment readiness:&lt;/strong&gt; I/O scaling and code-generation / rapid-prototyping considerations&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;whats-included&#34;&gt;What&amp;rsquo;s included&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Full technical report (PDF + source)&lt;/li&gt;
+&lt;li&gt;MATLAB scripts: discretization, pole placement, and plotting&lt;/li&gt;
+&lt;li&gt;Simulink model(s) + scope plots (position/velocity/control input)&lt;/li&gt;
+&lt;li&gt;Motor + gearhead specification appendix and compliance checks&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+</entry>
+<entry><title>Discrete-Time Control System Design for a Satellite Receiver Servo-motor Actuator achieving Accurate Satellite-Sky Tracking</title><id>https://spkhz.github.io/blog/2025/ee470-design-01-servomotor-control-sys-detailed-announcement/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee470-design-01-servomotor-control-sys-detailed-announcement/"/>
+<published>2025-04-28T09:00:00-05:00</published><updated>2025-04-28T09:00:00-05:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I have published a detailed announcement for &lt;strong&gt;Discrete Control System Design for Receiver Positioning and Accurate Satellite Tracking&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;highlights&#34;&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;System Model (Plant)&lt;/li&gt;
+&lt;li&gt;Digital Control Design (Pole Placement)&lt;/li&gt;
+&lt;li&gt;Implementation View (Simulink)&lt;/li&gt;
+&lt;li&gt;Sampling-Rate Sensitivity (50 Hz → 500 Hz)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;View the full project page here: &lt;a href=&#34;/projects/ee470_design_01_servomotor_control_sys/&#34;&gt;/projects/ee470_design_01_servomotor_control_sys/&lt;/a&gt;
+.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Design of an 8 GHz Maximum Absolute Gain (or MAG) Amplifier with Non-linear Simulations and IP3 Analysis</title><id>https://spkhz.github.io/blog/2025/ee-456-design-project-04/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee-456-design-project-04/"/>
+<published>2025-04-28T09:00:00-04:00</published><updated>2025-04-28T09:00:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;&lt;em&gt;Placeholder for EE-456 Design Project 04 detailed announcement.&lt;/em&gt;&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Maximum-Available-Gain (MAG) Amplifier Design and Nonlinear Simulation at 8 GHz</title><id>https://spkhz.github.io/blog/2025/ee456-design-04-detailed-announcement/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee456-design-04-detailed-announcement/"/>
+<published>2025-04-28T08:00:00-04:00</published><updated>2025-04-28T08:00:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I have published a detailed announcement for &lt;strong&gt;EE-456 Design Project 04 Published: MAG Amplifier Design &amp;amp; Non-Linear Simulation (8 GHz)&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Maximum-Available-Gain (MAG) amplifier design at 8 GHz using transmission-line + stub matching (ATF34143 pHEMT). Verified in MATLAB vs Keysight ADS; evaluated with 1 dB compression, harmonic balance, and two-tone IP3.&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;highlights&#34;&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Design setup&lt;/li&gt;
+&lt;li&gt;MAG solution (target reflection coefficients)&lt;/li&gt;
+&lt;li&gt;Matching networks (TL + stub topology)&lt;/li&gt;
+&lt;li&gt;Electrical lengths at &lt;span class=&#34;katex&#34;&gt;&lt;math xmlns=&#34;http://www.w3.org/1998/Math/MathML&#34;&gt;&lt;semantics&gt;&lt;mrow&gt;&lt;msub&gt;&lt;mi&gt;f&lt;/mi&gt;&lt;mn&gt;0&lt;/mn&gt;&lt;/msub&gt;&lt;/mrow&gt;&lt;annotation encoding=&#34;application/x-tex&#34;&gt;f_0&lt;/annotation&gt;&lt;/semantics&gt;&lt;/math&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;View the full project page here: &lt;a href=&#34;/projects/ee456_design_04/&#34;&gt;/projects/ee456_design_04/&lt;/a&gt;
+.&lt;/p&gt;
+</content>
+</entry>
+<entry><title>Boost Converter Analysis</title><id>https://spkhz.github.io/blog/2025/ee336-week-13-boost-converter-analysis-detailed-announcement/</id><link rel="alternate" href="https://spkhz.github.io/blog/2025/ee336-week-13-boost-converter-analysis-detailed-announcement/"/>
+<published>2025-04-21T08:00:00-04:00</published><updated>2025-04-21T08:00:00-04:00</updated><summary></summary>
+<content type="html">&lt;p&gt;I have published a detailed announcement for &lt;strong&gt;EE-336 Boost Converter Analysis&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;DC waveform analysis and boost converter duty cycle calculations (Week 13 Assignment • DC-DC Converters • Switching Power Supplies).&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;highlights&#34;&gt;Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Problem 1: Waveform DC Value Comparison&lt;/li&gt;
+&lt;li&gt;Solution&lt;/li&gt;
+&lt;li&gt;Problem 2: Boost Converter Analysis&lt;/li&gt;
+&lt;li&gt;Circuit Topology&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;View the full project page here: &lt;a href=&#34;/projects/ee336_week_13_boost_converter_analysis/&#34;&gt;/projects/ee336_week_13_boost_converter_analysis/&lt;/a&gt;
+.&lt;/p&gt;
+</content>
+</entry>
+</feed>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millimeter-Wave Impedance Matching Network Designs · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Transmission-line impedance matching in Keysight ADS — shunt-stub &#43; quarter-wave transformer designs (ideal &#43; microstrip), with Smith-chart synthesis and layout verification.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee314_design_01/">
+<meta property="og:description" content="Transmission-line impedance matching in Keysight ADS — shunt-stub &#43; quarter-wave transformer designs (ideal &#43; microstrip), with Smith-chart synthesis and layout verification.">
+<meta property="og:title" content="Millimeter-Wave Impedance Matching Network Designs">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee314_design_01/">
+<meta name="keywords" content="millimeter-wave, impedance matching, shunt stub, quarter-wave transformer, smith chart, keysight ads, microstrip layout">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee314/Microstrip_1_Layout.JPG">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Millimeter-Wave Impedance Matching Network Designs</h1>
+
+<p class="lede">Transmission-line impedance matching in Keysight ADS — shunt-stub &#43; quarter-wave transformer designs (ideal &#43; microstrip), with Smith-chart synthesis and layout verification.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-314 Electromagnetic Fields and Waves
+<strong>Project:</strong> Final Design Project - Design of mmWave Impedance Matching Networks
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2024-11-18 9:00 AM</p>
+<p>This project is my <strong>EE-314 (Electromagnetic Fields and Waves)</strong> final design project. The goal was to design and verify <strong>two transmission-line matching networks</strong> in the GHz range:</p>
+<ol>
+<li><strong>Shunt-stub matching network</strong> (multiple valid solutions)</li>
+<li><strong>Quarter-wave transformer matching network</strong> (short/long line solutions)</li>
+</ol>
+<p>Each network was completed in two forms:</p>
+<ul>
+<li><strong>Ideal transmission-line (TL)</strong> design and simulation in <strong>Keysight ADS</strong></li>
+<li><strong>Microstrip (MStrip)</strong> physical design using a defined substrate stackup, with <strong>layout-level verification</strong> and S-parameter performance checks.</li>
+</ul>
+<hr>
+<h2 id="tools--workflow">Tools + Workflow</h2>
+<ul>
+<li><strong>Smith chart synthesis</strong> to determine electrical lengths and characteristic impedances</li>
+<li><strong>ADS S-parameter simulations</strong> over a GHz sweep (project spans a 3.5–4.5 GHz style range in the provided schematics)</li>
+<li><strong>Microstrip implementation</strong> using the specified substrate parameters (shown in the ADS setup screenshots)</li>
+<li><strong>Layout generation</strong> and geometry verification (line widths/lengths, connectivity, ports)</li>
+</ul>
+<hr>
+<h2 id="results-summary">Results Summary</h2>
+<h3 id="shunt-stub-matching">Shunt-Stub Matching</h3>
+<ul>
+<li>Multiple solutions were produced (e.g., <strong>open-circuit vs short-circuit stubs</strong>, and alternative placements/lengths).</li>
+<li>Each solution was validated in:
+<ul>
+<li><strong>ADS ideal TL</strong></li>
+<li><strong>ADS microstrip</strong></li>
+<li><strong>Layout view</strong></li>
+</ul>
+</li>
+</ul>
+<h3 id="quarter-wave-transformer-matching">Quarter-Wave Transformer Matching</h3>
+<ul>
+<li>Implemented using standard <strong>λ/4 transformer logic</strong>, with <strong>two valid line-length choices</strong> (short/long alternatives).</li>
+<li>Verified in:
+<ul>
+<li><strong>ADS ideal TL</strong></li>
+<li><strong>ADS microstrip</strong></li>
+<li><strong>Layout view</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="substrate--stackup-used-microstrip">Substrate / Stackup Used (Microstrip)</h2>
+<p>The ADS microstrip designs use a defined substrate setup (shown in the ADS schematics), including:</p>
+<ul>
+<li>dielectric thickness and permittivity settings</li>
+<li>conductor thickness</li>
+<li>loss tangent / conductivity style parameters</li>
+</ul>
+<p>This ensures the microstrip results reflect realistic dispersion/loss compared to ideal TL models.</p>
+<hr>
+<h2 id="design-artifacts-gallery">Design Artifacts (Gallery)</h2>
+<h3 id="1-shunt-stub-solutions">1. Shunt-Stub Solutions</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Schematic_hu_37afbf4ed0642811.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Schematic_hu_3359d8f0261bf991.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Schematic_hu_2ef7d47c312a1e88.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Schematic.JPG" width="2535" height="1239" alt="Shunt-stub solution 1 (open-circuit) schematic" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 1 (open-circuit) schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_f36004e2efcfff37.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_2ec3fec356ed16ad.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots_hu_4801320bf1c0110a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots.JPG" width="3070" height="851" alt="Shunt-stub solution 1 (open-circuit) plots" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 1 (open-circuit) plots</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_2_SC_Schematic_hu_d63afaaa9e193891.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_2_SC_Schematic_hu_bb7e5d312310ecf4.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_2_SC_Schematic_hu_d968a7dceed9fe29.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_2_SC_Schematic.JPG" width="2576" height="1217" alt="Shunt-stub solution 2 (short-circuit) schematic" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 2 (short-circuit) schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_2_SC_Plots_hu_d0e136f1a2347acd.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_2_SC_Plots_hu_47d014355e993be9.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_2_SC_Plots_hu_14623098d24e8985.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_2_SC_Plots.JPG" width="2190" height="732" alt="Shunt-stub solution 2 (short-circuit) plots" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 2 (short-circuit) plots</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_3_SC_Schematic_hu_9fee1e155552f7f0.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_3_SC_Schematic_hu_ba573418389b2647.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_3_SC_Schematic_hu_1130992b0dd76329.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_3_SC_Schematic.JPG" width="2558" height="1253" alt="Shunt-stub solution 3 (short-circuit) schematic" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 3 (short-circuit) schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_3_SC_Plots_hu_bded7869986f74ec.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_3_SC_Plots_hu_c01e9abef66b8692.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_3_SC_Plots_hu_6a88a5addc0198ce.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_3_SC_Plots.JPG" width="3267" height="1036" alt="Shunt-stub solution 3 (short-circuit) plots" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 3 (short-circuit) plots</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_4_OC_Schematic_hu_86740419a59ffcc6.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_4_OC_Schematic_hu_f7216795553d9764.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_4_OC_Schematic_hu_51ae33d239aabf6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_4_OC_Schematic.JPG" width="2484" height="1204" alt="Shunt-stub solution 4 (open-circuit) schematic" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 4 (open-circuit) schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Shunt_Stub_Soln_4_OC_Plots_hu_bab7ccc934826af4.webp 480w, /assets/img/ee314/Shunt_Stub_Soln_4_OC_Plots_hu_660b9cd7f9a048d3.webp 800w, /assets/img/ee314/Shunt_Stub_Soln_4_OC_Plots_hu_8c30316e5789299.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Shunt_Stub_Soln_4_OC_Plots.JPG" width="2219" height="731" alt="Shunt-stub solution 4 (open-circuit) plots" loading="eager" decoding="async">
+    </picture><figcaption>Shunt-stub solution 4 (open-circuit) plots</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Four shunt-stub matching solutions showing both open-circuit (OC) and short-circuit (SC) stub configurations with their corresponding S-parameter plots.
+</div>
+<hr>
+<h3 id="2-quarter-wave-transformer-solutions">2. Quarter-Wave Transformer Solutions</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/QWT_Soln_1_Schematic_hu_5dc809218afc6e70.webp 480w, /assets/img/ee314/QWT_Soln_1_Schematic_hu_fe9dff4d264aea4e.webp 800w, /assets/img/ee314/QWT_Soln_1_Schematic_hu_c34705574e70454e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/QWT_Soln_1_Schematic.JPG" width="2928" height="1135" alt="Quarter-wave transformer solution 1 schematic" loading="eager" decoding="async">
+    </picture><figcaption>Quarter-wave transformer solution 1 schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/QWT_Soln_1_Plots_hu_53b58e8ba21e4ccf.webp 480w, /assets/img/ee314/QWT_Soln_1_Plots_hu_f1df5fe020bf597d.webp 800w, /assets/img/ee314/QWT_Soln_1_Plots_hu_5f2dedcac11a7c18.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/QWT_Soln_1_Plots.JPG" width="3304" height="1147" alt="Quarter-wave transformer solution 1 plots" loading="eager" decoding="async">
+    </picture><figcaption>Quarter-wave transformer solution 1 plots</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/QWT_Soln_2_Schematic_hu_bb460fad508054fb.webp 480w, /assets/img/ee314/QWT_Soln_2_Schematic_hu_3cd7924f2ef9f9e8.webp 800w, /assets/img/ee314/QWT_Soln_2_Schematic_hu_27b9115d5ce254a1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/QWT_Soln_2_Schematic.JPG" width="2887" height="1178" alt="Quarter-wave transformer solution 2 schematic" loading="eager" decoding="async">
+    </picture><figcaption>Quarter-wave transformer solution 2 schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/QWT_Soln_2_Plots_hu_bbbcbaac42394d6e.webp 480w, /assets/img/ee314/QWT_Soln_2_Plots_hu_318804e94f707873.webp 800w, /assets/img/ee314/QWT_Soln_2_Plots_hu_e94e375dbbf53e15.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/QWT_Soln_2_Plots.JPG" width="3262" height="989" alt="Quarter-wave transformer solution 2 plots" loading="eager" decoding="async">
+    </picture><figcaption>Quarter-wave transformer solution 2 plots</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Two quarter-wave transformer matching solutions with their corresponding S-parameter plots.
+</div>
+<hr>
+<h3 id="3-microstrip-mstrip-implementation--layout">3. Microstrip (MStrip) Implementation + Layout</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Microstrip_1_Schematic_hu_abb19d0d28c1f3ce.webp 480w, /assets/img/ee314/Microstrip_1_Schematic_hu_ff0912a5e25db4de.webp 800w, /assets/img/ee314/Microstrip_1_Schematic_hu_474aa625d121126.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Microstrip_1_Schematic.JPG" width="2770" height="1244" alt="Microstrip implementation 1 schematic" loading="eager" decoding="async">
+    </picture><figcaption>Microstrip implementation 1 schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Microstrip_1_Layout_hu_ea639527851aad76.webp 480w, /assets/img/ee314/Microstrip_1_Layout_hu_2ff3a6ce4df2f572.webp 800w, /assets/img/ee314/Microstrip_1_Layout_hu_57b22f4efe7c58d5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Microstrip_1_Layout.JPG" width="2942" height="1188" alt="Microstrip implementation 1 layout" loading="eager" decoding="async">
+    </picture><figcaption>Microstrip implementation 1 layout</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Microstrip_1_Plots_hu_5b336b405fb04d33.webp 480w, /assets/img/ee314/Microstrip_1_Plots_hu_571371a40d476025.webp 800w, /assets/img/ee314/Microstrip_1_Plots_hu_c45af9f9d151ed75.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Microstrip_1_Plots.JPG" width="3274" height="1049" alt="Microstrip implementation 1 plots" loading="eager" decoding="async">
+    </picture><figcaption>Microstrip implementation 1 plots</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Microstrip_2_Schematic_hu_2947c2fd34942d8f.webp 480w, /assets/img/ee314/Microstrip_2_Schematic_hu_156cd2a67e119103.webp 800w, /assets/img/ee314/Microstrip_2_Schematic_hu_d9bc78aaefcbb558.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Microstrip_2_Schematic.JPG" width="2887" height="1189" alt="Microstrip implementation 2 schematic" loading="eager" decoding="async">
+    </picture><figcaption>Microstrip implementation 2 schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Microstrip_2_Layout_hu_216526ed42ad148f.webp 480w, /assets/img/ee314/Microstrip_2_Layout_hu_1f0241d462fab21e.webp 800w, /assets/img/ee314/Microstrip_2_Layout_hu_34e761a4975d02a9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Microstrip_2_Layout.JPG" width="2915" height="1111" alt="Microstrip implementation 2 layout" loading="eager" decoding="async">
+    </picture><figcaption>Microstrip implementation 2 layout</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee314/Microstrip_2_Plots_hu_f6a8837cce473d79.webp 480w, /assets/img/ee314/Microstrip_2_Plots_hu_8491d8c7bf1aaad7.webp 800w, /assets/img/ee314/Microstrip_2_Plots_hu_4d5570645bf87a7b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee314/Microstrip_2_Plots.JPG" width="3290" height="1008" alt="Microstrip implementation 2 plots" loading="eager" decoding="async">
+    </picture><figcaption>Microstrip implementation 2 plots</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Microstrip lines were dimensioned from the substrate definition, then verified in layout to ensure physical realizability and correct connectivity.
+</div>
+<hr>
+<hr>
+<h2 id="repository-contents">Repository Contents</h2>
+<p>This repo is organized so someone can reproduce the work end-to-end:</p>
+<ul>
+<li><code>report/</code> — final submitted PDF</li>
+<li><code>ads/</code> — ADS workspace(s): ideal TL + microstrip + layouts</li>
+<li><code>images/</code> — exported figures used on this page</li>
+<li><code>notes/</code> — Smith-chart scans + handwritten derivations (as images/PDF)</li>
+</ul>
+<hr>
+<h2 id="download">Download</h2>
+<ul>
+<li><strong>Full report PDF:</strong> <a href="/assets/pdf/ee314/EE_314_Design_Project_Placzek.pdf">EE_314_Design_Project_Placzek.pdf</a>
+</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

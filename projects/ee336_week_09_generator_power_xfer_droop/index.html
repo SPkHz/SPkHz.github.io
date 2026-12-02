@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Transfer &amp; Frequency Droop Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Generator power transfer calculation via transformer and frequency droop characteristic analysis for parallel generators (Per-unit analysis • Power-angle relationship • Droop control).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_09_generator_power_xfer_droop/">
+<meta property="og:description" content="Generator power transfer calculation via transformer and frequency droop characteristic analysis for parallel generators (Per-unit analysis • Power-angle relationship • Droop control).">
+<meta property="og:title" content="Power Transfer &amp; Frequency Droop Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_09_generator_power_xfer_droop/">
+<meta name="keywords" content="power transfer, frequency droop, per-unit system, power-angle equation, parallel generators, power systems">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-09/problem1_power_angle.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Power Transfer &amp; Frequency Droop Analysis</h1>
+
+<p class="lede">Generator power transfer calculation via transformer and frequency droop characteristic analysis for parallel generators (Per-unit analysis • Power-angle relationship • Droop control).</p>
+
+
+<p>This assignment analyzes <strong>real power transfer</strong> from a generator to the grid through a transformer using <strong>per-unit analysis</strong>, and examines <strong>frequency droop characteristics</strong> for parallel generator operation.</p>
+<p><strong>Author:</strong> Steven Placzek<br>
+<strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Date:</strong> March 25, 2025</p>
+<hr>
+<h2 id="problem-1-generator-power-transfer-via-transformer">Problem 1: Generator Power Transfer via Transformer</h2>
+<h3 id="problem-statement">Problem Statement</h3>
+<p>Consider a generator connected to the transmission system via a transformer:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Generator base voltage</td>
+					<td class="align-right">23 kV</td>
+			</tr>
+			<tr>
+					<td class="align-left">Transformer reactance</td>
+					<td class="align-right">5% (p.u.)</td>
+			</tr>
+			<tr>
+					<td class="align-left">Transformer turns ratio</td>
+					<td class="align-right">1:5</td>
+			</tr>
+			<tr>
+					<td class="align-left">System base power</td>
+					<td class="align-right">200 MVA</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Question:</strong> How much real power does the generator transfer to the grid when its voltage is <strong>22.5 kV</strong> and <strong>leads</strong> the grid voltage by <strong>5 degrees</strong>?</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-09/problem1_circuit_hu_845d25e4a94396ba.webp 480w, /assets/img/ee336/assignment-09/problem1_circuit_hu_c014482b84062cf5.webp 800w, /assets/img/ee336/assignment-09/problem1_circuit_hu_c18decba89d5dd17.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-09/problem1_circuit.png" width="1244" height="580" alt="Generator-Transformer-Grid System" loading="eager" decoding="async">
+    </picture><figcaption>Generator-Transformer-Grid System</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Single-line diagram of the generator connected to the infinite bus (grid) via a step-up transformer.
+</div>
+<hr>
+<h3 id="solution">Solution</h3>
+<h4 id="step-1-establish-base-values">Step 1: Establish Base Values</h4>
+<p>The transformer has a 1:5 turns ratio, which sets up two voltage zones:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>23</mn><mtext> kV</mtext><mspace width="1em"/><mtext>(generator side)</mtext></mrow><annotation encoding="application/x-tex">
+V_{base,1} = 23 \text{ kV} \quad \text{(generator side)}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>23</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>115</mn><mtext> kV</mtext><mspace width="1em"/><mtext>(grid side)</mtext></mrow><annotation encoding="application/x-tex">
+V_{base,2} = 23 \times 5 = 115 \text{ kV} \quad \text{(grid side)}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mrow><mi>b</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub><mo>=</mo><mn>200</mn><mtext> MVA</mtext></mrow><annotation encoding="application/x-tex">
+S_{base} = 200 \text{ MVA}
+</annotation></semantics></math></span><h4 id="step-2-convert-to-per-unit-values">Step 2: Convert to Per-Unit Values</h4>
+<p><strong>Generator voltage:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mrow><mi>g</mi><mi>e</mi><mi>n</mi></mrow></msub><mo>=</mo><mfrac><mn>22.5</mn><mn>23</mn></mfrac><mi mathvariant="normal">∠</mi><mn>5</mn><mi mathvariant="normal">°</mi><mo>=</mo><mn>0.9783</mn><mi mathvariant="normal">∠</mi><mn>5</mn><mi mathvariant="normal">°</mi><mtext> p.u.</mtext></mrow><annotation encoding="application/x-tex">
+\tilde{V}_{gen} = \frac{22.5}{23} \angle 5° = 0.9783 \angle 5° \text{ p.u.}
+</annotation></semantics></math></span><p><strong>Grid voltage</strong> (given as 112.5 kV on the HV side):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msub><mo>=</mo><mfrac><mn>112.5</mn><mn>115</mn></mfrac><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi><mo>=</mo><mn>0.9783</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi><mtext> p.u.</mtext></mrow><annotation encoding="application/x-tex">
+\tilde{V}_{grid} = \frac{112.5}{115} \angle 0° = 0.9783 \angle 0° \text{ p.u.}
+</annotation></semantics></math></span><p><strong>Transformer reactance:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mrow><mi>g</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>0.05</mn><mtext> p.u.</mtext></mrow><annotation encoding="application/x-tex">
+X_{g1} = 0.05 \text{ p.u.}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-09/problem1_pu_circuit_hu_5329f88f0fec6830.webp 480w, /assets/img/ee336/assignment-09/problem1_pu_circuit_hu_4e8afe0799812ada.webp 800w, /assets/img/ee336/assignment-09/problem1_pu_circuit_hu_7d2c445c8fa7f9c9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-09/problem1_pu_circuit.png" width="1244" height="580" alt="Per-Unit Equivalent Circuit" loading="eager" decoding="async">
+    </picture><figcaption>Per-Unit Equivalent Circuit</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Per-unit equivalent circuit for power transfer analysis. The transformer is represented by its series reactance.
+</div>
+<h4 id="step-3-apply-power-transfer-formula">Step 3: Apply Power Transfer Formula</h4>
+<p>For a lossless transmission element, real power transfer is given by:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi>g</mi><mi>e</mi><mi>n</mi></mrow></msub><mo>⋅</mo><msub><mi>V</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msub></mrow><mi>X</mi></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+P = \frac{V_{gen} \cdot V_{grid}}{X} \sin(\delta)
+</annotation></semantics></math></span><p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>5</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\delta = 5°</annotation></semantics></math></span> is the power angle (phase difference between generator and grid voltages).</p>
+<p>Substituting values:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>p</mi><mi>u</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>0.9783</mn><mo>×</mo><mn>0.9783</mn></mrow><mn>0.05</mn></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>5</mn><mi mathvariant="normal">°</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+P_{pu} = \frac{0.9783 \times 0.9783}{0.05} \sin(5°)
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>p</mi><mi>u</mi></mrow></msub><mo>=</mo><mfrac><mn>0.9571</mn><mn>0.05</mn></mfrac><mo>×</mo><mn>0.0872</mn><mo>=</mo><mn>19.14</mn><mo>×</mo><mn>0.0872</mn><mo>=</mo><mn>1.668</mn><mtext> p.u.</mtext></mrow><annotation encoding="application/x-tex">
+P_{pu} = \frac{0.9571}{0.05} \times 0.0872 = 19.14 \times 0.0872 = 1.668 \text{ p.u.}
+</annotation></semantics></math></span><h4 id="step-4-convert-to-physical-units">Step 4: Convert to Physical Units</h4>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>P</mi><mo>=</mo><mn>1.668</mn><mo>×</mo><mn>200</mn><mtext> MVA</mtext><mo>=</mo><mn>333.6</mn><mtext> MW</mtext><mo>≈</mo><mn>334</mn><mtext> MW</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{P = 1.668 \times 200 \text{ MVA} = 333.6 \text{ MW} \approx 334 \text{ MW}}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-09/problem1_power_angle_hu_e98fa618ad05de9e.webp 480w, /assets/img/ee336/assignment-09/problem1_power_angle_hu_5eac215b76afb1d7.webp 800w, /assets/img/ee336/assignment-09/problem1_power_angle_hu_7a83b5895dc5640.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-09/problem1_power_angle.png" width="1180" height="730" alt="Power-Angle Characteristic" loading="eager" decoding="async">
+    </picture><figcaption>Power-Angle Characteristic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Power-angle (P-δ) curve showing the operating point at δ = 5°. The sinusoidal relationship governs steady-state power transfer between synchronous machines.
+</div>
+<hr>
+<h2 id="problem-2-frequency-droop-characteristics">Problem 2: Frequency Droop Characteristics</h2>
+<h3 id="problem-statement-1">Problem Statement</h3>
+<p>Consider the following frequency droop characteristics for two generators with the <strong>same no-load frequency</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>N</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{NL}</annotation></semantics></math></span>:</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-09/problem2_droop_hu_b3340107a5783e69.webp 480w, /assets/img/ee336/assignment-09/problem2_droop_hu_b9c06ed0a9788a63.webp 800w, /assets/img/ee336/assignment-09/problem2_droop_hu_8536eefd74d9d88a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-09/problem2_droop.png" width="1330" height="880" alt="Droop Characteristics" loading="eager" decoding="async">
+    </picture><figcaption>Droop Characteristics</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Frequency droop characteristics for generators A and B. Generator A has a shallower slope (2% droop), while Generator B has a steeper slope (4% droop).
+</div>
+<p><strong>Questions:</strong></p>
+<ol>
+<li>Which generator is <strong>more heavily loaded</strong> compared to its rating?</li>
+<li>When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{grid}</annotation></semantics></math></span> changes, which generator has a <strong>larger change in load</strong> compared to its rating?</li>
+</ol>
+<hr>
+<h3 id="solution-1">Solution</h3>
+<h4 id="droop-control-fundamentals">Droop Control Fundamentals</h4>
+<p>The frequency droop characteristic relates generator frequency to power output:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo>=</mo><msub><mi>f</mi><mrow><mi>N</mi><mi>L</mi></mrow></msub><mo>−</mo><mi>R</mi><mo>⋅</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">
+f = f_{NL} - R \cdot P
+</annotation></semantics></math></span><p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> is the droop coefficient (slope). <strong>Droop percentage</strong> is defined as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Droop %</mtext><mo>=</mo><mfrac><mrow><msub><mi>f</mi><mrow><mi>N</mi><mi>L</mi></mrow></msub><mo>−</mo><msub><mi>f</mi><mrow><mi>F</mi><mi>L</mi></mrow></msub></mrow><msub><mi>f</mi><mrow><mi>N</mi><mi>L</mi></mrow></msub></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">
+\text{Droop \%} = \frac{f_{NL} - f_{FL}}{f_{NL}} \times 100\%
+</annotation></semantics></math></span><p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>F</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{FL}</annotation></semantics></math></span> is the frequency at full load.</p>
+<h4 id="analysis-of-the-droop-curves">Analysis of the Droop Curves</h4>
+<p>From the characteristic curves at grid frequency <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{grid}</annotation></semantics></math></span>:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Generator</th>
+					<th class="align-left">Droop</th>
+					<th class="align-right">Loading at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{grid}</annotation></semantics></math></span></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">A</td>
+					<td class="align-left">2% (shallower)</td>
+					<td class="align-right">~50%</td>
+			</tr>
+			<tr>
+					<td class="align-left">B</td>
+					<td class="align-left">4% (steeper)</td>
+					<td class="align-right">~25%</td>
+			</tr>
+	</tbody>
+</table>
+<h4 id="answer-1-more-heavily-loaded-generator">Answer 1: More Heavily Loaded Generator</h4>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext mathvariant="bold">Generator</mtext><mtext> </mtext><mtext mathvariant="bold">A</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\textbf{Generator A}}
+</annotation></semantics></math></span><p><strong>Reasoning:</strong> At the operating frequency <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">f_{grid}</annotation></semantics></math></span>, Generator A intersects at approximately <strong>50% of its rated capacity</strong>, while Generator B operates at only <strong>25%</strong>. Therefore, A is more heavily loaded relative to its rating.</p>
+<h4 id="answer-2-larger-load-change-with-frequency">Answer 2: Larger Load Change with Frequency</h4>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-09/problem2_frequency_change_hu_33bef6cb3d540b80.webp 480w, /assets/img/ee336/assignment-09/problem2_frequency_change_hu_29058a88b6b4dfa7.webp 800w, /assets/img/ee336/assignment-09/problem2_frequency_change_hu_8a8ce1d5dd213ab3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-09/problem2_frequency_change.png" width="1330" height="880" alt="Response to Frequency Change" loading="eager" decoding="async">
+    </picture><figcaption>Response to Frequency Change</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  When grid frequency drops from f₁ to f₂, Generator A experiences a larger percentage change in power output due to its shallower droop slope.
+</div>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext mathvariant="bold">Generator</mtext><mtext> </mtext><mtext mathvariant="bold">A</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\textbf{Generator A}}
+</annotation></semantics></math></span><p><strong>Reasoning:</strong> A shallower droop slope means that for the same frequency deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\Delta f</annotation></semantics></math></span>, the generator experiences a <strong>larger change in power output</strong> (as a percentage of rating):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>P</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><mi>R</mi></mfrac></mrow><annotation encoding="application/x-tex">
+\Delta P = \frac{\Delta f}{R}
+</annotation></semantics></math></span><p>Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>A</mi></msub><mo>&lt;</mo><msub><mi>R</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">R_A &lt; R_B</annotation></semantics></math></span> (shallower slope = smaller droop coefficient), we have:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mi>A</mi></msub><mo>&gt;</mo><mi mathvariant="normal">Δ</mi><msub><mi>P</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">
+\Delta P_A &gt; \Delta P_B
+</annotation></semantics></math></span><p>Generator A is <strong>more responsive</strong> to frequency changes, making it pick up (or shed) a larger share of load during transients.</p>
+<hr>
+<h2 id="key-concepts-summary">Key Concepts Summary</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-09/solution_summary_hu_a5bc34a36c95d40d.webp 480w, /assets/img/ee336/assignment-09/solution_summary_hu_a841c36543cc2c4d.webp 800w, /assets/img/ee336/assignment-09/solution_summary_hu_3ad8b9c98a013661.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-09/solution_summary.png" width="1751" height="730" alt="Solution Summary" loading="eager" decoding="async">
+    </picture><figcaption>Solution Summary</figcaption></figure>
+  </div>
+</div>
+<h3 id="power-transfer-problem-1">Power Transfer (Problem 1)</h3>
+<ul>
+<li>Per-unit analysis simplifies calculations across transformer voltage zones</li>
+<li>Power transfer follows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mrow><mi>X</mi></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P = \frac{V_1 V_2}{X} \sin(\delta)</annotation></semantics></math></span></li>
+<li>Small angles: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">\sin(\delta) \approx \delta</annotation></semantics></math></span> provides good approximation</li>
+</ul>
+<h3 id="droop-control-problem-2">Droop Control (Problem 2)</h3>
+<ul>
+<li><strong>Less droop (shallower slope):</strong> More responsive, larger load share changes</li>
+<li><strong>More droop (steeper slope):</strong> Less responsive, more stable load sharing</li>
+<li>Droop control enables <strong>automatic load sharing</strong> among parallel generators</li>
+</ul>
+<hr>
+<h2 id="notes">Notes</h2>
+<p>This analysis assumes ideal conditions (lossless transformer, infinite bus). In practice, transformer resistance, line impedance, and generator dynamics introduce additional considerations for power system stability analysis.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB © · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Electrical engineering portfolio showcasing design projects, coursework, and research in RF wireless power transfer systems, analog, mixed-signal design, SDR signal processing, and measurement-driven project work.">
+<link rel="canonical" href="https://spkhz.github.io/blog/2025/ee302-design-project-01/">
+
+<meta property="og:title" content="Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©">
+<meta property="og:url" content="https://spkhz.github.io/blog/2025/ee302-design-project-01/">
+<meta name="keywords" content="signal-processing, dsp, fir, filter-bank, audio, audiogram, equalization, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee302/design01/design2_combined_response.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</h1>
+
+<p class="byline">Created on <time datetime="2025-04-29T11:48:00-04:00">April 29, 2025</time>
+</p>
+<p class="tags"><a href="/blog/2025/">2025</a>
+ <a href="/blog/tag/signal-processing/">signal-processing</a> <a href="/blog/tag/dsp/">dsp</a> <a href="/blog/tag/fir/">fir</a> <a href="/blog/tag/filter-bank/">filter-bank</a> <a href="/blog/tag/audio/">audio</a> <a href="/blog/tag/audiogram/">audiogram</a> <a href="/blog/tag/equalization/">equalization</a> <a href="/blog/tag/matlab/">matlab</a>
+ <a href="/blog/category/coursework/">coursework</a></p>
+
+
+<p>I&rsquo;ve published an <strong>EE-302 (Introduction to Digital Signal Processing)</strong> project that designs a <strong>personalized audio equalizer</strong> using a <strong>virtual FIR filterbank</strong> for a <strong>hearing aid</strong>.</p>
+<p>Given a user <strong>audiogram</strong> (hearing loss vs. frequency), the goal is to synthesize a composite FIR magnitude response that applies <strong>frequency-dependent gain</strong> to counteract the loss—ideally bringing the effective response back toward <strong>0 dB</strong> across <strong>0–10 kHz</strong> at <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>20</mn><mtext> kHz</mtext></mrow><annotation encoding="application/x-tex">f_s = 20~\text{kHz}</annotation></semantics></math></span></strong>.</p>
+<hr>
+<h2 id="core-idea-audiogram--compensation-target">Core idea: audiogram → compensation target</h2>
+<p>Audiogram loss points (in dB) are converted into a gain target and smoothed using <strong>PCHIP interpolation</strong>, with small bandwidth padding around each point to avoid sharp transitions. Loss (dB) is mapped to linear gain via:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mtext>linear</mtext></msub><mo>=</mo><msup><mn>10</mn><mrow><mo stretchy="false">(</mo><msub><mtext>Loss</mtext><mrow><mi>d</mi><mi>B</mi></mrow></msub><mi mathvariant="normal">/</mi><mn>20</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">
+G_{\text{linear}} = 10^{(\text{Loss}_{dB}/20)}
+</annotation></semantics></math></span><p>That target then drives the filter-bank synthesis.</p>
+<hr>
+<h2 id="two-fir-filter-bank-architectures">Two FIR filter-bank architectures</h2>
+<h3 id="design-1--wideband-overlapping-bands-fir2-n--300">Design 1 — Wideband overlapping bands (fir2, N = 300)</h3>
+<ul>
+<li><strong>8 overlapping FIR bands</strong> spanning 0–10 kHz</li>
+<li>Designed using <strong>frequency-sampling</strong> via <code>fir2</code></li>
+<li>Each band uses a controlled amplitude profile (plateau/triangle) and is scaled by the audiogram-derived gain</li>
+<li>Produces a <strong>smoother overall correction</strong>, at the cost of more filters and higher order</li>
+</ul>
+<h3 id="design-2--center-frequency-band-pass-bank-fir1-n--51">Design 2 — Center-frequency band-pass bank (fir1, N = 51)</h3>
+<ul>
+<li><strong>5 Hamming-window band-pass FIR filters</strong></li>
+<li>Designed using <code>fir1</code>, centered near key audiogram regions</li>
+<li>Reduced computational load with a more approximate fit to the compensation target</li>
+</ul>
+<hr>
+<h2 id="practical-validation-real-audio--spectral-analysis">Practical validation: real audio + spectral analysis</h2>
+<p>The composite FIR responses were applied to real audio (speech/music/noise). Spectral comparisons use <strong>Welch PSD</strong> (Taylor window) to verify that energy is lifted in frequency regions associated with higher hearing-loss compensation targets.</p>
+<hr>
+<h2 id="whats-included-in-the-repo">What’s included in the repo</h2>
+<ul>
+<li>MATLAB implementations for both architectures:
+<ul>
+<li><code>Design_1_Final.m</code> (fir2-based bank)</li>
+<li><code>Design_2_Final.m</code> (fir1-based bank)</li>
+</ul>
+</li>
+<li>Figures showing:
+<ul>
+<li>audiogram smoothing and gain target formation</li>
+<li>individual band responses and combined compensation response</li>
+<li>Welch spectrum comparisons (before vs after filtering)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="notes">Notes</h2>
+<p>This is a DSP design study—not a medical device. Real hearing aids must address compression, loudness growth, feedback cancellation, latency, and safety limits.</p>
+
+</article>
+
+<nav class="related" aria-label="Related articles"><h2>Related articles</h2>
+<ul>
+<li><a href="/blog/2025/ee456-design-project-05/">Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</a></li>
+<li><a href="/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/">Optimized Silicon Solar Cell Design</a></li>
+<li><a href="/blog/2025/ee322-final-lab-portfolio-detailed-announcement/">Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</a></li>
+<li><a href="/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/">Single-Phase H-Bridge Inverter Analysis</a></li>
+<li><a href="/blog/2025/ee470-design-project-01/">Discrete-Time Control for Receiver Positioning and Satellite Tracking</a></li></ul></nav>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

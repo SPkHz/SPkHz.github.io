@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Section Quarter-Wave Impedance Transformer · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Butterworth and Chebyshev matching networks compared with a microstrip verification of the Chebyshev design.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee414_design_04_quarter_wave_impedance_transformer/">
+<meta property="og:description" content="Butterworth and Chebyshev matching networks compared with a microstrip verification of the Chebyshev design.">
+<meta property="og:title" content="Multi-Section Quarter-Wave Impedance Transformer">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee414_design_04_quarter_wave_impedance_transformer/">
+<meta name="keywords" content="rf, impedance-matching">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee414/ee414_design_04_quarter_wave_impedance_transformer/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Multi-Section Quarter-Wave Impedance Transformer</h1>
+
+<p class="lede">Butterworth and Chebyshev matching networks compared with a microstrip verification of the Chebyshev design.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-414 — Microwave Engineering<br>
+<strong>Project:</strong> Design Project 04<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-04-30<br>
+<strong>Tools:</strong> MATLAB and ADS</p>
+<p>This transformer matches a 50 Ω source to a 100 Ω load. The ideal transmission-line synthesis compares a maximally flat Butterworth response with an equal-ripple Chebyshev response. The Chebyshev design needs fewer sections and is the one carried into the microstrip simulation.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Source impedance</td>
+					<td>50 Ω</td>
+			</tr>
+			<tr>
+					<td>Load impedance</td>
+					<td>100 Ω</td>
+			</tr>
+			<tr>
+					<td>Center frequency</td>
+					<td>8 GHz</td>
+			</tr>
+			<tr>
+					<td>Minimum bandwidth</td>
+					<td>6.4 GHz</td>
+			</tr>
+			<tr>
+					<td>Minimum return loss</td>
+					<td>30 dB</td>
+			</tr>
+			<tr>
+					<td>Microstrip substrate</td>
+					<td>Duroid 6010LM</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="bandwidth-and-retuning">Bandwidth and retuning</h2>
+<p>The initial and step-discontinuity baseline microstrip variants fall short on bandwidth. Retuning the Chebyshev design brings both the plain and explicit-discontinuity models above the bandwidth target. The comparison uses the source and load impedances from the specification.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Design</th>
+					<th class="align-right">Bandwidth at the return-loss threshold</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Ideal Butterworth</td>
+					<td class="align-right">6.75 GHz</td>
+			</tr>
+			<tr>
+					<td>Ideal Chebyshev</td>
+					<td class="align-right">6.94 GHz</td>
+			</tr>
+			<tr>
+					<td>Retuned microstrip</td>
+					<td class="align-right">7.716 GHz</td>
+			</tr>
+			<tr>
+					<td>Retuned microstrip with explicit steps</td>
+					<td class="align-right">7.668 GHz</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee414/ee414_design_04_quarter_wave_impedance_transformer/figure-1_hu_4f9a378e3c0bf11e.webp 480w, /assets/img/ee414/ee414_design_04_quarter_wave_impedance_transformer/figure-1_hu_a800cb9a14514f7e.webp 800w, /assets/img/ee414/ee414_design_04_quarter_wave_impedance_transformer/figure-1_hu_879b2dbb7ce95fa.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee414/ee414_design_04_quarter_wave_impedance_transformer/figure-1.png" width="1087" height="567" alt="Transmission magnitudes of the ideal Butterworth and Chebyshev transformer designs" loading="lazy" decoding="async">
+</picture><figcaption>Transmission magnitudes of the ideal Butterworth and Chebyshev transformer designs</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee414/EE_414_Design_Project_04_Placzek_Presentation.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

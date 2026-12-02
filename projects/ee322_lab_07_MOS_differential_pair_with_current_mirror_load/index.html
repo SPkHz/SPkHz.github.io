@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of the MOS Differential Pair (with a Current Mirror Load) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Differential-to-single-ended MOS amplifier using an ALD1105 current-mirror load; DC operating point, differential/common-mode gain, and CMRR (2025-04-08).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_07_MOS_differential_pair_with_current_mirror_load/">
+<meta property="og:description" content="Differential-to-single-ended MOS amplifier using an ALD1105 current-mirror load; DC operating point, differential/common-mode gain, and CMRR (2025-04-08).">
+<meta property="og:title" content="Analysis of the MOS Differential Pair (with a Current Mirror Load)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_07_MOS_differential_pair_with_current_mirror_load/">
+<meta name="keywords" content="mos differential pair, current mirror load, ald1105, differential gain, common-mode gain, cmrr, ltspice, lab measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-07/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Analysis of the MOS Differential Pair (with a Current Mirror Load)</h1>
+
+<p class="lede">Differential-to-single-ended MOS amplifier using an ALD1105 current-mirror load; DC operating point, differential/common-mode gain, and CMRR (2025-04-08).</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#hardware-and-tools">Hardware and tools</a></li>
+    <li><a href="#circuit-configurations">Circuit configurations</a>
+      <ul>
+        <li><a href="#common-mode-dc-bias-and-common-mode-test">Common-mode (DC bias and common-mode test)</a></li>
+        <li><a href="#differential-mode-gain-test">Differential-mode (gain test)</a></li>
+      </ul>
+    </li>
+    <li><a href="#experiment-1--dc-operating-point">Experiment 1 — DC operating point</a>
+      <ul>
+        <li><a href="#measured-tail-resistance">Measured tail resistance</a></li>
+        <li><a href="#dc-summary-table">DC summary table</a></li>
+        <li><a href="#device-mismatch-observation">Device mismatch observation</a></li>
+      </ul>
+    </li>
+    <li><a href="#experiment-2--ac-response-and-cmrr">Experiment 2 — AC response and CMRR</a>
+      <ul>
+        <li><a href="#small-signal-relationships-used">Small-signal relationships used</a></li>
+        <li><a href="#ac-summary-single-ended-output">AC summary (single-ended output)</a></li>
+        <li><a href="#output-waveforms">Output waveforms</a></li>
+      </ul>
+    </li>
+    <li><a href="#discussion">Discussion</a></li>
+    <li><a href="#reproducibility-notes">Reproducibility notes</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></nav>
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 07 &ndash; MOS Differential Pair with a Current Mirror Load</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-04-08</li>
+<li><strong>Tools:</strong> Analog Discovery Studio • LTspice • Python</li>
+</ul>
+<hr>
+<p>This lab characterizes a <strong>MOS differential pair</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_1, Q_2</annotation></semantics></math></span>) with a <strong>PMOS current-mirror active load</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>Q</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">Q_3, Q_4</annotation></semantics></math></span>), implemented using the <strong>ALD1105 matched MOSFET array</strong>. The circuit operates as a <strong>differential-to-single-ended amplifier</strong>, where the output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">v_O</annotation></semantics></math></span> is taken from one side of the differential pair.</p>
+<p>Primary goals:</p>
+<ul>
+<li>Measure the <strong>DC operating point</strong> and compare against an LTspice operating-point simulation.</li>
+<li>Measure the <strong>differential-mode gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span>, <strong>common-mode gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span>, and compute <strong>CMRR</strong>.</li>
+<li>Identify practical non-idealities that reduce gain and CMRR (device mismatch, finite output resistance, finite tail impedance).</li>
+</ul>
+<p><strong>Key measured results (single-ended output):</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span> = <strong>24.161 V/V</strong> (<strong>27.662 dB</strong>)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span> = <strong>0.183 V/V</strong> (<strong>-14.751 dB</strong>)</li>
+<li><strong>CMRR</strong> = <strong>42.413 dB</strong></li>
+</ul>
+<hr>
+<h2 id="hardware-and-tools">Hardware and tools</h2>
+<ul>
+<li><strong>ALD1105 MOSFET array</strong> (matched NMOS + PMOS pairs)</li>
+<li><strong>Digilent Analog Discovery Studio</strong> (signal generation + measurement)</li>
+<li>Dual supplies: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>12</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=+12\text{ V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>12</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">-V_{SS}=-12\text{ V}</annotation></semantics></math></span></li>
+<li><strong>LTspice</strong> (DC operating point + AC validation)</li>
+<li><strong>Python / matplotlib</strong> (plotting + post-processing)</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/ald1105_pinout_hu_3a71ddedea279ad0.webp 480w, /assets/img/ee322/lab-07/ald1105_pinout_hu_6b57e2b10b9933c7.webp 800w, /assets/img/ee322/lab-07/ald1105_pinout_hu_372a72eac1f408c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/ald1105_pinout.png" width="1452" height="494" alt="ALD1105 pinout and internal device mapping" loading="eager" decoding="async">
+    </picture><figcaption>ALD1105 pinout and internal device mapping</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The ALD1105 integrates matched NMOS and PMOS devices. Matching is critical for good current mirroring and high CMRR.
+</div>
+<hr>
+<h2 id="circuit-configurations">Circuit configurations</h2>
+<h3 id="common-mode-dc-bias-and-common-mode-test">Common-mode (DC bias and common-mode test)</h3>
+<p>For the DC operating point and the common-mode measurement, both inputs are set equal (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{I1}=v_{I2}</annotation></semantics></math></span>). Ideally, the output should not respond to common-mode changes.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/common_mode_schematic_hu_4124087956972d49.webp 480w, /assets/img/ee322/lab-07/common_mode_schematic_hu_66e718eb2cf7dfca.webp 800w, /assets/img/ee322/lab-07/common_mode_schematic_hu_4f03f3ff2eb41ae8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/common_mode_schematic.png" width="1200" height="1150" alt="Common-mode input configuration" loading="eager" decoding="async">
+    </picture><figcaption>Common-mode input configuration</figcaption></figure>
+  </div>
+</div>
+<h3 id="differential-mode-gain-test">Differential-mode (gain test)</h3>
+<p>For differential-mode testing, the inputs are driven with equal magnitude and opposite phase:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub><mo>=</mo><mo>+</mo><mfrac><msub><mi>v</mi><mi>i</mi></msub><mn>2</mn></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>v</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub><mo>=</mo><mo>−</mo><mfrac><msub><mi>v</mi><mi>i</mi></msub><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">
+v_{I1} = +\frac{v_i}{2},\qquad v_{I2} = -\frac{v_i}{2}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/differential_mode_schematic_hu_22cfec382da2e54c.webp 480w, /assets/img/ee322/lab-07/differential_mode_schematic_hu_e2658b2e7313c6c3.webp 800w, /assets/img/ee322/lab-07/differential_mode_schematic_hu_935d7fb5f5a16ef6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/differential_mode_schematic.png" width="1200" height="1150" alt="Differential-mode input configuration" loading="eager" decoding="async">
+    </picture><figcaption>Differential-mode input configuration</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="experiment-1--dc-operating-point">Experiment 1 — DC operating point</h2>
+<h3 id="measured-tail-resistance">Measured tail resistance</h3>
+<p>The source (“tail”) element used in this lab is a resistor (not an ideal current source).</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{CS}</annotation></semantics></math></span> (measured): <strong>9.872 k<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">\Omega</annotation></semantics></math></span></strong></li>
+</ul>
+<h3 id="dc-summary-table">DC summary table</h3>
+<p>The table below summarizes the operating point used for comparison. (In the graded calculations, the reported <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> “measured” value is obtained from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OV}</annotation></semantics></math></span> using a square-law model with typical parameters, while raw bench currents showed noticeable device mismatch.)</p>
+<p><strong>NMOS differential pair (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Q_1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_2</annotation></semantics></math></span>)</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">LTspice (sim)</th>
+					<th class="align-right">“Measured” (from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OV}</annotation></semantics></math></span> model)</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">514.000</td>
+					<td class="align-right">540.335</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">\mu\text{A}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">1.267</td>
+					<td class="align-right">1.365</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">0.000</td>
+					<td class="align-right">0.000</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">9.010–9.011</td>
+					<td class="align-right">8.606</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">-1.844</td>
+					<td class="align-right">-1.985</td>
+					<td>V</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>PMOS current mirror load (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Q_3</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">Q_4</annotation></semantics></math></span>)</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">LTspice (sim)</th>
+					<th class="align-right">“Measured” (from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OV}</annotation></semantics></math></span> model)</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">514.000</td>
+					<td class="align-right">540.335</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">\mu\text{A}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">2.343</td>
+					<td class="align-right">2.394</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">9.010</td>
+					<td class="align-right">8.606</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">9.010</td>
+					<td class="align-right">8.606</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">12.000</td>
+					<td class="align-right">12.000</td>
+					<td>V</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="device-mismatch-observation">Device mismatch observation</h3>
+<p>Even with a “matched” array, measurable mismatch can appear and will directly degrade current mirroring and CMRR.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/dc_current_mismatch_hu_a176c157fa895933.webp 480w, /assets/img/ee322/lab-07/dc_current_mismatch_hu_b8bf2de31f15933b.webp 800w, /assets/img/ee322/lab-07/dc_current_mismatch_hu_6182a26bcfa4429d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/dc_current_mismatch.png" width="1679" height="879" alt="DC drain current mismatch (bench observation) vs model-based ID estimate" loading="eager" decoding="async">
+    </picture><figcaption>DC drain current mismatch (bench observation) vs model-based ID estimate</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Bench observations showed a clear split between the two sides of the differential pair and mirror. Mismatch and channel-length modulation (finite <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">r_o</annotation></semantics></math></span>) are practical contributors.</p>
+</div>
+
+<hr>
+<h2 id="experiment-2--ac-response-and-cmrr">Experiment 2 — AC response and CMRR</h2>
+<h3 id="small-signal-relationships-used">Small-signal relationships used</h3>
+<p>A current-mirror active load converts differential current to a single-ended output and increases gain relative to a purely resistive load. The following relationships were used to interpret results:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo separator="true">,</mo><mi>d</mi></mrow></msub><mo>≈</mo><mfrac><mrow><mn>2</mn><msub><mi>g</mi><mrow><mi>m</mi><mn>3</mn></mrow></msub></mrow><mrow><msub><mi>g</mi><mrow><mi>o</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>g</mi><mrow><mi>o</mi><mn>4</mn></mrow></msub><mo>+</mo><msub><mi>G</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+A_{v,d} \approx \frac{2g_{m3}}{g_{o2} + g_{o4} + G_L}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo separator="true">,</mo><mi>c</mi><mi>m</mi></mrow></msub><mo>≈</mo><mfrac><msub><mi>g</mi><mrow><mi>o</mi><mi>b</mi></mrow></msub><mrow><mn>2</mn><mrow><mo fence="true">(</mo><msub><mi>g</mi><mrow><mi>m</mi><mn>2</mn></mrow></msub><mo>+</mo><msub><mi>g</mi><mrow><mi>o</mi><mn>4</mn></mrow></msub><mo>+</mo><msub><mi>G</mi><mi>L</mi></msub><mo fence="true">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+A_{v,cm} \approx \frac{g_{ob}}{2\left(g_{m2} + g_{o4} + G_L\right)}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mrow><mo fence="true">∣</mo><mfrac><msub><mi>A</mi><mi>d</mi></msub><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mfrac><mo fence="true">∣</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>d</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>20</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mrow><mo fence="true">(</mo><mfrac><msub><mi>A</mi><mi>d</mi></msub><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathrm{CMRR} = \left|\frac{A_d}{A_{cm}}\right|,\qquad \mathrm{CMRR}_{dB} = 20\log_{10}\left(\frac{A_d}{A_{cm}}\right)
+</annotation></semantics></math></span><p>A finite tail impedance (here, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{CS}</annotation></semantics></math></span>) and any device mismatch (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub><mo mathvariant="normal">≠</mo><msub><mi>g</mi><mrow><mi>m</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">g_{m1}\neq g_{m2}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>o</mi><mn>3</mn></mrow></msub><mo mathvariant="normal">≠</mo><msub><mi>r</mi><mrow><mi>o</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">r_{o3}\neq r_{o4}</annotation></semantics></math></span>, etc.) increases common-mode to differential conversion, which reduces CMRR.</p>
+<h3 id="ac-summary-single-ended-output">AC summary (single-ended output)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">LTspice (sim)</th>
+					<th class="align-right">Bench (meas)</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right">44.888</td>
+					<td class="align-right">24.161</td>
+					<td>V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right">33.040</td>
+					<td class="align-right">27.662</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right">0.105</td>
+					<td class="align-right">0.183</td>
+					<td>V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right">-19.591</td>
+					<td class="align-right">-14.751</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td>CMRR</td>
+					<td class="align-right">52.632</td>
+					<td class="align-right">42.413</td>
+					<td>dB</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/ac_summary_bar_hu_8a101435fc9ed2dd.webp 480w, /assets/img/ee322/lab-07/ac_summary_bar_hu_dfd656402481f31e.webp 800w, /assets/img/ee322/lab-07/ac_summary_bar_hu_b431f8210767ced3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/ac_summary_bar.png" width="1679" height="879" alt="AC performance: LTspice vs bench" loading="eager" decoding="async">
+    </picture><figcaption>AC performance: LTspice vs bench</figcaption></figure>
+  </div>
+</div>
+<h3 id="output-waveforms">Output waveforms</h3>
+<p>The plots below show representative single-ended outputs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">v_O</annotation></semantics></math></span> for differential-mode and common-mode drive. In a well-balanced differential amplifier, the common-mode output swing should be much smaller than the differential-mode output swing.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/vout_differential_mode_hu_5d2af62f27051a3f.webp 480w, /assets/img/ee322/lab-07/vout_differential_mode_hu_8c70d6eb071d6a53.webp 800w, /assets/img/ee322/lab-07/vout_differential_mode_hu_c69cdcaf11e0f96d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/vout_differential_mode.png" width="1580" height="878" alt="Output: differential-mode drive" loading="eager" decoding="async">
+    </picture><figcaption>Output: differential-mode drive</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-07/vout_common_mode_hu_3ad728d1f75f9800.webp 480w, /assets/img/ee322/lab-07/vout_common_mode_hu_9bb04b033085ddb3.webp 800w, /assets/img/ee322/lab-07/vout_common_mode_hu_42af4a706949ebfe.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-07/vout_common_mode.png" width="1580" height="834" alt="Output: common-mode drive" loading="eager" decoding="async">
+    </picture><figcaption>Output: common-mode drive</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Differential-mode excitation produces a larger <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">v_O</annotation></semantics></math></span> ripple than common-mode excitation, consistent with a finite but non-zero CMRR.</p>
+</div>
+
+<hr>
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li><strong>Differential gain decreased vs simulation.</strong> The measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span> (24.161 V/V) is below LTspice (44.888 V/V). Likely contributors include <strong>finite output resistance</strong> (channel-length modulation), load/scope effects, and imperfect biasing.</li>
+<li><strong>Common-mode gain increased vs simulation.</strong> Measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span> is higher than simulated, which directly reduces CMRR.</li>
+<li><strong>CMRR degraded vs simulation.</strong> The measured CMRR of <strong>42.413 dB</strong> (vs 52.632 dB simulated) is consistent with:
+<ul>
+<li><strong>Mismatch</strong> in the NMOS pair and/or the PMOS mirror</li>
+<li><strong>Finite tail impedance</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{CS}</annotation></semantics></math></span> is a resistor, not an ideal current source)</li>
+<li>Non-ideal current mirroring and finite <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">r_o</annotation></semantics></math></span> in the active load</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<ul>
+<li>Use measured component values (especially <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{CS}</annotation></semantics></math></span>) in LTspice when comparing against the bench.</li>
+<li>When computing CMRR in dB from measured gains:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">CMRR_dB = 20*log10(Ad/Acm)
+</span></span></code></pre></div><ul>
+<li>The plots on this page were generated using Python/matplotlib (no handwritten figures).</li>
+</ul>
+<hr>
+<h2 id="references">References</h2>
+<ol>
+<li>A. Rajesh and D. B. L. Raju, “Design of a differential amplifier using current mirror as active load,” <em>International Journal of Engineering Research and General Science</em>, vol. 2, no. 6, pp. 43–47, 2014.</li>
+<li>C. Fonstad, “Two active loads for differential amplifiers: The lee load and the current mirror load,” MIT OCW (6.012), 2009 (accessed 2025-04-04).</li>
+<li>G. S. Deo, J. A. Totlani, K. E. Mamidi, and C. V. Mahamuni, “Performance analysis of BiMOS differential pair with active load…,” <em>2020 4th ICICCS</em>, IEEE, 2020.</li>
+<li>B. Razavi, lecture notes on single-ended and differential operation, common-mode response, and MOS differential pairs.</li>
+<li>S. Palermo, “Lab 6: Differential pair characterization,” Texas A&amp;M University (accessed 2025-03-31).</li>
+<li>M. Shashmi, “Lecture 16: CMOS amplifiers,” IIIT Delhi (accessed 2025-04-04).</li>
+</ol>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimized Silicon Solar Cell Design · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Single-junction silicon PV cell optimized in ANSYS Lumerical DEVICE (AM1.5). 16.08% efficiency with Si3N4 ARC &#43; Al contacts, plus cost and sustainability analysis.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee212_design_01_optimized_solar_cell/">
+<meta property="og:description" content="Single-junction silicon PV cell optimized in ANSYS Lumerical DEVICE (AM1.5). 16.08% efficiency with Si3N4 ARC &#43; Al contacts, plus cost and sustainability analysis.">
+<meta property="og:title" content="Optimized Silicon Solar Cell Design">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee212_design_01_optimized_solar_cell/">
+<meta name="keywords" content="silicon solar cell, ansys lumerical, antireflection coating, si3n4, iv curve, efficiency optimization, pv modeling">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee212/Design_Model.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Optimized Silicon Solar Cell Design</h1>
+
+<p class="lede">Single-junction silicon PV cell optimized in ANSYS Lumerical DEVICE (AM1.5). 16.08% efficiency with Si3N4 ARC &#43; Al contacts, plus cost and sustainability analysis.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-212 Fundamentals of Electro-optics
+<strong>Project:</strong> Design Project 01 - Optimized Silicon Solar Cell Design
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2024-12-10</p>
+<p>This project models and optimizes a <strong>planar, single-junction silicon solar cell</strong> using <strong>ANSYS Lumerical DEVICE</strong>. The goal was straightforward: tune <strong>layer geometry</strong> and <strong>doping profiles</strong> to maximize <strong>power density</strong>, <strong>fill factor</strong>, and <strong>conversion efficiency</strong> under the <strong>AM1.5 solar spectrum</strong>, then sanity-check feasibility with a lightweight <strong>economic + environmental</strong> analysis.</p>
+<p><strong>Toolchain:</strong> ANSYS Lumerical DEVICE (drift–diffusion solver), MATLAB, LaTeX
+<strong>Focus:</strong> Junction design, recombination tradeoffs, series resistance realism, and optical improvement via ARC.</p>
+<hr>
+<h2 id="device-stack--key-design-choices">Device Stack + Key Design Choices</h2>
+<h3 id="layer-stack-modeled-structure">Layer stack (modeled structure)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Layer</th>
+					<th>Material</th>
+					<th class="align-right">Thickness</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Substrate</td>
+					<td>p-type Si</td>
+					<td class="align-right">100 µm</td>
+			</tr>
+			<tr>
+					<td>N-emitter region</td>
+					<td>(doped region)</td>
+					<td class="align-right">1.5 µm</td>
+			</tr>
+			<tr>
+					<td>Front contacts (n + p)</td>
+					<td>Al</td>
+					<td class="align-right">0.3 µm</td>
+			</tr>
+			<tr>
+					<td>Anti-reflective coating (ARC)</td>
+					<td>Si₃N₄</td>
+					<td class="align-right">2.5 µm</td>
+			</tr>
+			<tr>
+					<td>Back contact</td>
+					<td>Al</td>
+					<td class="align-right">5 µm</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="doping--resistive-assumptions-performance-driven">Doping + resistive assumptions (performance-driven)</h3>
+<ul>
+<li><strong>p-type substrate:</strong> ~1.0 Ω·cm class resistivity (selected as a tradeoff between field strength and recombination).</li>
+<li><strong>Substrate doping:</strong> ~2 × 10¹⁶ cm⁻³</li>
+<li><strong>n-emitter doping:</strong> ~1 × 10¹⁷ cm⁻³ (collection vs. surface recombination balance)</li>
+<li><strong>contact doping:</strong> ~1 × 10¹⁸ cm⁻³ (reduced contact resistance / ohmic behavior)</li>
+<li><strong>series resistance:</strong> 1 Ω (keeps fill factor realistic without artificially inflating performance)</li>
+</ul>
+<hr>
+<h2 id="results-jv--power-density">Results (JV + Power Density)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee212/Design_Model_hu_df873ffdf46aec8f.webp 480w, /assets/img/ee212/Design_Model_hu_7297db6bd7341c41.webp 800w, /assets/img/ee212/Design_Model_hu_739899ad62e605b0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee212/Design_Model.png" width="720" height="720" alt="3D solar cell structure in ANSYS Lumerical DEVICE" loading="eager" decoding="async">
+    </picture><figcaption>3D solar cell structure in ANSYS Lumerical DEVICE</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee212/Cubic_Spline_Fit_vs_Sim_Data_FINAL_hu_9f91846f8da7a4ce.webp 480w, /assets/img/ee212/Cubic_Spline_Fit_vs_Sim_Data_FINAL_hu_d38d2730ebbcf045.webp 800w, /assets/img/ee212/Cubic_Spline_Fit_vs_Sim_Data_FINAL_hu_ab509be098a9bb92.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee212/Cubic_Spline_Fit_vs_Sim_Data_FINAL.png" width="1740" height="1104" alt="JV curve (simulated) &#43; cubic spline fit" loading="eager" decoding="async">
+    </picture><figcaption>JV curve (simulated) + cubic spline fit</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee212/Power_Density_of_Cubic_Spline_Fit_v9_hu_3c61653f90bc6a9b.webp 480w, /assets/img/ee212/Power_Density_of_Cubic_Spline_Fit_v9_hu_5ee5e4c32d8595a1.webp 800w, /assets/img/ee212/Power_Density_of_Cubic_Spline_Fit_v9_hu_df04beb25eb22328.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee212/Power_Density_of_Cubic_Spline_Fit_v9.png" width="1723" height="1172" alt="Power density vs. voltage (max power point)" loading="eager" decoding="async">
+    </picture><figcaption>Power density vs. voltage (max power point)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Left: the simulated 3D structure. Middle: JV curve under AM1.5 with spline-interpolated points (used to locate the knee cleanly). Right: power density peaks near the knee, defining the max-power operating point.
+</div>
+<h3 id="electrical-performance-summary-am15">Electrical performance summary (AM1.5)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Short-circuit current density, Jsc</td>
+					<td class="align-right">34.5 mA/cm²</td>
+			</tr>
+			<tr>
+					<td>Open-circuit voltage, Voc</td>
+					<td class="align-right">0.56 V</td>
+			</tr>
+			<tr>
+					<td>Max power density, Pmax/A</td>
+					<td class="align-right">16.08 mW/cm²</td>
+			</tr>
+			<tr>
+					<td>Fill factor, FF</td>
+					<td class="align-right">83.3%</td>
+			</tr>
+			<tr>
+					<td>Efficiency, η</td>
+					<td class="align-right">16.08%</td>
+			</tr>
+	</tbody>
+</table>
+<p>Efficiency is computed in the standard way:
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>=</mo><mfrac><mrow><msub><mi>J</mi><mrow><mi>s</mi><mi>c</mi></mrow></msub><msub><mi>V</mi><mrow><mi>o</mi><mi>c</mi></mrow></msub><mi>F</mi><mi>F</mi></mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+\eta = \frac{J_{sc} V_{oc} FF}{P_{in}}
+</annotation></semantics></math></span><p>
+with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_{in}</annotation></semantics></math></span> set by the AM1.5 illumination condition used in the simulation.</p>
+<hr>
+<h2 id="economic-sizing-residential-back-of-the-envelope">Economic Sizing (Residential Back-of-the-Envelope)</h2>
+<p>A simple sizing exercise estimates how many modules would be required to offset a typical <strong>2000 sq.ft. home</strong> using <strong>~1000 kWh/month</strong>:</p>
+<ul>
+<li>Power density: <strong>16.08 mW/cm² ≈ 160.8 W/m²</strong></li>
+<li>60-cell module area estimate: <strong>~1.458 m²</strong></li>
+<li>Module power: <strong>~234.6 W</strong></li>
+<li>With <strong>~5 sun-hours/day</strong>, energy per module: <strong>~1.17 kWh/day</strong></li>
+<li>Modules required: <strong>~29</strong> to offset ~33.3 kWh/day</li>
+</ul>
+<p>A more realistic installed-cost estimate (including hardware + labor) is then derived using a Massachusetts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">$</mi><mi mathvariant="normal">/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">\$/W</annotation></semantics></math></span> reference and the 30% federal ITC (see report for the full walk-through).</p>
+<hr>
+<h2 id="sustainability--impact-notes">Sustainability + Impact Notes</h2>
+<p>This design stays intentionally <strong>boring (in a good way)</strong>:</p>
+<ul>
+<li><strong>c-Si + Al</strong>: abundant materials, mature supply chain, and established recycling pathways.</li>
+<li>Avoids rare/supply-constrained contact metals (e.g., silver-heavy approaches).</li>
+<li>Long operational lifetime (<strong>20–30+ years</strong> typical for crystalline silicon PV) supports favorable lifetime energy return.</li>
+<li>Practical for <strong>distributed deployment</strong> (microgrids, resilience infrastructure, cost-sensitive adoption).</li>
+</ul>
+<hr>
+<h2 id="repository-contents">Repository Contents</h2>
+<ul>
+<li>Report source (<code>.tex</code>) + bibliography</li>
+<li>Exported figures (device model, JV curve, power curve)</li>
+<li>Design rationale: optimization decisions tied to JV shape, FF, and recombination behavior</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

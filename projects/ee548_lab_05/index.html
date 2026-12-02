@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermo-Optic Phase Modulation Characterization in a Silicon Mach-Zehnder Interferometer · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Micro-heater tuning of a silicon Mach–Zehnder interferometer (Vπ ≈ 3.05 V, Pπ ≈ 48.5 mW, ER ≈ 33 dB).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_lab_05/">
+<meta property="og:description" content="Micro-heater tuning of a silicon Mach–Zehnder interferometer (Vπ ≈ 3.05 V, Pπ ≈ 48.5 mW, ER ≈ 33 dB).">
+<meta property="og:title" content="Thermo-Optic Phase Modulation Characterization in a Silicon Mach-Zehnder Interferometer">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_lab_05/">
+<meta name="keywords" content="EE-548, Silicon Photonics, Mach–Zehnder Interferometer, Thermo-Optic, Modulators">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/lab-05/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Thermo-Optic Phase Modulation Characterization in a Silicon Mach-Zehnder Interferometer</h1>
+
+<p class="lede">Micro-heater tuning of a silicon Mach–Zehnder interferometer (Vπ ≈ 3.05 V, Pπ ≈ 48.5 mW, ER ≈ 33 dB).</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a>
+      <ul>
+        <li><a href="#key-results-from-the-corrected-digitized-measurement-plots">Key results (from the corrected, digitized measurement plots)</a></li>
+      </ul>
+    </li>
+    <li><a href="#background-whats-being-measured">Background (what’s being measured)</a>
+      <ul>
+        <li><a href="#thermo-optic-phase-shift">Thermo-optic phase shift</a></li>
+        <li><a href="#mzi-transfer-function">MZI transfer function</a></li>
+      </ul>
+    </li>
+    <li><a href="#experimental-setup-high-level">Experimental setup (high level)</a></li>
+    <li><a href="#results">Results</a>
+      <ul>
+        <li><a href="#1-optical-output-vs-heater-electrical-power">1) Optical output vs heater electrical power</a></li>
+        <li><a href="#2-extracted-phase-shift-vs-heater-power-linear-thermo-optic-behavior">2) Extracted phase shift vs heater power (linear thermo-optic behavior)</a></li>
+        <li><a href="#3-mzi-transfer-function-normalized-output-vs-heater-voltage">3) MZI transfer function (normalized output vs heater voltage)</a></li>
+      </ul>
+    </li>
+    <li><a href="#optional-dynamic-behavior-thermal-small-signal-response">(Optional) Dynamic behavior: thermal small-signal response</a></li>
+    <li><a href="#reproducibility-notes">Reproducibility notes</a></li>
+    <li><a href="#suggested-repository-placement">Suggested repository placement</a></li>
+  </ul>
+</nav></nav>
+
+<p><strong>Course:</strong> EE-548 — Silicon Photonics<br>
+<strong>Lab date:</strong> 2025-11-12<br>
+<strong>Topic:</strong> Thermo-optic phase modulation using a micro-heater integrated on one arm of a silicon MZI</p>
+<hr>
+<h2 id="overview">Overview</h2>
+<p>A silicon photonic Mach–Zehnder interferometer (MZI) can be used as an intensity modulator by inducing a <strong>phase shift</strong> in one arm and recombining the two paths. In this lab, a <strong>resistive micro-heater</strong> was driven with a DC source-measure unit (SMU) to heat one arm; silicon’s thermo-optic coefficient converts that temperature rise into a refractive-index change and therefore a controllable phase delay.</p>
+<h3 id="key-results-from-the-corrected-digitized-measurement-plots">Key results (from the corrected, digitized measurement plots)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Half-wave switching voltage, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">V_{\pi}</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>3.05</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">\approx 3.05\,\text{V}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Electrical power for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span> phase shift, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>48.5</mn><mtext> </mtext><mtext>mW</mtext></mrow><annotation encoding="application/x-tex">\approx 48.5\,\text{mW}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Extinction ratio (on/off), ER</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>33.4</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">\approx 33.4\,\text{dB}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Small-signal 3 dB bandwidth (thermal)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>12.0</mn><mtext> </mtext><mtext>kHz</mtext></mrow><annotation encoding="application/x-tex">\approx 12.0\,\text{kHz}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Thermal time constant estimate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≈</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mrow><mn>3</mn><mtext>dB</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau \approx 1/(2\pi f_{3\text{dB}})</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>13.2</mn><mtext> </mtext><mi>μ</mi><mtext>s</mtext></mrow><annotation encoding="application/x-tex">\approx 13.2\,\mu\text{s}</annotation></semantics></math></span></td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p>Note: the LaTeX source bundle contained plots labeled for a different lab and one plot with the x-axis labeled “Watts (W)” even though the values and the report text indicate <strong>milliwatts</strong>. The plots embedded below are <strong>corrected and regenerated</strong> in Python using digitized points from the provided measurement figure.</p>
+</blockquote>
+<hr>
+<h2 id="background-whats-being-measured">Background (what’s being measured)</h2>
+<h3 id="thermo-optic-phase-shift">Thermo-optic phase shift</h3>
+<p>Heating one arm changes the refractive index by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>n</mi><mo>=</mo><mo stretchy="false">(</mo><mi>d</mi><mi>n</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>T</mi><mo stretchy="false">)</mo><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta n = (dn/dT)\Delta T</annotation></semantics></math></span>, producing a phase shift</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>n</mi><mtext> </mtext><mi>L</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta \phi = \frac{2\pi}{\lambda}\,\Delta n\,L.
+</annotation></semantics></math></span><p>For moderate temperature excursions, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>n</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dn/dT</annotation></semantics></math></span> is approximately constant, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\Delta\phi</annotation></semantics></math></span> is <strong>approximately linear with electrical heater power</strong>.</p>
+<h3 id="mzi-transfer-function">MZI transfer function</h3>
+<p>Neglecting imbalance and loss, the MZI intensity follows</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>ϕ</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+P_{\mathrm{out}} = P_{\mathrm{in}}\cos^2\left(\frac{\Delta\phi}{2}\right).
+</annotation></semantics></math></span><p>In this lab the operating wavelength was chosen at (or very near) a <strong>destructive interference null</strong> at 0 V, so increasing heater power moves the interferometer toward constructive interference.</p>
+<hr>
+<h2 id="experimental-setup-high-level">Experimental setup (high level)</h2>
+<ol>
+<li>Use a broadband source + optical spectrum analyzer (OSA) to locate an interference trough near 1550 nm.</li>
+<li>Switch to a tunable laser at that trough wavelength (starting the device “off”).</li>
+<li>Sweep heater voltage with an SMU, recording current and output optical power.</li>
+<li>Compute heater electrical power <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">P = VI</annotation></semantics></math></span>, and extract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">V_{\pi}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span>, and extinction ratio.</li>
+</ol>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-05/mzi_schematic_hu_566ce2cb4050f4d6.webp 480w, /assets/img/ee548/lab-05/mzi_schematic_hu_14957519da47ce0c.webp 800w, /assets/img/ee548/lab-05/mzi_schematic_hu_c169a526dda6171e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-05/mzi_schematic.png" width="1577" height="496" alt="Mach–Zehnder interferometer with a micro-heater on one arm" loading="eager" decoding="async">
+    </picture><figcaption>Mach–Zehnder interferometer with a micro-heater on one arm</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Conceptual MZI phase modulator: a resistive heater raises the temperature of one arm, inducing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\Delta\phi(T)</annotation></semantics></math></span> and changing the interference at the output.</p>
+</div>
+
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="1-optical-output-vs-heater-electrical-power">1) Optical output vs heater electrical power</h3>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-05/optical_power_vs_heater_power_hu_8a320c5d03fb62b9.webp 480w, /assets/img/ee548/lab-05/optical_power_vs_heater_power_hu_3256b31a7e51a81.webp 800w, /assets/img/ee548/lab-05/optical_power_vs_heater_power_hu_ddbea26ac83d1091.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-05/optical_power_vs_heater_power.png" width="1280" height="800" alt="Measured optical output vs heater electrical power" loading="eager" decoding="async">
+    </picture><figcaption>Measured optical output vs heater electrical power</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Output optical power (dBm) versus heater electrical power (mW). The peak corresponds to approximately a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span>-phase shift from the heater (first constructive maximum in the monitored port).</p>
+</div>
+
+<h3 id="2-extracted-phase-shift-vs-heater-power-linear-thermo-optic-behavior">2) Extracted phase shift vs heater power (linear thermo-optic behavior)</h3>
+<p>Using the normalized MZI output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">P_\mathrm{norm}</annotation></semantics></math></span> (starting from destructive interference), the phase is extracted via</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><msub><mi>P</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo separator="true">,</mo><mspace width="1em"/><mn>0</mn><mo>≤</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mo>≤</mo><mi>π</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\cos(\Delta\phi) = 1 - 2P_{\mathrm{norm}},\quad 0\le\Delta\phi\le\pi.
+</annotation></semantics></math></span><div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-05/phase_shift_vs_heater_power_hu_c8282c138ea7570.webp 480w, /assets/img/ee548/lab-05/phase_shift_vs_heater_power_hu_687e95aa66486308.webp 800w, /assets/img/ee548/lab-05/phase_shift_vs_heater_power_hu_677d502d99dfcf35.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-05/phase_shift_vs_heater_power.png" width="1280" height="800" alt="Thermo-optic phase shift vs heater power" loading="eager" decoding="async">
+    </picture><figcaption>Thermo-optic phase shift vs heater power</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Extracted phase shift shows an approximately linear relationship with heater power. The linear fit indicates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub><mo>≈</mo><mn>48.5</mn><mtext> </mtext><mtext>mW</mtext></mrow><annotation encoding="application/x-tex">P_\pi\approx 48.5\,\text{mW}</annotation></semantics></math></span> for a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span> phase shift.</p>
+</div>
+
+<h3 id="3-mzi-transfer-function-normalized-output-vs-heater-voltage">3) MZI transfer function (normalized output vs heater voltage)</h3>
+<p>For a roughly constant heater resistance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>, electrical power scales as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≈</mo><msup><mi>V</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">P\approx V^2/R</annotation></semantics></math></span>, so the transfer function is periodic in the electrically induced phase.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-05/mzi_transfer_function_vs_voltage_hu_63891d9f189325d4.webp 480w, /assets/img/ee548/lab-05/mzi_transfer_function_vs_voltage_hu_1ec8e064fd27353.webp 800w, /assets/img/ee548/lab-05/mzi_transfer_function_vs_voltage_hu_ec7fbb1cb00362b7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-05/mzi_transfer_function_vs_voltage.png" width="1280" height="800" alt="MZI transfer function" loading="eager" decoding="async">
+    </picture><figcaption>MZI transfer function</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Normalized MZI output versus heater voltage with an overlaid cosine model. The extracted half-wave point is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>π</mi></msub><mo>≈</mo><mn>3.05</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_\pi\approx 3.05\,\text{V}</annotation></semantics></math></span>.</p>
+</div>
+
+<hr>
+<h2 id="optional-dynamic-behavior-thermal-small-signal-response">(Optional) Dynamic behavior: thermal small-signal response</h2>
+<p>Thermo-optic modulators are typically bandwidth-limited by heat diffusion. A first-order thermal model behaves like a low-pass filter with a 3 dB corner, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mtext>dB</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">f_{3\text{dB}}</annotation></semantics></math></span>, related to the thermal time constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≈</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mrow><mn>3</mn><mtext>dB</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau\approx 1/(2\pi f_{3\text{dB}})</annotation></semantics></math></span>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-05/thermal_response_gain_vs_frequency_hu_ec8aaafdc4a8753.webp 480w, /assets/img/ee548/lab-05/thermal_response_gain_vs_frequency_hu_8c30254efccd1867.webp 800w, /assets/img/ee548/lab-05/thermal_response_gain_vs_frequency_hu_8e0fcaacd882dfd0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-05/thermal_response_gain_vs_frequency.png" width="1440" height="880" alt="Small-signal magnitude response" loading="lazy" decoding="async">
+    </picture><figcaption>Small-signal magnitude response</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-05/thermal_response_phase_vs_frequency_hu_5cf0a22d84205b6f.webp 480w, /assets/img/ee548/lab-05/thermal_response_phase_vs_frequency_hu_3f3d5d644f51fa5b.webp 800w, /assets/img/ee548/lab-05/thermal_response_phase_vs_frequency_hu_c14978416f24fe0c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-05/thermal_response_phase_vs_frequency.png" width="1440" height="880" alt="Small-signal phase response" loading="lazy" decoding="async">
+    </picture><figcaption>Small-signal phase response</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Small-signal response consistent with a thermal low-pass process. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mtext>dB</mtext></mrow></msub><mo>≈</mo><mn>12.0</mn><mtext> </mtext><mtext>kHz</mtext></mrow><annotation encoding="application/x-tex">f_{3\text{dB}}\approx 12.0\,\text{kHz}</annotation></semantics></math></span> implies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≈</mo><mn>13</mn><mtext> </mtext><mi>μ</mi><mtext>s</mtext></mrow><annotation encoding="application/x-tex">\tau\approx 13\,\mu\text{s}</annotation></semantics></math></span>.</p>
+</div>
+
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<ul>
+<li>The regenerated plots were produced from digitized points extracted from the provided “Optical Power vs Watts” figure.</li>
+<li>Included in the assets folder:
+<ul>
+<li><code>digitized_transfer_points.csv</code> (digitized heater power + optical power)</li>
+<li><code>extracted_metrics.json</code> (key numbers used above)</li>
+</ul>
+</li>
+</ul>
+<p>If you prefer keeping non-image files out of <code>assets/img/</code>, move those two files to something like <code>assets/data/ee548/lab-05/</code> and update paths accordingly.</p>
+<hr>
+<h2 id="suggested-repository-placement">Suggested repository placement</h2>
+<ul>
+<li>Project page: <code>_projects/ee548_lab_05.md</code></li>
+<li>Images: <code>assets/img/ee548/lab-05/*</code> (from the provided zip)</li>
+<li>Report PDF (recommended): <code>assets/pdf/ee548/lab-05/EE548_Lab05.pdf</code></li>
+<li>LaTeX source zip (recommended): <code>assets/files/ee548/lab-05/latex_source.zip</code></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

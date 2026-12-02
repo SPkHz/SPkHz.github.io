@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utilizing Bode Plots to Determine Small-Signal Gain · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Calculated vs LTspice vs Analog Discovery measurements for a diode-biased LM741 amplifier (mid-band gain, cutoff frequencies, and small-signal limits).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319_lab_03_small_signal_gain/">
+<meta property="og:description" content="Calculated vs LTspice vs Analog Discovery measurements for a diode-biased LM741 amplifier (mid-band gain, cutoff frequencies, and small-signal limits).">
+<meta property="og:title" content="Utilizing Bode Plots to Determine Small-Signal Gain">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319_lab_03_small_signal_gain/">
+<meta name="keywords" content="small-signal gain, diode-biased amplifier, lm741, bode plot, cutoff frequency, ltspice, analog discovery, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-03/midband-gain.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Utilizing Bode Plots to Determine Small-Signal Gain</h1>
+
+<p class="lede">Calculated vs LTspice vs Analog Discovery measurements for a diode-biased LM741 amplifier (mid-band gain, cutoff frequencies, and small-signal limits).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p>This lab characterizes the frequency response of a diode-biased op-amp amplifier and compares results across three workflows:</p>
+<ul>
+<li><strong>Calculated:</strong> small-signal (hand) analysis</li>
+<li><strong>Simulated:</strong> LTspice AC analysis</li>
+<li><strong>Measured:</strong> Digilent Analog Discovery (Bode tool + scope/FFT)</li>
+</ul>
+<p>The primary deliverables were the <strong>mid-band gain</strong>, the <strong>low/high cutoff frequencies</strong> (<em>f</em><sub>L</sub>, <em>f</em><sub>H</sub>), and a <strong>small-signal verification</strong> showing where the diode network begins to introduce nonlinearity.</p>
+<h3 id="key-results-at-a-glance">Key results at a glance</h3>
+<ul>
+<li><strong>Mid-band gain</strong> (V/V): calculated <strong>-3.8391</strong>, simulated <strong>-3.8563</strong>, measured <strong>-4.2132</strong></li>
+<li><strong>Mid-band gain</strong> (dB): calculated <strong>11.6845 dB</strong>, simulated <strong>11.7235 dB</strong>, measured <strong>12.4923 dB</strong></li>
+<li><strong>Cutoffs (measured):</strong> <em>f</em><sub>L</sub> ≈ <strong>5.43 Hz</strong>, <em>f</em><sub>H</sub> ≈ <strong>89.46 kHz</strong></li>
+</ul>
+<hr>
+<h2 id="mid-band-gain-response">Mid-band gain response</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/midband-gain_hu_aca4d40f5872ea9f.webp 480w, /assets/img/ee319/lab-03/midband-gain_hu_aef2e8b4236a060d.webp 800w, /assets/img/ee319/lab-03/midband-gain_hu_44651f07c65fb169.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/midband-gain.png" width="2667" height="1500" alt="Mid-band gain (calculated vs simulated vs measured)" loading="eager" decoding="async">
+    </picture><figcaption>Mid-band gain (calculated vs simulated vs measured)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Bode magnitude showing the mid-band gain plateau and the measured/simulated cutoff markers.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/midband-gain-zoom_hu_eb66501f61bfc364.webp 480w, /assets/img/ee319/lab-03/midband-gain-zoom_hu_c0a9009eed91748c.webp 800w, /assets/img/ee319/lab-03/midband-gain-zoom_hu_f3d5aefc5b01b544.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/midband-gain-zoom.png" width="2667" height="1500" alt="Mid-band gain (zoom)" loading="lazy" decoding="async">
+    </picture><figcaption>Mid-band gain (zoom)</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/phase-response_hu_e7ed3615415f9f84.webp 480w, /assets/img/ee319/lab-03/phase-response_hu_5aa1bd1418e8f2d.webp 800w, /assets/img/ee319/lab-03/phase-response_hu_1d72f7bfcb56ebcc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/phase-response.png" width="2667" height="1500" alt="Phase response" loading="lazy" decoding="async">
+    </picture><figcaption>Phase response</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Left: zoomed magnitude response around the passband. Right: phase response across frequency.
+</div>
+<hr>
+<h2 id="circuit-under-test">Circuit under test</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/ltspice-schematic_hu_f005edaccb0b177b.webp 480w, /assets/img/ee319/lab-03/ltspice-schematic_hu_d4a2952be9629152.webp 800w, /assets/img/ee319/lab-03/ltspice-schematic_hu_a97308644060c2da.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/ltspice-schematic.png" width="2667" height="1500" alt="LTspice schematic" loading="lazy" decoding="async">
+    </picture><figcaption>LTspice schematic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  LTspice schematic used for AC analysis (LM741 model), including coupling capacitors and a diode bias network.
+</div>
+<p><strong>Nominal component values (from schematic):</strong></p>
+<ul>
+<li><em>R</em><sub>sig</sub> = 330 Ω</li>
+<li><em>R</em><sub>D</sub> = 20 kΩ</li>
+<li><em>R</em><sub>1</sub> = 1 kΩ</li>
+<li><em>R</em><sub>2</sub> = 10 kΩ</li>
+<li><em>C</em><sub>B1</sub> = 100 µF</li>
+<li><em>C</em><sub>B2</sub> = 100 µF</li>
+<li>Diodes: 1N914 (×3)</li>
+<li>Op-amp: LM741, supplies ±12 V</li>
+</ul>
+<hr>
+<h2 id="simulation-vs-measurement-workflow">Simulation vs measurement workflow</h2>
+<h3 id="ltspice-ac-analysis">LTspice AC analysis</h3>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/ltspice-bode-plot_hu_c54cc603ec9d2ce8.webp 480w, /assets/img/ee319/lab-03/ltspice-bode-plot_hu_bf19d19af253da4.webp 800w, /assets/img/ee319/lab-03/ltspice-bode-plot_hu_5aaba627621229f1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/ltspice-bode-plot.png" width="2667" height="1500" alt="LTspice Bode plot" loading="lazy" decoding="async">
+    </picture><figcaption>LTspice Bode plot</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  LTspice AC sweep (1 Hz to 1 MHz) used to extract mid-band gain and cutoff frequencies.
+</div>
+<h3 id="analog-discovery-measurement">Analog Discovery measurement</h3>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-5 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/analog-discovery-small-signal-note_hu_71b9d47b7a302761.webp 480w, /assets/img/ee319/lab-03/analog-discovery-small-signal-note_hu_5dd9e982fce8fdae.webp 800w, /assets/img/ee319/lab-03/analog-discovery-small-signal-note_hu_2841f73ae9c4c733.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/analog-discovery-small-signal-note.png" width="2667" height="1500" alt="Input amplitude selection for small-signal" loading="lazy" decoding="async">
+    </picture><figcaption>Input amplitude selection for small-signal</figcaption></figure>
+  </div>
+  <div class="col-sm-7 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/measured-bode-plot_hu_b890cbbbda6a7ba7.webp 480w, /assets/img/ee319/lab-03/measured-bode-plot_hu_d60006b55a7e3ffb.webp 800w, /assets/img/ee319/lab-03/measured-bode-plot_hu_c2bc813ddf8e1f9b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/measured-bode-plot.png" width="2667" height="1500" alt="Measured Bode plot" loading="lazy" decoding="async">
+    </picture><figcaption>Measured Bode plot</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Input amplitude selection (100 mV) and measured Bode magnitude/phase (1 Hz to 1 MHz).
+</div>
+<hr>
+<h2 id="results-summary">Results summary</h2>
+<h3 id="gain-and-bandwidth-metrics">Gain and bandwidth metrics</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Calculated</th>
+					<th class="align-right">Simulated (LTspice)</th>
+					<th class="align-right">Measured (AD)</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Mid-band gain, <em>G</em><sub>v(mid)</sub></td>
+					<td class="align-right">-3.8391</td>
+					<td class="align-right">-3.8563</td>
+					<td class="align-right">-4.2132</td>
+					<td>V/V</td>
+			</tr>
+			<tr>
+					<td>Mid-band gain, |<em>G</em><sub>v(mid)</sub>|</td>
+					<td class="align-right">11.6845</td>
+					<td class="align-right">11.7235</td>
+					<td class="align-right">12.4923</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td>Low cutoff, <em>f</em><sub>L</sub></td>
+					<td class="align-right">—</td>
+					<td class="align-right">3.5456</td>
+					<td class="align-right">5.4261</td>
+					<td>Hz</td>
+			</tr>
+			<tr>
+					<td>Reference mid-band test frequency, <em>f</em><sub>x</sub></td>
+					<td class="align-right">—</td>
+					<td class="align-right">599.5625</td>
+					<td class="align-right">872.8567</td>
+					<td>Hz</td>
+			</tr>
+			<tr>
+					<td>High cutoff, <em>f</em><sub>H</sub></td>
+					<td class="align-right">—</td>
+					<td class="align-right">106.0952</td>
+					<td class="align-right">89.4605</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td>Bandwidth, BW<sub>f</sub></td>
+					<td class="align-right">—</td>
+					<td class="align-right">106.0917</td>
+					<td class="align-right">89.4551</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td>Quality factor, <em>Q</em> = <em>f</em><sub>x</sub>/BW<sub>f</sub></td>
+					<td class="align-right">—</td>
+					<td class="align-right">0.0057</td>
+					<td class="align-right">0.0098</td>
+					<td>Hz/Hz</td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>Note on units:</strong> Some source tables label <em>f</em><sub>x</sub> as “kHz”; the values (≈600–873) are treated as <strong>Hz</strong> (consistent with the bandwidth and <em>Q</em> values).</p>
+</blockquote>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/results-summary_hu_17e1dc430dfca5c9.webp 480w, /assets/img/ee319/lab-03/results-summary_hu_d9d6ef03816d22b5.webp 800w, /assets/img/ee319/lab-03/results-summary_hu_635de2bc7acca66f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/results-summary.png" width="2667" height="1500" alt="Calculated, simulated, and measured results (slide table)" loading="lazy" decoding="async">
+    </picture><figcaption>Calculated, simulated, and measured results (slide table)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Slide summary table (included as an image for parity with the original report).
+</div>
+<h3 id="percent-differences-gain-only">Percent differences (gain only)</h3>
+<p>For comparisons, percent difference was computed using the symmetric “average denominator” form:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">%</mi><mtext> </mtext><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mo>−</mo><mi>b</mi><mi mathvariant="normal">∣</mi></mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>b</mi><mi mathvariant="normal">∣</mi></mrow><mn>2</mn></mfrac></mstyle></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">
+\%\,\mathrm{diff} = \frac{|a-b|}{\tfrac{|a|+|b|}{2}} \times 100\%
+</annotation></semantics></math></span><table>
+	<thead>
+			<tr>
+					<th>Comparison</th>
+					<th>Metric</th>
+					<th class="align-right">Diff</th>
+					<th class="align-right">% diff</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Calculated vs Simulated</td>
+					<td><em>G</em><sub>v(mid)</sub> (V/V)</td>
+					<td class="align-right">0.0172</td>
+					<td class="align-right">0.4470%</td>
+			</tr>
+			<tr>
+					<td>Calculated vs Simulated</td>
+					<td>|<em>G</em><sub>v(mid)</sub>| (dB)</td>
+					<td class="align-right">0.0390</td>
+					<td class="align-right">0.3332%</td>
+			</tr>
+			<tr>
+					<td>Calculated vs Measured</td>
+					<td><em>G</em><sub>v(mid)</sub> (V/V)</td>
+					<td class="align-right">0.3741</td>
+					<td class="align-right">9.2918%</td>
+			</tr>
+			<tr>
+					<td>Calculated vs Measured</td>
+					<td>|<em>G</em><sub>v(mid)</sub>| (dB)</td>
+					<td class="align-right">0.8078</td>
+					<td class="align-right">6.6824%</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/excel-percent-differences_hu_441a0b2cc4b39126.webp 480w, /assets/img/ee319/lab-03/excel-percent-differences_hu_adfbb869cccf9cfa.webp 800w, /assets/img/ee319/lab-03/excel-percent-differences_hu_1844c4dfa0be250b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/excel-percent-differences.png" width="2667" height="1500" alt="Excel percent difference calculations" loading="lazy" decoding="async">
+    </picture><figcaption>Excel percent difference calculations</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Excel sheet used to compute differences and percent differences.
+</div>
+<hr>
+<h2 id="small-signal-verification">Small-signal verification</h2>
+<p>Because the circuit includes diodes, the small-signal model is only valid within a region where the diodes stay near their operating point.</p>
+<p>A mid-band reference frequency was selected at <strong>f</strong><sub>x</sub> = <strong>872.8567 Hz</strong> using a <strong>100 mV</strong> input, then the gain was re-measured for frequency multiples/divisions of <strong>f</strong><sub>x</sub>.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-12 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/small-signal-gain-table_hu_79c70ae3df123138.webp 480w, /assets/img/ee319/lab-03/small-signal-gain-table_hu_f6f8e3b681782329.webp 800w, /assets/img/ee319/lab-03/small-signal-gain-table_hu_212afc3c73d36314.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/small-signal-gain-table.png" width="2667" height="1500" alt="Finding small-signal gain" loading="lazy" decoding="async">
+    </picture><figcaption>Finding small-signal gain</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Gain extracted from measured scope amplitudes across multiples of f\_x, with color-coded regions indicating where the system begins leaving the small-signal regime.
+</div>
+<h3 id="example-scopefft-captures">Example scope/FFT captures</h3>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/scope-fx-872hz_hu_fbf56e47597da4ea.webp 480w, /assets/img/ee319/lab-03/scope-fx-872hz_hu_d98a416b3ffad5ec.webp 800w, /assets/img/ee319/lab-03/scope-fx-872hz_hu_6dbdebf789a4f7b9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/scope-fx-872hz.png" width="2667" height="1500" alt="Oscilloscope at f_x" loading="lazy" decoding="async">
+    </picture><figcaption>Oscilloscope at f_x</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/spectrum-fx-872hz_hu_76de65bd21ce4abf.webp 480w, /assets/img/ee319/lab-03/spectrum-fx-872hz_hu_63ec0340ef79a7f4.webp 800w, /assets/img/ee319/lab-03/spectrum-fx-872hz_hu_7a74efd8d044af5f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/spectrum-fx-872hz.png" width="2667" height="1500" alt="Spectrum at f_x" loading="lazy" decoding="async">
+    </picture><figcaption>Spectrum at f_x</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  f\_x = 872.8567 Hz: sinusoidal waveforms and a spectrum dominated by the fundamental.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/scope-1-32fx-27hz_hu_45b10f65815d0932.webp 480w, /assets/img/ee319/lab-03/scope-1-32fx-27hz_hu_c6aba34855df6b65.webp 800w, /assets/img/ee319/lab-03/scope-1-32fx-27hz_hu_a1ce2eed40eb76ac.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/scope-1-32fx-27hz.png" width="2667" height="1500" alt="Oscilloscope at (1/32) f_x" loading="lazy" decoding="async">
+    </picture><figcaption>Oscilloscope at (1/32) f_x</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/spectrum-1-32fx-27hz_hu_a835c550a9f5d3d7.webp 480w, /assets/img/ee319/lab-03/spectrum-1-32fx-27hz_hu_dc788d9b49b9cfba.webp 800w, /assets/img/ee319/lab-03/spectrum-1-32fx-27hz_hu_4b357cbd140dae34.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/spectrum-1-32fx-27hz.png" width="2667" height="1500" alt="Spectrum at (1/32) f_x" loading="lazy" decoding="async">
+    </picture><figcaption>Spectrum at (1/32) f_x</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  (1/32)f\_x = 27.2768 Hz: gain begins drifting as the circuit approaches the edge of the small-signal region.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/scope-64fx-56khz_hu_43e60309781d4284.webp 480w, /assets/img/ee319/lab-03/scope-64fx-56khz_hu_d9ad3463bd5718f5.webp 800w, /assets/img/ee319/lab-03/scope-64fx-56khz_hu_989a5a836290f37.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/scope-64fx-56khz.png" width="2667" height="1500" alt="Oscilloscope at 64 f_x" loading="lazy" decoding="async">
+    </picture><figcaption>Oscilloscope at 64 f_x</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-03/spectrum-64fx-56khz_hu_1a8662789f91bb45.webp 480w, /assets/img/ee319/lab-03/spectrum-64fx-56khz_hu_fff1c132d12adab5.webp 800w, /assets/img/ee319/lab-03/spectrum-64fx-56khz_hu_719c2354ad696abc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-03/spectrum-64fx-56khz.png" width="2667" height="1500" alt="Spectrum at 64 f_x" loading="lazy" decoding="async">
+    </picture><figcaption>Spectrum at 64 f_x</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  64f\_x = 55.8628 kHz: gain drop is consistent with approaching the high-frequency roll-off.
+</div>
+<hr>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

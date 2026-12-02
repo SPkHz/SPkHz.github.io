@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common-Source Amplifier: Frequency Response Measurement and Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="DC bias &#43; Bode magnitude response (Measured vs LTspice), using discrete capacitors to emulate MOSFET parasitics.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_04_frequency_response_of_common_source_amplifier/">
+<meta property="og:description" content="DC bias &#43; Bode magnitude response (Measured vs LTspice), using discrete capacitors to emulate MOSFET parasitics.">
+<meta property="og:title" content="Common-Source Amplifier: Frequency Response Measurement and Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_04_frequency_response_of_common_source_amplifier/">
+<meta name="keywords" content="common-source amplifier, frequency response, mosfet parasitics, bode plot, ald1105, ltspice, measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-04/bode_mag_hero.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Common-Source Amplifier: Frequency Response Measurement and Analysis</h1>
+
+<p class="lede">DC bias &#43; Bode magnitude response (Measured vs LTspice), using discrete capacitors to emulate MOSFET parasitics.</p>
+
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 04 &ndash; Common-Source Amplifier: Frequency Response Measurement and Analysis</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-03-05</li>
+<li><strong>Tools:</strong> Bench measurement (oscilloscope + function generator) • LTspice</li>
+</ul>
+<hr>
+<h2 id="goals">Goals</h2>
+<ol>
+<li><strong>Bias</strong> the amplifier to a symmetric operating point (<strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>≈</mo><mn>5</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_O \approx 5\,\text{V}</annotation></semantics></math></span></strong> with <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=10\,\text{V}</annotation></semantics></math></span></strong>).</li>
+<li>Measure the <strong>DC operating point</strong> (node voltages and drain currents) and compare to simulation.</li>
+<li>Measure the <strong>frequency response magnitude</strong> from <strong>10 Hz to 100 kHz</strong>, then extract:
+<ul>
+<li><strong>Mid-band gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert G_{v(\text{mid})}\rvert</annotation></semantics></math></span></li>
+<li><strong>Lower/upper cutoff frequencies</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span> (−3 dB points)</li>
+<li><strong>Bandwidth</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>W</mi><mo>=</mo><msub><mi>f</mi><mi>H</mi></msub><mo>−</mo><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">BW=f_H-f_L</annotation></semantics></math></span></li>
+<li><strong>Gain-bandwidth product</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>B</mi><mi>P</mi><mo>=</mo><mo stretchy="false">∣</mo><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">∣</mo><mo>⋅</mo><mi>B</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">GBP=\lvert G_{v(\text{mid})}\rvert\cdot BW</annotation></semantics></math></span></li>
+</ul>
+</li>
+</ol>
+<p>Because intrinsic MOSFET capacitances are often too small to observe with standard lab instrumentation, the circuit includes <strong>small discrete capacitors</strong> (pF range) that emulate parasitic capacitances and make the high-frequency roll-off measurable.</p>
+<hr>
+<h2 id="circuit-and-component-values">Circuit and component values</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-04/circuit_schematic_hu_a465fc0d2f87e184.webp 480w, /assets/img/ee322/lab-04/circuit_schematic_hu_1e140311dcefa82.webp 800w, /assets/img/ee322/lab-04/circuit_schematic_hu_611092f434749337.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-04/circuit_schematic.png" width="1800" height="899" alt="Common-source amplifier test circuit" loading="eager" decoding="async">
+    </picture><figcaption>Common-source amplifier test circuit</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Common-source amplifier used for DC biasing and AC frequency sweep. Small capacitors (C1–C5) emulate device parasitics (including Miller-related effects).
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-04/ald1105_pinout_hu_3a71ddedea279ad0.webp 480w, /assets/img/ee322/lab-04/ald1105_pinout_hu_6b57e2b10b9933c7.webp 800w, /assets/img/ee322/lab-04/ald1105_pinout_hu_372a72eac1f408c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-04/ald1105_pinout.png" width="1452" height="494" alt="ALD1105 pinout / internal device mapping" loading="eager" decoding="async">
+    </picture><figcaption>ALD1105 pinout / internal device mapping</figcaption></figure>
+  </div>
+</div>
+<h3 id="nominal-component-values">Nominal component values</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Value</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span></td>
+					<td class="align-right">10 V</td>
+					<td>Supply</td>
+			</tr>
+			<tr>
+					<td>Target <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">V_O</annotation></semantics></math></span></td>
+					<td class="align-right">5 V</td>
+					<td>Bias set by adjusting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>G</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GG}</annotation></semantics></math></span> / <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span></td>
+					<td class="align-right">15 kΩ</td>
+					<td>Bias branch resistor</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">R_G</annotation></semantics></math></span></td>
+					<td class="align-right">100 kΩ</td>
+					<td>Gate bias resistor</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{sig}</annotation></semantics></math></span></td>
+					<td class="align-right">100 kΩ</td>
+					<td>Signal source resistance</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">R_L</annotation></semantics></math></span></td>
+					<td class="align-right">10 MΩ</td>
+					<td>Oscilloscope probe input resistance</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">C_B</annotation></semantics></math></span></td>
+					<td class="align-right">0.022 µF</td>
+					<td>Coupling capacitor</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C_1</annotation></semantics></math></span></td>
+					<td class="align-right">10 pF</td>
+					<td>Emulates small-signal gate capacitance</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C_2</annotation></semantics></math></span></td>
+					<td class="align-right">3.3 pF</td>
+					<td>Feedback / parasitic emulation</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">C_3</annotation></semantics></math></span></td>
+					<td class="align-right">22 pF + 15 pF (probe)</td>
+					<td>Output loading capacitance</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">C_4</annotation></semantics></math></span></td>
+					<td class="align-right">3.3 pF</td>
+					<td>Feedback / parasitic emulation</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">C_5</annotation></semantics></math></span></td>
+					<td class="align-right">22 pF</td>
+					<td>Supply / reference node AC stabilization</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="experiment-1--dc-operating-point">Experiment 1 — DC operating point</h2>
+<h3 id="method">Method</h3>
+<ul>
+<li>Adjust the gate bias voltage (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span>) until <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>≈</mo><mn>5</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_O \approx 5\,\text{V}</annotation></semantics></math></span></strong>.</li>
+<li>Measure node voltages and compute drain currents.</li>
+<li>Compare <strong>measured</strong> values to <strong>LTspice</strong> operating point results.</li>
+</ul>
+<h3 id="dc-summary-corrected-from-graded-version">DC summary (corrected from graded version)</h3>
+<blockquote>
+<p>Note: SPICE current sign conventions can produce negative drain currents depending on device orientation. Values below are reported as <strong>magnitudes</strong>.</p>
+</blockquote>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Device</th>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Q_1</annotation></semantics></math></span></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">473.564</td>
+					<td class="align-right">986.777</td>
+					<td>µA</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert V_{OV}\rvert</annotation></semantics></math></span></td>
+					<td class="align-right">1.299</td>
+					<td class="align-right">1.330</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">1.872</td>
+					<td class="align-right">1.903</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">5.058</td>
+					<td class="align-right">4.967</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">0.000</td>
+					<td class="align-right">0.005</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_2</annotation></semantics></math></span></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">473.564</td>
+					<td class="align-right">986.777</td>
+					<td>µA</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert V_{OV}\rvert</annotation></semantics></math></span></td>
+					<td class="align-right">2.250</td>
+					<td class="align-right">2.224</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">7.103</td>
+					<td class="align-right">7.129</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">5.058</td>
+					<td class="align-right">4.980</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">10.000</td>
+					<td class="align-right">10.000</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">Q_3</annotation></semantics></math></span></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">473.564</td>
+					<td class="align-right">986.777</td>
+					<td>µA</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert V_{OV}\rvert</annotation></semantics></math></span></td>
+					<td class="align-right">2.250</td>
+					<td class="align-right">2.224</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">7.103</td>
+					<td class="align-right">7.129</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">7.103</td>
+					<td class="align-right">7.129</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td class="align-right"></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">10.000</td>
+					<td class="align-right">10.000</td>
+					<td>V</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="experiment-2--frequency-response">Experiment 2 — Frequency response</h2>
+<h3 id="measurement-and-calculations">Measurement and calculations</h3>
+<p>For each test frequency, measure the input and output amplitude (oscilloscope), then compute:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mrow><mo fence="true">∣</mo><mfrac><msub><mi>V</mi><mi>o</mi></msub><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac><mo fence="true">∣</mo></mrow></mrow><annotation encoding="application/x-tex">
+|G_v(f)| = \left|\frac{V_o}{V_{in}}\right|
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>f</mi><msub><mo stretchy="false">)</mo><mrow><mi>d</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>20</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+G_v(f)_{dB} = 20\log_{10}(|G_v(f)|)
+</annotation></semantics></math></span><p>Cutoff frequencies are defined by the <strong>−3 dB</strong> points relative to the measured mid-band gain:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mo separator="true">,</mo><mtext> </mtext><mi>d</mi><mi>B</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>f</mi><mi>L</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>G</mi><mrow><mi>v</mi><mo separator="true">,</mo><mtext> </mtext><mi>d</mi><mi>B</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>f</mi><mi>H</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mi>d</mi><mi>B</mi></mrow></msub><mo>−</mo><mn>3</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">
+G_{v,\,dB}(f_L)=G_{v,\,dB}(f_H)=G_{v(\text{mid}),\,dB}-3\,\text{dB}
+</annotation></semantics></math></span><p>For a band-limited response, a useful “center” reference is the <strong>geometric mean</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><msub><mi>f</mi><mi>L</mi></msub><mtext> </mtext><msub><mi>f</mi><mi>H</mi></msub></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+ f_0 = \sqrt{f_L\,f_H}
+</annotation></semantics></math></span><h3 id="ac-summary-corrected-from-graded-version">AC summary (corrected from graded version)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert G_{v(\text{mid})}\rvert</annotation></semantics></math></span></td>
+					<td class="align-right">27.545</td>
+					<td class="align-right">17.134</td>
+					<td>V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert G_{v(\text{mid})}\rvert</annotation></semantics></math></span></td>
+					<td class="align-right">28.801</td>
+					<td class="align-right">24.677</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span></td>
+					<td class="align-right">10.536</td>
+					<td class="align-right">33</td>
+					<td>Hz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span></td>
+					<td class="align-right">13.002</td>
+					<td class="align-right">8.000</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">BW</annotation></semantics></math></span></td>
+					<td class="align-right">12.991</td>
+					<td class="align-right">7.967</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>B</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">GBP</annotation></semantics></math></span></td>
+					<td class="align-right">357.837</td>
+					<td class="align-right">136.510</td>
+					<td>kHz</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="results--bode-magnitude-measured-vs-simulated">Results — Bode magnitude (measured vs simulated)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-04/bode_mag_meas_vs_sim_hu_11f30c9dc57bd000.webp 480w, /assets/img/ee322/lab-04/bode_mag_meas_vs_sim_hu_2ea6ad48f53472fa.webp 800w, /assets/img/ee322/lab-04/bode_mag_meas_vs_sim_hu_fb7f64d48bc31739.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-04/bode_mag_meas_vs_sim.png" width="2000" height="1200" alt="Bode magnitude: measured vs simulated" loading="eager" decoding="async">
+    </picture><figcaption>Bode magnitude: measured vs simulated</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p><strong>Measured</strong> points are from oscilloscope amplitude data. The <strong>simulated</strong> curve shown is a first-order band-pass fit using the LTspice summary values (mid-band gain, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span>) so both can be compared on a single axis with the required 0–30 dB magnitude window.</p>
+</div>
+
+<p>Key measured markers (from the graded summary):</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub><mo>=</mo><mn>33</mn><mtext> </mtext><mtext>Hz</mtext></mrow><annotation encoding="application/x-tex">f_L = 33\,\text{Hz}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>=</mo><mn>8.0</mn><mtext> </mtext><mtext>kHz</mtext></mrow><annotation encoding="application/x-tex">f_H = 8.0\,\text{kHz}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><msqrt><mrow><msub><mi>f</mi><mi>L</mi></msub><msub><mi>f</mi><mi>H</mi></msub></mrow></msqrt><mo>≈</mo><msqrt><mrow><mn>33</mn><mo>⋅</mo><mn>8000</mn></mrow></msqrt><mo>≈</mo><mn>513.8</mn><mtext> </mtext><mtext>Hz</mtext></mrow><annotation encoding="application/x-tex">f_0 = \sqrt{f_L f_H} \approx \sqrt{33\cdot8000} \approx 513.8\,\text{Hz}</annotation></semantics></math></span></li>
+</ul>
+<hr>
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li><strong>Mid-band gain difference (measured &lt; simulated):</strong> real devices exhibit parameter spread, finite output resistance, and loading effects not perfectly captured by simplified assumptions.</li>
+<li><strong>High-frequency roll-off (measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span> &lt; simulated <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span>):</strong> practical builds include additional parasitics (wiring + probe capacitance). In a common-source stage, the <strong>Miller effect</strong> increases the effective input capacitance due to the gate–drain capacitance being multiplied by approximately <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi mathvariant="normal">∣</mi><msub><mi>A</mi><mi>v</mi></msub><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1+|A_v|)</annotation></semantics></math></span>, pushing the upper cutoff lower than ideal predictions.</li>
+<li><strong>Low-frequency corner (measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span> &gt; simulated <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span>):</strong> coupling capacitor tolerances and the effective resistance seen by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">C_B</annotation></semantics></math></span> shift the high-pass pole.</li>
+</ul>
+<hr>
+<h2 id="measured-dataset">Measured dataset</h2>
+<details>
+  <summary>Show measured frequency response points (gain magnitude)</summary>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Frequency (Hz)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert G_v\rvert</annotation></semantics></math></span> (V/V)</th>
+					<th class="align-right">Gain (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">6</td>
+					<td class="align-right">2.172</td>
+					<td class="align-right">6.735</td>
+			</tr>
+			<tr>
+					<td class="align-right">9</td>
+					<td class="align-right">3.197</td>
+					<td class="align-right">10.095</td>
+			</tr>
+			<tr>
+					<td class="align-right">13</td>
+					<td class="align-right">5.652</td>
+					<td class="align-right">15.043</td>
+			</tr>
+			<tr>
+					<td class="align-right">25</td>
+					<td class="align-right">9.221</td>
+					<td class="align-right">19.296</td>
+			</tr>
+			<tr>
+					<td class="align-right">33</td>
+					<td class="align-right">11.890</td>
+					<td class="align-right">21.503</td>
+			</tr>
+			<tr>
+					<td class="align-right">50</td>
+					<td class="align-right">14.158</td>
+					<td class="align-right">23.020</td>
+			</tr>
+			<tr>
+					<td class="align-right">100</td>
+					<td class="align-right">15.126</td>
+					<td class="align-right">23.595</td>
+			</tr>
+			<tr>
+					<td class="align-right">200</td>
+					<td class="align-right">16.966</td>
+					<td class="align-right">24.592</td>
+			</tr>
+			<tr>
+					<td class="align-right">514</td>
+					<td class="align-right">17.134</td>
+					<td class="align-right">24.677</td>
+			</tr>
+			<tr>
+					<td class="align-right">1,000</td>
+					<td class="align-right">17.361</td>
+					<td class="align-right">24.791</td>
+			</tr>
+			<tr>
+					<td class="align-right">3,000</td>
+					<td class="align-right">16.331</td>
+					<td class="align-right">24.260</td>
+			</tr>
+			<tr>
+					<td class="align-right">5,000</td>
+					<td class="align-right">15.005</td>
+					<td class="align-right">23.525</td>
+			</tr>
+			<tr>
+					<td class="align-right">8,000</td>
+					<td class="align-right">13.106</td>
+					<td class="align-right">22.349</td>
+			</tr>
+			<tr>
+					<td class="align-right">12,000</td>
+					<td class="align-right">9.153</td>
+					<td class="align-right">19.231</td>
+			</tr>
+			<tr>
+					<td class="align-right">16,000</td>
+					<td class="align-right">7.325</td>
+					<td class="align-right">17.296</td>
+			</tr>
+			<tr>
+					<td class="align-right">20,000</td>
+					<td class="align-right">5.780</td>
+					<td class="align-right">15.239</td>
+			</tr>
+			<tr>
+					<td class="align-right">50,000</td>
+					<td class="align-right">2.374</td>
+					<td class="align-right">7.510</td>
+			</tr>
+			<tr>
+					<td class="align-right">80,000</td>
+					<td class="align-right">1.416</td>
+					<td class="align-right">3.022</td>
+			</tr>
+	</tbody>
+</table>
+</details>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<ul>
+<li><strong>Data source:</strong> <code>EE_322_eeLab_II_Lab_4_Data.xlsx</code> (scope measurements and computed gains)</li>
+<li><strong>Simulation files:</strong> <code>Lab_04_LTSpice/EE322_Lab_4_Bode.asc</code>, <code>Lab_04_LTSpice/EE322_Lab_04_DC_Operating_Point2.asc</code>, <code>Lab_04_LTSpice/Lab_04_SPICE_MODELS.txt</code></li>
+<li>Plot generation can be reproduced by reading frequency + gain columns from the spreadsheet and generating a semilog magnitude plot with a 0–30 dB y-axis window.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

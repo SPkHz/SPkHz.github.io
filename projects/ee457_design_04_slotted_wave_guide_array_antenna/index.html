@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slotted Waveguide Array Antenna (14 GHz) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="WR-62 resonant longitudinal-slot array (1×8 and 8×8) synthesized with a -26 dB Chebyshev taper and validated in Ansys HFSS.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee457_design_04_slotted_wave_guide_array_antenna/">
+<meta property="og:description" content="WR-62 resonant longitudinal-slot array (1×8 and 8×8) synthesized with a -26 dB Chebyshev taper and validated in Ansys HFSS.">
+<meta property="og:title" content="Slotted Waveguide Array Antenna (14 GHz)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee457_design_04_slotted_wave_guide_array_antenna/">
+<meta name="keywords" content="EE-457, waveguide, antenna, impedance-matching, quarter-wave-transformer, HFSS, MATLAB">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee457/design-04/hero_8x8_model.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Slotted Waveguide Array Antenna (14 GHz)</h1>
+
+<p class="lede">WR-62 resonant longitudinal-slot array (1×8 and 8×8) synthesized with a -26 dB Chebyshev taper and validated in Ansys HFSS.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-457 — Wave Transmission and Reception<br>
+<strong>Project:</strong> Design Project 04<br>
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-12-04
+<strong>Tools:</strong> MATLAB (array synthesis), Ansys HFSS (full-wave simulation)</p>
+<p>This project designs and simulates a <strong>resonant longitudinal slotted waveguide array</strong> operating at <strong>14 GHz</strong> using <strong>WR-62</strong> waveguide.<br>
+A <strong>1×8</strong> linear slot array is synthesized using a <strong>Chebyshev amplitude taper</strong> targeting <strong>-26 dB sidelobes</strong>, and then replicated into an <strong>8×8 planar array</strong> (8 parallel waveguides × 8 slots each) to form a narrow <strong>broadside pencil beam</strong>.</p>
+<hr>
+<h2 id="antenna-concept">Antenna concept</h2>
+<p>A resonant slotted waveguide array uses the <strong>TE<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">_{10}</annotation></semantics></math></span></strong> mode in a rectangular waveguide. Each <strong>longitudinal slot</strong> cut into the broad wall behaves like a radiating element whose coupling is primarily set by its <strong>offset from the centerline</strong>. By:</p>
+<ul>
+<li>spacing slots by approximately <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda_g/2</annotation></semantics></math></span></strong> along the guide, and</li>
+<li>alternating the slot offsets from one side of the centerline to the other,</li>
+</ul>
+<p>the slots can radiate <strong>in-phase</strong> at broadside while supporting an amplitude taper for sidelobe control.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/hero_8x8_model_hu_2c7667e20a16d432.webp 480w, /assets/img/ee457/design-04/hero_8x8_model_hu_250d607ee08c5574.webp 800w, /assets/img/ee457/design-04/hero_8x8_model_hu_aa6d485977acad0d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/hero_8x8_model.png" width="2048" height="1617" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  HFSS geometry of the 8×8 slotted waveguide array (8 parallel WR-62 waveguides, 8 slots per waveguide).
+</div>
+<hr>
+<h2 id="design-requirements-and-constants">Design requirements and constants</h2>
+<h3 id="given--specified">Given / specified</h3>
+<ul>
+<li><strong>Operating frequency:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>14</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">f_0 = 14\ \text{GHz}</annotation></semantics></math></span></li>
+<li><strong>Waveguide:</strong> WR-62 (inner dimensions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>×</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\times b</annotation></semantics></math></span>)</li>
+<li><strong>Slots per waveguide:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>y</mi></msub><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N_y = 8</annotation></semantics></math></span></li>
+<li><strong>Number of waveguides (planar array):</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>x</mi></msub><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N_x = 8</annotation></semantics></math></span></li>
+<li><strong>Target sidelobe level (Chebyshev):</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">L</mi></mrow><mo>=</mo><mo>−</mo><mn>26</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">\mathrm{SLL} = -26\ \text{dB}</annotation></semantics></math></span></li>
+<li><strong>Slot dimensions (spec):</strong>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.464</mn><mtext> </mtext><msub><mi>λ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">L = 0.464\,\lambda_0</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>λ</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">W = \lambda_g/20</annotation></semantics></math></span></li>
+</ul>
+</li>
+<li><strong>Wall thickness:</strong> top wall (slot wall) = 0.635 mm, remaining walls = 1.016 mm</li>
+</ul>
+<h3 id="derived-waveguide-quantities">Derived waveguide quantities</h3>
+<p>For a rectangular waveguide operating in TE<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">_{10}</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mfrac><mi>c</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>c</mi><msub><mi>f</mi><mn>0</mn></msub></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>λ</mi><mi>g</mi></msub><mo>=</mo><mfrac><msub><mi>λ</mi><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><msub><mi>f</mi><mi>c</mi></msub><mi mathvariant="normal">/</mi><msub><mi>f</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">
+f_c = \frac{c}{2a},\qquad
+\lambda_0 = \frac{c}{f_0},\qquad
+\lambda_g = \frac{\lambda_0}{\sqrt{1-(f_c/f_0)^2}}
+</annotation></semantics></math></span><p>The final synthesized dimensions used in HFSS are summarized below.</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-right">Value</th>
+					<th class="align-left">Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span></td>
+					<td class="align-right">14.0 GHz</td>
+					<td class="align-left">design frequency</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span></td>
+					<td class="align-right">15.7988 mm</td>
+					<td class="align-left">WR-62 broad wall</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span></td>
+					<td class="align-right">7.8994 mm</td>
+					<td class="align-left">WR-62 narrow wall</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">f_c</annotation></semantics></math></span></td>
+					<td class="align-right">9.4878 GHz</td>
+					<td class="align-left">TE<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">_{10}</annotation></semantics></math></span> cutoff</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\lambda_0</annotation></semantics></math></span></td>
+					<td class="align-right">21.4137 mm</td>
+					<td class="align-left">free-space wavelength</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_g</annotation></semantics></math></span></td>
+					<td class="align-right">29.1210 mm</td>
+					<td class="align-left">guided wavelength</td>
+			</tr>
+			<tr>
+					<td class="align-left">Slot spacing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">d_y</annotation></semantics></math></span></td>
+					<td class="align-right">14.5605 mm</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda_g/2</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-left">Slot length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span></td>
+					<td class="align-right">9.9360 mm</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.464</mn><msub><mi>λ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">0.464\lambda_0</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-left">Slot width <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span></td>
+					<td class="align-right">1.4560 mm</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">\lambda_g/20</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-left">Waveguide length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>W</mi><mi>G</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_{WG}</annotation></semantics></math></span></td>
+					<td class="align-right">123.7642 mm</td>
+					<td class="align-left">resonant guide length</td>
+			</tr>
+			<tr>
+					<td class="align-left">Waveguide spacing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">d_x</annotation></semantics></math></span></td>
+					<td class="align-right">16.8148 mm</td>
+					<td class="align-left">for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>x</mi></msub><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N_x=8</annotation></semantics></math></span> planar array</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="matlab-synthesis">MATLAB synthesis</h2>
+<h3 id="chebyshev-taper--26-db-sll">Chebyshev taper (-26 dB SLL)</h3>
+<p>A Chebyshev distribution provides a controlled sidelobe level while maximizing directivity for that constraint. The <strong>normalized amplitudes</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">A_n</annotation></semantics></math></span> (symmetric for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>y</mi></msub><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">N_y=8</annotation></semantics></math></span>) are:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">n</th>
+					<th class="align-right">1</th>
+					<th class="align-right">2</th>
+					<th class="align-right">3</th>
+					<th class="align-right">4</th>
+					<th class="align-right">5</th>
+					<th class="align-right">6</th>
+					<th class="align-right">7</th>
+					<th class="align-right">8</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">A_n</annotation></semantics></math></span></td>
+					<td class="align-right">1.0000</td>
+					<td class="align-right">1.6313</td>
+					<td class="align-right">2.3916</td>
+					<td class="align-right">2.8603</td>
+					<td class="align-right">2.8603</td>
+					<td class="align-right">2.3916</td>
+					<td class="align-right">1.6313</td>
+					<td class="align-right">1.0000</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/chebyshev_amplitudes_hu_63106e845b7be032.webp 480w, /assets/img/ee457/design-04/chebyshev_amplitudes_hu_a769473b8b0c0c3d.webp 800w, /assets/img/ee457/design-04/chebyshev_amplitudes_hu_e9ac24cf9a06ee76.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/chebyshev_amplitudes.png" width="1500" height="900" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Chebyshev amplitude taper used for the 8-slot linear array (symmetric about the center).
+</div>
+<h3 id="slot-conductance-targets-and-offsets">Slot conductance targets and offsets</h3>
+<p>To realize the taper in a <strong>resonant</strong> slotted waveguide, the desired <strong>normalized conductances</strong> are proportional to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mi>n</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">A_n^2</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mi>n</mi></msub><mo>=</mo><mi>K</mi><mtext> </mtext><msubsup><mi>A</mi><mi>n</mi><mn>2</mn></msubsup><mo separator="true">,</mo><mspace width="2em"/><mi>K</mi><mo>=</mo><mfrac><mn>1</mn><mrow><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><msub><mi>N</mi><mi>y</mi></msub></munderover><msubsup><mi>A</mi><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+g_n = K\,A_n^2,\qquad
+K = \frac{1}{\sum_{n=1}^{N_y} A_n^2}
+</annotation></semantics></math></span><p>The slot admittance model is used to compute the required <strong>offset</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_n</annotation></semantics></math></span> from the centerline (with alternating sign to maintain broadside in-phase radiation).</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/slot_conductance_targets_hu_774f766fee88f662.webp 480w, /assets/img/ee457/design-04/slot_conductance_targets_hu_ac94359c7e683203.webp 800w, /assets/img/ee457/design-04/slot_conductance_targets_hu_cc135601f22f6e73.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/slot_conductance_targets.png" width="1500" height="900" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/slot_offsets_hu_18910ac0157d3dcf.webp 480w, /assets/img/ee457/design-04/slot_offsets_hu_479e963e280cb75e.webp 800w, /assets/img/ee457/design-04/slot_offsets_hu_69954f44f51a5f68.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/slot_offsets.png" width="1500" height="900" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>(Left) Target conductances proportional to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>A</mi><mi>n</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">A_n^2</annotation></semantics></math></span>. (Right) Alternating slot offsets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_n</annotation></semantics></math></span> (mm) used to implement the taper and preserve broadside phasing.</p>
+</div>
+
+<h3 id="final-per-slot-geometry">Final per-slot geometry</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Slot n</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">A_n</annotation></semantics></math></span></th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">g_n</annotation></semantics></math></span> (mS/S)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">L_n</annotation></semantics></math></span> (mm)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">W_n</annotation></semantics></math></span> (mm)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\Delta_n</annotation></semantics></math></span> (mm)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">1</td>
+					<td class="align-right">1.0000</td>
+					<td class="align-right">28.4700</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">-0.9726</td>
+			</tr>
+			<tr>
+					<td class="align-center">2</td>
+					<td class="align-right">1.6313</td>
+					<td class="align-right">75.7611</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">1.6038</td>
+			</tr>
+			<tr>
+					<td class="align-center">3</td>
+					<td class="align-right">2.3916</td>
+					<td class="align-right">162.8404</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">-2.4019</td>
+			</tr>
+			<tr>
+					<td class="align-center">4</td>
+					<td class="align-right">2.8603</td>
+					<td class="align-right">232.9286</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">2.9272</td>
+			</tr>
+			<tr>
+					<td class="align-center">5</td>
+					<td class="align-right">2.8603</td>
+					<td class="align-right">232.9286</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">-2.9272</td>
+			</tr>
+			<tr>
+					<td class="align-center">6</td>
+					<td class="align-right">2.3916</td>
+					<td class="align-right">162.8404</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">2.4019</td>
+			</tr>
+			<tr>
+					<td class="align-center">7</td>
+					<td class="align-right">1.6313</td>
+					<td class="align-right">75.7611</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">-1.6038</td>
+			</tr>
+			<tr>
+					<td class="align-center">8</td>
+					<td class="align-right">1.0000</td>
+					<td class="align-right">28.4700</td>
+					<td class="align-right">9.9360</td>
+					<td class="align-right">1.4560</td>
+					<td class="align-right">0.9726</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/slot_layout_1x8_hu_7e2b6f4a6353d2dd.webp 480w, /assets/img/ee457/design-04/slot_layout_1x8_hu_60d7f95d15c6b7d3.webp 800w, /assets/img/ee457/design-04/slot_layout_1x8_hu_fe77e97526f2e476.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/slot_layout_1x8.png" width="1500" height="900" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Slot center locations (top view of one waveguide). The dashed line indicates the broad-wall centerline (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>a</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=a/2</annotation></semantics></math></span>).</p>
+</div>
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/slot_layout_8x8_hu_51f91ddc9317377f.webp 480w, /assets/img/ee457/design-04/slot_layout_8x8_hu_c38e4e0843631330.webp 800w, /assets/img/ee457/design-04/slot_layout_8x8_hu_39fe1f77552c3866.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/slot_layout_8x8.png" width="1500" height="960" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Slot center locations for the full 8×8 array (replicating the 1×8 pattern across 8 parallel guides).
+</div>
+<hr>
+<h2 id="hfss-modeling">HFSS modeling</h2>
+<p>Two HFSS models were created:</p>
+<ol>
+<li><strong>1×8 array</strong> — a single WR-62 waveguide section with 8 longitudinal slots on the broad wall and a wave port feed.</li>
+<li><strong>8×8 array</strong> — eight parallel waveguides (8 ports total), each with the same 8-slot pattern.</li>
+</ol>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/hfss_1x8_model_hu_5776d27d89c93db5.webp 480w, /assets/img/ee457/design-04/hfss_1x8_model_hu_9f994a50b80faaa6.webp 800w, /assets/img/ee457/design-04/hfss_1x8_model_hu_71349e1669ab50e2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/hfss_1x8_model.png" width="2048" height="1617" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/hfss_8x8_model_hu_2c7667e20a16d432.webp 480w, /assets/img/ee457/design-04/hfss_8x8_model_hu_250d607ee08c5574.webp 800w, /assets/img/ee457/design-04/hfss_8x8_model_hu_aa6d485977acad0d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/hfss_8x8_model.png" width="2048" height="1617" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  HFSS geometries: (left) 1×8 single-waveguide slot array, (right) 8×8 planar array (8 waveguides × 8 slots).
+</div>
+<hr>
+<h2 id="results-summary-hfss">Results summary (HFSS)</h2>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Metric</th>
+					<th class="align-right">1×8 array</th>
+					<th class="align-right">8×8 array</th>
+					<th class="align-left">Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Peak gain (linear)</td>
+					<td class="align-right">34.70</td>
+					<td class="align-right">272.42</td>
+					<td class="align-left">W/W</td>
+			</tr>
+			<tr>
+					<td class="align-left">Peak gain</td>
+					<td class="align-right">15.40</td>
+					<td class="align-right">24.35</td>
+					<td class="align-left">dB</td>
+			</tr>
+			<tr>
+					<td class="align-left">10-dB beamwidth (E-plane)</td>
+					<td class="align-right">11.24</td>
+					<td class="align-right">11.26</td>
+					<td class="align-left">degrees</td>
+			</tr>
+			<tr>
+					<td class="align-left">10-dB beamwidth (H-plane)</td>
+					<td class="align-right">77.69</td>
+					<td class="align-right">9.72</td>
+					<td class="align-left">degrees</td>
+			</tr>
+			<tr>
+					<td class="align-left">Match (near resonance)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex"> | S_{11} | &lt; -40</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mo>−</mo><mn>25</mn></mrow><annotation encoding="application/x-tex"> | S_{nn} | &lt; -25</annotation></semantics></math></span> (all ports)</td>
+					<td class="align-left">dB</td>
+			</tr>
+			<tr>
+					<td class="align-left">Resonant frequency</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>13.75</mn></mrow><annotation encoding="application/x-tex">\approx 13.75</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>13.75</mn></mrow><annotation encoding="application/x-tex">\approx 13.75</annotation></semantics></math></span></td>
+					<td class="align-left">GHz</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="18-linear-array-results">1×8 linear array results</h2>
+<h3 id="radiation-patterns-14-ghz">Radiation patterns (14 GHz)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_1x8_polar_db_hu_a632ea641be5d2ad.webp 480w, /assets/img/ee457/design-04/gain_1x8_polar_db_hu_be319cce03fb3953.webp 800w, /assets/img/ee457/design-04/gain_1x8_polar_db_hu_bf3a302519f6306d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_1x8_polar_db.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_1x8_rect_db_hu_8a62ea2d5e5c8551.webp 480w, /assets/img/ee457/design-04/gain_1x8_rect_db_hu_317ab3e9779b48a8.webp 800w, /assets/img/ee457/design-04/gain_1x8_rect_db_hu_da9726a890bebc43.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_1x8_rect_db.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  1×8 array gain patterns at 14 GHz: (left) polar plot, (right) principal-plane rectangular cut.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_1x8_polar_linear_hu_6c19f7342c7dae2f.webp 480w, /assets/img/ee457/design-04/gain_1x8_polar_linear_hu_ce43affc12c818f7.webp 800w, /assets/img/ee457/design-04/gain_1x8_polar_linear_hu_a9c66ad2590d58b3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_1x8_polar_linear.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  1×8 array gain (linear scale) highlighting the broadside main lobe.
+</div>
+<h3 id="input-match">Input match</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/s11_1x8_hu_b3d7da1950a11229.webp 480w, /assets/img/ee457/design-04/s11_1x8_hu_4f0dd72b4edf9f39.webp 800w, /assets/img/ee457/design-04/s11_1x8_hu_c405726990309cd6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/s11_1x8.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>1×8 array <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{11}|</annotation></semantics></math></span> vs. frequency. A deep resonance occurs near 13.75 GHz (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{11}|</annotation></semantics></math></span> below -40 dB).</p>
+</div>
+
+<hr>
+<h2 id="88-planar-array-results">8×8 planar array results</h2>
+<h3 id="radiation-patterns-14-ghz-1">Radiation patterns (14 GHz)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_8x8_polar_db_hu_ea41f8c5175ec883.webp 480w, /assets/img/ee457/design-04/gain_8x8_polar_db_hu_74f15fb98360a62.webp 800w, /assets/img/ee457/design-04/gain_8x8_polar_db_hu_f4b4b8a35b01cf89.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_8x8_polar_db.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_8x8_rect_db_hu_dc8abe6448b03af4.webp 480w, /assets/img/ee457/design-04/gain_8x8_rect_db_hu_5176f1d0a533bdd9.webp 800w, /assets/img/ee457/design-04/gain_8x8_rect_db_hu_27c6936e9d636ea9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_8x8_rect_db.jpg" width="2348" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  8×8 array gain patterns at 14 GHz. The added aperture in the second dimension collapses the H-plane beamwidth to ~10°.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_8x8_polar_linear_hu_1d74469c5764876c.webp 480w, /assets/img/ee457/design-04/gain_8x8_polar_linear_hu_6da51f8b58e0d096.webp 800w, /assets/img/ee457/design-04/gain_8x8_polar_linear_hu_e9f7986d237985b5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_8x8_polar_linear.jpg" width="2348" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  8×8 array gain (linear scale) highlighting the narrow broadside beam.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_8x8_3d_db_hu_10555858b45bd613.webp 480w, /assets/img/ee457/design-04/gain_8x8_3d_db_hu_887d427128ef36b0.webp 800w, /assets/img/ee457/design-04/gain_8x8_3d_db_hu_72371ab926854b88.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_8x8_3d_db.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  3D gain pattern (dB scale) for the 8×8 array showing a broadside pencil beam.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/gain_8x8_3d_linear_hu_ca7d6c3f0e9559b0.webp 480w, /assets/img/ee457/design-04/gain_8x8_3d_linear_hu_fd04e6a67e66a2b1.webp 800w, /assets/img/ee457/design-04/gain_8x8_3d_linear_hu_eef032ae1dadb6cd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/gain_8x8_3d_linear.jpg" width="2348" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  3D gain pattern (linear scale) for the 8×8 array. Peak gain is ~272 (linear), i.e., 24.35 dB.
+</div>
+<h3 id="s-parameters">S-parameters</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/s11_8x8_hu_d91c6237a7acea94.webp 480w, /assets/img/ee457/design-04/s11_8x8_hu_f5aa7e355051b90c.webp 800w, /assets/img/ee457/design-04/s11_8x8_hu_983380eb140b0278.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/s11_8x8.jpg" width="1908" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-04/sparams_all_ports_8x8_hu_3dc39bf7bdf2d709.webp 480w, /assets/img/ee457/design-04/sparams_all_ports_8x8_hu_5f3dc2a6959beab6.webp 800w, /assets/img/ee457/design-04/sparams_all_ports_8x8_hu_47fe8cdea7f5c788.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-04/sparams_all_ports_8x8.jpg" width="2348" height="966" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="lazy" decoding="async">
+    </picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>8×8 array return loss: (left) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{11}|</annotation></semantics></math></span> vs. frequency, (right) all diagonal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mrow><mi>n</mi><mi>n</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{nn}|</annotation></semantics></math></span> traces showing consistent matching across waveguide ports.</p>
+</div>
+
+<hr>
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li><strong>Beam shaping:</strong> The Chebyshev taper provides a controlled sidelobe design target for the 1×8 array, and duplicating the guide in the x-dimension produces a <strong>pencil beam</strong> with significantly reduced H-plane beamwidth.</li>
+<li><strong>Frequency shift:</strong> Both arrays resonate near <strong>13.75 GHz</strong> rather than exactly 14 GHz. In practice this can be tuned by small adjustments to <strong>slot length</strong>, <strong>end-short distance</strong>, or including fabrication tolerances and conductor losses in the model.</li>
+<li><strong>Scalability:</strong> Because the 8×8 array is formed by <strong>replicating</strong> the synthesized 1×8 waveguide, the planar design approach scales naturally to larger apertures when feed/manifold constraints allow.</li>
+</ul>
+<hr>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

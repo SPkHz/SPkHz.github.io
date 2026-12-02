@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterative Gauss-Seidel Power Flow Analysis for Multi-Bus Power Networks · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Iterative power flow solution for a 6-bus system using the Gauss-Seidel method (MATLAB • Y-bus • per-unit system).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_10_gauss-seidel_power_flow_analysis/">
+<meta property="og:description" content="Iterative power flow solution for a 6-bus system using the Gauss-Seidel method (MATLAB • Y-bus • per-unit system).">
+<meta property="og:title" content="Iterative Gauss-Seidel Power Flow Analysis for Multi-Bus Power Networks">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_10_gauss-seidel_power_flow_analysis/">
+<meta name="keywords" content="gauss-seidel, power flow, y-bus, per-unit system, matlab, load flow">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-10/convergence_combined.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Iterative Gauss-Seidel Power Flow Analysis for Multi-Bus Power Networks</h1>
+
+<p class="lede">Iterative power flow solution for a 6-bus system using the Gauss-Seidel method (MATLAB • Y-bus • per-unit system).</p>
+
+
+<p>This assignment implements the <strong>Gauss-Seidel iterative method</strong> to solve power flow equations for a <strong>6-bus electrical power system</strong>. The analysis determines bus voltage magnitudes and angles that satisfy the network power balance constraints, demonstrating convergence behavior over multiple iterations.</p>
+<p><strong>Author:</strong> Steven Placzek<br>
+<strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Date:</strong> April 1, 2025<br>
+<strong>Tools:</strong> MATLAB (admittance matrix construction, Gauss-Seidel iteration)</p>
+<hr>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>Consider the following 6-bus power system:</p>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-10 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-10/six_bus_topology_hu_66a3103b7cb1a5f5.webp 480w, /assets/img/ee336/assignment-10/six_bus_topology_hu_a16058698114fc93.webp 800w, /assets/img/ee336/assignment-10/six_bus_topology_hu_fe9cdd3b0135bdaf.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-10/six_bus_topology.png" width="1161" height="1182" alt="6-Bus Power System Topology" loading="eager" decoding="async">
+        </picture><figcaption>6-Bus Power System Topology</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    The 6-bus system topology showing the slack bus (Bus 4), load buses, and transmission line connections. Each load bus has identical complex power demand.
+</div>
+<p><strong>System Parameters:</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Transmission Line Impedance</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext>line</mtext></msub><mo>=</mo><mn>0.009</mn><mo>+</mo><mi>j</mi><mn>1.0</mn></mrow><annotation encoding="application/x-tex">Z_{\text{line}} = 0.009 + j1.0</annotation></semantics></math></span> p.u.</td>
+			</tr>
+			<tr>
+					<td class="align-left">Load Impedance (all load buses)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">Z_{L} = 1 + j1</annotation></semantics></math></span> p.u.</td>
+			</tr>
+			<tr>
+					<td class="align-left">Slack Bus</td>
+					<td class="align-right">Bus 4: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>4</mn></msub><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">V_4(i) = 1\angle 0°</annotation></semantics></math></span> p.u. for all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-left">Initial Voltage Guess</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">V_k(0) = 1\angle 0°</annotation></semantics></math></span> p.u. for all buses</td>
+			</tr>
+	</tbody>
+</table>
+<p>The line admittances can be computed as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Y</mi><mtext>line</mtext></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>Z</mi><mtext>line</mtext></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>0.009</mn><mo>+</mo><mi>j</mi><mn>1.0</mn></mrow></mfrac><mo>≈</mo><mn>9.96</mn><mi mathvariant="normal">∠</mi><mrow><mo>−</mo><mn>84.85</mn><mi mathvariant="normal">°</mi></mrow><mtext> p.u.</mtext></mrow><annotation encoding="application/x-tex">
+Y_{\text{line}} = \frac{1}{Z_{\text{line}}} = \frac{1}{0.009 + j1.0} \approx 9.96\angle{-84.85°} \text{ p.u.}
+</annotation></semantics></math></span><hr>
+<h2 id="gauss-seidel-method">Gauss-Seidel Method</h2>
+<p>The Gauss-Seidel power flow method iteratively updates bus voltages using the nodal admittance equation. For load bus </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><p>, the voltage update equation is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>V</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mfrac><mn>1</mn><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub></mfrac><mrow><mo fence="true">[</mo><mfrac><mrow><msub><mi>P</mi><mi>k</mi></msub><mo>−</mo><mi>j</mi><msub><mi>Q</mi><mi>k</mi></msub></mrow><msubsup><mi>V</mi><mi>k</mi><mrow><mo>∗</mo><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup></mfrac><mo>−</mo><munderover><mo>∑</mo><mstyle scriptlevel="1"><mtable rowspacing="0.1em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="1" displaystyle="false"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="1" displaystyle="false"><mrow><mi>n</mi><mo mathvariant="normal">≠</mo><mi>k</mi></mrow></mstyle></mtd></mtr></mtable></mstyle><mi>N</mi></munderover><msub><mi>Y</mi><mrow><mi>k</mi><mi>n</mi></mrow></msub><msubsup><mi>V</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+V_k^{(i+1)} = \frac{1}{Y_{kk}} \left[ \frac{P_k - jQ_k}{V_k^{*(i)}} - \sum_{\substack{n=1 \\ n \neq k}}^{N} Y_{kn} V_n^{(i)} \right]
+</annotation></semantics></math></span><p>where:</p>
+<ul>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{kk}</annotation></semantics></math></span>is the self-admittance (sum of all admittances connected to bus
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>)</li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Y</mi><mrow><mi>k</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{kn}</annotation></semantics></math></span>is the mutual admittance between buses
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>and
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>(negative of line admittance)</li>
+<li>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mi>k</mi></msub><mo>+</mo><mi>j</mi><msub><mi>Q</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">P_k + jQ_k</annotation></semantics></math></span>is the specified complex power injection at bus
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span></li>
+</ul>
+<h3 id="y-bus-matrix-construction">Y-Bus Matrix Construction</h3>
+<p>The diagonal elements (self-admittance) are computed as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mstyle scriptlevel="1"><mtable rowspacing="0.1em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="1" displaystyle="false"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable></mstyle><mi>N</mi></munderover><msub><mi>Y</mi><mrow><mi>k</mi><mi>n</mi></mrow></msub><mspace width="1em"/><mtext>(sum of all connected line admittances)</mtext></mrow><annotation encoding="application/x-tex">
+Y_{kk} = \sum_{\substack{n=1}}^{N} Y_{kn} \quad \text{(sum of all connected line admittances)}
+</annotation></semantics></math></span><table>
+	<thead>
+			<tr>
+					<th class="align-center">Bus</th>
+					<th class="align-left">Self-Admittance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Y_{kk}</annotation></semantics></math></span></th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|Y_{kk}\|</annotation></semantics></math></span></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">1</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.7855</mn><mo>−</mo><mi>j</mi><mn>19.8393</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.7855 - j19.8393)</annotation></semantics></math></span> p.u.</td>
+					<td class="align-right">19.8792 p.u.</td>
+			</tr>
+			<tr>
+					<td class="align-center">2</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.7855</mn><mo>−</mo><mi>j</mi><mn>19.8393</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.7855 - j19.8393)</annotation></semantics></math></span> p.u.</td>
+					<td class="align-right">19.8792 p.u.</td>
+			</tr>
+			<tr>
+					<td class="align-center">3</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2.6783</mn><mo>−</mo><mi>j</mi><mn>29.7540</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2.6783 - j29.7540)</annotation></semantics></math></span> p.u.</td>
+					<td class="align-right"><strong>29.8792 p.u.</strong></td>
+			</tr>
+			<tr>
+					<td class="align-center">4</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.7855</mn><mo>−</mo><mi>j</mi><mn>19.8393</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.7855 - j19.8393)</annotation></semantics></math></span> p.u.</td>
+					<td class="align-right">19.8792 p.u.</td>
+			</tr>
+			<tr>
+					<td class="align-center">5</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.8928</mn><mo>−</mo><mi>j</mi><mn>9.9197</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.8928 - j9.9197)</annotation></semantics></math></span> p.u.</td>
+					<td class="align-right">9.9197 p.u.</td>
+			</tr>
+			<tr>
+					<td class="align-center">6</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.7855</mn><mo>−</mo><mi>j</mi><mn>19.8393</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.7855 - j19.8393)</annotation></semantics></math></span> p.u.</td>
+					<td class="align-right">19.8792 p.u.</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="questions-and-solutions">Questions and Solutions</h2>
+<h3 id="part-a-first-iteration-voltage-at-bus-3">Part (a): First Iteration Voltage at Bus 3</h3>
+<p><strong>Question:</strong> What is the per-unit voltage magnitude and angle for bus 3 at the end of the first iteration?</p>
+<p>Using the Gauss-Seidel update equation for Bus 3:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>V</mi><mn>3</mn><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mfrac><mn>1</mn><msub><mi>Y</mi><mn>33</mn></msub></mfrac><mrow><mo fence="true">[</mo><mfrac><mrow><msub><mi>P</mi><mn>3</mn></msub><mo>−</mo><mi>j</mi><msub><mi>Q</mi><mn>3</mn></msub></mrow><msubsup><mi>V</mi><mn>3</mn><mrow><mo>∗</mo><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup></mfrac><mo>+</mo><msubsup><mi>V</mi><mn>5</mn><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup><msub><mi>Y</mi><mn>53</mn></msub><mo>+</mo><msubsup><mi>V</mi><mn>6</mn><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup><msub><mi>Y</mi><mn>63</mn></msub><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+V_3^{(1)} = \frac{1}{Y_{33}} \left[ \frac{P_3 - jQ_3}{V_3^{*(0)}} + V_5^{(0)} Y_{53} + V_6^{(0)} Y_{63} \right]
+</annotation></semantics></math></span><p>With initial values </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>V</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mn>1</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">V_k^{(0)} = 1\angle 0°</annotation></semantics></math></span><p> p.u. for all buses and the load </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mn>3</mn></msub><mo>=</mo><msub><mi>P</mi><mn>3</mn></msub><mo>+</mo><mi>j</mi><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>j</mi><mn>1</mn><mo>=</mo><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">∠</mi><mn>45</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">S_3 = P_3 + jQ_3 = 1 + j1 = \sqrt{2}\angle 45°</annotation></semantics></math></span><p> p.u.:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>V</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.0368</mn><mi mathvariant="normal">∠</mi><mn>1.6766</mn><mi mathvariant="normal">°</mi><mtext> p.u.</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{V_3(1) = 1.0368\angle 1.6766° \text{ p.u.}}
+</annotation></semantics></math></span><p><strong>Magnitude:</strong> </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mn>1.0368</mn></mrow><annotation encoding="application/x-tex">|V_3(1)| = 1.0368</annotation></semantics></math></span><p> p.u.<br>
+<strong>Angle:</strong> </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.6766</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\delta_3(1) = 1.6766°</annotation></semantics></math></span><hr>
+<h3 id="part-b-slack-bus-voltage-after-10-iterations">Part (b): Slack Bus Voltage After 10 Iterations</h3>
+<p><strong>Question:</strong> What is </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mn>4</mn></msub><mo stretchy="false">(</mo><mn>10</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_4(10)</annotation></semantics></math></span><p>?</p>
+<p>Since Bus 4 is the <strong>slack bus</strong> (reference bus), its voltage is held constant throughout all iterations:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>V</mi><mn>4</mn></msub><mo stretchy="false">(</mo><mn>10</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.0000</mn><mi mathvariant="normal">∠</mi><mn>0.0000</mn><mi mathvariant="normal">°</mi><mtext> p.u.</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{V_4(10) = 1.0000\angle 0.0000° \text{ p.u.}}
+</annotation></semantics></math></span><p>The slack bus serves two critical functions:</p>
+<ol>
+<li>Provides the voltage magnitude and angle reference (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mn>4</mn></msub><mo>=</mo><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\delta_4 = 0°</annotation></semantics></math></span>)</li>
+<li>Supplies the power balance mismatch (losses + generation-load imbalance)</li>
+</ol>
+<hr>
+<h3 id="part-c-maximum-self-admittance">Part (c): Maximum Self-Admittance</h3>
+<p><strong>Question:</strong> Which bus has the highest self-admittance value </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|Y_{kk}|</annotation></semantics></math></span><p>?</p>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-10 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-10/self_admittance_comparison_hu_546c31a0bf84f4f5.webp 480w, /assets/img/ee336/assignment-10/self_admittance_comparison_hu_6013132cc8c10858.webp 800w, /assets/img/ee336/assignment-10/self_admittance_comparison_hu_df09b2515aded2e2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-10/self_admittance_comparison.png" width="1480" height="880" alt="Self-Admittance Comparison by Bus" loading="eager" decoding="async">
+        </picture><figcaption>Self-Admittance Comparison by Bus</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Comparison of self-admittance magnitudes across all buses. Bus 3 has the highest value due to having three connected transmission lines.
+</div>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>Bus 3 has the highest </mtext><mi mathvariant="normal">∣</mi><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>29.8792</mn><mtext> p.u.</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\text{Bus 3 has the highest } |Y_{kk}| = 29.8792 \text{ p.u.}}
+</annotation></semantics></math></span><p>This makes physical sense: Bus 3 is connected to <strong>three transmission lines</strong> (to buses 5, 6, and indirectly through the network), resulting in a higher self-admittance than buses with fewer connections.</p>
+<hr>
+<h2 id="convergence-analysis">Convergence Analysis</h2>
+<p>The Gauss-Seidel method converged smoothly over 10 iterations for this system.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-10/voltage_magnitude_convergence_hu_2b3847f9da02a610.webp 480w, /assets/img/ee336/assignment-10/voltage_magnitude_convergence_hu_146b4c31dfaeb288.webp 800w, /assets/img/ee336/assignment-10/voltage_magnitude_convergence_hu_19b2d5276e73e347.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-10/voltage_magnitude_convergence.png" width="1480" height="880" alt="Voltage Magnitude Convergence" loading="eager" decoding="async">
+        </picture><figcaption>Voltage Magnitude Convergence</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-10/voltage_angle_convergence_hu_a68b265abc28614c.webp 480w, /assets/img/ee336/assignment-10/voltage_angle_convergence_hu_c1a979916d4d8262.webp 800w, /assets/img/ee336/assignment-10/voltage_angle_convergence_hu_ff9f6866d8ec00bb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-10/voltage_angle_convergence.png" width="1480" height="880" alt="Voltage Angle Convergence" loading="eager" decoding="async">
+        </picture><figcaption>Voltage Angle Convergence</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    <b>Left:</b> Voltage magnitude convergence showing all load bus voltages increasing from the flat start (1.0 p.u.) toward their steady-state values. <b>Right:</b> Voltage angle convergence showing phase angles spreading from 0° reference.
+</div>
+<h3 id="key-observations">Key Observations:</h3>
+<ol>
+<li><strong>Flat Start:</strong> All buses initialized at
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">1\angle 0°</annotation></semantics></math></span>p.u.</li>
+<li><strong>Slack Bus Invariance:</strong> Bus 4 remains fixed at
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mi mathvariant="normal">∠</mi><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">1\angle 0°</annotation></semantics></math></span>p.u. throughout</li>
+<li><strong>Monotonic Convergence:</strong> All voltages increase smoothly without oscillation</li>
+<li><strong>Final Values:</strong> After 10 iterations, voltages range from 1.17–1.30 p.u. with angles up to ~14.6°</li>
+</ol>
+<hr>
+<h2 id="iteration-results">Iteration Results</h2>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-12 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-10/iteration_table_hu_7fa9cebdccb4114d.webp 480w, /assets/img/ee336/assignment-10/iteration_table_hu_bcb838ebd48b29a7.webp 800w, /assets/img/ee336/assignment-10/iteration_table_hu_c2332d2991224c43.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-10/iteration_table.png" width="2100" height="1180" alt="Complete Iteration Table" loading="eager" decoding="async">
+        </picture><figcaption>Complete Iteration Table</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Complete iteration-by-iteration results showing voltage magnitudes and angles for all six buses. Green cells highlight the answer to part (a): V₃(1). Gold cells highlight the answer to part (b): V₄(10).
+</div>
+<hr>
+<h2 id="phasor-representation">Phasor Representation</h2>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-12 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-10/phasor_diagram_hu_eb4ef993e20dcbf.webp 480w, /assets/img/ee336/assignment-10/phasor_diagram_hu_c91b2348fcf9e68b.webp 800w, /assets/img/ee336/assignment-10/phasor_diagram_hu_30a2bd8118a5bd5d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-10/phasor_diagram.png" width="2094" height="452" alt="Voltage Phasor Diagrams" loading="eager" decoding="async">
+        </picture><figcaption>Voltage Phasor Diagrams</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Voltage phasor diagrams showing the evolution from iteration 1 to the final solution. Note how the phasors spread out from the reference (slack bus, V₄) as the solution converges.
+</div>
+<hr>
+<h2 id="summary-of-answers">Summary of Answers</h2>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Part</th>
+					<th class="align-left">Question</th>
+					<th class="align-left">Answer</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">(a)</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_3(1)</annotation></semantics></math></span> magnitude and angle</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>V</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mo>=</mo><mn>1.0368</mn></mrow><annotation encoding="application/x-tex">\|V_3(1)\| = 1.0368</annotation></semantics></math></span> p.u., <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><msub><mi>V</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.6766</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\angle V_3(1) = 1.6766°</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-center">(b)</td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>4</mn></msub><mo stretchy="false">(</mo><mn>10</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_4(10)</annotation></semantics></math></span></td>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.0000</mn><mi mathvariant="normal">∠</mi><mn>0.0000</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">1.0000\angle 0.0000°</annotation></semantics></math></span> p.u. (slack bus, unchanged)</td>
+			</tr>
+			<tr>
+					<td class="align-center">(c)</td>
+					<td class="align-left">Bus with max <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>Y</mi><mrow><mi>k</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|Y_{kk}\|</annotation></semantics></math></span></td>
+					<td class="align-left"><strong>Bus 3</strong> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>Y</mi><mn>33</mn></msub><mi mathvariant="normal">∥</mi><mo>=</mo><mn>29.8792</mn></mrow><annotation encoding="application/x-tex">\|Y_{33}\| = 29.8792</annotation></semantics></math></span> p.u.</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="matlab-implementation">MATLAB Implementation</h2>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="c">%% EE-336 Week 10: Gauss-Seidel Power Flow</span>
+</span></span><span class="line"><span class="cl"><span class="c">% 6-Bus System Analysis</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">clear</span><span class="p">;</span> <span class="n">clc</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">%% System Parameters</span>
+</span></span><span class="line"><span class="cl"><span class="n">N</span> <span class="p">=</span> <span class="mi">6</span><span class="p">;</span>                          <span class="c">% Number of buses</span>
+</span></span><span class="line"><span class="cl"><span class="n">slack_bus</span> <span class="p">=</span> <span class="mi">4</span><span class="p">;</span>                  <span class="c">% Slack bus index</span>
+</span></span><span class="line"><span class="cl"><span class="n">Z_line</span> <span class="p">=</span> <span class="mf">0.009</span> <span class="o">+</span> <span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mf">1.0</span><span class="p">;</span>        <span class="c">% Transmission line impedance (p.u.)</span>
+</span></span><span class="line"><span class="cl"><span class="n">Y_line</span> <span class="p">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">Z_line</span><span class="p">;</span>              <span class="c">% Line admittance</span>
+</span></span><span class="line"><span class="cl"><span class="n">S_load</span> <span class="p">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span><span class="nb">j</span><span class="o">*</span><span class="mi">1</span><span class="p">;</span>              <span class="c">% Load at each load bus (p.u.)</span>
+</span></span><span class="line"><span class="cl"><span class="n">max_iter</span> <span class="p">=</span> <span class="mi">10</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">%% Build Y-bus Matrix</span>
+</span></span><span class="line"><span class="cl"><span class="n">Y</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">connections</span> <span class="p">=</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="mi">2</span><span class="p">;</span> <span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">;</span> <span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">;</span> <span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">;</span> <span class="mi">3</span><span class="p">,</span><span class="mi">6</span><span class="p">;</span> <span class="mi">6</span><span class="p">,</span><span class="mi">1</span><span class="p">];</span>  <span class="c">% Line connections</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">k</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">size</span><span class="p">(</span><span class="n">connections</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">i</span> <span class="p">=</span> <span class="n">connections</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">j</span> <span class="p">=</span> <span class="n">connections</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Y</span><span class="p">(</span><span class="nb">i</span><span class="p">,</span> <span class="nb">j</span><span class="p">)</span> <span class="p">=</span> <span class="n">Y</span><span class="p">(</span><span class="nb">i</span><span class="p">,</span> <span class="nb">j</span><span class="p">)</span> <span class="o">-</span> <span class="n">Y_line</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Y</span><span class="p">(</span><span class="nb">j</span><span class="p">,</span> <span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="n">Y</span><span class="p">(</span><span class="nb">j</span><span class="p">,</span> <span class="nb">i</span><span class="p">)</span> <span class="o">-</span> <span class="n">Y_line</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Y</span><span class="p">(</span><span class="nb">i</span><span class="p">,</span> <span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="n">Y</span><span class="p">(</span><span class="nb">i</span><span class="p">,</span> <span class="nb">i</span><span class="p">)</span> <span class="o">+</span> <span class="n">Y_line</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">Y</span><span class="p">(</span><span class="nb">j</span><span class="p">,</span> <span class="nb">j</span><span class="p">)</span> <span class="p">=</span> <span class="n">Y</span><span class="p">(</span><span class="nb">j</span><span class="p">,</span> <span class="nb">j</span><span class="p">)</span> <span class="o">+</span> <span class="n">Y_line</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">%% Gauss-Seidel Iteration</span>
+</span></span><span class="line"><span class="cl"><span class="n">V</span> <span class="p">=</span> <span class="nb">ones</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span>                 <span class="c">% Flat start: V = 1∠0° for all buses</span>
+</span></span><span class="line"><span class="cl"><span class="n">V_history</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="n">max_iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">V_history</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">:)</span> <span class="p">=</span> <span class="n">V</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">iter</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="n">max_iter</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">k</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="n">N</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="n">slack_bus</span>
+</span></span><span class="line"><span class="cl">            <span class="k">continue</span><span class="p">;</span>           <span class="c">% Skip slack bus</span>
+</span></span><span class="line"><span class="cl">        <span class="k">end</span>
+</span></span><span class="line"><span class="cl">        <span class="n">sum_YV</span> <span class="p">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">        <span class="k">for</span> <span class="n">n</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="n">N</span>
+</span></span><span class="line"><span class="cl">            <span class="k">if</span> <span class="n">n</span> <span class="o">~=</span> <span class="n">k</span>
+</span></span><span class="line"><span class="cl">                <span class="n">sum_YV</span> <span class="p">=</span> <span class="n">sum_YV</span> <span class="o">+</span> <span class="n">Y</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="o">*</span> <span class="n">V</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">            <span class="k">end</span>
+</span></span><span class="line"><span class="cl">        <span class="k">end</span>
+</span></span><span class="line"><span class="cl">        <span class="n">V</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="p">=</span> <span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="n">Y</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="nb">conj</span><span class="p">(</span><span class="n">S_load</span><span class="p">)</span><span class="o">/</span><span class="nb">conj</span><span class="p">(</span><span class="n">V</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="o">-</span> <span class="n">sum_YV</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl">    <span class="n">V_history</span><span class="p">(</span><span class="n">iter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="p">:)</span> <span class="p">=</span> <span class="n">V</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">%% Display Results</span>
+</span></span><span class="line"><span class="cl"><span class="n">fprintf</span><span class="p">(</span><span class="s">&#39;V3(1) = %.4f∠%.4f° p.u.\n&#39;</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">V_history</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)),</span> <span class="nb">angle</span><span class="p">(</span><span class="n">V_history</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="nb">pi</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">fprintf</span><span class="p">(</span><span class="s">&#39;V4(10) = %.4f∠%.4f° p.u.\n&#39;</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">V_history</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span> <span class="nb">angle</span><span class="p">(</span><span class="n">V_history</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="nb">pi</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">fprintf</span><span class="p">(</span><span class="s">&#39;Max |Ykk| at Bus %d = %.4f p.u.\n&#39;</span><span class="p">,</span> <span class="nb">find</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">diag</span><span class="p">(</span><span class="n">Y</span><span class="p">))</span> <span class="o">==</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">diag</span><span class="p">(</span><span class="n">Y</span><span class="p">)))),</span> <span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="nb">diag</span><span class="p">(</span><span class="n">Y</span><span class="p">))));</span>
+</span></span></code></pre></div><hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>The high voltage magnitudes (&gt;1.0 p.u.) indicate the system is lightly loaded or the load model requires adjustment</li>
+<li>Gauss-Seidel typically converges slower than Newton-Raphson but is simpler to implement</li>
+<li>For larger systems, acceleration techniques (e.g., successive over-relaxation) can improve convergence</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

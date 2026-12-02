@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE-545 Project 03 — RF Modulation Classification · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Automatic RF modulation classification (AMC) using a baseline 1‑D CNN in MATLAB on synthetic I/Q frames with realistic channel impairments.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee545_project_03_rf_modulation_classification/">
+<meta property="og:description" content="Automatic RF modulation classification (AMC) using a baseline 1‑D CNN in MATLAB on synthetic I/Q frames with realistic channel impairments.">
+<meta property="og:title" content="EE-545 Project 03 — RF Modulation Classification">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee545_project_03_rf_modulation_classification/">
+<meta name="keywords" content="deep-learning, rf, signal-processing, matlab, classification">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee545/project-03/hero.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>EE-545 Project 03 — RF Modulation Classification</h1>
+
+<p class="lede">Automatic RF modulation classification (AMC) using a baseline 1‑D CNN in MATLAB on synthetic I/Q frames with realistic channel impairments.</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#project-at-a-glance">Project at a glance</a></li>
+    <li><a href="#data-and-signal-representation">Data and signal representation</a>
+      <ul>
+        <li><a href="#modulation-set">Modulation set</a></li>
+        <li><a href="#iq-framing">I/Q framing</a></li>
+        <li><a href="#channel-and-rf-impairments">Channel and RF impairments</a></li>
+        <li><a href="#constellation-intuition-illustrative">Constellation intuition (illustrative)</a></li>
+      </ul>
+    </li>
+    <li><a href="#model">Model</a>
+      <ul>
+        <li><a href="#baseline-architecture">Baseline architecture</a></li>
+        <li><a href="#layer-summary">Layer summary</a></li>
+      </ul>
+    </li>
+    <li><a href="#training-configuration">Training configuration</a></li>
+    <li><a href="#results">Results</a>
+      <ul>
+        <li><a href="#confusion-matrix">Confusion matrix</a></li>
+        <li><a href="#accuracy-vs-snr">Accuracy vs SNR</a></li>
+        <li><a href="#per-class-f1-score">Per-class F1-score</a></li>
+      </ul>
+    </li>
+    <li><a href="#statistical-validation">Statistical validation</a></li>
+    <li><a href="#reproducibility">Reproducibility</a></li>
+    <li><a href="#takeaways-and-next-steps">Takeaways and next steps</a></li>
+  </ul>
+</nav></nav>
+
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/hero_hu_e89a75c188dad74e.webp 480w, /assets/img/ee545/project-03/hero_hu_b597f23d7f316f30.webp 800w, /assets/img/ee545/project-03/hero_hu_790589fda762ce80.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/hero.png" width="1200" height="630" alt="EE-545 Project 03 hero image combining confusion matrix and accuracy vs SNR plots." loading="lazy" decoding="async">
+</picture><figcaption>EE-545 Project 03 hero image combining confusion matrix and accuracy vs SNR plots.</figcaption></figure>
+<h2 id="overview">Overview</h2>
+<p>This project implements an <strong>automatic RF modulation classification (AMC)</strong> pipeline for <strong>EE-545 — Neural Networks / Deep Learning</strong> (Project 03, <strong>2025-12-03</strong>). The goal is to classify short <strong>complex baseband I/Q frames</strong> into one of eight modulation types using a <strong>lightweight baseline 1‑D CNN</strong> built and evaluated in <strong>MATLAB</strong>.</p>
+<p>The full workflow covers:</p>
+<ul>
+<li><strong>Synthetic waveform generation</strong> for multiple modulations</li>
+<li><strong>Channel / RF impairments</strong> (noise, fading, offsets, nonlinearity, etc.)</li>
+<li><strong>Frame-level dataset creation</strong> (2×1024 real-valued input: I and Q)</li>
+<li><strong>Training and evaluation</strong> (confusion matrix, accuracy-vs-SNR, per-class metrics)</li>
+<li><strong>Statistical validation</strong> across multiple random seeds</li>
+</ul>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/pipeline_overview_hu_ccaf54dd0c749772.webp 480w, /assets/img/ee545/project-03/pipeline_overview_hu_20eac8f0a1bbcc58.webp 800w, /assets/img/ee545/project-03/pipeline_overview_hu_62b53d70c9fbaf33.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/pipeline_overview.png" width="1979" height="539" alt="End-to-end AMC pipeline overview from synthetic generation through evaluation." loading="lazy" decoding="async">
+</picture><figcaption>End-to-end AMC pipeline overview from synthetic generation through evaluation.</figcaption></figure>
+<h2 id="project-at-a-glance">Project at a glance</h2>
+<ul>
+<li><strong>Classes (8):</strong> BPSK, QPSK, 8PSK, 16QAM, 64QAM, FSK, AM, FM</li>
+<li><strong>Input per example:</strong> 2×1024 (I/Q) real-valued sequence (normalized)</li>
+<li><strong>Dataset SNR grid:</strong> 0–20 dB (step 2 dB)</li>
+<li><strong>Dataset size:</strong> 4048 frames (46 frames / class / SNR)</li>
+<li><strong>Split:</strong> 80% train / 10% val / 10% test</li>
+<li><strong>Model:</strong> baseline 1‑D CNN (Conv‑BN‑ReLU‑Pool stacks → GAP → Dropout → FC → Softmax)</li>
+<li><strong>Headline test accuracy (full demo):</strong> <strong>≈ 89.2%</strong> overall</li>
+</ul>
+<h2 id="data-and-signal-representation">Data and signal representation</h2>
+<h3 id="modulation-set">Modulation set</h3>
+<p>The classifier operates over the following eight modulation types:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Family</th>
+					<th>Classes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>PSK</td>
+					<td>BPSK, QPSK, 8PSK</td>
+			</tr>
+			<tr>
+					<td>QAM</td>
+					<td>16QAM, 64QAM</td>
+			</tr>
+			<tr>
+					<td>FSK</td>
+					<td>FSK</td>
+			</tr>
+			<tr>
+					<td>Analog</td>
+					<td>AM, FM</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="iq-framing">I/Q framing</h3>
+<p>Each example is a <strong>frame of 1024 complex samples</strong> (baseband). For neural-network training, frames are converted into a <strong>2×1024 real-valued sequence</strong>:</p>
+<ul>
+<li>Channel 1: <strong>I = Re{x[n]}</strong></li>
+<li>Channel 2: <strong>Q = Im{x[n]}</strong></li>
+</ul>
+<p>Frames are normalized to unit power prior to training.</p>
+<h3 id="channel-and-rf-impairments">Channel and RF impairments</h3>
+<p>During dataset creation, each synthetic waveform is passed through a configurable impairment chain (examples include):</p>
+<ul>
+<li>additive noise (SNR control)</li>
+<li>fading (e.g., Rayleigh/Rician-style behavior)</li>
+<li>Doppler / time variation (configurable)</li>
+<li>carrier frequency offset (CFO) and timing offsets</li>
+<li>phase noise</li>
+<li>I/Q imbalance</li>
+<li>soft-limiter / power-amplifier nonlinearity</li>
+</ul>
+<p>These impairments encourage the network to learn modulation-invariant structure that is robust to realistic distortions.</p>
+<h3 id="constellation-intuition-illustrative">Constellation intuition (illustrative)</h3>
+<p>The plot below shows example constellations at a representative SNR (generated separately for visualization). Even at moderate SNR, higher‑order QAM constellations exhibit much tighter decision boundaries than PSK, which helps explain the relative difficulty of separating <strong>16QAM vs 64QAM</strong> under impairments.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/constellation_examples_hu_864d454e27f3b3ba.webp 480w, /assets/img/ee545/project-03/constellation_examples_hu_178a93f803c02f8c.webp 800w, /assets/img/ee545/project-03/constellation_examples_hu_2ed837ea7b85d9f4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/constellation_examples.png" width="1600" height="1200" alt="Illustrative constellation examples for BPSK, QPSK, 16QAM, and 64QAM at 10 dB SNR." loading="lazy" decoding="async">
+</picture><figcaption>Illustrative constellation examples for BPSK, QPSK, 16QAM, and 64QAM at 10 dB SNR.</figcaption></figure>
+<h2 id="model">Model</h2>
+<h3 id="baseline-architecture">Baseline architecture</h3>
+<p>A compact <strong>1‑D CNN</strong> is used for frame-level classification. The implemented baseline uses four convolutional blocks (increasing channel depth), followed by global average pooling and a softmax classifier.</p>
+<p>Key design choices:</p>
+<ul>
+<li><strong>1‑D convolution</strong> over time (sequence length = 1024)</li>
+<li><strong>Batch normalization</strong> for stable optimization</li>
+<li><strong>Max pooling</strong> for temporal downsampling</li>
+<li><strong>Global average pooling (GAP)</strong> to reduce parameters and encourage translation tolerance</li>
+<li><strong>Dropout</strong> for regularization</li>
+</ul>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/arch_graph_hu_a05c4167cd5222a9.webp 480w, /assets/img/ee545/project-03/arch_graph_hu_fc39198fce893c1b.webp 800w, /assets/img/ee545/project-03/arch_graph_hu_c26aaf5ef8a0f363.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/arch_graph.png" width="209" height="1322" alt="Baseline 1-D CNN layer graph for AMC." loading="lazy" decoding="async">
+</picture><figcaption>Baseline 1-D CNN layer graph for AMC.</figcaption></figure>
+<h3 id="layer-summary">Layer summary</h3>
+<p>The baseline network is constructed as:</p>
+<ol>
+<li><code>sequenceInputLayer(2, Normalization=&quot;zscore&quot;)</code></li>
+<li>1‑D Conv (filters = <em>samplesPerSymbol</em>, channels: 32) → BN → ReLU → MaxPool</li>
+<li>1‑D Conv (channels: 48) → BN → ReLU → MaxPool</li>
+<li>1‑D Conv (channels: 64) → BN → ReLU → MaxPool</li>
+<li>1‑D Conv (channels: 96) → BN → ReLU</li>
+<li>GAP → Dropout → Fully Connected (8) → Softmax → Classification output</li>
+</ol>
+<h2 id="training-configuration">Training configuration</h2>
+<p>Default “full demo” settings:</p>
+<ul>
+<li><strong>Optimizer:</strong> Adam</li>
+<li><strong>Epochs:</strong> 40</li>
+<li><strong>Mini-batch size:</strong> 128</li>
+<li><strong>Initial learning rate:</strong> 1e‑3</li>
+<li><strong>Dropout:</strong> 0.35</li>
+<li><strong>Random seed:</strong> 545 (for reproducibility)</li>
+</ul>
+<p>Two operational modes are supported in the training script:</p>
+<ul>
+<li><strong>Quick mode:</strong> smaller dataset + fewer epochs (fast smoke test)</li>
+<li><strong>Full mode:</strong> full dataset + longer training for reported results</li>
+</ul>
+<h2 id="results">Results</h2>
+<h3 id="confusion-matrix">Confusion matrix</h3>
+<p>The confusion matrix below highlights strong performance on <strong>FSK/AM/FM</strong> and clear confusions between <strong>16QAM</strong> and <strong>64QAM</strong>, which is a common failure mode for frame‑based AMC under realistic impairments.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/confusion_matrix_hu_730fd062cdefdea3.webp 480w, /assets/img/ee545/project-03/confusion_matrix_hu_a198c79262108b2b.webp 800w, /assets/img/ee545/project-03/confusion_matrix_hu_8d3ef58104809bb6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/confusion_matrix.png" width="1162" height="687" alt="Confusion matrix for baseline AMC classifier (full demo test set)." loading="lazy" decoding="async">
+</picture><figcaption>Confusion matrix for baseline AMC classifier (full demo test set).</figcaption></figure>
+<h3 id="accuracy-vs-snr">Accuracy vs SNR</h3>
+<p>Performance is tracked across the evaluation SNR grid. The <strong>overall accuracy</strong> is relatively stable in this run, but per‑class trends show that <strong>higher‑order QAM</strong> is substantially more sensitive to channel conditions than PSK and (in this configuration) the analog classes.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/accuracy_vs_snr_hu_1c4b9712e054cd1c.webp 480w, /assets/img/ee545/project-03/accuracy_vs_snr_hu_867d849516db9719.webp 800w, /assets/img/ee545/project-03/accuracy_vs_snr_hu_88cfcfaa0e813334.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/accuracy_vs_snr.png" width="1146" height="735" alt="Accuracy versus SNR plot for the baseline AMC classifier." loading="lazy" decoding="async">
+</picture><figcaption>Accuracy versus SNR plot for the baseline AMC classifier.</figcaption></figure>
+<h3 id="per-class-f1-score">Per-class F1-score</h3>
+<p>To balance precision and recall (especially under class confusion), per‑class F1 is summarized below.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/f1_by_class_hu_6c99082984bae82c.webp 480w, /assets/img/ee545/project-03/f1_by_class_hu_39f4baae7becca16.webp 800w, /assets/img/ee545/project-03/f1_by_class_hu_37d617e95cce3225.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/f1_by_class.png" width="2000" height="960" alt="Per-class F1 score for the baseline AMC classifier." loading="lazy" decoding="async">
+</picture><figcaption>Per-class F1 score for the baseline AMC classifier.</figcaption></figure>
+<p>Notable observations:</p>
+<ul>
+<li><strong>FSK / AM / FM:</strong> 100% F1 in this evaluation split</li>
+<li><strong>16QAM and 64QAM:</strong> the main performance bottleneck (mutual confusion)</li>
+</ul>
+<h2 id="statistical-validation">Statistical validation</h2>
+<p>To evaluate run-to-run robustness, the baseline configuration was trained across <strong>20 different random seeds</strong> (same dataset configuration; fixed hyperparameters). Results are summarized below.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee545/project-03/statistical_validation_hu_a915d37eb39bc68b.webp 480w, /assets/img/ee545/project-03/statistical_validation_hu_8a672e89bf0cb183.webp 800w, /assets/img/ee545/project-03/statistical_validation_hu_18e25b86f50450c3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee545/project-03/statistical_validation.png" width="1276" height="858" alt="Statistical validation across 20 seeds showing per-seed test accuracy distribution." loading="lazy" decoding="async">
+</picture><figcaption>Statistical validation across 20 seeds showing per-seed test accuracy distribution.</figcaption></figure>
+<p>Summary (20 seeds):</p>
+<ul>
+<li><strong>Mean test accuracy:</strong> 88.86%</li>
+<li><strong>Std. dev.:</strong> 1.00%</li>
+<li><strong>Min / Max:</strong> 86.72% / 90.46%</li>
+</ul>
+<h2 id="reproducibility">Reproducibility</h2>
+<p>Key MATLAB entry points (relative to the repository root):</p>
+<ul>
+<li><code>matlab/cpu_acm/runDemo.m</code> — end-to-end demo (dataset → train → evaluate)</li>
+<li><code>matlab/cpu_acm/generateAMCDataset.m</code> — synthetic dataset generator</li>
+<li><code>matlab/cpu_acm/createModClassCNN.m</code> — baseline CNN definition</li>
+<li><code>matlab/cpu_acm/trainModClassifier.m</code> — training loop + split management</li>
+<li><code>matlab/cpu_acm/evaluateModClassifier.m</code> — evaluation + plotting (confusion/SNR curves)</li>
+</ul>
+<p>Example command-line run:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">matlab -batch <span class="s2">&#34;run(&#39;matlab/cpu_acm/runDemo.m&#39;)&#34;</span>
+</span></span></code></pre></div><h2 id="takeaways-and-next-steps">Takeaways and next steps</h2>
+<ul>
+<li><strong>Class separability matters:</strong> under impairments, <strong>16QAM vs 64QAM</strong> is the dominant confusion pair.</li>
+<li><strong>Architecture is intentionally compact:</strong> the baseline 1‑D CNN is fast and reasonably accurate, but there is headroom for improvements via residual/attention or multi-branch feature extraction.</li>
+<li><strong>Data realism is a lever:</strong> expanding channel models (e.g., wider CFO/timing ranges, multipath models, domain randomization) can improve robustness—at the cost of training complexity.</li>
+</ul>
+<p>Potential extensions:</p>
+<ul>
+<li>train on a wider SNR range (including negative SNR)</li>
+<li>add richer multipath models and burst-level temporal structure</li>
+<li>evaluate alternative inputs (e.g., spectrograms or cyclostationary features)</li>
+<li>compare against hybrid CNN‑RNN/attention variants scaffolded in the codebase</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

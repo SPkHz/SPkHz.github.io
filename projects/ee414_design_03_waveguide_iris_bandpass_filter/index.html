@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WR42 Waveguide Inductive-Iris Bandpass Filter · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A waveguide filter synthesized from a Chebyshev prototype and checked with lossless and copper full-wave models.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee414_design_03_waveguide_iris_bandpass_filter/">
+<meta property="og:description" content="A waveguide filter synthesized from a Chebyshev prototype and checked with lossless and copper full-wave models.">
+<meta property="og:title" content="WR42 Waveguide Inductive-Iris Bandpass Filter">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee414_design_03_waveguide_iris_bandpass_filter/">
+<meta name="keywords" content="rf, filters, waveguide">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee414/ee414_design_03_waveguide_iris_bandpass_filter/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>WR42 Waveguide Inductive-Iris Bandpass Filter</h1>
+
+<p class="lede">A waveguide filter synthesized from a Chebyshev prototype and checked with lossless and copper full-wave models.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-414 — Microwave Engineering<br>
+<strong>Project:</strong> Design Project 03<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-05-07<br>
+<strong>Tools:</strong> MATLAB and HFSS</p>
+<p>The fifth-order Chebyshev prototype supplies the inverter targets for a WR42 waveguide filter. A single-iris sweep maps the targets to physical iris gaps. The associated phase interpolation supplies the resonator spacings for the full two-port geometry.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Geometric center frequency</td>
+					<td>22.0000 GHz</td>
+			</tr>
+			<tr>
+					<td>Bandwidth input</td>
+					<td>1.0000 GHz</td>
+			</tr>
+			<tr>
+					<td>Passband return loss</td>
+					<td>At least 26.0 dB</td>
+			</tr>
+			<tr>
+					<td>Low-side rejection</td>
+					<td>At least 20.0 dB at and below 21.0000 GHz</td>
+			</tr>
+			<tr>
+					<td>High-side rejection</td>
+					<td>At least 35.0 dB at and above 23.4000 GHz</td>
+			</tr>
+			<tr>
+					<td>Metal iris thickness</td>
+					<td>1.0000 mm</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="prototype-and-full-wave-results">Prototype and full-wave results</h2>
+<p>The prototype passes the mask. Both full-wave exports show strong matching at the center frequency, while their minimum in-band return loss and high-stop rejection miss the specified targets. The copper model adds 0.1289 dB of center-frequency insertion loss relative to the perfect-conductor model.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Case</th>
+					<th class="align-right">Minimum return loss (dB)</th>
+					<th class="align-right">Low-stop attenuation (dB)</th>
+					<th class="align-right">High-stop attenuation (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Prototype</td>
+					<td class="align-right">26.00</td>
+					<td class="align-right">26.37</td>
+					<td class="align-right">39.94</td>
+			</tr>
+			<tr>
+					<td>Perfect conductor</td>
+					<td class="align-right">24.11</td>
+					<td class="align-right">28.42</td>
+					<td class="align-right">33.64</td>
+			</tr>
+			<tr>
+					<td>Copper</td>
+					<td class="align-right">23.60</td>
+					<td class="align-right">28.36</td>
+					<td class="align-right">33.70</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee414/ee414_design_03_waveguide_iris_bandpass_filter/figure-1_hu_d4f19de4e9a2ad46.webp 480w, /assets/img/ee414/ee414_design_03_waveguide_iris_bandpass_filter/figure-1_hu_6a0375a6501b7a91.webp 800w, /assets/img/ee414/ee414_design_03_waveguide_iris_bandpass_filter/figure-1_hu_f038fab885464450.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee414/ee414_design_03_waveguide_iris_bandpass_filter/figure-1.png" width="952" height="1041" alt="Full two-port waveguide and inductive-iris filter geometry" loading="lazy" decoding="async">
+</picture><figcaption>Full two-port waveguide and inductive-iris filter geometry</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee414/EE414_Design_Project_03_Placzek_Presentation.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

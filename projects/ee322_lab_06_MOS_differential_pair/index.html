@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis of the MOS Differential Pair (Single-Ended vs. Differential Signaling) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Characterization a MOS differential pair (ALD1105) in DC and AC; compare single-ended vs differential output and quantify CMRR.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_06_MOS_differential_pair/">
+<meta property="og:description" content="Characterization a MOS differential pair (ALD1105) in DC and AC; compare single-ended vs differential output and quantify CMRR.">
+<meta property="og:title" content="Analysis of the MOS Differential Pair (Single-Ended vs. Differential Signaling)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_06_MOS_differential_pair/">
+<meta name="keywords" content="mos differential pair, single-ended output, differential signaling, cmrr, ald1105, ltspice, measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-06/lab06_cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Analysis of the MOS Differential Pair (Single-Ended vs. Differential Signaling)</h1>
+
+<p class="lede">Characterization a MOS differential pair (ALD1105) in DC and AC; compare single-ended vs differential output and quantify CMRR.</p>
+
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 06 &ndash; MOS Differential Pair: Single-Ended vs. Differential Signaling</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-03-31</li>
+<li><strong>Tools:</strong> Analog Discovery Studio • LTspice</li>
+</ul>
+<hr>
+<p>This lab investigates a <strong>MOS differential pair</strong> implemented with the <strong>ALD1105 MOSFET array</strong> and compares:</p>
+<ul>
+<li><strong>Single-ended output</strong> (measuring one drain node w.r.t. ground)</li>
+<li><strong>Differential output</strong> (measuring the voltage across both drain nodes)</li>
+</ul>
+<p>The main goal is to quantify how differential signaling improves <strong>common-mode rejection</strong> (CMRR) while preserving (or improving) differential gain.</p>
+<hr>
+<h2 id="key-results">Key results</h2>
+<ul>
+<li><strong>Measured CMRR (single-ended):</strong> <strong>21.724 dB</strong></li>
+<li><strong>Measured CMRR (differential):</strong> <strong>48.328 dB</strong></li>
+<li>Differential output improved measured CMRR by <strong>≈ 26.6 dB</strong>.</li>
+</ul>
+<hr>
+<h2 id="hardware-reference-and-circuit">Hardware reference and circuit</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-06/ald1105_pinout_hu_3a71ddedea279ad0.webp 480w, /assets/img/ee322/lab-06/ald1105_pinout_hu_6b57e2b10b9933c7.webp 800w, /assets/img/ee322/lab-06/ald1105_pinout_hu_372a72eac1f408c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-06/ald1105_pinout.png" width="1452" height="494" alt="ALD1105 pinout and internal device diagram" loading="eager" decoding="async">
+    </picture><figcaption>ALD1105 pinout and internal device diagram</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-06/mos_diff_pair_schematic_hu_745e29cd868b9f1d.webp 480w, /assets/img/ee322/lab-06/mos_diff_pair_schematic_hu_5042e2f7ae85fa73.webp 800w, /assets/img/ee322/lab-06/mos_diff_pair_schematic_hu_87e34b6c18d0bba4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-06/mos_diff_pair_schematic.png" width="1580" height="1270" alt="MOS differential pair used for DC &#43; AC characterization" loading="eager" decoding="async">
+    </picture><figcaption>MOS differential pair used for DC + AC characterization</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Implementation note:</b> In the ALD1105 array, the NMOS body (<code>V−</code>) is tied to the NMOS source and the PMOS body (<code>V+</code>) is tied to the PMOS source (package substrate pins).
+</div>
+<p><strong>Nominal circuit parameters</strong> (per lab handout):</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD} = +12\,\text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{SS} = -12\,\text{V}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>D</mi></msub><mo>=</mo><mn>18</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_D = 18\,\text{k}\Omega</annotation></semantics></math></span> (two resistors)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{CS} = 10\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>0</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{I1} = V_{I2} = 0\,\text{V}</annotation></semantics></math></span> for the DC operating point</li>
+</ul>
+<hr>
+<h2 id="measured-resistor-values">Measured resistor values</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Measured</th>
+					<th class="align-center">Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">R_D</annotation></semantics></math></span> (left)</td>
+					<td class="align-right">18.025</td>
+					<td class="align-center">kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">R_D</annotation></semantics></math></span> (right)</td>
+					<td class="align-right">17.975</td>
+					<td class="align-center">kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>C</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{CS}</annotation></semantics></math></span></td>
+					<td class="align-right">9.839</td>
+					<td class="align-center">kΩ</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="dc-operating-point">DC operating point</h2>
+<p>The DC operating point was measured at the drain and source nodes and compared against LTspice.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Device</th>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th class="align-center">Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Q1</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">562.943</td>
+					<td class="align-right">483.141</td>
+					<td class="align-center">µA</td>
+			</tr>
+			<tr>
+					<td>Q1</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">1.407</td>
+					<td class="align-right">1.141</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q1</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">0.000</td>
+					<td class="align-right">0.000</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q1</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">3.063</td>
+					<td class="align-right">2.896</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q1</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">-1.891</td>
+					<td class="align-right">-1.820</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q2</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">558.043</td>
+					<td class="align-right">524.011</td>
+					<td class="align-center">µA</td>
+			</tr>
+			<tr>
+					<td>Q2</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">1.407</td>
+					<td class="align-right">1.140</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q2</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">0.000</td>
+					<td class="align-right">0.000</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q2</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">2.060</td>
+					<td class="align-right">2.011</td>
+					<td class="align-center">V</td>
+			</tr>
+			<tr>
+					<td>Q2</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">-1.700</td>
+					<td class="align-right">-1.819</td>
+					<td class="align-center">V</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="ac-characterization">AC characterization</h2>
+<h3 id="definitions">Definitions</h3>
+<p>For a differential pair, the small-signal metrics of interest are:</p>
+<ul>
+<li><strong>Differential gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></li>
+<li><strong>Common-mode gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></li>
+<li><strong>Common-mode rejection ratio</strong> (CMRR)</li>
+</ul>
+<p>The CMRR is defined as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mrow><mo fence="true">∣</mo><mfrac><msub><mi>A</mi><mi>d</mi></msub><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mfrac><mo fence="true">∣</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi>d</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>20</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mrow><mo fence="true">∣</mo><mfrac><msub><mi>A</mi><mi>d</mi></msub><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mfrac><mo fence="true">∣</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{CMRR} = \left|\frac{A_d}{A_{cm}}\right|, \qquad \mathrm{CMRR}_{dB} = 20\log_{10}\left|\frac{A_d}{A_{cm}}\right|.
+</annotation></semantics></math></span><h3 id="measurement-modes">Measurement modes</h3>
+<ul>
+<li><strong>Differential input:</strong> equal-amplitude sinusoids applied to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{I1}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{I2}</annotation></semantics></math></span>, <strong>180° out of phase</strong>, with both generators synchronized and properly biased.</li>
+<li><strong>Common-mode input:</strong> identical sinusoids applied to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{I1}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{I2}</annotation></semantics></math></span>, <strong>in phase</strong>, synchronized and biased.</li>
+</ul>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="single-ended-output-node-v_y-wrt-ground">Single-ended output (node <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>Y</mi></msub></mrow><annotation encoding="application/x-tex">V_Y</annotation></semantics></math></span> w.r.t. ground)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th class="align-center">Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right">6.018</td>
+					<td class="align-right">6.205</td>
+					<td class="align-center">V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right">15.580</td>
+					<td class="align-right">15.801</td>
+					<td class="align-center">dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right">0.840</td>
+					<td class="align-right">0.499</td>
+					<td class="align-center">V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right">-1.515</td>
+					<td class="align-right">-5.924</td>
+					<td class="align-center">dB</td>
+			</tr>
+			<tr>
+					<td>CMRR</td>
+					<td class="align-right">17.104</td>
+					<td class="align-right">21.724</td>
+					<td class="align-center">dB</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="differential-output-v_y---v_x">Differential output (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>Y</mi></msub><mo>−</mo><msub><mi>V</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">V_Y - V_X</annotation></semantics></math></span>)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th class="align-center">Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right">12.020</td>
+					<td class="align-right">12.024</td>
+					<td class="align-center">V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right">21.598</td>
+					<td class="align-right">21.578</td>
+					<td class="align-center">dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right">0.001</td>
+					<td class="align-right">0.053</td>
+					<td class="align-center">V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right">-61.379</td>
+					<td class="align-right">-26.760</td>
+					<td class="align-center">dB</td>
+			</tr>
+			<tr>
+					<td>CMRR</td>
+					<td class="align-right">59.872</td>
+					<td class="align-right">48.328</td>
+					<td class="align-center">dB</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-06/cmrr_comparison_hu_16a36e4306645f95.webp 480w, /assets/img/ee322/lab-06/cmrr_comparison_hu_ed59cc478453e6e5.webp 800w, /assets/img/ee322/lab-06/cmrr_comparison_hu_10ee643024ee63e4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-06/cmrr_comparison.png" width="1679" height="879" alt="CMRR comparison (single-ended vs differential output)" loading="eager" decoding="async">
+    </picture><figcaption>CMRR comparison (single-ended vs differential output)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Differential output rejects common-mode content much more effectively than single-ended output. The measured CMRR improvement is about <b>26.6 dB</b> (48.328 dB − 21.724 dB).
+</div>
+<hr>
+<h2 id="why-differential-signaling-improves-noise-rejection">Why differential signaling improves noise rejection</h2>
+<p>Differential signaling measures the difference between two complementary nodes:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>If </mtext><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msub><mi>v</mi><mi>s</mi></msub><mo>+</mo><msub><mi>v</mi><mi>n</mi></msub><mtext> and </mtext><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mo>−</mo><msub><mi>v</mi><mi>s</mi></msub><mo>+</mo><msub><mi>v</mi><mi>n</mi></msub><mo separator="true">,</mo><mspace width="1em"/><mo stretchy="false">(</mo><msub><mi>v</mi><mi>y</mi></msub><mo>−</mo><msub><mi>v</mi><mi>x</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn><msub><mi>v</mi><mi>s</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\text{If } v_x = v_s + v_n \text{ and } v_y = -v_s + v_n, \quad (v_y - v_x) = -2v_s.
+</annotation></semantics></math></span><p>Any <strong>common-mode disturbance</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">v_n</annotation></semantics></math></span> that couples similarly onto both nodes cancels in the subtraction. Practical limitations (finite device mismatch, finite tail resistance, measurement resolution, generator alignment, etc.) keep <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span> from reaching zero in the lab.</p>
+<hr>
+<h2 id="differential-pair-behavior-current-steering--g_m">Differential-pair behavior (current steering + <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">g_m</annotation></semantics></math></span>)</h2>
+<p>A MOS differential pair “steers” the tail current between devices as the differential input changes. In the square-law saturation model, the differential gain is often approximated as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>A</mi><mi>v</mi></msub><mi mathvariant="normal">∣</mi><mo>≈</mo><msub><mi>g</mi><mi>m</mi></msub><msub><mi>R</mi><mi>D</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+|A_v| \approx g_m R_D.
+</annotation></semantics></math></span><p>The normalized plots below illustrate:</p>
+<ul>
+<li><strong>Current steering:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D1}</annotation></semantics></math></span> increases while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D2}</annotation></semantics></math></span> decreases as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>v</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta v_{in}</annotation></semantics></math></span> becomes positive.</li>
+<li><strong>Transconductance:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">g_m</annotation></semantics></math></span> peaks near <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>v</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta v_{in}=0</annotation></semantics></math></span> and falls toward 0 as one device approaches cutoff.</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-06/diff_pair_current_gm_normalized_hu_a1e461f61454553d.webp 480w, /assets/img/ee322/lab-06/diff_pair_current_gm_normalized_hu_e2dfbaabdb4622d3.webp 800w, /assets/img/ee322/lab-06/diff_pair_current_gm_normalized_hu_95693f4f53fcdf80.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-06/diff_pair_current_gm_normalized.png" width="2379" height="819" alt="Conceptual differential-pair current steering and transconductance (normalized)" loading="eager" decoding="async">
+    </picture><figcaption>Conceptual differential-pair current steering and transconductance (normalized)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="ltspice-verification-example">LTspice verification example</h2>
+<p>The plot below shows the output behavior for <strong>differential excitation</strong> (out-of-phase inputs) versus <strong>common-mode excitation</strong> (in-phase inputs). The differential case produces a much larger output swing.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-06/ltspice_vo_common_vs_diff_hu_19615628a5eaa519.webp 480w, /assets/img/ee322/lab-06/ltspice_vo_common_vs_diff_hu_8e3be40b4bc3da9a.webp 800w, /assets/img/ee322/lab-06/ltspice_vo_common_vs_diff_hu_19fa850875dee8ed.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-06/ltspice_vo_common_vs_diff.png" width="1000" height="600" alt="LTspice time-domain output: common-mode vs differential input" loading="eager" decoding="async">
+    </picture><figcaption>LTspice time-domain output: common-mode vs differential input</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<ul>
+<li>In LTspice, using the <strong>measured resistor values</strong> (instead of nominal values) improves agreement with bench results.</li>
+<li>CMRR measurements are sensitive to:
+<ul>
+<li>generator amplitude/phase matching,</li>
+<li>bias offsets,</li>
+<li>probe ground/reference configuration,</li>
+<li>and device mismatch in the MOS array.</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

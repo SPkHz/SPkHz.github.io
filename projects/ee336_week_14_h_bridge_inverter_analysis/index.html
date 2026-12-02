@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Phase H-Bridge Inverter Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="H-bridge inverter switching analysis and load voltage waveform generation (MATLAB • Power Electronics • DC-AC Conversion).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_14_h_bridge_inverter_analysis/">
+<meta property="og:description" content="H-bridge inverter switching analysis and load voltage waveform generation (MATLAB • Power Electronics • DC-AC Conversion).">
+<meta property="og:title" content="Single-Phase H-Bridge Inverter Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_14_h_bridge_inverter_analysis/">
+<meta name="keywords" content="h-bridge inverter, switching analysis, dc-ac conversion, load waveform, power electronics">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-14/switch_signals_and_vload.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Single-Phase H-Bridge Inverter Analysis</h1>
+
+<p class="lede">H-bridge inverter switching analysis and load voltage waveform generation (MATLAB • Power Electronics • DC-AC Conversion).</p>
+
+
+<p>This assignment analyzes a <strong>single-phase H-bridge inverter</strong> circuit, a fundamental topology in power electronics for DC-to-AC conversion. Given a set of switching functions for four switches (SW1–SW4), the goal is to determine the resulting <strong>load voltage waveform</strong> </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>load</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{\text{load}}(t)</annotation></semantics></math></span><p>.</p>
+<p><strong>Student:</strong> Steven Placzek<br>
+<strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Date:</strong> Spring 2025<br>
+<strong>Tools:</strong> MATLAB (<code>stairs</code>, <code>subplot</code>, <code>figure</code>)</p>
+<hr>
+<h2 id="circuit-topology">Circuit Topology</h2>
+<p>The H-bridge inverter consists of two series-connected DC voltage sources (each </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V_{in}/2</annotation></semantics></math></span><p>) and four switches arranged in an &ldquo;H&rdquo; configuration. The load is connected between the two bridge legs.</p>
+<div class="row">
+  <div class="col-sm-8 mt-3 mt-md-0 mx-auto">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-14/hbridge_circuit_hu_7fc94d78eaeac372.webp 480w, /assets/img/ee336/assignment-14/hbridge_circuit_hu_7c532222e381eaa2.webp 800w, /assets/img/ee336/assignment-14/hbridge_circuit_hu_a107afc5d7ca1403.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-14/hbridge_circuit.png" width="1331" height="1182" alt="H-Bridge Inverter Circuit Topology" loading="eager" decoding="async">
+    </picture><figcaption>H-Bridge Inverter Circuit Topology</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p><b>Single-Phase H-Bridge Inverter:</b> Two DC sources (each </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V_{in}/2</annotation></semantics></math></span><p>) supply the bridge. Switches SW1 and SW4 form the left leg; SW2 and SW3 form the right leg. The load is connected horizontally between the midpoints of each leg.</p>
+</div>
+
+<hr>
+<h2 id="switching-logic">Switching Logic</h2>
+<p>The H-bridge can produce three distinct output voltage levels based on which switch pairs are activated:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">SW1</th>
+					<th class="align-center">SW2</th>
+					<th class="align-center">SW3</th>
+					<th class="align-center">SW4</th>
+					<th class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mtext>load</mtext></msub></mrow><annotation encoding="application/x-tex">V_{\text{load}}</annotation></semantics></math></span></th>
+					<th class="align-left">Current Path</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">ON</td>
+					<td class="align-center">OFF</td>
+					<td class="align-center">ON</td>
+					<td class="align-center">OFF</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+V_{in}</annotation></semantics></math></span></td>
+					<td class="align-left">Top-Left → Load → Bottom-Right</td>
+			</tr>
+			<tr>
+					<td class="align-center">OFF</td>
+					<td class="align-center">ON</td>
+					<td class="align-center">OFF</td>
+					<td class="align-center">ON</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-V_{in}</annotation></semantics></math></span></td>
+					<td class="align-left">Top-Right → Load → Bottom-Left</td>
+			</tr>
+			<tr>
+					<td class="align-center">Other combinations</td>
+					<td class="align-center"></td>
+					<td class="align-center"></td>
+					<td class="align-center"></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span></td>
+					<td class="align-left">No current or short-circuit protection</td>
+			</tr>
+	</tbody>
+</table>
+<p>The key operating principle:</p>
+<ul>
+<li><strong>SW1 &amp; SW3 ON</strong> (diagonal pair): Current flows left-to-right through load →
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>load</mtext></msub><mo>=</mo><mo>+</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{\text{load}} = +V_{in}</annotation></semantics></math></span></li>
+<li><strong>SW2 &amp; SW4 ON</strong> (opposite diagonal): Current flows right-to-left through load →
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>load</mtext></msub><mo>=</mo><mo>−</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{\text{load}} = -V_{in}</annotation></semantics></math></span></li>
+<li><strong>All other states</strong>: Load voltage is zero (either both top/bottom switches ON, or no complete path)</li>
+</ul>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0 mx-auto">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-14/switching_logic_table_hu_2f97d6e23244b893.webp 480w, /assets/img/ee336/assignment-14/switching_logic_table_hu_15a3cf2ddce3b7da.webp 800w, /assets/img/ee336/assignment-14/switching_logic_table_hu_351feaefe5c7cdec.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-14/switching_logic_table.png" width="1491" height="732" alt="H-Bridge Switching Logic Truth Table" loading="eager" decoding="async">
+    </picture><figcaption>H-Bridge Switching Logic Truth Table</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Switching Logic Summary:</b> Green indicates positive output, red indicates negative output, and yellow indicates zero-voltage states.
+</div>
+<hr>
+<h2 id="given-switching-patterns">Given Switching Patterns</h2>
+<p>The assignment provides the following 22-step switching sequences:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">t</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="mi">22</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">SW1</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">SW2</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">SW3</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">SW4</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span><span class="p">];</span>
+</span></span></code></pre></div><p>Where a high value (1) indicates the switch is <strong>closed</strong> (ON) and a low value (0) indicates the switch is <strong>open</strong> (OFF).</p>
+<hr>
+<h2 id="solution-load-voltage-waveform">Solution: Load Voltage Waveform</h2>
+<p>Applying the switching logic to each time step:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="n">Vload</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="nb">size</span><span class="p">(</span><span class="n">t</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="nb">i</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">SW1</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">SW3</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Vload</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="o">+</span><span class="n">Vin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elseif</span> <span class="n">SW2</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">SW4</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Vload</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="o">-</span><span class="n">Vin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Vload</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span></code></pre></div><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-14/switch_signals_and_vload_hu_e7354cb1d5590c9c.webp 480w, /assets/img/ee336/assignment-14/switch_signals_and_vload_hu_5cb63c9cd0f3f8af.webp 800w, /assets/img/ee336/assignment-14/switch_signals_and_vload_hu_9db5053c41bd0e6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-14/switch_signals_and_vload.png" width="1775" height="1472" alt="Switch Signals and Load Voltage" loading="eager" decoding="async">
+    </picture><figcaption>Switch Signals and Load Voltage</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p><b>Complete Waveform Analysis:</b> The top four subplots show the individual switch states (ON/OFF), and the bottom subplot shows the resulting load voltage </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>load</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{\text{load}}(t)</annotation></semantics></math></span><p> oscillating between </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>+</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+V_{in}</annotation></semantics></math></span><p>, </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><p>, and </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-V_{in}</annotation></semantics></math></span><p>.</p>
+</div>
+
+<hr>
+<h2 id="detailed-output-analysis">Detailed Output Analysis</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-14/vload_annotated_hu_3081ac57f4f29252.webp 480w, /assets/img/ee336/assignment-14/vload_annotated_hu_b25745d29f65acd6.webp 800w, /assets/img/ee336/assignment-14/vload_annotated_hu_d434776448075966.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-14/vload_annotated.png" width="2075" height="727" alt="Annotated Load Voltage with Active Switch Pairs" loading="eager" decoding="async">
+    </picture><figcaption>Annotated Load Voltage with Active Switch Pairs</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Annotated Output:</b> Green regions indicate when SW1 & SW3 are both ON (positive output), red regions indicate when SW2 & SW4 are both ON (negative output), and gray regions indicate zero-voltage states.
+</div>
+<p>The load voltage waveform exhibits a <strong>quasi-square wave</strong> pattern with the following characteristics:</p>
+<ul>
+<li><strong>Period:</strong> Approximately 8 time steps per full cycle</li>
+<li><strong>Duty cycle:</strong> Varies due to intermediate zero-voltage states</li>
+<li><strong>Peak-to-peak voltage:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">2V_{in}</annotation></semantics></math></span></li>
+</ul>
+<hr>
+<h2 id="individual-switch-behavior">Individual Switch Behavior</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-14/individual_switch_signals_hu_4cfda0f4e34461f7.webp 480w, /assets/img/ee336/assignment-14/individual_switch_signals_hu_d0255fb1381dd7f.webp 800w, /assets/img/ee336/assignment-14/individual_switch_signals_hu_98e98c93c65bc822.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-14/individual_switch_signals.png" width="1777" height="884" alt="Individual Switch Signals" loading="eager" decoding="async">
+    </picture><figcaption>Individual Switch Signals</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Individual Switch Patterns:</b> Each switch follows a periodic pattern with phase offsets to achieve the desired output waveform. Note that SW1/SW3 and SW2/SW4 form complementary diagonal pairs.
+</div>
+<hr>
+<h2 id="clean-output-waveform">Clean Output Waveform</h2>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0 mx-auto">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-14/vload_output_hu_bac931940c103bd8.webp 480w, /assets/img/ee336/assignment-14/vload_output_hu_ccfbfa318d27ab8e.webp 800w, /assets/img/ee336/assignment-14/vload_output_hu_18b6daf268a5c31b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-14/vload_output.png" width="1775" height="576" alt="Load Voltage Output" loading="eager" decoding="async">
+    </picture><figcaption>Load Voltage Output</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p><b>Final Result:</b> The H-bridge inverter output </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mtext>load</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{\text{load}}(t)</annotation></semantics></math></span><p> shows the characteristic three-level waveform typical of single-phase inverters with this switching strategy.</p>
+</div>
+
+<hr>
+<h2 id="key-observations">Key Observations</h2>
+<ol>
+<li>
+<p><strong>Three-Level Output:</strong> The inverter produces a three-level output (</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>+</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">+V_{in}</annotation></semantics></math></span><p>, </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><p>, </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-V_{in}</annotation></semantics></math></span><p>) rather than a simple two-level square wave, which can help reduce harmonic content.</p>
+</li>
+<li>
+<p><strong>Dead Time:</strong> The zero-voltage intervals between positive and negative pulses act as &ldquo;dead time,&rdquo; preventing shoot-through conditions where both switches in a leg conduct simultaneously.</p>
+</li>
+<li>
+<p><strong>Switching Frequency:</strong> The output frequency is determined by the switching pattern repetition rate. In this case, approximately one complete cycle occurs every 8 time steps.</p>
+</li>
+<li>
+<p><strong>Practical Considerations:</strong> In real implementations, the switches would typically be IGBTs or MOSFETs with anti-parallel diodes to handle inductive load currents during switching transitions.</p>
+</li>
+</ol>
+<hr>
+<h2 id="matlab-implementation">MATLAB Implementation</h2>
+<p>The complete MATLAB code for this analysis:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="c">% Steven Placzek</span>
+</span></span><span class="line"><span class="cl"><span class="c">% EE 336 - Week 14 Assignment</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">t</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="mi">22</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">SW1</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">SW2</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">SW3</span> <span class="p">=</span> <span class="p">[</span><span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl"><span class="n">SW4</span> <span class="p">=</span> <span class="p">[</span><span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">1</span> <span class="mi">1</span> <span class="mi">0</span><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">Vin</span> <span class="p">=</span> <span class="mi">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">Vload</span> <span class="p">=</span> <span class="nb">zeros</span><span class="p">(</span><span class="nb">size</span><span class="p">(</span><span class="n">t</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="nb">i</span> <span class="p">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">SW1</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">SW3</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Vload</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="o">+</span><span class="n">Vin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elseif</span> <span class="n">SW2</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">&amp;&amp;</span> <span class="n">SW4</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Vload</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="o">-</span><span class="n">Vin</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Vload</span><span class="p">(</span><span class="nb">i</span><span class="p">)</span> <span class="p">=</span> <span class="mi">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">end</span>
+</span></span><span class="line"><span class="cl"><span class="k">end</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">figure</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">subplot</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span> <span class="n">stairs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">SW1</span><span class="p">,</span> <span class="s">&#39;LineWidth&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">xlim</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">]);</span> <span class="n">ylim</span><span class="p">([</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">]);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s">&#39;SW1&#39;</span><span class="p">);</span> <span class="n">grid</span> <span class="n">on</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">title</span><span class="p">(</span><span class="s">&#39;Switch Signals and V_{Load} Voltage&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">subplot</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">);</span> <span class="n">stairs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">SW2</span><span class="p">,</span> <span class="s">&#39;LineWidth&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">xlim</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">]);</span> <span class="n">ylim</span><span class="p">([</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">]);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s">&#39;SW2&#39;</span><span class="p">);</span> <span class="n">grid</span> <span class="n">on</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">subplot</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">);</span> <span class="n">stairs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">SW3</span><span class="p">,</span> <span class="s">&#39;LineWidth&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">xlim</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">]);</span> <span class="n">ylim</span><span class="p">([</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">]);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s">&#39;SW3&#39;</span><span class="p">);</span> <span class="n">grid</span> <span class="n">on</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">subplot</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">);</span> <span class="n">stairs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">SW4</span><span class="p">,</span> <span class="s">&#39;LineWidth&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">xlim</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">]);</span> <span class="n">ylim</span><span class="p">([</span><span class="o">-</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">]);</span> <span class="n">ylabel</span><span class="p">(</span><span class="s">&#39;SW4&#39;</span><span class="p">);</span> <span class="n">grid</span> <span class="n">on</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">subplot</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">5</span><span class="p">);</span> <span class="n">stairs</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">Vload</span><span class="p">,</span> <span class="s">&#39;LineWidth&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">xlim</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">22</span><span class="p">]);</span> <span class="n">ylim</span><span class="p">([</span><span class="o">-</span><span class="n">Vin</span><span class="o">*</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">Vin</span><span class="o">*</span><span class="mf">1.1</span><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="n">ylabel</span><span class="p">(</span><span class="s">&#39;V_{load} (V)&#39;</span><span class="p">);</span> <span class="n">xlabel</span><span class="p">(</span><span class="s">&#39;Time Step&#39;</span><span class="p">);</span> <span class="n">grid</span> <span class="n">on</span><span class="p">;</span>
+</span></span></code></pre></div><hr>
+<h2 id="notes">Notes</h2>
+<p>This analysis demonstrates the fundamental operation of a single-phase H-bridge inverter, a building block for many power electronic applications including motor drives, uninterruptible power supplies (UPS), and grid-tied solar inverters. Real-world implementations would include additional considerations such as PWM modulation for output voltage control, snubber circuits for switch protection, and filtering for harmonic reduction.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

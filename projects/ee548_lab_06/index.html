@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE-548 Lab 06 - Thermal Phase Shifting in a Silicon Photonic MZI · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="DC thermal tuning and small-signal frequency response of an on-chip thermo-optic phase shifter (pi at ~50 mW, f3dB ~ 12 kHz, two-pole behavior).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_lab_06/">
+<meta property="og:description" content="DC thermal tuning and small-signal frequency response of an on-chip thermo-optic phase shifter (pi at ~50 mW, f3dB ~ 12 kHz, two-pole behavior).">
+<meta property="og:title" content="EE-548 Lab 06 - Thermal Phase Shifting in a Silicon Photonic MZI">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_lab_06/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/lab-06/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>EE-548 Lab 06 - Thermal Phase Shifting in a Silicon Photonic MZI</h1>
+
+<p class="lede">DC thermal tuning and small-signal frequency response of an on-chip thermo-optic phase shifter (pi at ~50 mW, f3dB ~ 12 kHz, two-pole behavior).</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a>
+      <ul>
+        <li><a href="#key-results">Key results</a></li>
+      </ul>
+    </li>
+    <li><a href="#device-and-measurement-concept">Device and measurement concept</a></li>
+    <li><a href="#background-and-theory-compact">Background and theory (compact)</a></li>
+    <li><a href="#experimental-procedure-high-level">Experimental procedure (high level)</a></li>
+    <li><a href="#results">Results</a>
+      <ul>
+        <li><a href="#dc-tuning-curve-mzi-output-vs-heater-power">DC tuning curve (MZI output vs heater power)</a></li>
+        <li><a href="#small-signal-frequency-response-bode-magnitude--phase">Small-signal frequency response (Bode magnitude + phase)</a></li>
+      </ul>
+    </li>
+    <li><a href="#discussion-and-takeaways">Discussion and takeaways</a></li>
+    <li><a href="#notes-on-corrections-applied-for-this-web-page">Notes on corrections applied for this web page</a></li>
+    <li><a href="#files">Files</a></li>
+  </ul>
+</nav></nav>
+
+<p><strong>Course:</strong> EE-548 - Silicon Photonics \
+<strong>Lab Date:</strong> 2025-11-21 \
+<strong>Topic:</strong> Thermo-optic phase modulation in a silicon photonic Mach-Zehnder interferometer (MZI)</p>
+<blockquote>
+<p>Note: The original report title mentions &ldquo;Optic Coupling,&rdquo; but the measurements and analysis in this lab focus on <strong>thermal phase shifting</strong> in an MZI.</p>
+</blockquote>
+<hr>
+<h2 id="overview">Overview</h2>
+<p>This lab characterizes an <strong>integrated resistive heater</strong> placed over one arm of a silicon photonic <strong>Mach-Zehnder interferometer</strong>. By heating the waveguide, the <strong>thermo-optic effect</strong> changes the effective refractive index and produces an <strong>optical phase shift</strong>. Two measurements are emphasized:</p>
+<ol>
+<li><strong>DC tuning curve:</strong> MZI output power versus heater electrical power (extracting an approximate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_\pi</annotation></semantics></math></span>).</li>
+<li><strong>Small-signal dynamics:</strong> frequency response (gain + phase) of the thermo-optic phase modulator.</li>
+</ol>
+<h3 id="key-results">Key results</h3>
+<ul>
+<li><strong>Phase efficiency (DC):</strong> approximately a <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span> phase shift</strong> occurs at <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><mn>50</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">\sim 50\,\mathrm{mW}</annotation></semantics></math></span></strong> of heater power.</li>
+<li><strong>Bandwidth:</strong> the thermo-optic phase shifter acts as a <strong>low-pass</strong> system with <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow></msub><mo>≈</mo><mn>12</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow><annotation encoding="application/x-tex">f_{3\mathrm{dB}} \approx 12\,\mathrm{kHz}</annotation></semantics></math></span></strong>.</li>
+<li><strong>Dynamics:</strong> the Bode magnitude approaches an <strong>effective two-pole roll-off</strong> (~ <strong>−40 dB/decade</strong> at high frequency), and the phase lag trends toward <strong>−180°</strong>.</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value</th>
+					<th>How it was obtained</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Heater power for ~pi shift (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_\pi</annotation></semantics></math></span>)</td>
+					<td class="align-right">~50 mW</td>
+					<td>First min-to-max fringe transition in DC sweep</td>
+			</tr>
+			<tr>
+					<td>-3 dB bandwidth (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mrow><mn>3</mn><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow></msub></mrow><annotation encoding="application/x-tex">f_{3\mathrm{dB}}</annotation></semantics></math></span>)</td>
+					<td class="align-right">~12 kHz</td>
+					<td>Normalized small-signal gain (Bode magnitude)</td>
+			</tr>
+			<tr>
+					<td>Phase lag @ 100 kHz</td>
+					<td class="align-right">~-140 deg</td>
+					<td>Small-signal phase response</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="device-and-measurement-concept">Device and measurement concept</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-06/mzi_thermal_schematic_hu_7bab960df3597102.webp 480w, /assets/img/ee548/lab-06/mzi_thermal_schematic_hu_26450a6c271c6060.webp 800w, /assets/img/ee548/lab-06/mzi_thermal_schematic_hu_617528ddb7ccacb1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-06/mzi_thermal_schematic.png" width="1900" height="781" alt="Silicon photonic MZI with an integrated thermal phase shifter" loading="eager" decoding="async">
+    </picture><figcaption>Silicon photonic MZI with an integrated thermal phase shifter</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Conceptual layout: a 50/50 splitter feeds two arms. A resistive heater above one arm introduces a temperature rise (ΔT), changing the effective index and inducing a relative phase shift ΔΦ(T) that changes the interference at the output.
+</div>
+<hr>
+<h2 id="background-and-theory-compact">Background and theory (compact)</h2>
+<p>Silicon&rsquo;s positive thermo-optic coefficient implies that heating changes the refractive index. A simplified phase-shift model is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mtext> </mtext><mi>L</mi><mtext>  </mtext><mo>≈</mo><mtext>  </mtext><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><mrow><mo fence="true">(</mo><mfrac><mrow><mi>d</mi><mi>n</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi>L</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">
+\Delta\Phi \;=\; \frac{2\pi}{\lambda}\,\Delta n_{\mathrm{eff}}\,L \;\approx\; \frac{2\pi}{\lambda}\left(\frac{dn}{dT}\right)L\,\Delta T
+</annotation></semantics></math></span><p>For a balanced MZI with a phase shift applied in one arm, the normalized output intensity follows:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><msub><mi>I</mi><mn>0</mn></msub><mn>2</mn></mfrac><mtext> </mtext><mo stretchy="false">[</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">
+I_{\mathrm{out}} \;=\; \frac{I_0}{2}\,[1+\cos(\Delta\Phi)]
+</annotation></semantics></math></span><p>The small-signal thermal dynamics often behave like a <strong>multi-time-constant low-pass</strong>. A useful approximation for a two-time-constant system is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>=</mo><mtext>  </mtext><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi mathvariant="normal">Φ</mi><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">C</mi></mrow></msub></mrow></mfrac><mtext>  </mtext><mo>≈</mo><mtext>  </mtext><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>τ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>τ</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+H(j\omega) \;=\; \frac{\Delta\Phi(j\omega)}{\Delta\Phi_{\mathrm{DC}}}
+\;\approx\;
+\frac{1}{(1+j\omega\tau_1)(1+j\omega\tau_2)}
+</annotation></semantics></math></span><hr>
+<h2 id="experimental-procedure-high-level">Experimental procedure (high level)</h2>
+<ul>
+<li><strong>DC sweep:</strong> apply a heater bias, record electrical power and the MZI output optical power.</li>
+<li><strong>AC small-signal test:</strong> bias near mid-fringe, add a small sinusoidal modulation, and measure <strong>modulation depth</strong> and <strong>phase lag</strong> versus frequency.</li>
+</ul>
+<hr>
+<h2 id="results">Results</h2>
+<blockquote>
+<p>Web figures below are regenerated for clean rendering (no screenshots/handwritten content). The DC points and Bode traces are <strong>digitized from the graded report plots</strong> and replotted in Python for consistency.</p>
+</blockquote>
+<h3 id="dc-tuning-curve-mzi-output-vs-heater-power">DC tuning curve (MZI output vs heater power)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-06/optical_power_vs_heater_power_hu_33507261d9c28262.webp 480w, /assets/img/ee548/lab-06/optical_power_vs_heater_power_hu_298483cd0d8f8998.webp 800w, /assets/img/ee548/lab-06/optical_power_vs_heater_power_hu_7dad9ea70981ac2f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-06/optical_power_vs_heater_power.png" width="1800" height="1200" alt="DC tuning curve: interferometric output vs heater power" loading="eager" decoding="async">
+    </picture><figcaption>DC tuning curve: interferometric output vs heater power</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The MZI output exhibits the expected fringe-like dependence on heater power. From the first minimum-to-maximum transition, the heater power for approximately a pi phase shift is on the order of ~50 mW.
+</div>
+<h3 id="small-signal-frequency-response-bode-magnitude--phase">Small-signal frequency response (Bode magnitude + phase)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-06/bode_gain_normalized_hu_61464d5946979063.webp 480w, /assets/img/ee548/lab-06/bode_gain_normalized_hu_7d11e34549d88f55.webp 800w, /assets/img/ee548/lab-06/bode_gain_normalized_hu_567454d5418ac233.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-06/bode_gain_normalized.png" width="1400" height="1000" alt="Small-signal gain (normalized): f3dB ~ 12 kHz" loading="eager" decoding="async">
+    </picture><figcaption>Small-signal gain (normalized): f3dB ~ 12 kHz</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-06/bode_phase_hu_bbc935be4577b626.webp 480w, /assets/img/ee548/lab-06/bode_phase_hu_cdc3db8a7a4b7a41.webp 800w, /assets/img/ee548/lab-06/bode_phase_hu_27437b9f988cb05b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-06/bode_phase.png" width="1400" height="1000" alt="Small-signal phase lag (relative)" loading="eager" decoding="async">
+    </picture><figcaption>Small-signal phase lag (relative)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The thermal phase shifter behaves like a low-pass filter. The measured −3 dB point is ~12 kHz, and the phase lag grows toward −180° at higher frequencies, consistent with a two-pole thermal response.
+</div>
+<hr>
+<h2 id="discussion-and-takeaways">Discussion and takeaways</h2>
+<ul>
+<li><strong>Thermal tuning is strong but slow.</strong> Thermo-optic shifters provide large phase shifts with simple electrical drive, but the response is limited by heat diffusion.</li>
+<li><strong>Two time constants are visible.</strong> The combined gain roll-off and increasing phase lag suggest multiple thermal pathways (local heating + broader substrate heat flow).</li>
+<li><strong>Design trade-off:</strong> improving thermal efficiency (lower <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_\pi</annotation></semantics></math></span>) often increases thermal isolation, which can reduce bandwidth; improving bandwidth generally requires reducing thermal mass and shortening heat paths.</li>
+</ul>
+<hr>
+<h2 id="notes-on-corrections-applied-for-this-web-page">Notes on corrections applied for this web page</h2>
+<p>To keep the project page internally consistent and readable:</p>
+<ul>
+<li><strong>Heater power units:</strong> the original plot/LaTeX labels used &ldquo;W,&rdquo; but the reported operating scale and typical device behavior indicate <strong>mW</strong>. This page presents the DC sweep in <strong>mW</strong>.</li>
+<li><strong>Figure ordering and captions:</strong> the page orders figures by the narrative flow (DC tuning first, then Bode plots) and uses explicit, descriptive captions.</li>
+</ul>
+<hr>
+<h2 id="files">Files</h2>
+<ul>
+<li><strong>Full lab report (PDF):</strong> place the PDF at a convenient path (e.g., <code>assets/pdf/ee548/lab-06/</code>) and link it here.</li>
+<li><strong>LaTeX sources:</strong> keep the original <code>.tex</code> and figure sources alongside the report for reproducibility.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

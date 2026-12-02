@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE-545 Project 01 — Perceptron vs Hebb (E vs F) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Binary classification of 5×5 letter glyphs under missing &amp; mistaken pixel noise (Hebbian learning vs perceptron).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee545_project_01_perceptron_vs_hebb/">
+<meta property="og:description" content="Binary classification of 5×5 letter glyphs under missing &amp; mistaken pixel noise (Hebbian learning vs perceptron).">
+<meta property="og:title" content="EE-545 Project 01 — Perceptron vs Hebb (E vs F)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee545_project_01_perceptron_vs_hebb/">
+<meta name="keywords" content="EE-545, neural-networks, perceptron, hebbian-learning, robustness, monte-carlo">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee545/project-01/teaser.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>EE-545 Project 01 — Perceptron vs Hebb (E vs F)</h1>
+
+<p class="lede">Binary classification of 5×5 letter glyphs under missing &amp; mistaken pixel noise (Hebbian learning vs perceptron).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-545 — Neural Networks / Deep Learning<br>
+<strong>Project:</strong> 01 (dated 2025-10-24)<br>
+<strong>Task:</strong> Train a <strong>Hebb network</strong> and a <strong>Perceptron</strong> to recognize the 5×5 letter <strong>E</strong> (positive class) vs <strong>F</strong> (negative class), then quantify robustness under two noise models:</p>
+<ul>
+<li><strong>Missing pixels:</strong> randomly flip <em>active</em> pixels (+1) to inactive (-1)</li>
+<li><strong>Mistaken pixels:</strong> randomly flip arbitrary pixels (+1 ↔ -1), including a worst-case setting where flips are forced to hit the <em>discriminative</em> pixels (where E and F differ)</li>
+</ul>
+<p>The key takeaway is that—with only two prototypes—both learning rules converge to the same sparse separator that depends only on the pixels where <strong>E and F differ</strong> (6 total). That structure explains the robustness trends seen below.</p>
+<hr>
+<h2 id="problem-setup">Problem setup</h2>
+<p>Each glyph is encoded with the bipolar mapping:</p>
+<ul>
+<li><code># → +1</code></li>
+<li><code>. → -1</code></li>
+</ul>
+<p>Then the 5×5 matrix is <strong>flattened in row-major order</strong> to form a 25‑D vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">x</mi><mo>∈</mo><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mo>+</mo><mn>1</mn><msup><mo stretchy="false">}</mo><mn>25</mn></msup></mrow><annotation encoding="application/x-tex">\mathbf{x} \in \{-1,+1\}^{25}</annotation></semantics></math></span>.<br>
+We assign labels:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=+1</annotation></semantics></math></span> for <strong>E</strong></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=-1</annotation></semantics></math></span> for <strong>F</strong> (i.e., “not E”)</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-01/glyphs_E_F_diff_hu_97a3ccb914b0f9de.webp 480w, /assets/img/ee545/project-01/glyphs_E_F_diff_hu_9cbe7ce15c8013f2.webp 800w, /assets/img/ee545/project-01/glyphs_E_F_diff_hu_a8fbe6ca86d348b0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-01/glyphs_E_F_diff.png" width="2549" height="897" alt="Project 01 glyphs and discriminative pixels" loading="eager" decoding="async">
+    </picture><figcaption>Project 01 glyphs and discriminative pixels</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  5×5 prototypes for E and F (bipolar encoding) plus the <em>discriminative pixel mask</em> (locations where E ≠ F).
+</div>
+<hr>
+<h2 id="learning-rules">Learning rules</h2>
+<h3 id="hebbian-classifier-supervised-hebb-rule">Hebbian classifier (supervised Hebb rule)</h3>
+<p>Using bipolar targets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mo>+</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">y\in\{-1,+1\}</annotation></semantics></math></span>, the (supervised) Hebb update for sample <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">w</mi><mo>←</mo><mi mathvariant="bold">w</mi><mo>+</mo><msup><mi>y</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup><msup><mi mathvariant="bold">x</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>b</mi><mo>←</mo><mi>b</mi><mo>+</mo><msup><mi>y</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf{w} \leftarrow \mathbf{w} + y^{(i)}\mathbf{x}^{(i)}, \qquad
+b \leftarrow b + y^{(i)}.
+</annotation></semantics></math></span><p>Prediction uses a sign activation with a tie-break toward <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi mathvariant="normal">sign</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi mathvariant="bold">w</mi><mi mathvariant="normal">⊤</mi></msup><mi mathvariant="bold">x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mo>+</mo><mn>1</mn><mtext> if the margin is </mtext><mn>0.</mn></mrow><annotation encoding="application/x-tex">
+\hat{y} = \operatorname{sign}(\mathbf{w}^\top\mathbf{x}+b), \quad
+\hat{y}=+1 \text{ if the margin is } 0.
+</annotation></semantics></math></span><h3 id="perceptron-matlab-deep-learning-toolbox">Perceptron (MATLAB Deep Learning Toolbox)</h3>
+<p>A single-layer perceptron is trained on the same inputs. Targets are mapped to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math></span> for the toolbox and then mapped back to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">{</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mo>+</mo><mn>1</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{-1,+1\}</annotation></semantics></math></span> for evaluation. Training is run with a fixed learning rate and deterministic RNG seeding.</p>
+<hr>
+<h2 id="a-useful-analytic-shortcut-why-both-methods-look-similar">A useful analytic shortcut (why both methods look similar)</h2>
+<p>With only two training prototypes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold">x</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{x}_E</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold">x</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf{x}_F</annotation></semantics></math></span>, the Hebb solution becomes:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">w</mi><mo>=</mo><msub><mi mathvariant="bold">x</mi><mi>E</mi></msub><mo>−</mo><msub><mi mathvariant="bold">x</mi><mi>F</mi></msub><mo separator="true">,</mo><mspace width="2em"/><mi>b</mi><mo>=</mo><mo stretchy="false">(</mo><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.</mn></mrow><annotation encoding="application/x-tex">
+\mathbf{w} = \mathbf{x}_E - \mathbf{x}_F, \qquad b = (+1) + (-1) = 0.
+</annotation></semantics></math></span><p>In this dataset, <strong>all 6 differing pixels are +1 in E and −1 in F</strong>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">w</mi></mrow><annotation encoding="application/x-tex">\mathbf{w}</annotation></semantics></math></span> is sparse: it is nonzero <em>only</em> on those 6 locations.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-01/weights_hebb_vs_perceptron_hu_1edc9258301b200c.webp 480w, /assets/img/ee545/project-01/weights_hebb_vs_perceptron_hu_d92d790547850950.webp 800w, /assets/img/ee545/project-01/weights_hebb_vs_perceptron_hu_141d500237fff97.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-01/weights_hebb_vs_perceptron.png" width="2100" height="960" alt="Hebb vs perceptron weight maps" loading="eager" decoding="async">
+    </picture><figcaption>Hebb vs perceptron weight maps</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Learned weights reshaped back to 5×5. Nonzero weights land only on the 6 discriminative pixels (E ≠ F), which explains much of the robustness behavior.
+</div>
+<p>Because the decision depends only on those 6 pixels, flipping <em>any other pixel</em> has no effect on the classification score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="bold">w</mi><mi mathvariant="normal">⊤</mi></msup><mi mathvariant="bold">x</mi></mrow><annotation encoding="application/x-tex">\mathbf{w}^\top\mathbf{x}</annotation></semantics></math></span>.</p>
+<hr>
+<h2 id="robustness-experiments">Robustness experiments</h2>
+<h3 id="1-missing-pixels-1--1-only">1) Missing pixels (+1 → −1 only)</h3>
+<p>For each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>, we randomly select <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> active pixels (value +1) and flip them to −1, then measure accuracy over many trials.</p>
+<ul>
+<li>Pattern <strong>E</strong> has 16 active pixels, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>16</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">k\in[0,16]</annotation></semantics></math></span></li>
+<li>Pattern <strong>F</strong> has 10 active pixels, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>10</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">k\in[0,10]</annotation></semantics></math></span></li>
+</ul>
+<h3 id="2-mistaken-pixels-1--1">2) Mistaken pixels (+1 ↔ −1)</h3>
+<p>For each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>, we randomly flip <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> pixels anywhere in the 5×5 grid.<br>
+We report two settings:</p>
+<ul>
+<li><strong>Any-pixel mistakes:</strong> flips can land anywhere</li>
+<li><strong>Differing-only mistakes (worst-case):</strong> flips are forced to hit <em>only</em> discriminative pixels</li>
+</ul>
+<h3 id="statistics">Statistics</h3>
+<p>Monte Carlo sweeps were run with:</p>
+<ul>
+<li><strong>Missing pixels:</strong> 4000 trials per <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> per pattern</li>
+<li><strong>Mistakes:</strong> 6000 trials per <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> per pattern</li>
+</ul>
+<p>Uncertainty is summarized with <strong>Wilson score confidence intervals</strong> (95%).</p>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="missing-pixels">Missing pixels</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-01/missing_pixels_accuracy_comparison_hu_46ff73e2020c1907.webp 480w, /assets/img/ee545/project-01/missing_pixels_accuracy_comparison_hu_76537606dc330d4a.webp 800w, /assets/img/ee545/project-01/missing_pixels_accuracy_comparison_hu_de84bbd5dcf15814.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-01/missing_pixels_accuracy_comparison.png" width="3000" height="1200" alt="Missing pixels accuracy comparison" loading="eager" decoding="async">
+    </picture><figcaption>Missing pixels accuracy comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Accuracy vs. number of missing pixels <em>k</em> (with 95% Wilson intervals). Pattern F remains perfectly classified because missing-pixel flips cannot hit the discriminative set (those pixels are −1 in F).
+</div>
+<p><strong>Threshold summary (strict = always correct; prob = 95% Wilson lower bound ≥ 0.95):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Pattern</th>
+					<th class="align-right">Hebb k_strict</th>
+					<th class="align-right">Hebb k_prob95</th>
+					<th class="align-right">Perceptron k_strict</th>
+					<th class="align-right">Perceptron k_prob95</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>E (+1)</td>
+					<td class="align-right">3</td>
+					<td class="align-right">5</td>
+					<td class="align-right">3</td>
+					<td class="align-right">5</td>
+			</tr>
+			<tr>
+					<td>F (−1)</td>
+					<td class="align-right">10</td>
+					<td class="align-right">10</td>
+					<td class="align-right">10</td>
+					<td class="align-right">10</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="mistaken-pixels-any-location">Mistaken pixels (any location)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-01/mistake_any_accuracy_comparison_hu_83e0e9950634ff75.webp 480w, /assets/img/ee545/project-01/mistake_any_accuracy_comparison_hu_b0497949004403fb.webp 800w, /assets/img/ee545/project-01/mistake_any_accuracy_comparison_hu_3fa31b68237348f7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-01/mistake_any_accuracy_comparison.png" width="3000" height="1200" alt="Mistaken pixels (any location) accuracy comparison" loading="eager" decoding="async">
+    </picture><figcaption>Mistaken pixels (any location) accuracy comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Accuracy vs. number of mistaken pixels <em>k</em> when flips can land anywhere. Performance degrades primarily when flips hit the discriminative pixels.
+</div>
+<p>A more detailed view (for the perceptron) shows that <strong>conditional accuracy is 1.0 whenever no discriminative pixel is touched</strong>:</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-01/mistake_any_conditional_perceptron_hu_b38b8362e4de3096.webp 480w, /assets/img/ee545/project-01/mistake_any_conditional_perceptron_hu_5f5e4fd3878cf206.webp 800w, /assets/img/ee545/project-01/mistake_any_conditional_perceptron_hu_4c6027ca86a404cc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-01/mistake_any_conditional_perceptron.png" width="3334" height="1322" alt="Conditional accuracy given discriminative-pixel hits" loading="eager" decoding="async">
+    </picture><figcaption>Conditional accuracy given discriminative-pixel hits</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Overall accuracy vs. conditional accuracy. Since learned weights are nonzero only on discriminative pixels, flips outside that set do not change the decision.
+</div>
+<p><strong>Threshold summary (prob = 95% Wilson lower bound ≥ 0.80):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>Scenario</th>
+					<th class="align-right">Hebb k_strict</th>
+					<th class="align-right">Hebb k_prob80</th>
+					<th class="align-right">Perceptron k_strict</th>
+					<th class="align-right">Perceptron k_prob80</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Any-pixel mistakes (E)</td>
+					<td class="align-right">3</td>
+					<td class="align-right">10</td>
+					<td class="align-right">3</td>
+					<td class="align-right">10</td>
+			</tr>
+			<tr>
+					<td>Any-pixel mistakes (F)</td>
+					<td class="align-right">2</td>
+					<td class="align-right">6</td>
+					<td class="align-right">2</td>
+					<td class="align-right">7</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="mistaken-pixels-forced-to-discriminative-locations">Mistaken pixels (forced to discriminative locations)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-01/mistake_differing_accuracy_comparison_hu_debcc132dfca4eef.webp 480w, /assets/img/ee545/project-01/mistake_differing_accuracy_comparison_hu_8d34f5f8cb44dbd5.webp 800w, /assets/img/ee545/project-01/mistake_differing_accuracy_comparison_hu_17de1578619e4edd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-01/mistake_differing_accuracy_comparison.png" width="3000" height="1200" alt="Mistaken pixels (discriminative pixels only) accuracy comparison" loading="eager" decoding="async">
+    </picture><figcaption>Mistaken pixels (discriminative pixels only) accuracy comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Worst-case perturbations: when every mistake hits a discriminative pixel, accuracy collapses immediately after the strict bound (E tolerates ≤3; F tolerates ≤2).
+</div>
+<hr>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><strong>Both models memorize the prototypes</strong> and (in this dataset) converge to the <strong>same sparse decision rule</strong>: only 6 pixels matter.</li>
+<li><strong>Pattern F is perfectly robust to “missing pixels”</strong> because that noise model only flips +1→−1, and the discriminative pixels in F are already −1.</li>
+<li>Most degradation under “mistaken pixels” is explained by the probability of flipping at least one discriminative pixel.</li>
+</ul>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<p>The original implementation and artifacts for this project were produced via scripted runs (deterministic RNG seeding), with outputs exported to CSV and plotted automatically. If you are publishing the accompanying code repository, the following files are typical entry points:</p>
+<ul>
+<li><code>EE545_Project_01_Hebb.m</code> — Hebb training + robustness sweeps</li>
+<li><code>EE545_Project_01_Perceptron.m</code> — Perceptron training + robustness sweeps</li>
+<li><code>+ee545proj01/runAnalysis.m</code> — shared experiment driver (missing/mistake Monte Carlo)</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

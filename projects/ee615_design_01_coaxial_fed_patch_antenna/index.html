@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.575 GHz Coaxial-Fed Microstrip Patch Antenna · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A probe-fed patch designed with a cavity model and tuned for resonance and impedance match.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee615_design_01_coaxial_fed_patch_antenna/">
+<meta property="og:description" content="A probe-fed patch designed with a cavity model and tuned for resonance and impedance match.">
+<meta property="og:title" content="1.575 GHz Coaxial-Fed Microstrip Patch Antenna">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee615_design_01_coaxial_fed_patch_antenna/">
+<meta name="keywords" content="rf, antenna">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee615/ee615_design_01_coaxial_fed_patch_antenna/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>1.575 GHz Coaxial-Fed Microstrip Patch Antenna</h1>
+
+<p class="lede">A probe-fed patch designed with a cavity model and tuned for resonance and impedance match.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-615 — Antenna Theory and Design<br>
+<strong>Project:</strong> Design Project 01<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-05-06<br>
+<strong>Tools:</strong> MATLAB and HFSS</p>
+<p>The cavity model supplies the initial patch dimensions and feed location. A full-wave simulation sweeps the feed position to improve matching. A length correction centers the resonance, and the final feed sweep uses the corrected geometry.</p>
+<h2 id="design-targets">Design targets</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Center frequency</td>
+					<td>1.575 GHz</td>
+			</tr>
+			<tr>
+					<td>Substrate</td>
+					<td>Duroid 5880</td>
+			</tr>
+			<tr>
+					<td>Substrate thickness</td>
+					<td>1.5748 mm</td>
+			</tr>
+			<tr>
+					<td>Input reflection at the center frequency</td>
+					<td>At or below −27.5 dB</td>
+			</tr>
+			<tr>
+					<td>Frequency sweep</td>
+					<td>1.5 to 1.65 GHz in 0.5 MHz steps</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="final-simulation">Final simulation</h2>
+<p>The final model uses a feed offset of 19.2000 mm and meets the reflection target. The simulated bandwidth is close to the calculated 18.3044 MHz.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Input reflection at the center frequency</td>
+					<td class="align-right">−33.1442 dB</td>
+			</tr>
+			<tr>
+					<td>Gain</td>
+					<td class="align-right">5.6127 dB</td>
+			</tr>
+			<tr>
+					<td>E-plane beamwidth</td>
+					<td class="align-right">88.3631°</td>
+			</tr>
+			<tr>
+					<td>H-plane beamwidth</td>
+					<td class="align-right">69.8684°</td>
+			</tr>
+			<tr>
+					<td>Bandwidth at the reflection threshold</td>
+					<td class="align-right">18.0000 MHz</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee615/ee615_design_01_coaxial_fed_patch_antenna/figure-1_hu_367cf0aa381f3de7.webp 480w, /assets/img/ee615/ee615_design_01_coaxial_fed_patch_antenna/figure-1_hu_3ba1f667925e0439.webp 800w, /assets/img/ee615/ee615_design_01_coaxial_fed_patch_antenna/figure-1_hu_52f8a310f16380e2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee615/ee615_design_01_coaxial_fed_patch_antenna/figure-1.png" width="600" height="400" alt="Full-wave model of the coaxial-fed microstrip patch and its surrounding simulation volume" loading="lazy" decoding="async">
+</picture><figcaption>Full-wave model of the coaxial-fed microstrip patch and its surrounding simulation volume</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee615/EE_615_Design_Project_01_Placzek_Presentation.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

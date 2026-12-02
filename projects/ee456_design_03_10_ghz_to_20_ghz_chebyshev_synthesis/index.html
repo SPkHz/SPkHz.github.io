@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Chebyshev Polynomials for the Synthesis of Impedance-Matching Networks · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Wideband 10–20 GHz pHEMT amplifier using Chebyshev (insertion-loss) matching synthesis. 7-element IMN/OMN, MATLAB &#43; ADS verification.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee456_design_03_10_ghz_to_20_ghz_chebyshev_synthesis/">
+<meta property="og:description" content="Wideband 10–20 GHz pHEMT amplifier using Chebyshev (insertion-loss) matching synthesis. 7-element IMN/OMN, MATLAB &#43; ADS verification.">
+<meta property="og:title" content="Using Chebyshev Polynomials for the Synthesis of Impedance-Matching Networks">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee456_design_03_10_ghz_to_20_ghz_chebyshev_synthesis/">
+<meta name="keywords" content="chebyshev matching, 10-20ghz, wideband amplifier, insertion-loss method, phemt, s-parameter synthesis, keysight ads, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design03/ADS_Schematic_of_Design.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Using Chebyshev Polynomials for the Synthesis of Impedance-Matching Networks</h1>
+
+<p class="lede">Wideband 10–20 GHz pHEMT amplifier using Chebyshev (insertion-loss) matching synthesis. 7-element IMN/OMN, MATLAB &#43; ADS verification.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-456 Microwave Active Circuits
+<strong>Project:</strong> Design Project 03
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-04-16 9:03 AM
+<strong>Tools:</strong> Keysight ADS + MATLAB (Touchstone workflows, Smith chart synthesis, S-parameter comparison)<br>
+<strong>Frequency sweep:</strong> 10–20 GHz (centered at 15 GHz)</p>
+<p>This project (EE-456: RF &amp; mm-Wave Active Circuits) implements <strong>wideband matching-network synthesis</strong> using <strong>Chebyshev-polynomial (insertion-loss) methods</strong> to design a <strong>10–20 GHz amplifier</strong> around the <strong>NEC NE321000 ultra-low-noise pseudomorphic pHEMT</strong>, biased at <strong>VDS = 2 V</strong> and <strong>IDS = 10 mA</strong>.</p>
+<p>The core requirement was a <strong>flat-ish wideband response</strong>: an amplifier gain of approximately <strong>8.15 dB ± 0.17 dB</strong> across <strong>10–20 GHz</strong>, achieved by synthesizing:</p>
+<ul>
+<li>a <strong>7-element input matching network (IMN)</strong> over <strong>9–20 GHz</strong> with a <strong>sloped response (~6 dB/octave)</strong> and <strong>0.1 dB Chebyshev ripple</strong></li>
+<li>a <strong>7-element output matching network (OMN)</strong> over <strong>9–20 GHz</strong> with a <strong>non-sloped response</strong> and <strong>0.1 dB ripple</strong></li>
+</ul>
+<p>Both <strong>MATLAB</strong> and <strong>Keysight ADS</strong> were used as independent toolchains. Final MATLAB vs ADS comparisons match extremely closely (reported as &lt;0.0001% difference for the compared metrics in the final summary slide).</p>
+<hr>
+<h2 id="design-objective-and-final-network-at-a-glance">Design Objective and Final Network (at a glance)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Design_Objective_hu_4f20df047aa372ce.webp 480w, /assets/img/ee456/design03/Design_Objective_hu_6281e1d5cdb97f0e.webp 800w, /assets/img/ee456/design03/Design_Objective_hu_ab59c50fdcad31d9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Design_Objective.png" width="2666" height="1500" alt="Design objective (specs, device, and band)" loading="eager" decoding="async">
+    </picture><figcaption>Design objective (specs, device, and band)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Design_and_Simulation_Results_Table_hu_cc0b6ac1fa63e5cb.webp 480w, /assets/img/ee456/design03/Design_and_Simulation_Results_Table_hu_fe8a94ce425d2fdc.webp 800w, /assets/img/ee456/design03/Design_and_Simulation_Results_Table_hu_a5f4da534a56a5ef.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Design_and_Simulation_Results_Table.png" width="2666" height="1500" alt="Final element values (IMN &#43; OMN)" loading="eager" decoding="async">
+    </picture><figcaption>Final element values (IMN + OMN)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/ADS_Schematic_of_Design_hu_477659e89e76dcad.webp 480w, /assets/img/ee456/design03/ADS_Schematic_of_Design_hu_89835f00913d316d.webp 800w, /assets/img/ee456/design03/ADS_Schematic_of_Design_hu_79372c553886cd3b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/ADS_Schematic_of_Design.png" width="2666" height="1500" alt="ADS schematic of the final design" loading="eager" decoding="async">
+    </picture><figcaption>ADS schematic of the final design</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Objective, final element values, and the ADS implementation. Both IMN and OMN use <b>7 reactive elements</b> synthesized from Chebyshev insertion-loss constraints.
+</div>
+<hr>
+<h2 id="method-chebyshev-insertion-loss-synthesis-what-i-actually-did">Method: Chebyshev Insertion-Loss Synthesis (What I actually did)</h2>
+<ol>
+<li><strong>Set band edges and ripple constraints</strong> (9–20 GHz networks supporting 10–20 GHz amplifier target band).</li>
+<li>Build the <strong>Chebyshev insertion-loss polynomial</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>L</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">IL(s)</annotation></semantics></math></span> (order determined by element count; 7 elements → 3rd-order Chebyshev form).</li>
+<li>Solve for the <strong>reflection / impedance functions</strong> and extract elements sequentially (series/shunt L and C ladder synthesis).</li>
+<li>Apply <strong>impedance scaling + transformer-equivalent steps</strong> to land in a practical <strong>50 Ω environment</strong> while keeping the target response intact.</li>
+<li>Cascade: <strong>IMN → NE321000 (Touchstone) → OMN</strong>, then compute full <strong>S-parameter response vs frequency</strong>.</li>
+<li>Rebuild the same network in <strong>ADS</strong>, export Touchstone, and overlay results against MATLAB.</li>
+</ol>
+<hr>
+<h2 id="key-responses-matlab--ads-verification">Key Responses (MATLAB + ADS verification)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Matlab_S21_Matching_Network_hu_fb7bc9b701c103ea.webp 480w, /assets/img/ee456/design03/Matlab_S21_Matching_Network_hu_47d14ed78cc45e64.webp 800w, /assets/img/ee456/design03/Matlab_S21_Matching_Network_hu_f2787beb1a68b3fd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Matlab_S21_Matching_Network.png" width="2666" height="1500" alt="MATLAB: |S21| response (wideband target)" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB: |S21| response (wideband target)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Matlab_S22_Matching_Network_hu_9ec63f65e43d1f52.webp 480w, /assets/img/ee456/design03/Matlab_S22_Matching_Network_hu_cc67a5d1923a0392.webp 800w, /assets/img/ee456/design03/Matlab_S22_Matching_Network_hu_2e1e4a3a2af5372f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Matlab_S22_Matching_Network.png" width="2666" height="1500" alt="MATLAB: output-side behavior (|S22| trend)" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB: output-side behavior (|S22| trend)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Matlab_vs_ADS_Overlay_hu_27e7533ede0a7c8b.webp 480w, /assets/img/ee456/design03/Matlab_vs_ADS_Overlay_hu_77227a13bd63901e.webp 800w, /assets/img/ee456/design03/Matlab_vs_ADS_Overlay_hu_875e3ba9249b57eb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Matlab_vs_ADS_Overlay.png" width="2666" height="1500" alt="MATLAB vs ADS overlay (verification)" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB vs ADS overlay (verification)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Wideband response shaping and cross-tool verification. The ADS overlay is used as an independent sanity check on the MATLAB synthesis + ABCD→S implementation.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Noise_Figure_ADS_vs_MATLAB_hu_fbc2db402765bcbd.webp 480w, /assets/img/ee456/design03/Noise_Figure_ADS_vs_MATLAB_hu_482f99c18f62191.webp 800w, /assets/img/ee456/design03/Noise_Figure_ADS_vs_MATLAB_hu_8e3ad1b203c9203f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Noise_Figure_ADS_vs_MATLAB.png" width="2666" height="1500" alt="Noise figure comparison (ADS vs MATLAB)" loading="eager" decoding="async">
+    </picture><figcaption>Noise figure comparison (ADS vs MATLAB)</figcaption></figure>
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design03/Simulation_Comparison_Summary_hu_ece4bcd38c463a0b.webp 480w, /assets/img/ee456/design03/Simulation_Comparison_Summary_hu_3d7dadfe26e0e787.webp 800w, /assets/img/ee456/design03/Simulation_Comparison_Summary_hu_cc25ea1ca4a9665f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design03/Simulation_Comparison_Summary.png" width="2666" height="1500" alt="Final comparison summary" loading="eager" decoding="async">
+    </picture><figcaption>Final comparison summary</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Noise figure was also evaluated and compared across tools. Final summary notes that the design met the required specs and that MATLAB/ADS results agree extremely closely.
+</div>
+<hr>
+<h2 id="repository-contents">Repository Contents</h2>
+<ul>
+<li><strong>MATLAB synthesis + verification</strong>
+<ul>
+<li>Chebyshev/insertion-loss functions, Z-function, element extraction, ABCD/S-parameter plumbing</li>
+<li>Full cascade simulation: IMN → NE321000 → OMN</li>
+</ul>
+</li>
+<li><strong>GPU-accelerated MATLAB variants</strong>
+<ul>
+<li>Faster sweeps / search loops for synthesis and validation runs</li>
+</ul>
+</li>
+<li><strong>Touchstone</strong>
+<ul>
+<li><code>NE321000.s2p</code> device file</li>
+<li>exported network / full-chain <code>.s2p</code> used for ADS↔MATLAB overlays</li>
+</ul>
+</li>
+<li><strong>ADS project artifacts</strong>
+<ul>
+<li>Schematic implementation + simulation plots (exported for comparison)</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

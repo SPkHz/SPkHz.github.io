@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-State Observer Design for a DC Servo Motor · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A full-order servo observer verified with signed inputs and a noisy measured output.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee425_project_02_servo_state_observer/">
+<meta property="og:description" content="A full-order servo observer verified with signed inputs and a noisy measured output.">
+<meta property="og:title" content="Full-State Observer Design for a DC Servo Motor">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee425_project_02_servo_state_observer/">
+<meta name="keywords" content="control systems, state-space">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee425/ee425_project_02_servo_state_observer/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Full-State Observer Design for a DC Servo Motor</h1>
+
+<p class="lede">A full-order servo observer verified with signed inputs and a noisy measured output.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-425 — Linear Systems Theory<br>
+<strong>Project:</strong> Project 02<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-05-01<br>
+<strong>Tools:</strong> MATLAB and Simulink</p>
+<p>The observer estimates the motor&rsquo;s position and velocity from the measured output and known input. The feedback law uses the estimated state in place of the true state. The observer poles are selected to make the estimate converge faster than the controller transient while limiting sensitivity to measured-output noise.</p>
+<h2 id="verification-requirements">Verification requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Reported check</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Estimate the full state</td>
+					<td>Justify response criteria and verify the observer poles</td>
+			</tr>
+			<tr>
+					<td>Implement the existing feedback law</td>
+					<td>Use estimated states in the simulation</td>
+			</tr>
+			<tr>
+					<td>Test the observer</td>
+					<td>Apply positive and negative inputs</td>
+			</tr>
+			<tr>
+					<td>Assess measurement noise</td>
+					<td>Add noise to the observed output and compare estimation errors</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="error-dynamics-and-test-results">Error dynamics and test results</h2>
+<p>In the noise-free derivation, the estimation error obeys</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>e</mi><mo>˙</mo></mover><mo>=</mo><mo stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>L</mi><mi>C</mi><mo stretchy="false">)</mo><mi>e</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\dot e = (A-LC)e.</annotation></semantics></math></span><p>The noise-free cases converge to negligible final estimation errors. The noisy case retains more error because the correction term receives the noisy measurement.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Test case</th>
+					<th class="align-right">Maximum velocity estimation error (rad/s)</th>
+					<th class="align-right">Maximum motor command (V)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Positive pulse</td>
+					<td class="align-right">7.049</td>
+					<td class="align-right">6.829</td>
+			</tr>
+			<tr>
+					<td>Negative pulse</td>
+					<td class="align-right">7.049</td>
+					<td class="align-right">6.870</td>
+			</tr>
+			<tr>
+					<td>Noisy positive pulse</td>
+					<td class="align-right">17.122</td>
+					<td class="align-right">6.935</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee425/ee425_project_02_servo_state_observer/figure-1_hu_69e0f7115adf5e06.webp 480w, /assets/img/ee425/ee425_project_02_servo_state_observer/figure-1_hu_a37cca48268e82b1.webp 800w, /assets/img/ee425/ee425_project_02_servo_state_observer/figure-1_hu_e6f50ef385d559a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee425/ee425_project_02_servo_state_observer/figure-1.png" width="1476" height="945" alt="Positive pulse simulation showing system responses, true and estimated states, and the input and output traces" loading="lazy" decoding="async">
+</picture><figcaption>Positive pulse simulation showing system responses, true and estimated states, and the input and output traces</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee425/EE425_Project_02_Observer_Report.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

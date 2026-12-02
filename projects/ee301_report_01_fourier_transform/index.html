@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier Transform Applications for Signal Analysis in Electrical Engineering · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Fourier Transform applications across audio, ECG, imaging, SDR spectrum analysis, and vibration diagnostics (MATLAB-based examples).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee301_report_01_fourier_transform/">
+<meta property="og:description" content="Fourier Transform applications across audio, ECG, imaging, SDR spectrum analysis, and vibration diagnostics (MATLAB-based examples).">
+<meta property="og:title" content="Fourier Transform Applications for Signal Analysis in Electrical Engineering">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee301_report_01_fourier_transform/">
+<meta name="keywords" content="fourier transform, spectrum analysis, ecg signal, imaging, sdr, vibration diagnostics, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee301/ee301-ft-banner.jpg">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Fourier Transform Applications for Signal Analysis in Electrical Engineering</h1>
+
+<p class="lede">Fourier Transform applications across audio, ECG, imaging, SDR spectrum analysis, and vibration diagnostics (MATLAB-based examples).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-301 Signals and Systems
+<strong>Project:</strong> Project 01 - Fourier Transform Applications for Signal Analysis in Electrical Engineering
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2024-11-27 10:11 AM</p>
+<p>This project explores the Fourier Transform as a practical engineering tool: converting time-domain complexity into frequency-domain structure so signals can be analyzed, filtered, and interpreted. The report walks through four application areas, with MATLAB-style examples and supporting figures:</p>
+<ul>
+<li><strong>Signal analysis</strong> (audio spectra, ECG frequency content + filtering)</li>
+<li><strong>Image processing</strong> (frequency-domain representations, DCT vs FT context, MRI reconstruction)</li>
+<li><strong>Software-defined radio</strong> (spectrum/waterfall views, LTE-style spectral content)</li>
+<li><strong>Mechanical diagnostics</strong> (FFT-based vibration analysis)</li>
+</ul>
+<hr>
+<h2 id="1-signal-analysis-audio--ecg">1. Signal Analysis (Audio + ECG)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/audio_spectrum_hu_1359d87b259ab2c9.webp 480w, /assets/img/ee301/fourier_transform_project_01/audio_spectrum_hu_1d43402be26e1e38.webp 800w, /assets/img/ee301/fourier_transform_project_01/audio_spectrum_hu_b5079be7e396508a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/audio_spectrum.png" width="1530" height="1980" alt="Audio signal: time vs frequency domain" loading="eager" decoding="async">
+    </picture><figcaption>Audio signal: time vs frequency domain</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/ecg_time_hu_b79d95b25cbab2d8.webp 480w, /assets/img/ee301/fourier_transform_project_01/ecg_time_hu_dc2d7d5c67b53b46.webp 800w, /assets/img/ee301/fourier_transform_project_01/ecg_time_hu_ca364a56aeba5a2b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/ecg_time.png" width="1530" height="1980" alt="ECG signal in time domain" loading="eager" decoding="async">
+    </picture><figcaption>ECG signal in time domain</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/ecg_spectrum_filtered_hu_22ada020a6de108a.webp 480w, /assets/img/ee301/fourier_transform_project_01/ecg_spectrum_filtered_hu_fb1d68b609e94bde.webp 800w, /assets/img/ee301/fourier_transform_project_01/ecg_spectrum_filtered_hu_b69eb975e94f6613.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/ecg_spectrum_filtered.png" width="1530" height="1980" alt="ECG spectrum &#43; filtered reconstruction" loading="eager" decoding="async">
+    </picture><figcaption>ECG spectrum + filtered reconstruction</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Fourier analysis reveals dominant tones in audio and separates ECG fundamentals from interference/noise, enabling frequency-domain filtering and time-domain reconstruction.
+</div>
+<hr>
+<h2 id="2-image-processing-compression--mri-reconstruction">2. Image Processing (Compression + MRI Reconstruction)</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/image_processing_dct_hu_cc8af39b52b13710.webp 480w, /assets/img/ee301/fourier_transform_project_01/image_processing_dct_hu_6049b9fdf29ded86.webp 800w, /assets/img/ee301/fourier_transform_project_01/image_processing_dct_hu_7cbc163362b6922e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/image_processing_dct.png" width="1530" height="1980" alt="Image processing: frequency-domain viewpoint (DCT vs FT context)" loading="eager" decoding="async">
+    </picture><figcaption>Image processing: frequency-domain viewpoint (DCT vs FT context)</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/mri_reconstruction_hu_5d8ef28361a3540e.webp 480w, /assets/img/ee301/fourier_transform_project_01/mri_reconstruction_hu_54042620c42ef47e.webp 800w, /assets/img/ee301/fourier_transform_project_01/mri_reconstruction_hu_e4d31e187e599870.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/mri_reconstruction.png" width="1530" height="1980" alt="MRI reconstruction concept (k-space to image)" loading="eager" decoding="async">
+    </picture><figcaption>MRI reconstruction concept (k-space to image)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Compression leverages frequency-domain energy compaction (DCT as a close relative), while MRI reconstruction relies on Fourier structure to recover spatial-domain anatomy from frequency-domain measurements.
+</div>
+<hr>
+<h2 id="3-software-defined-radio-spectrum--waterfall">3. Software-Defined Radio (Spectrum + Waterfall)</h2>
+<p>Fourier tools are the backbone of SDR spectrum visibility: FFT-based displays make RF occupancy measurable (and actionable) in real time.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/wifi_spectrum_waterfall_hu_4d9f5e38fc705ffd.webp 480w, /assets/img/ee301/fourier_transform_project_01/wifi_spectrum_waterfall_hu_83757670973050a5.webp 800w, /assets/img/ee301/fourier_transform_project_01/wifi_spectrum_waterfall_hu_92193e76ee9715f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/wifi_spectrum_waterfall.png" width="1530" height="1980" alt="2.4 GHz band spectrum &#43; waterfall example" loading="eager" decoding="async">
+    </picture><figcaption>2.4 GHz band spectrum + waterfall example</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Waterfall + spectrum views show signal activity over time and frequency, where peaks correspond to transmitters sharing the band.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/lte_downlink_waterfall_hu_d7686caad61a6a05.webp 480w, /assets/img/ee301/fourier_transform_project_01/lte_downlink_waterfall_hu_f2eaad34d318a83e.webp 800w, /assets/img/ee301/fourier_transform_project_01/lte_downlink_waterfall_hu_dee5723943efa36a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/lte_downlink_waterfall.png" width="1530" height="1980" alt="LTE downlink waterfall example" loading="eager" decoding="async">
+    </picture><figcaption>LTE downlink waterfall example</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/lte_spectrum_hu_8ba0bd15440a9317.webp 480w, /assets/img/ee301/fourier_transform_project_01/lte_spectrum_hu_cd7ce0f11dd6eca2.webp 800w, /assets/img/ee301/fourier_transform_project_01/lte_spectrum_hu_4192a43980d6bc75.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/lte_spectrum.png" width="1530" height="1980" alt="LTE-style spectrum example (MATLAB)" loading="eager" decoding="async">
+    </picture><figcaption>LTE-style spectrum example (MATLAB)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  LTE-style spectral structure can be modeled and visualized using FFT-based analysis, mirroring what real RF receivers compute internally.
+</div>
+<hr>
+<h2 id="4-mechanical-diagnostics-vibration-fft">4. Mechanical Diagnostics (Vibration FFT)</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/fourier_transform_project_01/bridge_fft_code_hu_96cdc76442560a55.webp 480w, /assets/img/ee301/fourier_transform_project_01/bridge_fft_code_hu_d6e453fbbe8106c6.webp 800w, /assets/img/ee301/fourier_transform_project_01/bridge_fft_code_hu_e9e0732c5d3523f0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/fourier_transform_project_01/bridge_fft_code.png" width="1530" height="1980" alt="Bridge vibration FFT example (MATLAB code excerpt)" loading="eager" decoding="async">
+    </picture><figcaption>Bridge vibration FFT example (MATLAB code excerpt)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Vibration signals can be decomposed into resonant components; peaks in the spectrum map to forcing terms (wind/traffic) and potential fatigue-related content.
+</div>
+<hr>
+<h2 id="files">Files</h2>
+<ul>
+<li>Full report PDF (source document): <code>assets/pdf/ee301/fourier_transform_project_01/EE_301_FT-Project_01_Placzek.pdf</code></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

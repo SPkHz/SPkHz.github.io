@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum-Available-Gain (MAG) Amplifier Design and Nonlinear Simulation at 8 GHz · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Maximum-Available-Gain (MAG) amplifier design at 8 GHz using transmission-line &#43; stub matching (ATF34143 pHEMT). Verified in MATLAB vs Keysight ADS; evaluated with 1 dB compression, harmonic balance, and two-tone IP3.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee456_design_04/">
+<meta property="og:description" content="Maximum-Available-Gain (MAG) amplifier design at 8 GHz using transmission-line &#43; stub matching (ATF34143 pHEMT). Verified in MATLAB vs Keysight ADS; evaluated with 1 dB compression, harmonic balance, and two-tone IP3.">
+<meta property="og:title" content="Maximum-Available-Gain (MAG) Amplifier Design and Nonlinear Simulation at 8 GHz">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee456_design_04/">
+<meta name="keywords" content="mag amplifier, 8ghz, atf34143, transmission-line matching, harmonic balance, p1db, ip3, keysight ads, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design04/00_cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Maximum-Available-Gain (MAG) Amplifier Design and Nonlinear Simulation at 8 GHz</h1>
+
+<p class="lede">Maximum-Available-Gain (MAG) amplifier design at 8 GHz using transmission-line &#43; stub matching (ATF34143 pHEMT). Verified in MATLAB vs Keysight ADS; evaluated with 1 dB compression, harmonic balance, and two-tone IP3.</p>
+
+
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/00_cover_hu_b1d5081d83769c0.webp 480w, /assets/img/ee456/design04/00_cover_hu_34c3a9b6b3166a76.webp 800w, /assets/img/ee456/design04/00_cover_hu_ca2071d60fbc742e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/00_cover.png" width="2667" height="1500" alt="EE-456 Design Project 04 — MAG Amplifier Design / Non-Linear Simulation" loading="eager" decoding="async">
+</picture><figcaption>EE-456 Design Project 04 — MAG Amplifier Design / Non-Linear Simulation</figcaption></figure>
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-456 Microwave Active Circuits
+<strong>Project:</strong> Design Project 04
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-05-02 09:08:12-0500</p>
+<p>This project designs a <strong>Maximum-Available-Gain (MAG)</strong> amplifier at <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">f_0 = 8\ \text{GHz}</annotation></semantics></math></span></strong> by choosing <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub><mo>=</mo><msub><mi mathvariant="normal">Γ</mi><mrow><mi>M</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Gamma_S = \Gamma_{MS}</annotation></semantics></math></span></strong> and <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mo>=</mo><msub><mi mathvariant="normal">Γ</mi><mrow><mi>M</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Gamma_L = \Gamma_{ML}</annotation></semantics></math></span></strong> (simultaneous conjugate match) for a pHEMT device, then implementing <strong>transmission-line + shunt-stub matching networks</strong> in <strong>Keysight ADS</strong> and validating the small-signal behavior with an independent <strong>MATLAB</strong> cascade model.</p>
+<h2 id="design-setup">Design setup</h2>
+<ul>
+<li><strong>Center frequency:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>8.0</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">f_0 = 8.0\ \text{GHz}</annotation></semantics></math></span> (swept <strong>7.5–8.5 GHz</strong>)</li>
+<li><strong>Bias (ADS operating point):</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub><mo>=</mo><mn>3.0</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">V_D = 3.0\ \text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>=</mo><mn>20</mn><mtext> mA</mtext></mrow><annotation encoding="application/x-tex">I_D = 20\ \text{mA}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub><mo>≈</mo><mo>−</mo><mn>0.665</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">V_G \approx -0.665\ \text{V}</annotation></semantics></math></span></li>
+<li><strong>Target:</strong> maximize transducer gain via <strong>MAG design</strong> (simultaneous conjugate match)</li>
+</ul>
+<h2 id="mag-solution-target-reflection-coefficients">MAG solution (target reflection coefficients)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Value (polar)</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_S</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8495</mn><mtext> </mtext><mi mathvariant="normal">∠</mi><mtext> </mtext><mo>−</mo><msup><mn>88.9039</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">0.8495\ \angle\ -88.9039^\circ</annotation></semantics></math></span></td>
+					<td>chosen as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mrow><mi>M</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Gamma_{MS}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4978</mn><mtext> </mtext><mi mathvariant="normal">∠</mi><mtext> </mtext><mo>−</mo><msup><mn>179.4924</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">0.4978\ \angle\ -179.4924^\circ</annotation></semantics></math></span></td>
+					<td>chosen as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mrow><mi>M</mi><mi>L</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Gamma_{ML}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">G_T</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.3146</mn><mtext> W/W</mtext></mrow><annotation encoding="application/x-tex">8.3146\ \text{W/W}</annotation></semantics></math></span> (<strong>9.1984 dB</strong>)</td>
+					<td>MAG operating point</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/01_mag_design_specs_hu_178f9d17fe9a3d54.webp 480w, /assets/img/ee456/design04/01_mag_design_specs_hu_6a38ed725673fcfd.webp 800w, /assets/img/ee456/design04/01_mag_design_specs_hu_b35fb2ec26c72f97.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/01_mag_design_specs.png" width="2667" height="1500" alt="MAG design specifications (Gamma S, Gamma L, G T)" loading="lazy" decoding="async">
+</picture><figcaption>MAG design specifications (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_S</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">G_T</annotation></semantics></math></span>)</figcaption></figure>
+<h2 id="matching-networks-tl--stub-topology">Matching networks (TL + stub topology)</h2>
+<p>The input and output matches were realized with <strong>50 Ω transmission-line sections</strong> plus a <strong>shunt stub</strong> (short- or open-terminated, depending on side), with <strong>DC block / feed elements</strong> included where needed for biasing.</p>
+<h3 id="electrical-lengths-at-f_0">Electrical lengths at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span></h3>
+<table>
+	<thead>
+			<tr>
+					<th>Network</th>
+					<th class="align-right">Electrical length (deg)</th>
+					<th>Element type</th>
+					<th>Stub termination</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>IMN</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>17.2506</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{I1} = 17.2506^\circ</annotation></semantics></math></span></td>
+					<td>TRL</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td>IMN</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub><mo>=</mo><msup><mn>118.5310</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{I2} = 118.5310^\circ</annotation></semantics></math></span></td>
+					<td>shunt stub</td>
+					<td>short</td>
+			</tr>
+			<tr>
+					<td>OMN</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>O</mi><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>48.9375</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{O1} = 48.9375^\circ</annotation></semantics></math></span></td>
+					<td>TRL</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td>OMN</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>O</mi><mn>2</mn></mrow></msub><mo>=</mo><msup><mn>29.8200</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{O2} = 29.8200^\circ</annotation></semantics></math></span></td>
+					<td>shunt stub</td>
+					<td>open</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/14_transmission_lines_hu_f6d18140e3b8a483.webp 480w, /assets/img/ee456/design04/14_transmission_lines_hu_6df0724e464c038.webp 800w, /assets/img/ee456/design04/14_transmission_lines_hu_a5b084fba1cba923.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/14_transmission_lines.png" width="2667" height="1500" alt="Transmission-line electrical lengths used in the IMN and OMN" loading="lazy" decoding="async">
+</picture><figcaption>Transmission-line electrical lengths used in the IMN and OMN</figcaption></figure>
+<h3 id="smith-chart-and-ads-implementations">Smith-chart and ADS implementations</h3>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/08_imn_smith_1_hu_97d922a265b1d0f8.webp 480w, /assets/img/ee456/design04/08_imn_smith_1_hu_9656a652964a8bc7.webp 800w, /assets/img/ee456/design04/08_imn_smith_1_hu_b5e5c940eed2855a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/08_imn_smith_1.png" width="2667" height="1500" alt="IMN Smith-chart design (part 1)" loading="eager" decoding="async">
+</picture><figcaption>IMN Smith-chart design (part 1)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/09_imn_smith_2_hu_da10b38528820aa2.webp 480w, /assets/img/ee456/design04/09_imn_smith_2_hu_dfe5a62545389f59.webp 800w, /assets/img/ee456/design04/09_imn_smith_2_hu_6fa083e7c9740da1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/09_imn_smith_2.png" width="2667" height="1500" alt="IMN Smith-chart design (part 2)" loading="eager" decoding="async">
+</picture><figcaption>IMN Smith-chart design (part 2)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/10_imn_ads_schematic_hu_d2c24e3a88423815.webp 480w, /assets/img/ee456/design04/10_imn_ads_schematic_hu_bb0e0134d1ac64e8.webp 800w, /assets/img/ee456/design04/10_imn_ads_schematic_hu_36cd7c8026b0ba54.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/10_imn_ads_schematic.png" width="2667" height="1500" alt="IMN schematic in ADS" loading="eager" decoding="async">
+</picture><figcaption>IMN schematic in ADS</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/11_omn_smith_1_hu_8bc2cf84cc446b7f.webp 480w, /assets/img/ee456/design04/11_omn_smith_1_hu_53973474660ae025.webp 800w, /assets/img/ee456/design04/11_omn_smith_1_hu_886f7d1d66ba0351.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/11_omn_smith_1.png" width="2667" height="1500" alt="OMN Smith-chart design (part 1)" loading="eager" decoding="async">
+</picture><figcaption>OMN Smith-chart design (part 1)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/12_omn_smith_2_hu_bb101026324ba58.webp 480w, /assets/img/ee456/design04/12_omn_smith_2_hu_b43f414017bcd57a.webp 800w, /assets/img/ee456/design04/12_omn_smith_2_hu_892895168a06aa10.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/12_omn_smith_2.png" width="2667" height="1500" alt="OMN Smith-chart design (part 2)" loading="eager" decoding="async">
+</picture><figcaption>OMN Smith-chart design (part 2)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/13_omn_ads_schematic_hu_9d8d62fa6f26f9fa.webp 480w, /assets/img/ee456/design04/13_omn_ads_schematic_hu_34bb76b5ab82c379.webp 800w, /assets/img/ee456/design04/13_omn_ads_schematic_hu_ea7ee6317d369116.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/13_omn_ads_schematic.png" width="2667" height="1500" alt="OMN schematic in ADS" loading="eager" decoding="async">
+</picture><figcaption>OMN schematic in ADS</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/07_matching_network_layout_hu_c05206c9a4afa6e9.webp 480w, /assets/img/ee456/design04/07_matching_network_layout_hu_ac37eb74686b1585.webp 800w, /assets/img/ee456/design04/07_matching_network_layout_hu_3d33ac609c30fff7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/07_matching_network_layout.png" width="2667" height="1500" alt="Matching-network layout and reflection-coefficient relations (image credit: Dr. Burke)" loading="lazy" decoding="async">
+</picture><figcaption>Matching-network layout and reflection-coefficient relations (image credit: Dr. Burke)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/15_ads_device_schematic_hu_da10318b80fe1b6b.webp 480w, /assets/img/ee456/design04/15_ads_device_schematic_hu_3333d93000c3aa94.webp 800w, /assets/img/ee456/design04/15_ads_device_schematic_hu_73762f916f8f6262.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/15_ads_device_schematic.png" width="2667" height="1500" alt="Full ADS device-level schematic (IMN → pHEMT → OMN, with biasing and S-parameter simulation)" loading="lazy" decoding="async">
+</picture><figcaption>Full ADS device-level schematic (IMN → pHEMT → OMN, with biasing and S-parameter simulation)</figcaption></figure>
+<h2 id="small-signal-validation-matlab-vs-ads">Small-signal validation (MATLAB vs ADS)</h2>
+<p>The MATLAB cascade model (ABCD/T conversions + S-parameter interpolation) and ADS simulations agree essentially exactly at the design point.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/16_compare_s21_hu_97276ba7a2daca54.webp 480w, /assets/img/ee456/design04/16_compare_s21_hu_580221a0859f6e64.webp 800w, /assets/img/ee456/design04/16_compare_s21_hu_d0e4d76a9bc261e7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/16_compare_s21.png" width="2667" height="1500" alt="magnitude of S 21 MATLAB vs ADS" loading="eager" decoding="async">
+</picture><figcaption><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>21</mn></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{21}|</annotation></semantics></math></span> MATLAB vs ADS</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/17_compare_s11_hu_17ea355dd8a469bf.webp 480w, /assets/img/ee456/design04/17_compare_s11_hu_10f86d504771fa23.webp 800w, /assets/img/ee456/design04/17_compare_s11_hu_a624b2150a9954d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/17_compare_s11.png" width="2667" height="1500" alt="magnitude of S 11 MATLAB vs ADS" loading="eager" decoding="async">
+</picture><figcaption><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{11}|</annotation></semantics></math></span> MATLAB vs ADS</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/18_compare_s22_hu_3f442913ba9135d3.webp 480w, /assets/img/ee456/design04/18_compare_s22_hu_2d9412410663925b.webp 800w, /assets/img/ee456/design04/18_compare_s22_hu_e3217a0a10cdefdc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/18_compare_s22.png" width="2667" height="1500" alt="magnitude of S 22 MATLAB vs ADS" loading="eager" decoding="async">
+</picture><figcaption><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>22</mn></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|S_{22}|</annotation></semantics></math></span> MATLAB vs ADS</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/19_compare_sij_hu_4d58bc8d0b11eb56.webp 480w, /assets/img/ee456/design04/19_compare_sij_hu_f6ad7f99f3606606.webp 800w, /assets/img/ee456/design04/19_compare_sij_hu_96531af7fdf0c154.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/19_compare_sij.png" width="2667" height="1500" alt="All S ij overlay (MATLAB vs ADS)" loading="eager" decoding="async">
+</picture><figcaption>All <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">S_{ij}</annotation></semantics></math></span> overlay (MATLAB vs ADS)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/20_ads_small_signal_results_hu_1bfd900c570dceed.webp 480w, /assets/img/ee456/design04/20_ads_small_signal_results_hu_c54736ac1eb0fb9b.webp 800w, /assets/img/ee456/design04/20_ads_small_signal_results_hu_6d1363e8aef416fa.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/20_ads_small_signal_results.png" width="2667" height="1500" alt="ADS small-signal summary (G T and S-parameter response)" loading="lazy" decoding="async">
+</picture><figcaption>ADS small-signal summary (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">G_T</annotation></semantics></math></span> and S-parameter response)</figcaption></figure>
+<h2 id="non-linear-simulations-ads">Non-linear simulations (ADS)</h2>
+<h3 id="1-db-compression">1 dB compression</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">G_T</annotation></semantics></math></span> (small-signal)</td>
+					<td class="align-right"><strong>9.1984 dB</strong></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">G_T</annotation></semantics></math></span> at 1 dB comp</td>
+					<td class="align-right"><strong>8.1858 dB</strong></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mo separator="true">,</mo><mn>1</mn><mtext>dB</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">P_{in,1\text{dB}}</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>5.9500 dBm</strong></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi><mo separator="true">,</mo><mn>1</mn><mtext>dB</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">P_{out,1\text{dB}}</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>14.1358 dBm</strong></td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/03_1db_compression_table2_hu_ec548aa276e03b73.webp 480w, /assets/img/ee456/design04/03_1db_compression_table2_hu_1993be56f8406ea.webp 800w, /assets/img/ee456/design04/03_1db_compression_table2_hu_606cc6cf4d648ab7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/03_1db_compression_table2.png" width="2667" height="1500" alt="1 dB compression point summary" loading="lazy" decoding="async">
+</picture><figcaption>1 dB compression point summary</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/22_gt_1db_compression_hu_e01afc6acfeeb8d0.webp 480w, /assets/img/ee456/design04/22_gt_1db_compression_hu_66aa5cded99a12b5.webp 800w, /assets/img/ee456/design04/22_gt_1db_compression_hu_63684b38a7824b7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/22_gt_1db_compression.png" width="2667" height="1500" alt="Gain compression plot used to extract P in,1dB and G T(1dB)" loading="lazy" decoding="async">
+</picture><figcaption>Gain compression plot used to extract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mo separator="true">,</mo><mn>1</mn><mtext>dB</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">P_{in,1\text{dB}}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mtext>dB</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G_T(1\text{dB})</annotation></semantics></math></span></figcaption></figure>
+<h3 id="harmonic-balance-single-tone">Harmonic balance (single-tone)</h3>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/23_harmonic_balance_pin_1db_hu_b9c253300ca95c1a.webp 480w, /assets/img/ee456/design04/23_harmonic_balance_pin_1db_hu_b11ebefc85e89ee8.webp 800w, /assets/img/ee456/design04/23_harmonic_balance_pin_1db_hu_f7b2fc01b00f78a1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/23_harmonic_balance_pin_1db.png" width="2667" height="1500" alt="Harmonic balance example at P in equals P in,1dB: output spectrum and v o(t)" loading="lazy" decoding="async">
+</picture><figcaption>Harmonic balance example at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi><mo separator="true">,</mo><mn>1</mn><mtext>dB</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">P_{in} = P_{in,1\text{dB}}</annotation></semantics></math></span>: output spectrum and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>o</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_o(t)</annotation></semantics></math></span></figcaption></figure>
+<h3 id="two-tone-intermodulation--ip3">Two-tone intermodulation + IP3</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi><mn>3</mn></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_{out}(\mathrm{IP3})</annotation></semantics></math></span></td>
+					<td class="align-right">25.6176 dBm (LSB), 25.8347 dBm (USB)</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">P</mi><mn>3</mn></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_{in}(\mathrm{IP3})</annotation></semantics></math></span></td>
+					<td class="align-right">16.5620 dBm (LSB), 16.8225 dBm (USB)</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/06_ip3_table5_hu_6b61eb7f2a71c6d1.webp 480w, /assets/img/ee456/design04/06_ip3_table5_hu_976a38cc2287247d.webp 800w, /assets/img/ee456/design04/06_ip3_table5_hu_99b3551006acf0e6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/06_ip3_table5.png" width="2667" height="1500" alt="Two-tone IP3 point summary" loading="lazy" decoding="async">
+</picture><figcaption>Two-tone IP3 point summary</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/24_two_tone_ip3_task11_hu_8815fbd4072524ca.webp 480w, /assets/img/ee456/design04/24_two_tone_ip3_task11_hu_dc18e9075dddab71.webp 800w, /assets/img/ee456/design04/24_two_tone_ip3_task11_hu_e5c1d1e98970232b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/24_two_tone_ip3_task11.png" width="2667" height="1500" alt="Two-tone spectrum and mixing products (Task 11)" loading="lazy" decoding="async">
+</picture><figcaption>Two-tone spectrum and mixing products (Task 11)</figcaption></figure>
+<h4 id="single-tone-power-output-harmonics">Single-tone power output (harmonics)</h4>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/04_single_tone_table3_hu_9bec711ecb514940.webp 480w, /assets/img/ee456/design04/04_single_tone_table3_hu_92b22cacc8de7fca.webp 800w, /assets/img/ee456/design04/04_single_tone_table3_hu_1c72f106b3756f8d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/04_single_tone_table3.png" width="2667" height="1500" alt="Single-tone output power at f 0, 2f 0, and 3f 0 for multiple input levels" loading="lazy" decoding="async">
+</picture><figcaption>Single-tone output power at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">2f_0</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">3f_0</annotation></semantics></math></span> for multiple input levels</figcaption></figure>
+<h4 id="two-tone-power-output-low-level-imd">Two-tone power output (low-level IMD)</h4>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design04/05_two_tone_table4_hu_82345110b29cc32b.webp 480w, /assets/img/ee456/design04/05_two_tone_table4_hu_940b745afc742d6b.webp 800w, /assets/img/ee456/design04/05_two_tone_table4_hu_bc7357d50faa4c7d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design04/05_two_tone_table4.png" width="2667" height="1500" alt="Two-tone output power and third-order intermodulation products at low input level" loading="lazy" decoding="async">
+</picture><figcaption>Two-tone output power and third-order intermodulation products at low input level</figcaption></figure>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

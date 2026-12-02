@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 GHz Low-Noise Amplifier Input/Output Matching Network Design · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="15 GHz LNA IMN/OMN for the MGF4941AL (VDS = 2 V, IDS = 10 mA). Joint gain/NF/VSWR optimization with MATLAB &#43; Keysight ADS cross-verification.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee456_design_02_lna_matching_network_for_mgf4941al/">
+<meta property="og:description" content="15 GHz LNA IMN/OMN for the MGF4941AL (VDS = 2 V, IDS = 10 mA). Joint gain/NF/VSWR optimization with MATLAB &#43; Keysight ADS cross-verification.">
+<meta property="og:title" content="15 GHz Low-Noise Amplifier Input/Output Matching Network Design">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee456_design_02_lna_matching_network_for_mgf4941al/">
+<meta name="keywords" content="lna matching, mgf4941al, noise figure optimization, vswr, smith chart, 15ghz, keysight ads, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design02/Stab_Cirs.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>15 GHz Low-Noise Amplifier Input/Output Matching Network Design</h1>
+
+<p class="lede">15 GHz LNA IMN/OMN for the MGF4941AL (VDS = 2 V, IDS = 10 mA). Joint gain/NF/VSWR optimization with MATLAB &#43; Keysight ADS cross-verification.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-456 Microwave Active Circuits
+<strong>Project:</strong> Design Project 02 - 15 GHz LNA Matching Network Design
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-03-28 9:00 AM
+<strong>Tools:</strong> Keysight ADS (circuit verification) + MATLAB (Touchstone workflows, Smith chart synthesis, S-parameter comparison)<br>
+<strong>Frequency:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>15</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">f_0 = 15~\text{GHz}</annotation></semantics></math></span> (sweep ~14–16 GHz)</p>
+<p>Design Project 02 for EE-456 (RF &amp; mm-Wave Active Circuits): a <strong>15 GHz LNA matching design</strong> for the <strong>MGF4941AL InGaAs HEMT</strong> at <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">V_{DS}=2~\text{V}</annotation></semantics></math></span></strong> and <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> mA</mtext></mrow><annotation encoding="application/x-tex">I_{DS}=10~\text{mA}</annotation></semantics></math></span></strong>.</p>
+<p>Unlike a pure max-gain match, this design targets the <em>intersection</em> of constraints: <strong>transducer gain</strong>, <strong>noise figure</strong>, and <strong>input/output VSWR</strong>, then validates the final solution independently in <strong>MATLAB</strong> and <strong>Keysight ADS</strong>.</p>
+<p><strong>Project Targets @ <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span>:</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub><mo>≥</mo><mn>12</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">G_T \ge 12~\text{dB}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>F</mi><mo>≤</mo><mn>0.6</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">NF \le 0.6~\text{dB}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>VSWR</mtext><mo>≤</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\text{VSWR} \le 1.5</annotation></semantics></math></span> (input + output)</li>
+</ul>
+<p>The design flow is simple: start from device <strong>S-parameters + noise parameters</strong> at 15 GHz, map the design space with Smith-chart geometry, and choose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_S</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span> from the feasible region defined by <strong>available gain circles</strong>, <strong>noise-figure circles</strong>, and <strong>stability constraints</strong>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design02/ADS_Complete_Schematic_hu_6b9c948af0bda4bf.webp 480w, /assets/img/ee456/design02/ADS_Complete_Schematic_hu_8c77039575f9e139.webp 800w, /assets/img/ee456/design02/ADS_Complete_Schematic_hu_4dde09074e9c1921.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design02/ADS_Complete_Schematic.png" width="2802" height="1147" alt="Final ADS schematic (IMN &#43; device &#43; OMN)" loading="eager" decoding="async">
+    </picture><figcaption>Final ADS schematic (IMN + device + OMN)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design02/Stab_Cirs_hu_12bfe55c305c60f0.webp 480w, /assets/img/ee456/design02/Stab_Cirs_hu_f734a728e1d34c09.webp 800w, /assets/img/ee456/design02/Stab_Cirs_hu_be0cf152bf522796.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design02/Stab_Cirs.png" width="1026" height="902" alt="Stability, gain, and noise design space @ 15 GHz" loading="eager" decoding="async">
+    </picture><figcaption>Stability, gain, and noise design space @ 15 GHz</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design02/Gamma_A_and_Gamma_S_hu_f712df5fea4536f7.webp 480w, /assets/img/ee456/design02/Gamma_A_and_Gamma_S_hu_e579b0813075c088.webp 800w, /assets/img/ee456/design02/Gamma_A_and_Gamma_S_hu_d42c39de720a511a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design02/Gamma_A_and_Gamma_S.png" width="1154" height="945" alt="Selected feasible \u0393S from the intersection region" loading="eager" decoding="async">
+    </picture><figcaption>Selected feasible \u0393S from the intersection region</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Final layout and selection logic: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_S</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span> are chosen from the feasible gain–NF–stability intersection, then realized with compact single-stub transmission-line networks (IMN + OMN).</p>
+</div>
+
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">15~\text{GHz}</annotation></semantics></math></span>, the selected terminations are:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub><mo>=</mo><mn>0.4256</mn><mi mathvariant="normal">∠</mi><mo>−</mo><msup><mn>136.02</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\Gamma_S = 0.4256 \angle -136.02^\circ</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mo>=</mo><mn>0.2904</mn><mi mathvariant="normal">∠</mi><mo>+</mo><msup><mn>146.09</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\Gamma_L = 0.2904 \angle +146.09^\circ</annotation></semantics></math></span></li>
+</ul>
+<p>…and the verified performance is:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub><mo>=</mo><mrow><mn mathvariant="bold">12.26</mn><mtext> </mtext><mi mathvariant="bold">d</mi><mi mathvariant="bold">B</mi></mrow></mrow><annotation encoding="application/x-tex">G_T = \mathbf{12.26~dB}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>F</mi><mo>=</mo><mrow><mn mathvariant="bold">0.580</mn><mtext> </mtext><mi mathvariant="bold">d</mi><mi mathvariant="bold">B</mi></mrow></mrow><annotation encoding="application/x-tex">NF = \mathbf{0.580~dB}</annotation></semantics></math></span></li>
+<li>VSWR (IMN) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn mathvariant="bold">1.50</mn></mrow><annotation encoding="application/x-tex">= \mathbf{1.50}</annotation></semantics></math></span></li>
+<li>VSWR (OMN) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn mathvariant="bold">1.39</mn></mrow><annotation encoding="application/x-tex">= \mathbf{1.39}</annotation></semantics></math></span></li>
+</ul>
+<p><strong>Electrical lengths (open-stub TL networks):</strong></p>
+<ul>
+<li><strong>IMN:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>43.25</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{I1}=43.25^\circ</annotation></semantics></math></span> (series TL), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub><mo>=</mo><msup><mn>10.42</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{I2}=10.42^\circ</annotation></semantics></math></span> (open shunt stub)</li>
+<li><strong>OMN:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>O</mi><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>31.26</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{O1}=31.26^\circ</annotation></semantics></math></span> (series TL), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>O</mi><mn>2</mn></mrow></msub><mo>=</mo><msup><mn>53.52</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{O2}=53.52^\circ</annotation></semantics></math></span> (open shunt stub)</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design02/S21_dB---ADSvsMtLb_hu_c0d8b7d00f4a592c.webp 480w, /assets/img/ee456/design02/S21_dB---ADSvsMtLb_hu_7ba9a45670e805b7.webp 800w, /assets/img/ee456/design02/S21_dB---ADSvsMtLb_hu_deacd47eb7c565c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design02/S21_dB---ADSvsMtLb.jpg" width="1920" height="1000" alt="Transducer gain overlay (ADS vs MATLAB)" loading="eager" decoding="async">
+    </picture><figcaption>Transducer gain overlay (ADS vs MATLAB)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design02/NF_ADSvsMtLB_hu_4d477baee8e2a8c2.webp 480w, /assets/img/ee456/design02/NF_ADSvsMtLB_hu_1ee62d7f31e6384e.webp 800w, /assets/img/ee456/design02/NF_ADSvsMtLB_hu_e52fdd92ed2ed02d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design02/NF_ADSvsMtLB.jpg" width="1920" height="1000" alt="Noise figure overlay (ADS vs MATLAB)" loading="eager" decoding="async">
+    </picture><figcaption>Noise figure overlay (ADS vs MATLAB)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design02/VSWR_OMN__ADSvsMtLb_hu_904dd3cf5f1ad859.webp 480w, /assets/img/ee456/design02/VSWR_OMN__ADSvsMtLb_hu_f35b2ea690fa4baf.webp 800w, /assets/img/ee456/design02/VSWR_OMN__ADSvsMtLb_hu_59fcafa5fb17e2d8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design02/VSWR_OMN__ADSvsMtLb.jpg" width="1920" height="1000" alt="Output VSWR overlay (ADS vs MATLAB)" loading="eager" decoding="async">
+    </picture><figcaption>Output VSWR overlay (ADS vs MATLAB)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Cross-verification: MATLAB and ADS were run as independent toolchains (Touchstone export + re-plot). Overlays confirm the same operating point and consistent behavior near 15 GHz.
+</div>
+<p><strong>Repository Contents:</strong></p>
+<ul>
+<li>Slides (<strong>PDF/PPTX</strong>) + plots/screenshots used in slide deck</li>
+<li><strong>MATLAB</strong> (design + verification scripts)</li>
+<li><strong>ADS</strong> project (schematics + simulations)</li>
+<li><strong>Excel</strong> summary tables (trade-space + final selection)</li>
+<li>Touchstone files (<strong>.s2p</strong>) for IMN, OMN, and full network + exported noise data (<strong>.csv</strong>)</li>
+</ul>
+<p>This is an <strong>ideal transmission-line</strong> matching exercise to isolate the gain–NF–match trade-space cleanly. A layout-ready version would add substrate-backed lines (microstrip/CPW), losses/discontinuities, wideband stability checks, a full bias network, and EM-aware validation.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

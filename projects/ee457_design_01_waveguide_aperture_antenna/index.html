@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WR-62 Waveguide Aperture Antenna Design (14 GHz) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="HFSS &#43; MATLAB design of a two-section quarter-wave transformer to match a WR-62 waveguide aperture to free space.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee457_design_01_waveguide_aperture_antenna/">
+<meta property="og:description" content="HFSS &#43; MATLAB design of a two-section quarter-wave transformer to match a WR-62 waveguide aperture to free space.">
+<meta property="og:title" content="WR-62 Waveguide Aperture Antenna Design (14 GHz)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee457_design_01_waveguide_aperture_antenna/">
+<meta name="keywords" content="EE-457, waveguide, antenna, impedance-matching, quarter-wave-transformer, HFSS, MATLAB">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee457/design-01/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>WR-62 Waveguide Aperture Antenna Design (14 GHz)</h1>
+
+<p class="lede">HFSS &#43; MATLAB design of a two-section quarter-wave transformer to match a WR-62 waveguide aperture to free space.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-457 — Wave Transmission and Reception<br>
+<strong>Project:</strong> Design Project 01
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-10-03
+<strong>Tools:</strong> MATLAB (closed-form sizing + efficiency iteration), Ansys HFSS (3D full-wave EM)</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/thumbnail_hu_8b5300f1932a500e.webp 480w, /assets/img/ee457/design-01/thumbnail_hu_92ffc517474c9498.webp 800w, /assets/img/ee457/design-01/thumbnail_hu_288ed569a33e325d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/thumbnail.png" width="1200" height="630" alt="WR-62 waveguide aperture antenna matching — overview" loading="eager" decoding="async">
+    </picture><figcaption>WR-62 waveguide aperture antenna matching — overview</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Overview: HFSS geometry (left), matched return loss (center), and 3D realized gain at 14&nbsp;GHz (right).
+</div>
+<hr>
+<h2 id="project-summary">Project summary</h2>
+<p>This design project models a <strong>WR-62 open-ended rectangular waveguide</strong> radiating into free space (an <em>aperture antenna</em>) and then designs a <strong>two-section matching network</strong> to reduce the input reflection at <strong>14 GHz</strong>.</p>
+<p>Key outcomes (HFSS results):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Result</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Aperture reflection (unmatched) @ 14 GHz</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>0.256</mn><mi mathvariant="normal">∠</mi><mo>−</mo><msup><mn>88.17</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex"> | \Gamma_L | = 0.256\angle -88.17^\circ</annotation></semantics></math></span></td>
+					<td>Return loss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>11.8</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">\approx 11.8\,\text{dB}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Matched return loss @ 14 GHz</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub><mo>≈</mo><mo>−</mo><mn>35.06</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">S_{11} \approx -35.06\,\text{dB}</annotation></semantics></math></span></td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi mathvariant="normal">Γ</mi><mi mathvariant="normal">∣</mi><mo>≈</mo><mn>0.0177</mn></mrow><annotation encoding="application/x-tex"> | \Gamma | \approx 0.0177</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>20</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">-20\,\text{dB}</annotation></semantics></math></span> return-loss bandwidth</td>
+					<td class="align-right">13.3–14.8 GHz</td>
+					<td>BW = 1.5 GHz (≈10.7% FBW)</td>
+			</tr>
+			<tr>
+					<td>Peak realized gain @ 14 GHz</td>
+					<td class="align-right">6.87 dB</td>
+					<td>Broadside</td>
+			</tr>
+			<tr>
+					<td>3 dB beamwidth (E-plane)</td>
+					<td class="align-right">123.93°</td>
+					<td>Principal-plane cut</td>
+			</tr>
+			<tr>
+					<td>3 dB beamwidth (H-plane)</td>
+					<td class="align-right">61.70°</td>
+					<td>Principal-plane cut</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="hfss-baseline-model">HFSS baseline model</h2>
+<p>The starting point is a <strong>WR-62 waveguide section</strong> with an open aperture radiating into free space. The simulation uses a wave port excitation and a surrounding radiation region.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/hfss_model_port_hu_be080c89b1f61905.webp 480w, /assets/img/ee457/design-01/hfss_model_port_hu_be19e008e993be73.webp 800w, /assets/img/ee457/design-01/hfss_model_port_hu_d43c127a1364b253.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/hfss_model_port.png" width="1800" height="829" alt="HFSS baseline model and wave port" loading="lazy" decoding="async">
+    </picture><figcaption>HFSS baseline model and wave port</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/hfss_model_symmetry_hu_68fc98a91c491382.webp 480w, /assets/img/ee457/design-01/hfss_model_symmetry_hu_929cb035737f2a91.webp 800w, /assets/img/ee457/design-01/hfss_model_symmetry_hu_68129fb81cfce6b3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/hfss_model_symmetry.png" width="1800" height="829" alt="HFSS model showing symmetry setup" loading="lazy" decoding="async">
+    </picture><figcaption>HFSS model showing symmetry setup</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Baseline HFSS model: wave port excitation and symmetry boundaries used to reduce simulation cost.
+</div>
+<h3 id="unmatched-reflection-coefficient">Unmatched reflection coefficient</h3>
+<p>At the design frequency (14 GHz), HFSS reports the aperture reflection coefficient:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mo>=</mo><mn>0.256</mn><mi mathvariant="normal">∠</mi><mo stretchy="false">(</mo><mo>−</mo><msup><mn>88.17</mn><mo>∘</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+\Gamma_L = 0.256\angle (-88.17^\circ)
+</annotation></semantics></math></span><p>
+so the unmatched return loss is:
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>RL</mtext><mo>=</mo><mo>−</mo><mn>20</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo><mo>≈</mo><mn>11.8</mn><mtext> </mtext><mtext>dB</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\text{RL} = -20\log_{10}(|\Gamma_L|) \approx 11.8\,\text{dB}.
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/s11_unmatched_hu_c846f753594e3b95.webp 480w, /assets/img/ee457/design-01/s11_unmatched_hu_f6ed537218c1d8ab.webp 800w, /assets/img/ee457/design-01/s11_unmatched_hu_cf919f2ba1fa5549.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/s11_unmatched.png" width="1800" height="726" alt="Unmatched |S11| (dB) versus frequency" loading="lazy" decoding="async">
+    </picture><figcaption>Unmatched |S11| (dB) versus frequency</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Unmatched return loss is roughly 11–13&nbsp;dB across 12–16&nbsp;GHz, indicating a substantial mismatch at the aperture.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/smith_unmatched_hu_32678467dd57cf48.webp 480w, /assets/img/ee457/design-01/smith_unmatched_hu_d89f313f96326fc0.webp 800w, /assets/img/ee457/design-01/smith_unmatched_hu_c3f76f67b36c331b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/smith_unmatched.png" width="1800" height="726" alt="Unmatched S11 on a Smith chart" loading="lazy" decoding="async">
+    </picture><figcaption>Unmatched S11 on a Smith chart</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Unmatched input reflection shown on a Smith chart (marker at 14&nbsp;GHz).
+</div>
+<hr>
+<h2 id="matching-network-synthesis">Matching-network synthesis</h2>
+<p>A <strong>two-section transformer</strong> is used:</p>
+<ol>
+<li>A short line section of length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_1</annotation></semantics></math></span> to rotate the normalized impedance to the real axis.</li>
+<li>A quarter-wave transformer section of length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><msub><mi>λ</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">d_2=\lambda_g/4</annotation></semantics></math></span> with characteristic impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>02</mn></msub></mrow><annotation encoding="application/x-tex">Z_{02}</annotation></semantics></math></span>.</li>
+</ol>
+<h3 id="converting-hfss-gamma_l-to-impedance">Converting HFSS <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span> to impedance</h3>
+<p>Using normalized impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> and the standard mapping:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+z_L = \frac{1+\Gamma_L}{1-\Gamma_L}
+</annotation></semantics></math></span><p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>0.256</mn></mrow><annotation encoding="application/x-tex">|\Gamma_L|=0.256</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mo>≈</mo><mo>−</mo><msup><mn>88.17</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\angle\Gamma_L\approx -88.17^\circ</annotation></semantics></math></span>, the normalized load at the aperture is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mi>L</mi></msub><mo>≈</mo><mn>0.8907</mn><mo>−</mo><mi>j</mi><mn>0.4878</mn></mrow><annotation encoding="application/x-tex">
+z_L \approx 0.8907 - j0.4878
+</annotation></semantics></math></span><p>(consistent with the Smith chart marker).</p>
+<h3 id="guided-wavelength-and-section-lengths">Guided wavelength and section lengths</h3>
+<p>For WR-62, the broadwall dimension is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≈</mo><mn>15.7988</mn><mtext> </mtext><mtext>mm</mtext></mrow><annotation encoding="application/x-tex">a\approx 15.7988\,\text{mm}</annotation></semantics></math></span>, so the TE<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>10</mn></msub></mrow><annotation encoding="application/x-tex">_{10}</annotation></semantics></math></span> cutoff is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mfrac><mi>c</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+f_c = \frac{c}{2a}.
+</annotation></semantics></math></span><p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>14</mn><mtext> </mtext><mtext>GHz</mtext></mrow><annotation encoding="application/x-tex">f_0 = 14\,\text{GHz}</annotation></semantics></math></span>, the guided wavelength is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub><mo>=</mo><mfrac><msub><mi>λ</mi><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><msub><mi>f</mi><mi>c</mi></msub><mi mathvariant="normal">/</mi><msub><mi>f</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\lambda_g = \frac{\lambda_0}{\sqrt{1-(f_c/f_0)^2}}.
+</annotation></semantics></math></span><p>Using the project’s final synthesis values:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Electrical length</th>
+					<th class="align-right">Physical length</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_1</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1275</mn><mtext> </mtext><msub><mi>λ</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">0.1275\,\lambda_g</annotation></semantics></math></span></td>
+					<td class="align-right">3.7142 mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">d_2</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2500</mn><mtext> </mtext><msub><mi>λ</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">0.2500\,\lambda_g</annotation></semantics></math></span></td>
+					<td class="align-right">7.2802 mm</td>
+			</tr>
+	</tbody>
+</table>
+<p>The resulting transformer impedance (from the real impedance at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_1</annotation></semantics></math></span>) is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mn>02</mn></msub><mo>≈</mo><mn>394.31</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+Z_{02} \approx 394.31\,\Omega.
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/smith_matlab_design_hu_4a608ee61a7deab8.webp 480w, /assets/img/ee457/design-01/smith_matlab_design_hu_f7d3b5803f39d0a6.webp 800w, /assets/img/ee457/design-01/smith_matlab_design_hu_8b993112fbf0bbfe.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/smith_matlab_design.png" width="1242" height="1203" alt="MATLAB Smith-chart synthesis of the two-section match" loading="lazy" decoding="async">
+    </picture><figcaption>MATLAB Smith-chart synthesis of the two-section match</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>MATLAB Smith-chart synthesis showing: (1) rotation from the aperture load to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_1</annotation></semantics></math></span>, (2) quarter-wave transformer section, and (3) rotation back toward the source match.</p>
+</div>
+
+<hr>
+<h2 id="hfss-verification-of-the-matched-design">HFSS verification of the matched design</h2>
+<p>The synthesized sections are implemented in HFSS and re-simulated to verify the improvement in return loss and to confirm radiation performance is preserved.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/hfss_model_qwt_hu_ba27a5f23830d5c5.webp 480w, /assets/img/ee457/design-01/hfss_model_qwt_hu_4e67d7b732f798d7.webp 800w, /assets/img/ee457/design-01/hfss_model_qwt_hu_600bb36f2f0fa9cc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/hfss_model_qwt.png" width="1003" height="789" alt="HFSS geometry including the two-section transformer" loading="lazy" decoding="async">
+    </picture><figcaption>HFSS geometry including the two-section transformer</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Final HFSS geometry with the two-section matching network.
+</div>
+<h3 id="matched-return-loss-and-bandwidth">Matched return loss and bandwidth</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/s11_matched_hu_6ccb28bf01c81f17.webp 480w, /assets/img/ee457/design-01/s11_matched_hu_ed2eced06922bb21.webp 800w, /assets/img/ee457/design-01/s11_matched_hu_8be6d2fa5a6a4234.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/s11_matched.png" width="1534" height="750" alt="Matched S11 (dB) versus frequency" loading="lazy" decoding="async">
+    </picture><figcaption>Matched S11 (dB) versus frequency</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Matched return loss with a deep null at 14&nbsp;GHz (about −35&nbsp;dB). The −20&nbsp;dB bandwidth spans approximately 13.3–14.8&nbsp;GHz.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/smith_matched_hu_937f483da76cdaa5.webp 480w, /assets/img/ee457/design-01/smith_matched_hu_a86207e664145770.webp 800w, /assets/img/ee457/design-01/smith_matched_hu_7a941d0bb43cdad4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/smith_matched.png" width="1800" height="738" alt="Matched S11 on a Smith chart" loading="lazy" decoding="async">
+    </picture><figcaption>Matched S11 on a Smith chart</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Smith chart after matching: the 14&nbsp;GHz marker is near the chart center (close to a 1+j0 normalized impedance).
+</div>
+<hr>
+<h2 id="radiation-performance-at-14ghz">Radiation performance at 14 GHz</h2>
+<p>The matching network is designed to improve input match while preserving the radiation characteristics of the aperture.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/gain_3d_db_hu_86526ed4feb2d84a.webp 480w, /assets/img/ee457/design-01/gain_3d_db_hu_df1403c244bec63d.webp 800w, /assets/img/ee457/design-01/gain_3d_db_hu_6415c2e4a7ffa3e9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/gain_3d_db.png" width="1800" height="738" alt="3D realized gain pattern (dB) at 14 GHz" loading="lazy" decoding="async">
+    </picture><figcaption>3D realized gain pattern (dB) at 14 GHz</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  3D realized gain pattern at 14&nbsp;GHz. Peak realized gain is about 6.87&nbsp;dB.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/gain_cuts_db_hu_22ab68d8cdf9e4a9.webp 480w, /assets/img/ee457/design-01/gain_cuts_db_hu_1fd6228bd5d1ee39.webp 800w, /assets/img/ee457/design-01/gain_cuts_db_hu_71510f47fcbe328c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/gain_cuts_db.png" width="1534" height="750" alt="Principal-plane gain cuts at 14 GHz (dB)" loading="lazy" decoding="async">
+    </picture><figcaption>Principal-plane gain cuts at 14 GHz (dB)</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Principal-plane cuts (two orthogonal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span> cuts) showing a broadside main lobe. The reported 3 dB beamwidths are ~61.70° and ~123.93°.</p>
+</div>
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-01/gain_vs_theta_hu_7fbf97c358905887.webp 480w, /assets/img/ee457/design-01/gain_vs_theta_hu_d8968f2c5257adf.webp 800w, /assets/img/ee457/design-01/gain_vs_theta_hu_d6d9880affa20daf.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-01/gain_vs_theta.png" width="1800" height="738" alt="Gain versus theta for two principal phi cuts (dB)" loading="lazy" decoding="async">
+    </picture><figcaption>Gain versus theta for two principal phi cuts (dB)</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Gain versus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span> for two principal cuts at 14 GHz.</p>
+</div>
+
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<p>If you are recreating the project locally:</p>
+<ul>
+<li><strong>HFSS</strong>: start from the baseline open-ended WR-62 model, then add the two matching sections using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_1</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">d_2</annotation></semantics></math></span>, and the geometry needed to realize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>02</mn></msub></mrow><annotation encoding="application/x-tex">Z_{02}</annotation></semantics></math></span>.</li>
+<li><strong>MATLAB</strong>: compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">z_L</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span>, solve for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">d_1</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℑ</mi><mo stretchy="false">{</mo><mi>z</mi><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Im\{z(d_1)\}=0</annotation></semantics></math></span>, then set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><msub><mi>λ</mi><mi>g</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">d_2=\lambda_g/4</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>02</mn></msub><mo>=</mo><msub><mi>Z</mi><mn>0</mn></msub><msqrt><mrow><mi mathvariant="normal">ℜ</mi><mo stretchy="false">{</mo><mi>z</mi><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow></msqrt></mrow><annotation encoding="application/x-tex">Z_{02}=Z_0\sqrt{\Re\{z(d_1)\}}</annotation></semantics></math></span>.</li>
+</ul>
+<hr>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete Control System Design for Receiver Positioning and Accurate Satellite Tracking · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee470_design_01_servomotor_control_sys/">
+<meta property="og:description" content="Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.">
+<meta property="og:title" content="Discrete Control System Design for Receiver Positioning and Accurate Satellite Tracking">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee470_design_01_servomotor_control_sys/">
+<meta name="keywords" content="discrete control, state-space, pole placement, servomotor, satellite tracking, matlab, simulink">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee470/Position_Full_Plot.jpg">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Discrete Control System Design for Receiver Positioning and Accurate Satellite Tracking</h1>
+
+<p class="lede">Discrete-time state-space controller (pole placement) for a servo-driven receiver positioning system. Validated in MATLAB/Simulink across multiple sampling rates.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-470 Discrete Digital Computer Control Systems
+<strong>Project:</strong> Final Design Project 01 - Discrete Control for Receiver Positioning and Satellite Tracking
+<strong>Team:</strong> Steven Placzek, Bryam Yanza
+<strong>Date:</strong> 2025-04-28</p>
+<p>This project designs a <strong>discrete-time controller</strong> for a <strong>servo-driven receiver positioning system</strong> (satellite tracking use-case). The design target was a tight transient response—<strong>~1% overshoot</strong> and <strong>~0.05 s peak time</strong>—so the actuator can reposition quickly without hunting or ringing that would break alignment.</p>
+<p><strong>Tools:</strong> MATLAB + Simulink (state-space modeling, ZOH discretization, pole placement via <code>acker</code>)
+<strong>Deliverable:</strong> Digital controller design + simulation validation + rapid-prototyping readiness notes</p>
+<hr>
+<h2 id="system-model-plant">System Model (Plant)</h2>
+<p>The servo actuator was modeled from the open-loop transfer function:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>6776.29</mn><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>48.27</mn><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+G_p(s) = \frac{6776.29}{s(s+48.27)}
+</annotation></semantics></math></span><p>A state-space model was constructed with states <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">x_1=\theta</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mover accent="true"><mi>θ</mi><mo>˙</mo></mover></mrow><annotation encoding="application/x-tex">x_2=\dot{\theta}</annotation></semantics></math></span>, then discretized using <strong>zero-order hold (ZOH)</strong> for digital implementation.</p>
+<hr>
+<h2 id="digital-control-design-pole-placement">Digital Control Design (Pole Placement)</h2>
+<p><strong>Performance specs:</strong></p>
+<ul>
+<li><strong>Percent overshoot:</strong> PO = 1%</li>
+<li><strong>Peak time:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">T_p = 0.05</annotation></semantics></math></span> s</li>
+<li><strong>Nominal controller sample time:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">T_s = 0.01</annotation></semantics></math></span> s (<strong>100 Hz</strong>)</li>
+</ul>
+<p>From PO and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">T_p</annotation></semantics></math></span>, the damping ratio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi></mrow><annotation encoding="application/x-tex">\zeta</annotation></semantics></math></span> and natural frequency <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">\omega_n</annotation></semantics></math></span> were computed, producing desired continuous poles, then mapped into the z-plane via:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>s</mi><msub><mi>T</mi><mi>s</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">
+z = e^{sT_s}
+</annotation></semantics></math></span><p>State-feedback gains were computed via <strong>discrete-time pole placement</strong>, then converted into an <strong>output-feedback form</strong> suitable for implementation:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msub><mi>G</mi><mn>1</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>G</mi><mn>2</mn></msub><mtext> </mtext><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>+</mo><mi>r</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+u(k) = -G_1\,y_1(k) - G_2\,y_2(k) + r(k)
+</annotation></semantics></math></span><hr>
+<h2 id="implementation-view-simulink">Implementation View (Simulink)</h2>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1_hu_c507bc3ae576b42d.webp 480w, /assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1_hu_1e3ae3c026daca4e.webp 800w, /assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1_hu_3fb5ad4b941cbf34.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/EE470_Final_Design_Simulink_Screenshot1.png" width="2134" height="1131" alt="Simulink implementation (discrete controller &#43; plant)" loading="eager" decoding="async">
+    </picture><figcaption>Simulink implementation (discrete controller + plant)</figcaption></figure>
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Continous_Sys_TF_hu_dcabee233026d747.webp 480w, /assets/img/ee470/Continous_Sys_TF_hu_ce9857d96f394f85.webp 800w, /assets/img/ee470/Continous_Sys_TF_hu_5c14d6c098966d4a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Continous_Sys_TF.png" width="2783" height="610" alt="Plant block diagram / scaling (continuous model reference)" loading="eager" decoding="async">
+    </picture><figcaption>Plant block diagram / scaling (continuous model reference)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The controller was built and validated in Simulink using both continuous and discrete representations to verify that the discrete controller tracks the continuous design closely at the chosen sampling rate.
+</div>
+<hr>
+<h2 id="sampling-rate-sensitivity-50-hz--500-hz">Sampling-Rate Sensitivity (50 Hz → 500 Hz)</h2>
+<p>A key part of the project was showing how sampling rate affects the <em>practical</em> discrete response. Below are representative <strong>position</strong> and <strong>velocity</strong> step response comparisons at different sampling frequencies.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Figure_1_Step_response_Pos_50Hz_hu_21ed7f29d4f645b2.webp 480w, /assets/img/ee470/Figure_1_Step_response_Pos_50Hz_hu_7156ec187f1c2bc2.webp 800w, /assets/img/ee470/Figure_1_Step_response_Pos_50Hz_hu_9a1fc79c2274cd11.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Figure_1_Step_response_Pos_50Hz.png" width="2563" height="1484" alt="Position step response (50 Hz sampling)" loading="eager" decoding="async">
+    </picture><figcaption>Position step response (50 Hz sampling)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Position_Full_Plot_hu_42ac76d6e7c60258.webp 480w, /assets/img/ee470/Position_Full_Plot_hu_387d7dae45a56522.webp 800w, /assets/img/ee470/Position_Full_Plot_hu_c632604e9dbc4a4c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Position_Full_Plot.jpg" width="875" height="651" alt="Position step response (100 Hz sampling)" loading="eager" decoding="async">
+    </picture><figcaption>Position step response (100 Hz sampling)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Sweep_500Hz_Pos_hu_d84fda80d8044b78.webp 480w, /assets/img/ee470/Sweep_500Hz_Pos_hu_2efa57591ef1ff44.webp 800w, /assets/img/ee470/Sweep_500Hz_Pos_hu_6ef1c931d781e29d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Sweep_500Hz_Pos.jpg" width="821" height="574" alt="Position step response (500 Hz sampling)" loading="eager" decoding="async">
+    </picture><figcaption>Position step response (500 Hz sampling)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Position response sweep: increasing sampling frequency reduces discretization artifacts and improves how closely the discrete response overlays the continuous reference.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Figure_2_Step_Response_Vel_50Hz_hu_5e26aa7b55bda5fc.webp 480w, /assets/img/ee470/Figure_2_Step_Response_Vel_50Hz_hu_2ff0a91258339750.webp 800w, /assets/img/ee470/Figure_2_Step_Response_Vel_50Hz_hu_a6788756d01be870.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Figure_2_Step_Response_Vel_50Hz.png" width="2570" height="1484" alt="Velocity step response (50 Hz sampling)" loading="eager" decoding="async">
+    </picture><figcaption>Velocity step response (50 Hz sampling)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Velocity_Full_Plot_hu_78073d66cf99c7a4.webp 480w, /assets/img/ee470/Velocity_Full_Plot_hu_fc9940441c84eaf1.webp 800w, /assets/img/ee470/Velocity_Full_Plot_hu_332ccd9a1e1dbcd8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Velocity_Full_Plot.jpg" width="838" height="676" alt="Velocity step response (100 Hz sampling)" loading="eager" decoding="async">
+    </picture><figcaption>Velocity step response (100 Hz sampling)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee470/Sweep_500Hz_Vel_hu_be36abaa21464add.webp 480w, /assets/img/ee470/Sweep_500Hz_Vel_hu_fb1ec1e29ec65583.webp 800w, /assets/img/ee470/Sweep_500Hz_Vel_hu_45ea29355bf5ac8f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee470/Sweep_500Hz_Vel.jpg" width="876" height="631" alt="Velocity step response (500 Hz sampling)" loading="eager" decoding="async">
+    </picture><figcaption>Velocity step response (500 Hz sampling)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Velocity response sweep: discrete velocity feedback can amplify measurement noise in real hardware, so filtering and careful timing become part of the control design (not an afterthought).
+</div>
+<hr>
+<h2 id="performance-summary-100-hz-design-point">Performance Summary (100 Hz Design Point)</h2>
+<p>Simulation results show that the discrete controller closely matches the continuous design at <strong>100 Hz</strong>, meeting the intended transient response targets:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Continuous</th>
+					<th class="align-right">Discrete</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Peak time</td>
+					<td class="align-right">0.049 s</td>
+					<td class="align-right">0.050 s</td>
+			</tr>
+			<tr>
+					<td>Settling time (2%)</td>
+					<td class="align-right">0.061 s</td>
+					<td class="align-right">0.060 s</td>
+			</tr>
+			<tr>
+					<td>Percent overshoot</td>
+					<td class="align-right">0.98%</td>
+					<td class="align-right">1.02%</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="hardware-feasibility-notes">Hardware Feasibility Notes</h2>
+<p>The report also documents practical constraints that matter when you leave MATLAB:</p>
+<ul>
+<li><strong>Sampling/timing:</strong> interrupt-driven timing to maintain a stable 100 Hz loop</li>
+<li><strong>Noise:</strong> velocity measurement filtering to prevent noise-driven control effort</li>
+<li><strong>Limits:</strong> saturation + anti-windup recommended for ±6 V actuator constraints</li>
+<li><strong>Rapid prototyping readiness:</strong> code-generation setup and I/O scaling considerations are included</li>
+</ul>
+<hr>
+<h2 id="repository-contents">Repository Contents</h2>
+<ul>
+<li>Full technical report (PDF + LaTeX source)</li>
+<li>MATLAB scripts for discretization, pole placement, and plotting</li>
+<li>Simulink models + scope plots (position/velocity/control input)</li>
+<li>Motor + gearhead specification appendix and compliance checks</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

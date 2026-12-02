@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaxial-Fed Microstrip Patch Antenna Design (3 GHz) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="MATLAB transmission-line sizing &#43; HFSS optimization for a 3 GHz coax-fed rectangular patch on FR4 (|S11|(3 GHz) ≈ −31 dB, ~3% BW, ~3.8 dB gain).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee457_design_03_microstrip_patch_antenna/">
+<meta property="og:description" content="MATLAB transmission-line sizing &#43; HFSS optimization for a 3 GHz coax-fed rectangular patch on FR4 (|S11|(3 GHz) ≈ −31 dB, ~3% BW, ~3.8 dB gain).">
+<meta property="og:title" content="Coaxial-Fed Microstrip Patch Antenna Design (3 GHz)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee457_design_03_microstrip_patch_antenna/">
+<meta name="keywords" content="rf, waveguide, antenna, impedance-matching, quarter-wave-transformer, HFSS, MATLAB">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee457/design-03/hero.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Coaxial-Fed Microstrip Patch Antenna Design (3 GHz)</h1>
+
+<p class="lede">MATLAB transmission-line sizing &#43; HFSS optimization for a 3 GHz coax-fed rectangular patch on FR4 (|S11|(3 GHz) ≈ −31 dB, ~3% BW, ~3.8 dB gain).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-457 — Wave Transmission and Reception<br>
+<strong>Project:</strong> Design Project 03<br>
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-11-17
+<strong>Tools:</strong> MATLAB (TL sizing + bandwidth extraction), Ansys HFSS (3D EM simulation)</p>
+<p>This project designs and simulates a <strong>3 GHz coaxial-fed rectangular microstrip patch antenna</strong> on <strong>62 mil FR4</strong> using a <strong>transmission-line (TL) starting point in MATLAB</strong> and <strong>parametric optimization in Ansys HFSS</strong>.</p>
+<hr>
+<h2 id="requirements-assignment-targets">Requirements (assignment targets)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Item</th>
+					<th>Target</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Center frequency</td>
+					<td>3.0 GHz</td>
+			</tr>
+			<tr>
+					<td>Substrate</td>
+					<td>FR4, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1.5748</mn><mtext> </mtext><mtext>mm</mtext></mrow><annotation encoding="application/x-tex">h = 1.5748\,\text{mm}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>r</mi></msub><mo>=</mo><mn>4.4</mn></mrow><annotation encoding="application/x-tex">\varepsilon_r = 4.4</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>tan</mi><mo>⁡</mo><mi>δ</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">\tan\delta = 0.02</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Patch width guideline</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≈</mo><mn>1.5</mn><mtext> </mtext><msub><mi>L</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">W \approx 1.5\,L_e</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Match at 3 GHz</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><mo>−</mo><mn>30</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex"> | S_{11} | \le -30\,\text{dB}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td>Characterize</td>
+					<td>gain, directivity, E/H beamwidths, radiation efficiency</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="geometry-final-hfss-sweep">Geometry (final HFSS sweep)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/hfss_model_3d_hu_ddeb9666956fd1a.webp 480w, /assets/img/ee457/design-03/hfss_model_3d_hu_1a4af247a0182189.webp 800w, /assets/img/ee457/design-03/hfss_model_3d_hu_3f48964244c8164e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/hfss_model_3d.png" width="767" height="628" alt="HFSS 3D model (coax-fed patch &#43; radiation box)" loading="eager" decoding="async">
+    </picture><figcaption>HFSS 3D model (coax-fed patch + radiation box)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/patch_dimensions_hu_6a9b5ec52092e509.webp 480w, /assets/img/ee457/design-03/patch_dimensions_hu_8b17666bb448a21a.webp 800w, /assets/img/ee457/design-03/patch_dimensions_hu_b07e0e141ec72e60.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/patch_dimensions.png" width="1333" height="1040" alt="Top-view geometry summary (final sweep, V4)" loading="eager" decoding="async">
+    </picture><figcaption>Top-view geometry summary (final sweep, V4)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Model + dimensions:</b> coax probe feed connects to the patch; ground plane is on the opposite copper layer of the FR4 substrate. The feed offset is tuned in HFSS to hit the <b>−30 dB</b> match requirement at 3 GHz.
+</div>
+<h3 id="final-dimensions-v4">Final dimensions (V4)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Value</th>
+					<th>Unit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> (patch length)</td>
+					<td class="align-right">22.5652</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> (patch width)</td>
+					<td class="align-right">36.0279</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span> (feed offset from patch centerline)</td>
+					<td class="align-right">6.1910</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">L_s</annotation></semantics></math></span> (substrate length)</td>
+					<td class="align-right">33.8478</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">W_s</annotation></semantics></math></span> (substrate width)</td>
+					<td class="align-right">54.0418</td>
+					<td>mm</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="transmission-line-design-starting-point-matlab">Transmission-line design starting point (MATLAB)</h2>
+<p>A TL model provides an initial patch size before full-wave simulation. The basic workflow is:</p>
+<ol>
+<li>
+<p><strong>Guided wavelength (first cut):</strong>
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub><mo>≈</mo><mfrac><msub><mi>λ</mi><mn>0</mn></msub><msqrt><msub><mi>ε</mi><mi>r</mi></msub></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\lambda_g \approx \frac{\lambda_0}{\sqrt{\varepsilon_r}}</annotation></semantics></math></span></li>
+<li>
+<p><strong>Effective half-wavelength length:</strong>
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>e</mi></msub><mo>≈</mo><mfrac><msub><mi>λ</mi><mi>g</mi></msub><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">L_e \approx \frac{\lambda_g}{2}</annotation></semantics></math></span></li>
+<li>
+<p><strong>Assignment width rule:</strong>
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo>≈</mo><mn>1.5</mn><mtext> </mtext><msub><mi>L</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">W \approx 1.5\,L_e</annotation></semantics></math></span></li>
+<li>
+<p><strong>Effective permittivity (Hammerstad):</strong>
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ε</mi><mtext>eff</mtext></msub><mo>=</mo><mfrac><mrow><msub><mi>ε</mi><mi>r</mi></msub><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><msub><mi>ε</mi><mi>r</mi></msub><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mn>12</mn><mfrac><mi>h</mi><mi>W</mi></mfrac><mo fence="true">)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\varepsilon_{\text{eff}} = \frac{\varepsilon_r+1}{2}+\frac{\varepsilon_r-1}{2}\left(1+12\frac{h}{W}\right)^{-1/2}</annotation></semantics></math></span></li>
+<li>
+<p><strong>Fringing extension (Hammerstad):</strong>
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>L</mi><mo>=</mo><mn>0.412</mn><mi>h</mi><mtext> </mtext><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>ε</mi><mtext>eff</mtext></msub><mo>+</mo><mn>0.3</mn><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mfrac><mi>W</mi><mi>h</mi></mfrac><mo>+</mo><mn>0.264</mn><mo fence="true">)</mo></mrow></mrow><mrow><mo stretchy="false">(</mo><msub><mi>ε</mi><mtext>eff</mtext></msub><mo>−</mo><mn>0.258</mn><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mfrac><mi>W</mi><mi>h</mi></mfrac><mo>+</mo><mn>0.8</mn><mo fence="true">)</mo></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta L = 0.412h\,\frac{(\varepsilon_{\text{eff}}+0.3)\left(\frac{W}{h}+0.264\right)}{(\varepsilon_{\text{eff}}-0.258)\left(\frac{W}{h}+0.8\right)}</annotation></semantics></math></span></li>
+<li>
+<p><strong>Physical patch length:</strong>
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>≈</mo><msub><mi>L</mi><mi>e</mi></msub><mo>−</mo><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">L \approx L_e - 2\Delta L</annotation></semantics></math></span></li>
+<li>
+<p><strong>Coax feed location from the radiating edge</strong> (using the edge resistance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext>edge</mtext></msub></mrow><annotation encoding="application/x-tex">R_{\text{edge}}</annotation></semantics></math></span>):
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>f</mi></msub><mo>=</mo><mfrac><msub><mi>L</mi><mi>e</mi></msub><mi>π</mi></mfrac><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><msqrt><mfrac><msub><mi>R</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><msub><mi>R</mi><mtext>edge</mtext></msub></mfrac></msqrt><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>L</mi><mi>e</mi></msub><mn>2</mn></mfrac><mo>−</mo><msub><mi>x</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">x_f = \frac{L_e}{\pi}\cos^{-1}\!\left(\sqrt{\frac{R_{in}}{R_{\text{edge}}}}\right),\qquad x_0 = \frac{L_e}{2}-x_f</annotation></semantics></math></span></li>
+</ol>
+<h3 id="table-1-matlab-calculated-initial-design">Table 1 (MATLAB-calculated initial design)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Calculated</th>
+					<th>Unit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span></td>
+					<td class="align-right">3.0000</td>
+					<td>GHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span></td>
+					<td class="align-right">1.5748</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">\varepsilon_r</annotation></semantics></math></span></td>
+					<td class="align-right">4.4</td>
+					<td>–</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_g</annotation></semantics></math></span></td>
+					<td class="align-right">47.6401</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">L_e</annotation></semantics></math></span></td>
+					<td class="align-right">23.8201</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span></td>
+					<td class="align-right">35.7301</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mtext>eff</mtext></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{\text{eff}}</annotation></semantics></math></span></td>
+					<td class="align-right">4.4000</td>
+					<td>–</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\Delta L</annotation></semantics></math></span></td>
+					<td class="align-right">726.7002</td>
+					<td>µm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span></td>
+					<td class="align-right">22.3667</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mtext>edge</mtext></msub></mrow><annotation encoding="application/x-tex">R_{\text{edge}}</annotation></semantics></math></span></td>
+					<td class="align-right">239.4675</td>
+					<td>Ω</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">x_f</annotation></semantics></math></span></td>
+					<td class="align-right">8.3119</td>
+					<td>mm</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="hfss-optimization-feed-tuning">HFSS optimization (feed tuning)</h2>
+<p>The MATLAB design is imported into HFSS and refined with an <strong>optimetrics sweep</strong> (primary knob: <strong>coax feed offset</strong>) to force the return-loss minimum onto <strong>3.0 GHz</strong> while meeting the <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mn>11</mn></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><mo>−</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">|S_{11}|\le -30</annotation></semantics></math></span> dB</strong> requirement.</p>
+<h3 id="table-2-geometry-updates-across-sweeps">Table 2 (geometry updates across sweeps)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">V1</th>
+					<th class="align-right">V2</th>
+					<th class="align-right">V3</th>
+					<th class="align-right">V4 (final)</th>
+					<th>Unit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">L_e</annotation></semantics></math></span></td>
+					<td class="align-right">23.8201</td>
+					<td class="align-right">23.8201</td>
+					<td class="align-right">23.8201</td>
+					<td class="align-right">24.0187</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\Delta L</annotation></semantics></math></span></td>
+					<td class="align-right">726.7001</td>
+					<td class="align-right">726.7001</td>
+					<td class="align-right">726.7001</td>
+					<td class="align-right">726.7001</td>
+					<td>µm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span></td>
+					<td class="align-right">22.3667</td>
+					<td class="align-right">22.3667</td>
+					<td class="align-right">22.3667</td>
+					<td class="align-right">22.5652</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span></td>
+					<td class="align-right">35.7302</td>
+					<td class="align-right">35.7302</td>
+					<td class="align-right">35.7302</td>
+					<td class="align-right">36.0279</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">x_f</annotation></semantics></math></span></td>
+					<td class="align-right">8.3119</td>
+					<td class="align-right">8.3119</td>
+					<td class="align-right">8.3119</td>
+					<td class="align-right">5.8183</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_0</annotation></semantics></math></span></td>
+					<td class="align-right">3.5982</td>
+					<td class="align-right">3.5982</td>
+					<td class="align-right">3.5982</td>
+					<td class="align-right">6.1910</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">L_s</annotation></semantics></math></span></td>
+					<td class="align-right">33.5501</td>
+					<td class="align-right">33.5501</td>
+					<td class="align-right">33.5501</td>
+					<td class="align-right">33.8478</td>
+					<td>mm</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">W_s</annotation></semantics></math></span></td>
+					<td class="align-right">53.5952</td>
+					<td class="align-right">53.5952</td>
+					<td class="align-right">53.5952</td>
+					<td class="align-right">54.0418</td>
+					<td>mm</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="return-loss-results-initial-vs-final">Return loss results (initial vs final)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/s11_initial_sweep00_hu_66dcfdbd8ed1e3f8.webp 480w, /assets/img/ee457/design-03/s11_initial_sweep00_hu_a72876d8088bdc05.webp 800w, /assets/img/ee457/design-03/s11_initial_sweep00_hu_33d781710f12e0b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/s11_initial_sweep00.png" width="1800" height="907" alt="Initial design (V1): |S11|(3 GHz) ≈ −7.90 dB" loading="eager" decoding="async">
+    </picture><figcaption>Initial design (V1): |S11|(3 GHz) ≈ −7.90 dB</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/s11_final_hu_402a0ee64a8085b8.webp 480w, /assets/img/ee457/design-03/s11_final_hu_4c9a04fc74d7223f.webp 800w, /assets/img/ee457/design-03/s11_final_hu_b6de7aa6292b7d00.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/s11_final.png" width="1800" height="907" alt="Final design (V4): |S11|(3 GHz) ≈ −31.24 dB" loading="eager" decoding="async">
+    </picture><figcaption>Final design (V4): |S11|(3 GHz) ≈ −31.24 dB</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Key improvement:</b> feed position + minor geometry updates move the resonance to 3.0 GHz and deepen the return-loss null from roughly <b>−8 dB</b> to <b>−31 dB</b>.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/smith_chart_hu_1cae88e21f64773f.webp 480w, /assets/img/ee457/design-03/smith_chart_hu_f23ecc5c38804e3d.webp 800w, /assets/img/ee457/design-03/smith_chart_hu_6918a1404ebe0761.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/smith_chart.png" width="1544" height="1616" alt="Smith chart (2.5–3.5 GHz): good 50 Ω match near 3 GHz" loading="eager" decoding="async">
+    </picture><figcaption>Smith chart (2.5–3.5 GHz): good 50 Ω match near 3 GHz</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/s11_sweeps_10db_points_hu_fff8f98ce1a08b80.webp 480w, /assets/img/ee457/design-03/s11_sweeps_10db_points_hu_9dac314c58286892.webp 800w, /assets/img/ee457/design-03/s11_sweeps_10db_points_hu_5e6691d50fcb494b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/s11_sweeps_10db_points.png" width="1800" height="1202" alt="All sweeps: −10 dB crossing points (bandwidth markers)" loading="eager" decoding="async">
+    </picture><figcaption>All sweeps: −10 dB crossing points (bandwidth markers)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Match + bandwidth:</b> the Smith chart shows the impedance trajectory passing near the chart center at 3 GHz. The sweep overlay marks the <b>−10 dB</b> crossing points used to compute impedance bandwidth.
+</div>
+<hr>
+<h2 id="bandwidth--10-db">Bandwidth (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">-10</annotation></semantics></math></span> dB)</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">MATLAB estimate</th>
+					<th class="align-right">HFSS (final)</th>
+					<th>Unit</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>W</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">BW_f</annotation></semantics></math></span> (−10 dB)</td>
+					<td class="align-right">21.6673</td>
+					<td class="align-right">89.7000</td>
+					<td>MHz</td>
+			</tr>
+			<tr>
+					<td>Fractional BW (−10 dB)</td>
+					<td class="align-right">0.7222</td>
+					<td class="align-right">2.9898</td>
+					<td>%</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Sweep summary (−10 dB BW):</strong> V2–V4 all achieve approximately <strong>3%</strong> fractional bandwidth.</p>
+<hr>
+<h2 id="radiation-and-gain">Radiation and gain</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/gain_cut_theta_hu_b13004a5558ccf7e.webp 480w, /assets/img/ee457/design-03/gain_cut_theta_hu_184ef9e26618ef41.webp 800w, /assets/img/ee457/design-03/gain_cut_theta_hu_5d444de5aafd6808.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/gain_cut_theta.png" width="1800" height="775" alt="Gain cuts (principal planes) with 10 dB beamwidth markers" loading="eager" decoding="async">
+    </picture><figcaption>Gain cuts (principal planes) with 10 dB beamwidth markers</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-03/radiation_pattern_polar_hu_3a57be1c34d81181.webp 480w, /assets/img/ee457/design-03/radiation_pattern_polar_hu_c1576f9676234a0d.webp 800w, /assets/img/ee457/design-03/radiation_pattern_polar_hu_aa2ed530a7e83200.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-03/radiation_pattern_polar.png" width="1800" height="1307" alt="Polar radiation plot (3 GHz): E-plane &amp; H-plane" loading="eager" decoding="async">
+    </picture><figcaption>Polar radiation plot (3 GHz): E-plane &amp; H-plane</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Broadside radiator:</b> maximum gain is approximately <b>3.84 dB</b>, with beamwidths around <b>103°</b> and <b>79°</b> in the principal planes (as marked on the plots).
+</div>
+<h3 id="hfss-performance-snapshot-at-30-ghz">HFSS performance snapshot at 3.0 GHz</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Value</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Peak gain</td>
+					<td class="align-right">2.4211 (≈ 3.84 dB)</td>
+					<td>broadside maximum</td>
+			</tr>
+			<tr>
+					<td>Peak realized gain</td>
+					<td class="align-right">2.4192 (≈ 3.83 dB)</td>
+					<td>includes mismatch</td>
+			</tr>
+			<tr>
+					<td>Peak directivity</td>
+					<td class="align-right">4.3989 (≈ 6.43 dB)</td>
+					<td>from HFSS report</td>
+			</tr>
+			<tr>
+					<td>Radiation efficiency</td>
+					<td class="align-right">0.5504 (≈ 55.0%)</td>
+					<td>FR4 losses dominate</td>
+			</tr>
+			<tr>
+					<td>Front-to-back ratio</td>
+					<td class="align-right">6.1402 dB</td>
+					<td>finite ground/substrate</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="notes-on-modeling-choices">Notes on modeling choices</h2>
+<ul>
+<li><strong>Why coax feed tuning matters:</strong> a probe-fed patch’s input resistance varies strongly with feed position along the resonant dimension, so moving the probe provides a practical way to hit <strong>50 Ω</strong> without adding an external matching network.</li>
+<li><strong>FR4 tradeoffs:</strong> FR4 is convenient and inexpensive but <strong>lossy at S-band</strong>, reducing efficiency and gain compared to low-loss microwave laminates.</li>
+</ul>
+<hr>
+<h2 id="reproducibility-what-i-used">Reproducibility (what I used)</h2>
+<ul>
+<li><strong>MATLAB sizing + tables:</strong> <code>assets/matlab/ee457/EE_457_Design_Project_03_Placzek_Matlab.m</code></li>
+<li><strong>MATLAB bandwidth extraction (−10 dB markers):</strong> <code>assets/matlab/ee457/EE_457_Design_Project_03_Placzek_Matlab_read_csv_10dB.m</code></li>
+<li><strong>HFSS project:</strong> <code>assets/hfss/ee457/EE_457_Design_Project_03_Placzek_HFSS.aedt</code></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

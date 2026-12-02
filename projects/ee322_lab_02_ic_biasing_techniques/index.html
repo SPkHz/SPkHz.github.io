@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrated Circuit Biasing Techniques · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="MOSFET-resistor bias vs. beta-multiplier bias using ALD1106/ALD1105 (LTSpice &#43; breadboard). Focus: operating point accuracy and power-supply sensitivity.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_02_ic_biasing_techniques/">
+<meta property="og:description" content="MOSFET-resistor bias vs. beta-multiplier bias using ALD1106/ALD1105 (LTSpice &#43; breadboard). Focus: operating point accuracy and power-supply sensitivity.">
+<meta property="og:title" content="Integrated Circuit Biasing Techniques">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_02_ic_biasing_techniques/">
+<meta name="keywords" content="ic biasing, beta multiplier, mosfet bias, ald1105, ald1106, operating point, supply sensitivity, ltspice">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-02/lab02_cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Integrated Circuit Biasing Techniques</h1>
+
+<p class="lede">MOSFET-resistor bias vs. beta-multiplier bias using ALD1106/ALD1105 (LTSpice &#43; breadboard). Focus: operating point accuracy and power-supply sensitivity.</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#results-snapshot">Results snapshot</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#hardware-reference-ald1106--ald1105-pinout">Hardware reference: ALD1106 / ALD1105 pinout</a></li>
+    <li><a href="#experiment-1--mosfet-resistor-bias-characterization">Experiment 1 — MOSFET-resistor bias characterization</a>
+      <ul>
+        <li><a href="#circuit-concept">Circuit concept</a></li>
+        <li><a href="#wiring--build">Wiring + build</a></li>
+        <li><a href="#operating-point-summary-simulated-vs-measured">Operating point summary (Simulated vs. Measured)</a></li>
+        <li><a href="#v_dd-sweep-measured-vs-simulated">$V_{DD}$ sweep (measured vs simulated)</a></li>
+      </ul>
+    </li>
+    <li><a href="#experiment-2--beta-multiplier-bias-characterization">Experiment 2 — Beta-multiplier bias characterization</a>
+      <ul>
+        <li><a href="#circuit-concept-1">Circuit concept</a></li>
+        <li><a href="#wiring--build-1">Wiring + build</a></li>
+        <li><a href="#operating-point-summary-simulated-vs-measured-1">Operating point summary (Simulated vs. Measured)</a></li>
+        <li><a href="#v_dd-sweep-measured-vs-simulated-1">$V_{DD}$ sweep (measured vs simulated)</a></li>
+        <li><a href="#supply-sensitivity-visualization-derivative">Supply sensitivity visualization (derivative)</a></li>
+      </ul>
+    </li>
+    <li><a href="#discussion-which-bias-is-more-supply-robust">Discussion: Which bias is more supply-robust?</a></li>
+  </ul>
+</nav></nav>
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 02 &ndash; Integrated Circuit Biasing Techniques</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-01-28 11:15:37-05:00</li>
+<li><strong>Tools:</strong> LTspice • MATLAB • LaTeX</li>
+</ul>
+<hr>
+<p>This page summarizes <strong>Lab 02 (2025-01-28)</strong> for <strong>EE-322 - Electrical Engineering Lab II</strong>.</p>
+<p><strong>Topic:</strong> Compare two IC biasing approaches:</p>
+<ol>
+<li><strong>MOSFET-resistor bias</strong> (simple, but typically supply-sensitive)</li>
+<li><strong>Beta-multiplier bias</strong> (feedback-based, typically more supply/process robust)</li>
+</ol>
+<hr>
+<h2 id="results-snapshot">Results snapshot</h2>
+<p>All comparisons below are for a target bias of <strong>~500 µA</strong> at <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=10\,\text{V}</annotation></semantics></math></span></strong>.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Metric @ <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=10\,\text{V}</annotation></semantics></math></span></th>
+					<th class="align-right">Experiment 1 (MOSFET-R)</th>
+					<th class="align-right">Experiment 2 (Beta multiplier)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Tuned resistor (measured)</td>
+					<td class="align-right">16.003 kΩ</td>
+					<td class="align-right">1.0361 kΩ</td>
+			</tr>
+			<tr>
+					<td>Bias current (measured)</td>
+					<td class="align-right">504.477 µA</td>
+					<td class="align-right">506.814 µA</td>
+			</tr>
+			<tr>
+					<td>Bias current error vs sim</td>
+					<td class="align-right">+0.90%</td>
+					<td class="align-right">+1.36%</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Takeaway:</strong> The <strong>beta-multiplier</strong> configuration exhibited stronger resistance to dynamic changes in <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span></strong> in the sweep/derivative analysis.</p>
+<hr>
+<h2 id="goals">Goals</h2>
+<p>Bias networks establish a <strong>repeatable operating point</strong> (current/voltages) so analog stages behave predictably despite variations in <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span></strong>, device parameters, and temperature.</p>
+<p>In this lab, both bias circuits were:</p>
+<ul>
+<li><strong>Simulated in LTSpice</strong></li>
+<li><strong>Built and measured</strong> using the <strong>ALD1106/ALD1105</strong> MOSFET array</li>
+<li>Swept across <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>→</mo><mn>15</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=0 \rightarrow 15\,\text{V}</annotation></semantics></math></span></strong> to evaluate <strong>power-supply sensitivity</strong></li>
+</ul>
+<hr>
+<h2 id="hardware-reference-ald1106--ald1105-pinout">Hardware reference: ALD1106 / ALD1105 pinout</h2>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_ald110x_pinout_hu_4bc77fc96e9cb9a3.webp 480w, /assets/img/ee322/lab-02/lab02_ald110x_pinout_hu_9eda71c774298c0c.webp 800w, /assets/img/ee322/lab-02/lab02_ald110x_pinout_hu_b25a7d498ff12770.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_ald110x_pinout.png" width="1444" height="952" alt="ALD1106/ALD1105 pinout and internal devices" loading="eager" decoding="async">
+    </picture><figcaption>ALD1106/ALD1105 pinout and internal devices</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Pinout + internal device diagrams used throughout the lab setup.
+</div>
+<hr>
+<h2 id="experiment-1--mosfet-resistor-bias-characterization">Experiment 1 — MOSFET-resistor bias characterization</h2>
+<h3 id="circuit-concept">Circuit concept</h3>
+<p>A diode-connected NMOS (gate tied to drain) with a resistor from <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> → drain/gate node</strong> sets a bias current.</p>
+<p><strong>Procedure summary</strong></p>
+<ul>
+<li>Set <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=10\,\text{V}</annotation></semantics></math></span></strong></li>
+<li>Replace the resistor with a <strong>20 kΩ potentiometer</strong></li>
+<li>Tune <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> until <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>≈</mo><mn>500</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">I_D \approx 500\,\mu\text{A}</annotation></semantics></math></span></strong></li>
+<li>Record the <strong>DC operating point</strong></li>
+<li>Sweep <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>→</mo><mn>15</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=0 \rightarrow 15\,\text{V}</annotation></semantics></math></span></strong> and record <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I_D(V_{DD})</annotation></semantics></math></span></li>
+</ul>
+<h3 id="wiring--build">Wiring + build</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_exp1_wiring_diagram_hu_b72d3d83558cfcd4.webp 480w, /assets/img/ee322/lab-02/lab02_exp1_wiring_diagram_hu_adc4defa0c8510d.webp 800w, /assets/img/ee322/lab-02/lab02_exp1_wiring_diagram_hu_dd30804aae5ae74a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_exp1_wiring_diagram.png" width="1392" height="654" alt="Experiment 1 wiring diagram (MOSFET-resistor bias)" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 1 wiring diagram (MOSFET-resistor bias)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_breadboard_setup_2_hu_fbcd70419d1d770b.webp 480w, /assets/img/ee322/lab-02/lab02_breadboard_setup_2_hu_3cab38661860e47f.webp 800w, /assets/img/ee322/lab-02/lab02_breadboard_setup_2_hu_4aeee747c06e0f9d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_breadboard_setup_2.jpg" width="1400" height="1867" alt="Breadboard build (photo)" loading="eager" decoding="async">
+    </picture><figcaption>Breadboard build (photo)</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>The potentiometer was tuned at <b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=10\,\text{V}</annotation></semantics></math></span></b> to achieve <b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub><mo>≈</mo><mn>500</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">I_D \approx 500\,\mu\text{A}</annotation></semantics></math></span></b>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> was swept to observe sensitivity.</p>
+</div>
+
+<h3 id="operating-point-summary-simulated-vs-measured">Operating point summary (Simulated vs. Measured)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span></td>
+					<td class="align-right">16.200</td>
+					<td class="align-right">16.003</td>
+					<td>kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS1}</annotation></semantics></math></span></td>
+					<td class="align-right">1.910</td>
+					<td class="align-right">1.940</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS1}</annotation></semantics></math></span></td>
+					<td class="align-right">1.910</td>
+					<td class="align-right">1.940</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OV1}</annotation></semantics></math></span></td>
+					<td class="align-right">1.337</td>
+					<td class="align-right">1.341</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D1}</annotation></semantics></math></span></td>
+					<td class="align-right">499.999</td>
+					<td class="align-right">504.477</td>
+					<td>µA</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Notes</strong></p>
+<ul>
+<li><strong>Current target accuracy:</strong> simulated vs. measured differs by ~<strong>0.90%</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>4.48</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">\approx 4.48\,\mu\text{A}</annotation></semantics></math></span>).</li>
+<li><strong>Tuned resistor:</strong> measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> is ~<strong>1.22%</strong> lower than simulated.</li>
+</ul>
+<h3 id="v_dd-sweep-measured-vs-simulated"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> sweep (measured vs simulated)</h3>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_exp1_measured_vs_sim_hu_ba244589b7c47caf.webp 480w, /assets/img/ee322/lab-02/lab02_exp1_measured_vs_sim_hu_a635ee9665cfce8a.webp 800w, /assets/img/ee322/lab-02/lab02_exp1_measured_vs_sim_hu_1d433c0fbd717f0e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_exp1_measured_vs_sim.png" width="1160" height="720" alt="Experiment 1: I D vs V DD (measured vs simulated)" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 1: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> vs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> (measured vs simulated)</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>MOSFET-resistor bias shows a noticeable dependency of current on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span>.</p>
+</div>
+
+<hr>
+<h2 id="experiment-2--beta-multiplier-bias-characterization">Experiment 2 — Beta-multiplier bias characterization</h2>
+<h3 id="circuit-concept-1">Circuit concept</h3>
+<p>A beta multiplier uses <strong>device sizing + feedback</strong> to create a self-biased reference current.</p>
+<p><strong>Implementation details</strong></p>
+<ul>
+<li>Set <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=10\,\text{V}</annotation></semantics></math></span></strong></li>
+<li>Replace the resistor with a <strong>5 kΩ potentiometer</strong></li>
+<li>Tune <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> until <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>2</mn></mrow></msub><mo>≈</mo><mn>500</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">I_{D2} \approx 500\,\mu\text{A}</annotation></semantics></math></span></strong></li>
+<li>Record DC operating point for multiple devices in the loop</li>
+<li>Sweep <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>→</mo><mn>15</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD}=0 \rightarrow 15\,\text{V}</annotation></semantics></math></span></strong> and record currents</li>
+</ul>
+<p><strong>Sizing ratio</strong></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">Q_2</annotation></semantics></math></span> was implemented as <strong>4×</strong> the width of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">Q_1</annotation></semantics></math></span> by wiring <strong>four NMOS devices in parallel</strong>.</p>
+<h3 id="wiring--build-1">Wiring + build</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_exp2_wiring_diagram_hu_fab7a0d8d941706b.webp 480w, /assets/img/ee322/lab-02/lab02_exp2_wiring_diagram_hu_2ba00d5b56b0feea.webp 800w, /assets/img/ee322/lab-02/lab02_exp2_wiring_diagram_hu_d2c6dc4a8791eae7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_exp2_wiring_diagram.png" width="1744" height="1106" alt="Experiment 2 wiring diagram (beta multiplier)" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 2 wiring diagram (beta multiplier)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_breadboard_setup_1_hu_3688f22b5380e478.webp 480w, /assets/img/ee322/lab-02/lab02_breadboard_setup_1_hu_d4403c48481e4a6f.webp 800w, /assets/img/ee322/lab-02/lab02_breadboard_setup_1_hu_60f4ed0e776c6034.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_breadboard_setup_1.jpg" width="1400" height="1867" alt="Breadboard build (photo)" loading="eager" decoding="async">
+    </picture><figcaption>Breadboard build (photo)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Beta-multiplier wiring using the ALD1106/ALD1105 array (including parallel NMOS devices to realize the 4× width ratio).
+</div>
+<h3 id="operating-point-summary-simulated-vs-measured-1">Operating point summary (Simulated vs. Measured)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span></td>
+					<td class="align-right">1.254</td>
+					<td class="align-right">1.0361</td>
+					<td>kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS1}</annotation></semantics></math></span></td>
+					<td class="align-right">1.980</td>
+					<td class="align-right">1.985</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS1}</annotation></semantics></math></span></td>
+					<td class="align-right">1.980</td>
+					<td class="align-right">1.985</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OV1}</annotation></semantics></math></span></td>
+					<td class="align-right">1.407</td>
+					<td class="align-right">1.370</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D1}</annotation></semantics></math></span></td>
+					<td class="align-right">552.000</td>
+					<td class="align-right">506.814</td>
+					<td>µA</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GS2}</annotation></semantics></math></span></td>
+					<td class="align-right">1.350</td>
+					<td class="align-right">1.496</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DS2}</annotation></semantics></math></span></td>
+					<td class="align-right">6.420</td>
+					<td class="align-right">6.646</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OV2}</annotation></semantics></math></span></td>
+					<td class="align-right">0.644</td>
+					<td class="align-right">0.685</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D2}</annotation></semantics></math></span></td>
+					<td class="align-right">500.000</td>
+					<td class="align-right">506.814</td>
+					<td>µA</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>G</mi><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{SG3}</annotation></semantics></math></span></td>
+					<td class="align-right">2.960</td>
+					<td class="align-right">2.861</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>D</mi><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{SD3}</annotation></semantics></math></span></td>
+					<td class="align-right">8.020</td>
+					<td class="align-right">8.006</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi><mn>3</mn></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV3} | </annotation></semantics></math></span></td>
+					<td class="align-right">2.313</td>
+					<td class="align-right">2.406</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>3</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D3}</annotation></semantics></math></span></td>
+					<td class="align-right">552.000</td>
+					<td class="align-right">506.814</td>
+					<td>µA</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>G</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{SG4}</annotation></semantics></math></span> (row 1)</td>
+					<td class="align-right">2.960</td>
+					<td class="align-right">2.862</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>G</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{SG4}</annotation></semantics></math></span> (row 2)</td>
+					<td class="align-right">2.960</td>
+					<td class="align-right">2.882</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi><mn>4</mn></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV4} | </annotation></semantics></math></span></td>
+					<td class="align-right">2.313</td>
+					<td class="align-right">1.441</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D4}</annotation></semantics></math></span></td>
+					<td class="align-right">500.000</td>
+					<td class="align-right">506.814</td>
+					<td>µA</td>
+			</tr>
+	</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>The source table lists <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>S</mi><mi>G</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">V_{SG4}</annotation></semantics></math></span> twice</strong>; both rows are preserved here as recorded.</li>
+<li>At the bias point, the <strong>current target</strong> is still close: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">I_{D2}</annotation></semantics></math></span> is about <strong>+1.36%</strong> above 500 µA.</li>
+</ul>
+<h3 id="v_dd-sweep-measured-vs-simulated-1"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> sweep (measured vs simulated)</h3>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_exp2_measured_vs_sim_hu_371ad47518fcea62.webp 480w, /assets/img/ee322/lab-02/lab02_exp2_measured_vs_sim_hu_407c5d7d4a27b6c5.webp 800w, /assets/img/ee322/lab-02/lab02_exp2_measured_vs_sim_hu_64ec095d40cdd1b9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_exp2_measured_vs_sim.png" width="1160" height="1020" alt="Experiment 2: I D vs V DD (measured vs simulated)" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 2: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span> vs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> (measured vs simulated)</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Beta-multiplier bias current tracks the target region more consistently across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> compared with the simple MOSFET-resistor bias.</p>
+</div>
+
+<h3 id="supply-sensitivity-visualization-derivative">Supply sensitivity visualization (derivative)</h3>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-02/lab02_exp2_supply_sensitivity_hu_69a071e59fac923b.webp 480w, /assets/img/ee322/lab-02/lab02_exp2_supply_sensitivity_hu_ea66c76cda3395ac.webp 800w, /assets/img/ee322/lab-02/lab02_exp2_supply_sensitivity_hu_3ede0c9171ddadad.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-02/lab02_exp2_supply_sensitivity.png" width="1160" height="980" alt="Experiment 2: derivative-based supply sensitivity visualization" loading="eager" decoding="async">
+    </picture><figcaption>Experiment 2: derivative-based supply sensitivity visualization</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>The derivative curve illustrates how the simulated current&rsquo;s sensitivity to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span> changes across the sweep (qualitative stability indicator).</p>
+</div>
+
+<hr>
+<h2 id="discussion-which-bias-is-more-supply-robust">Discussion: Which bias is more supply-robust?</h2>
+<p>From the measured/simulated sweeps and the post-lab analysis, the <strong>beta-multiplier configuration</strong> is the more supply-robust option in this lab setup.</p>
+<p>Why (conceptually):</p>
+<ul>
+<li><strong>Negative feedback</strong> adjusts gate-source voltages to counter supply-driven current changes.</li>
+<li>A mirror/cascode-like structure can present a <strong>higher small-signal impedance</strong> at the bias node, reducing coupling from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span>.</li>
+</ul>
+<hr>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

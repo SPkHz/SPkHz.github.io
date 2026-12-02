@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta-Y Transformer Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Three-phase transformer voltage analysis for Δ-Y configuration (Electrical Energy Systems • 480V line-to-line • Turns ratio derivation).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_03_transformers/">
+<meta property="og:description" content="Three-phase transformer voltage analysis for Δ-Y configuration (Electrical Energy Systems • 480V line-to-line • Turns ratio derivation).">
+<meta property="og:title" content="Delta-Y Transformer Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_03_transformers/">
+<meta name="keywords" content="delta-wye transformer, line-to-line voltage, turns ratio, three-phase, phasor analysis, power systems">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-03/circuit_diagram.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Delta-Y Transformer Analysis</h1>
+
+<p class="lede">Three-phase transformer voltage analysis for Δ-Y configuration (Electrical Energy Systems • 480V line-to-line • Turns ratio derivation).</p>
+
+
+<p>This assignment analyzes a <strong>three-phase Delta-Y (Δ-Y) transformer</strong> to determine the secondary line-to-line voltage magnitude given the primary configuration and voltage.</p>
+<p><strong>Course:</strong> EE-336 – Electrical Energy Systems<br>
+<strong>Date:</strong> 2025-01-31<br>
+<strong>Author:</strong> Steven Placzek</p>
+<hr>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>Consider a three-phase transformer with the following configuration:</p>
+<ul>
+<li><strong>Primary:</strong> Delta (Δ) connected at
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><mn>480</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">V_{LL} = 480V</annotation></semantics></math></span>line-to-line</li>
+<li><strong>Secondary:</strong> Wye (Y) connected</li>
+<li><strong>Turns ratio:</strong>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>N</mi><mn>1</mn></msub><mo mathvariant="normal">≠</mo><msub><mi>N</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">N_1 \neq N_2</annotation></semantics></math></span></li>
+</ul>
+<p><strong>Find:</strong> The magnitude of the secondary line-to-line voltage </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_{L&#x27;L&#x27;}|</annotation></semantics></math></span><p>.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-03/circuit_diagram_hu_c5d71a87e8d16ca7.webp 480w, /assets/img/ee336/assignment-03/circuit_diagram_hu_d059e63f736bcee3.webp 800w, /assets/img/ee336/assignment-03/circuit_diagram_hu_8241652013a60974.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-03/circuit_diagram.png" width="2082" height="1179" alt="Delta-Y Transformer Configuration" loading="eager" decoding="async">
+        </picture><figcaption>Delta-Y Transformer Configuration</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Three-phase Delta-Y transformer showing primary (Δ) and secondary (Y) windings with turns <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">N_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">N_2</annotation></semantics></math></span> respectively.</p>
+</div>
+
+<hr>
+<h2 id="solution-approach">Solution Approach</h2>
+<p>The solution requires understanding the voltage relationships in both delta and wye configurations, combined with the ideal transformer turns ratio.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-03/solution_flowchart_hu_9dc85d34a2189636.webp 480w, /assets/img/ee336/assignment-03/solution_flowchart_hu_33be839eac0a1219.webp 800w, /assets/img/ee336/assignment-03/solution_flowchart_hu_b4ff80f4f564a640.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-03/solution_flowchart.png" width="1776" height="1476" alt="Solution Methodology" loading="eager" decoding="async">
+        </picture><figcaption>Solution Methodology</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Step-by-step solution methodology with key three-phase transformer relationships.
+</div>
+<h3 id="step-1-identify-the-configuration">Step 1: Identify the Configuration</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Side</th>
+					<th class="align-center">Connection</th>
+					<th class="align-center">Voltage Relationship</th>
+					<th class="align-center">Current Relationship</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">Primary</td>
+					<td class="align-center">Delta (Δ)</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{LL} = V_{phase}</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>l</mi><mi>i</mi><mi>n</mi><mi>e</mi></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{line} = \sqrt{3} I_{phase}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-center">Secondary</td>
+					<td class="align-center">Wye (Y)</td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{LL} = \sqrt{3} V_{phase}</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>l</mi><mi>i</mi><mi>n</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{line} = I_{phase}</annotation></semantics></math></span></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="step-2-primary-side-analysis-delta">Step 2: Primary Side Analysis (Delta)</h3>
+<p>For a <strong>delta-connected</strong> winding, the phase voltage equals the line-to-line voltage:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>480</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">
+V_{phase,1} = V_{LL,1} = 480V
+</annotation></semantics></math></span><p>This is because each winding in a delta configuration is connected directly across two line terminals.</p>
+<h3 id="step-3-apply-transformer-turns-ratio">Step 3: Apply Transformer Turns Ratio</h3>
+<p>The ideal transformer voltage relationship is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{V_{phase,2}}{V_{phase,1}} = \frac{N_2}{N_1}
+</annotation></semantics></math></span><p>Therefore, the secondary phase voltage is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>⋅</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>=</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>⋅</mo><mn>480</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">
+V_{phase,2} = \frac{N_2}{N_1} \cdot V_{phase,1} = \frac{N_2}{N_1} \cdot 480V
+</annotation></semantics></math></span><h3 id="step-4-secondary-side-analysis-wye">Step 4: Secondary Side Analysis (Wye)</h3>
+<p>For a <strong>wye-connected</strong> winding, the line-to-line voltage is </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math></span><p> times the phase voltage:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>⋅</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">
+V_{LL,2} = \sqrt{3} \cdot V_{phase,2}
+</annotation></semantics></math></span><p>Substituting the expression from Step 3:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub><mi mathvariant="normal">∣</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>⋅</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>⋅</mo><mn>480</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">
+|V_{L&#x27;L&#x27;}| = \sqrt{3} \cdot \frac{N_2}{N_1} \cdot 480V
+</annotation></semantics></math></span><hr>
+<h2 id="final-answer">Final Answer</h2>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>480</mn><msqrt><mn>3</mn></msqrt><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mtext> Volts</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{|V_{L&#x27;L&#x27;}| = 480\sqrt{3}\frac{N_2}{N_1} \text{ Volts}}
+</annotation></semantics></math></span><div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-03/voltage_relationships_hu_81557c0086d8613a.webp 480w, /assets/img/ee336/assignment-03/voltage_relationships_hu_8460fd08e8ecc45e.webp 800w, /assets/img/ee336/assignment-03/voltage_relationships_hu_a7558baf94395f40.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-03/voltage_relationships.png" width="1776" height="876" alt="Voltage Transformation Flow" loading="eager" decoding="async">
+        </picture><figcaption>Voltage Transformation Flow</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Visual representation of voltage transformation through the Delta-Y configuration.
+</div>
+<hr>
+<h2 id="phasor-analysis">Phasor Analysis</h2>
+<p>The phasor diagrams below illustrate the voltage relationships on both the primary and secondary sides of the transformer.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee336/assignment-03/phasor_diagram_hu_d1df90b2b3c1a5d6.webp 480w, /assets/img/ee336/assignment-03/phasor_diagram_hu_a9700389b90f258c.webp 800w, /assets/img/ee336/assignment-03/phasor_diagram_hu_d7d71216aceaf545.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee336/assignment-03/phasor_diagram.png" width="1876" height="873" alt="Phasor Diagrams" loading="eager" decoding="async">
+        </picture><figcaption>Phasor Diagrams</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    <b>Left:</b> Primary (Delta) voltages where phase voltage equals line voltage. <b>Right:</b> Secondary (Wye) voltages showing phase (L-N) and line (L-L) voltage phasors with the √3 magnitude relationship.
+</div>
+<h3 id="key-observations-from-phasor-analysis">Key Observations from Phasor Analysis</h3>
+<p><strong>Primary (Delta):</strong></p>
+<ul>
+<li>All three phase voltages (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{ab}</annotation></semantics></math></span>,
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>b</mi><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{bc}</annotation></semantics></math></span>,
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>c</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{ca}</annotation></semantics></math></span>) have magnitude 480V</li>
+<li>Phase voltages are displaced by 120° from each other</li>
+<li>In delta:
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi><mi>a</mi><mi>s</mi><mi>e</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>480</mn><mi>V</mi></mrow><annotation encoding="application/x-tex">|V_{LL}| = |V_{phase}| = 480V</annotation></semantics></math></span></li>
+</ul>
+<p><strong>Secondary (Wye):</strong></p>
+<ul>
+<li>Phase voltages (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{a&#x27;n}</annotation></semantics></math></span>,
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><msup><mi>b</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{b&#x27;n}</annotation></semantics></math></span>,
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{c&#x27;n}</annotation></semantics></math></span>) are measured line-to-neutral</li>
+<li>Line voltages (
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><msup><mi>b</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub></mrow><annotation encoding="application/x-tex">V_{a&#x27;b&#x27;}</annotation></semantics></math></span>,
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><msup><mi>b</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub></mrow><annotation encoding="application/x-tex">V_{b&#x27;c&#x27;}</annotation></semantics></math></span>,
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><msup><mi>a</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow></msub></mrow><annotation encoding="application/x-tex">V_{c&#x27;a&#x27;}</annotation></semantics></math></span>) are
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math></span>times larger</li>
+<li>Line voltages lead their corresponding phase voltages by 30°</li>
+</ul>
+<hr>
+<h2 id="summary-of-three-phase-relationships">Summary of Three-Phase Relationships</h2>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Configuration</th>
+					<th class="align-center">Line Voltage</th>
+					<th class="align-center">Phase Voltage</th>
+					<th class="align-center">Line Current</th>
+					<th class="align-center">Phase Current</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><strong>Delta (Δ)</strong></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">V_L</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">V_L</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sqrt{3} I_{ph}</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{ph}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td class="align-center"><strong>Wye (Y)</strong></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sqrt{3} V_{ph}</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>h</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{ph}</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">I_L</annotation></semantics></math></span></td>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">I_L</annotation></semantics></math></span></td>
+			</tr>
+	</tbody>
+</table>
+<p>For a <strong>Δ-Y transformer</strong> with turns ratio </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>N</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><msub><mi>N</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">a = N_1/N_2</annotation></semantics></math></span><p>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi><mo separator="true">,</mo><mi>s</mi><mi>e</mi><mi>c</mi><mi>o</mi><mi>n</mi><mi>d</mi><mi>a</mi><mi>r</mi><mi>y</mi></mrow></msub><msub><mi>V</mi><mrow><mi>L</mi><mi>L</mi><mo separator="true">,</mo><mi>p</mi><mi>r</mi><mi>i</mi><mi>m</mi><mi>a</mi><mi>r</mi><mi>y</mi></mrow></msub></mfrac><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mi>a</mi></mfrac><mo>=</mo><msqrt><mn>3</mn></msqrt><mo>⋅</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{V_{LL,secondary}}{V_{LL,primary}} = \frac{\sqrt{3}}{a} = \sqrt{3} \cdot \frac{N_2}{N_1}
+</annotation></semantics></math></span><hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>This analysis assumes an <strong>ideal transformer</strong> (no losses, infinite permeability core, no leakage flux).</li>
+<li>The
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{3}</annotation></semantics></math></span>factor arises from the geometric relationship between phase and line quantities in three-phase systems.</li>
+<li>Delta-Y transformers are commonly used in power distribution to step down transmission voltages and provide a neutral point for single-phase loads.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

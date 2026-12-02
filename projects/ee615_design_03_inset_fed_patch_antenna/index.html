@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.575 GHz Inset-Fed Microstrip Patch Antenna · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="An inset-fed patch whose dimensions and feed position are refined through full-wave simulation.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee615_design_03_inset_fed_patch_antenna/">
+<meta property="og:description" content="An inset-fed patch whose dimensions and feed position are refined through full-wave simulation.">
+<meta property="og:title" content="1.575 GHz Inset-Fed Microstrip Patch Antenna">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee615_design_03_inset_fed_patch_antenna/">
+<meta name="keywords" content="rf, antenna">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee615/ee615_design_03_inset_fed_patch_antenna/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>1.575 GHz Inset-Fed Microstrip Patch Antenna</h1>
+
+<p class="lede">An inset-fed patch whose dimensions and feed position are refined through full-wave simulation.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-615 — Antenna Theory and Design<br>
+<strong>Project:</strong> Design Project 03<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-05-08<br>
+<strong>Tools:</strong> MATLAB and HFSS</p>
+<p>The analytical patch dimensions and estimated feed position provide a starting point for the inset feed. The presentation shows the initial match, a feed-depth sweep and a narrower follow-up sweep. The final geometry changes the patch length, width and inset depth.</p>
+<h2 id="design-targets">Design targets</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Operating frequency</td>
+					<td>1.575 GHz</td>
+			</tr>
+			<tr>
+					<td>Substrate</td>
+					<td>Duroid 5880</td>
+			</tr>
+			<tr>
+					<td>Substrate thickness</td>
+					<td>1.5748 mm</td>
+			</tr>
+			<tr>
+					<td>Input reflection at the operating frequency</td>
+					<td>At or below −27.5 dB</td>
+			</tr>
+			<tr>
+					<td>Frequency sweep</td>
+					<td>1.5 to 1.65 GHz in 0.5 MHz steps</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="final-simulation">Final simulation</h2>
+<p>The final simulation meets the reflection target. The simulated interval in the frequency sweep runs from 1.5660 GHz to 1.5835 GHz at the −10 dB threshold.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Input reflection at the operating frequency</td>
+					<td class="align-right">−37.8720 dB</td>
+			</tr>
+			<tr>
+					<td>Gain</td>
+					<td class="align-right">8.0682 dB</td>
+			</tr>
+			<tr>
+					<td>E-plane beamwidth</td>
+					<td class="align-right">82.5330°</td>
+			</tr>
+			<tr>
+					<td>H-plane beamwidth</td>
+					<td class="align-right">64.4581°</td>
+			</tr>
+			<tr>
+					<td>Bandwidth at the reflection threshold</td>
+					<td class="align-right">17.5000 MHz</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee615/ee615_design_03_inset_fed_patch_antenna/figure-1_hu_1bdc6d0c4d7dca4b.webp 480w, /assets/img/ee615/ee615_design_03_inset_fed_patch_antenna/figure-1_hu_d4cd2065830dbf66.webp 800w, /assets/img/ee615/ee615_design_03_inset_fed_patch_antenna/figure-1_hu_fabe7eab44dc3a8c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee615/ee615_design_03_inset_fed_patch_antenna/figure-1.png" width="1170" height="876" alt="Final inset-fed patch geometry inside the full-wave simulation boundary" loading="lazy" decoding="async">
+</picture><figcaption>Final inset-fed patch geometry inside the full-wave simulation boundary</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee615/EE_615_Design_Project_03_Placzek_Presentation.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

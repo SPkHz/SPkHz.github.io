@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Band-Pass Filter Measurement and Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Measurement &#43; modeling of a 2nd-order active band-pass filter (LM741). Bode sweep (10 Hz–100 kHz), time-domain validation, and harmonic/spectrum analysis (MATLAB &#43; LTspice &#43; Digilent WaveForms).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319_lab_02_active_band_pass_filter/">
+<meta property="og:description" content="Measurement &#43; modeling of a 2nd-order active band-pass filter (LM741). Bode sweep (10 Hz–100 kHz), time-domain validation, and harmonic/spectrum analysis (MATLAB &#43; LTspice &#43; Digilent WaveForms).">
+<meta property="og:title" content="Active Band-Pass Filter Measurement and Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319_lab_02_active_band_pass_filter/">
+<meta name="keywords" content="active band-pass filter, second-order filter, lm741, bode plot, harmonic analysis, ltspice, analog discovery, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-02/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Active Band-Pass Filter Measurement and Analysis</h1>
+
+<p class="lede">Measurement &#43; modeling of a 2nd-order active band-pass filter (LM741). Bode sweep (10 Hz–100 kHz), time-domain validation, and harmonic/spectrum analysis (MATLAB &#43; LTspice &#43; Digilent WaveForms).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-319 Electronics Lab I (WNEU • Fall 2024)<br>
+<strong>Lab:</strong> #02 — Measurements<br>
+<strong>Focus:</strong> Active band-pass filter characterization (magnitude/phase, time-domain, and frequency spectrum)</p>
+<p>This lab builds and characterizes a 2nd-order <strong>active band-pass filter</strong> using an <strong>LM741</strong> op-amp. The workflow:</p>
+<ol>
+<li>Build the circuit and measure the <strong>Bode response</strong> from 10 Hz to 100 kHz.</li>
+<li>Post-process the measured data in <strong>MATLAB</strong> (magnitude + phase).</li>
+<li>Extract key band-pass parameters (mid-band gain, fL, f0, fH, BW, Q).</li>
+<li>Validate behavior in the time domain at key frequencies.</li>
+<li>Run <strong>spectrum/harmonic</strong> measurements for a 1.5 kHz test tone and square wave.</li>
+</ol>
+<hr>
+<h2 id="circuit">Circuit</h2>
+<p>Component values used in the build:</p>
+<ul>
+<li>R1 = 1 kΩ</li>
+<li>R2 = 68 kΩ</li>
+<li>R3 = 22 kΩ</li>
+<li>C1 = 4.7 nF</li>
+<li>C2 = 47 nF</li>
+<li>Op-amp: LM741, powered at ±12 V</li>
+</ul>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/schematic_active_bpf_hu_bbe7a48c4613bd39.webp 480w, /assets/img/ee319/lab-02/schematic_active_bpf_hu_ec87edd7703ae88f.webp 800w, /assets/img/ee319/lab-02/schematic_active_bpf_hu_132a11ef29f08cfb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/schematic_active_bpf.png" width="1098" height="562" alt="Active band-pass filter schematic" loading="eager" decoding="async">
+    </picture><figcaption>Active band-pass filter schematic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Active band-pass filter used for the lab.
+</div>
+<p>A compact transfer-function form (idealized):</p>
+<ul>
+<li>Let G1 = 1/R1, G2 = 1/R2, G3 = 1/R3.</li>
+<li>Av(s) = - (G1<em>C1</em>s) / (C1<em>C2</em>s^2 + G2*(C1+C2)*s + G2*(G1+G3))</li>
+</ul>
+<hr>
+<h2 id="bode-sweep-10-hz--100-khz">Bode sweep (10 Hz → 100 kHz)</h2>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/measured_bode_waveforms_hu_3ac722c64f9c3d5e.webp 480w, /assets/img/ee319/lab-02/measured_bode_waveforms_hu_21c6f8eea78ac342.webp 800w, /assets/img/ee319/lab-02/measured_bode_waveforms_hu_784aaad12de247f8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/measured_bode_waveforms.png" width="3576" height="2004" alt="Measured Bode plot (WaveForms)" loading="eager" decoding="async">
+</picture><figcaption>Measured Bode plot (WaveForms)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated_hu_634525daf901fd40.webp 480w, /assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated_hu_c2045031b4b6b449.webp 800w, /assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated_hu_7b60c4189d4c2347.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/bode_magnitude_measured_vs_calculated.png" width="2000" height="1200" alt="Magnitude: measured vs calculated" loading="eager" decoding="async">
+</picture><figcaption>Magnitude: measured vs calculated</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/bode_phase_measured_vs_calculated_hu_f484cb55c5f3cbc5.webp 480w, /assets/img/ee319/lab-02/bode_phase_measured_vs_calculated_hu_c7cac3dd57cbe52f.webp 800w, /assets/img/ee319/lab-02/bode_phase_measured_vs_calculated_hu_be6801e691c86d50.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/bode_phase_measured_vs_calculated.png" width="2000" height="1200" alt="Phase: measured vs calculated" loading="eager" decoding="async">
+</picture><figcaption>Phase: measured vs calculated</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/bode_magnitude_key_frequencies_hu_45f36cb1d12d4995.webp 480w, /assets/img/ee319/lab-02/bode_magnitude_key_frequencies_hu_bab3d615d0208cc.webp 800w, /assets/img/ee319/lab-02/bode_magnitude_key_frequencies_hu_a2a3ef68452b951f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/bode_magnitude_key_frequencies.png" width="2000" height="1200" alt="Magnitude with key frequencies marked" loading="eager" decoding="async">
+</picture><figcaption>Magnitude with key frequencies marked</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/bode_magnitude_matlab_hu_c01dbefa0902fe0e.webp 480w, /assets/img/ee319/lab-02/bode_magnitude_matlab_hu_96abe6ceb3f785f3.webp 800w, /assets/img/ee319/lab-02/bode_magnitude_matlab_hu_9cce46512bfe8375.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/bode_magnitude_matlab.jpg" width="3584" height="2032" alt="MATLAB magnitude plot (report figure)" loading="eager" decoding="async">
+</picture><figcaption>MATLAB magnitude plot (report figure)</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-02/bode_phase_matlab_hu_5a3c04b72a1df122.webp 480w, /assets/img/ee319/lab-02/bode_phase_matlab_hu_af61408c1ddaa695.webp 800w, /assets/img/ee319/lab-02/bode_phase_matlab_hu_b6549a5f3ca25997.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-02/bode_phase_matlab.jpg" width="3379" height="1956" alt="MATLAB phase plot (report figure)" loading="eager" decoding="async">
+</picture><figcaption>MATLAB phase plot (report figure)</figcaption></figure>
+<div class="caption">
+  Bode magnitude/phase across 10 Hz–100 kHz. The clean plots are regenerated directly from the WaveForms CSV export and compared to the ideal transfer function.
+</div>
+<hr>
+<h2 id="extracted-band-pass-parameters">Extracted band-pass parameters</h2>
+<p>The table below summarizes the key filter metrics (calculated vs LTspice vs measured). For readability, fL/f0/fH are shown in kHz.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Calculated</th>
+					<th class="align-right">LTspice</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+					<th class="align-right">Calc vs LTspice (% diff)</th>
+					<th class="align-right">Calc vs Measured (% diff)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Av(mid)</td>
+					<td class="align-right">-6.1818</td>
+					<td class="align-right">-6.1811</td>
+					<td class="align-right">-6.8075</td>
+					<td>V/V</td>
+					<td class="align-right">0.0118%</td>
+					<td class="align-right">9.634%</td>
+			</tr>
+			<tr>
+					<td>|Av(mid)|</td>
+					<td class="align-right">15.8223</td>
+					<td class="align-right">15.8213</td>
+					<td class="align-right">16.6598</td>
+					<td>dB</td>
+					<td class="align-right">0.00649%</td>
+					<td class="align-right">5.157%</td>
+			</tr>
+			<tr>
+					<td>fL</td>
+					<td class="align-right">1.0818</td>
+					<td class="align-right">1.0802</td>
+					<td class="align-right">1.0038</td>
+					<td>kHz</td>
+					<td class="align-right">0.150%</td>
+					<td class="align-right">7.484%</td>
+			</tr>
+			<tr>
+					<td>f0</td>
+					<td class="align-right">1.3278</td>
+					<td class="align-right">1.3253</td>
+					<td class="align-right">1.5000</td>
+					<td>kHz</td>
+					<td class="align-right">0.186%</td>
+					<td class="align-right">12.18%</td>
+			</tr>
+			<tr>
+					<td>fH</td>
+					<td class="align-right">1.6296</td>
+					<td class="align-right">1.6261</td>
+					<td class="align-right">1.5409</td>
+					<td>kHz</td>
+					<td class="align-right">0.215%</td>
+					<td class="align-right">5.594%</td>
+			</tr>
+			<tr>
+					<td>BW</td>
+					<td class="align-right">547.78</td>
+					<td class="align-right">545.89</td>
+					<td class="align-right">537.14</td>
+					<td>Hz</td>
+					<td class="align-right">0.345%</td>
+					<td class="align-right">1.961%</td>
+			</tr>
+			<tr>
+					<td>Q</td>
+					<td class="align-right">2.4239</td>
+					<td class="align-right">2.4278</td>
+					<td class="align-right">2.2957</td>
+					<td>—</td>
+					<td class="align-right">0.159%</td>
+					<td class="align-right">5.433%</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="time-domain-validation-at-key-frequencies">Time-domain validation at key frequencies</h2>
+<p>Measured v_i(t) and v_o(t) at fL, f0, and fH.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/scope_fl_hu_bba7e6819e7cc4.webp 480w, /assets/img/ee319/lab-02/scope_fl_hu_5f3316254a554d62.webp 800w, /assets/img/ee319/lab-02/scope_fl_hu_9e67ac7932ed92ad.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/scope_fl.png" width="3576" height="2004" alt="Scope capture at fL" loading="eager" decoding="async">
+    </picture><figcaption>Scope capture at fL</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/scope_f0_hu_fd496d8ee91436aa.webp 480w, /assets/img/ee319/lab-02/scope_f0_hu_3100db3053ecf0e6.webp 800w, /assets/img/ee319/lab-02/scope_f0_hu_be5c7eac8f529527.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/scope_f0.png" width="3576" height="2004" alt="Scope capture at f0" loading="eager" decoding="async">
+    </picture><figcaption>Scope capture at f0</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/scope_fh_hu_f94e1bf409cdb956.webp 480w, /assets/img/ee319/lab-02/scope_fh_hu_dfd1b27c85b68317.webp 800w, /assets/img/ee319/lab-02/scope_fh_hu_4bc3057fc8408275.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/scope_fh.png" width="3576" height="2004" alt="Scope capture at fH" loading="eager" decoding="async">
+    </picture><figcaption>Scope capture at fH</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Output amplitude peaks near the band center and rolls off toward the -3 dB edges.
+</div>
+<hr>
+<h2 id="square-wave-test-at-15-khz">Square-wave test at 1.5 kHz</h2>
+<p>A 1 V input square wave at 1.5 kHz is strongly band-limited by the filter, producing a waveform that resembles a sine with transient droop/rounding at each transition.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/scope_square_1p5khz_hu_43ff03278950d92d.webp 480w, /assets/img/ee319/lab-02/scope_square_1p5khz_hu_9c65362af7baf744.webp 800w, /assets/img/ee319/lab-02/scope_square_1p5khz_hu_2423b61b8610dda5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/scope_square_1p5khz.png" width="3576" height="2004" alt="Scope capture (square-wave input)" loading="eager" decoding="async">
+    </picture><figcaption>Scope capture (square-wave input)</figcaption></figure>
+  </div>
+</div>
+<h3 id="spectrum-input-vs-output">Spectrum (input vs output)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/spectrum_vi_hu_4156a00e53de7440.webp 480w, /assets/img/ee319/lab-02/spectrum_vi_hu_af8a82dbff9579ce.webp 800w, /assets/img/ee319/lab-02/spectrum_vi_hu_17803c1f250167e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/spectrum_vi.png" width="3576" height="2004" alt="Measured spectrum of v_i" loading="eager" decoding="async">
+    </picture><figcaption>Measured spectrum of v_i</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/spectrum_vo_hu_b252a3d80a842ba9.webp 480w, /assets/img/ee319/lab-02/spectrum_vo_hu_2773dbd5b0d741ea.webp 800w, /assets/img/ee319/lab-02/spectrum_vo_hu_121a4f7abc4f2a30.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/spectrum_vo.png" width="3576" height="2004" alt="Measured spectrum of v_o" loading="eager" decoding="async">
+    </picture><figcaption>Measured spectrum of v_o</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The band-pass response emphasizes the fundamental and nearby odd harmonics while strongly suppressing components outside the passband.
+</div>
+<details class="panel"><summary>Input (Vi)</summary>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Harmonic</th>
+					<th>f</th>
+					<th class="align-right">Calc (dBV)</th>
+					<th class="align-right">LTspice (dBV)</th>
+					<th class="align-right">Measured (dBV)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">1</td>
+					<td>fT</td>
+					<td class="align-right">2.0982</td>
+					<td class="align-right">2.0966</td>
+					<td class="align-right">1.3860</td>
+			</tr>
+			<tr>
+					<td class="align-right">2</td>
+					<td>2fT</td>
+					<td class="align-right">-313.0712</td>
+					<td class="align-right">-67.9588</td>
+					<td class="align-right">-63.6707</td>
+			</tr>
+			<tr>
+					<td class="align-right">3</td>
+					<td>3fT</td>
+					<td class="align-right">-7.4442</td>
+					<td class="align-right">-7.4445</td>
+					<td class="align-right">-7.4166</td>
+			</tr>
+			<tr>
+					<td class="align-right">4</td>
+					<td>4fT</td>
+					<td class="align-right">-313.0712</td>
+					<td class="align-right">-67.9588</td>
+					<td class="align-right">-65.4525</td>
+			</tr>
+			<tr>
+					<td class="align-right">5</td>
+					<td>5fT</td>
+					<td class="align-right">-11.8812</td>
+					<td class="align-right">-11.8794</td>
+					<td class="align-right">-11.2048</td>
+			</tr>
+			<tr>
+					<td class="align-right">6</td>
+					<td>6fT</td>
+					<td class="align-right">-313.0712</td>
+					<td class="align-right">-67.9588</td>
+					<td class="align-right">-60.6109</td>
+			</tr>
+			<tr>
+					<td class="align-right">7</td>
+					<td>7fT</td>
+					<td class="align-right">-14.8038</td>
+					<td class="align-right">-14.8033</td>
+					<td class="align-right">-13.2164</td>
+			</tr>
+			<tr>
+					<td class="align-right">8</td>
+					<td>8fT</td>
+					<td class="align-right">-313.0712</td>
+					<td class="align-right">-67.9610</td>
+					<td class="align-right">-68.7340</td>
+			</tr>
+			<tr>
+					<td class="align-right">9</td>
+					<td>9fT</td>
+					<td class="align-right">-16.9866</td>
+					<td class="align-right">-16.9849</td>
+					<td class="align-right">-14.1555</td>
+			</tr>
+	</tbody>
+</table>
+
+</details>
+
+<details class="panel"><summary>Output (Vo)</summary>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Harmonic</th>
+					<th>f</th>
+					<th class="align-right">Calc (dBV)</th>
+					<th class="align-right">LTspice (dBV)</th>
+					<th class="align-right">Measured (dBV)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">1</td>
+					<td>fT</td>
+					<td class="align-right">16.6128</td>
+					<td class="align-right">16.5551</td>
+					<td class="align-right">13.6300</td>
+			</tr>
+			<tr>
+					<td class="align-right">2</td>
+					<td>2fT</td>
+					<td class="align-right">-310.3439</td>
+					<td class="align-right">-67.5827</td>
+					<td class="align-right">-54.6211</td>
+			</tr>
+			<tr>
+					<td class="align-right">3</td>
+					<td>3fT</td>
+					<td class="align-right">-9.1994</td>
+					<td class="align-right">-9.2110</td>
+					<td class="align-right">-9.5560</td>
+			</tr>
+			<tr>
+					<td class="align-right">4</td>
+					<td>4fT</td>
+					<td class="align-right">-317.6435</td>
+					<td class="align-right">-73.3917</td>
+					<td class="align-right">-59.0701</td>
+			</tr>
+			<tr>
+					<td class="align-right">5</td>
+					<td>5fT</td>
+					<td class="align-right">-18.5360</td>
+					<td class="align-right">-18.5771</td>
+					<td class="align-right">-19.1350</td>
+			</tr>
+			<tr>
+					<td class="align-right">6</td>
+					<td>6fT</td>
+					<td class="align-right">-321.3872</td>
+					<td class="align-right">-79.2754</td>
+					<td class="align-right">-76.6658</td>
+			</tr>
+			<tr>
+					<td class="align-right">7</td>
+					<td>7fT</td>
+					<td class="align-right">-24.5053</td>
+					<td class="align-right">-24.6480</td>
+					<td class="align-right">-25.8916</td>
+			</tr>
+			<tr>
+					<td class="align-right">8</td>
+					<td>8fT</td>
+					<td class="align-right">-323.9626</td>
+					<td class="align-right">-79.4775</td>
+					<td class="align-right">-64.8928</td>
+			</tr>
+			<tr>
+					<td class="align-right">9</td>
+					<td>9fT</td>
+					<td class="align-right">-28.9217</td>
+					<td class="align-right">-28.8643</td>
+					<td class="align-right">-31.1326</td>
+			</tr>
+	</tbody>
+</table>
+
+</details>
+
+<details class="panel"><summary>Gain (Av)</summary>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Harmonic</th>
+					<th>f</th>
+					<th class="align-right">Calc (dB)</th>
+					<th class="align-right">LTspice (dB)</th>
+					<th class="align-right">Measured (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">1</td>
+					<td>fT</td>
+					<td class="align-right">14.5146</td>
+					<td class="align-right">14.4586</td>
+					<td class="align-right">13.3551</td>
+			</tr>
+			<tr>
+					<td class="align-right">2</td>
+					<td>2fT</td>
+					<td class="align-right">2.7273</td>
+					<td class="align-right">0.3761</td>
+					<td class="align-right">2.3803</td>
+			</tr>
+			<tr>
+					<td class="align-right">3</td>
+					<td>3fT</td>
+					<td class="align-right">-1.7552</td>
+					<td class="align-right">-1.7665</td>
+					<td class="align-right">-1.7593</td>
+			</tr>
+			<tr>
+					<td class="align-right">4</td>
+					<td>4fT</td>
+					<td class="align-right">-4.5723</td>
+					<td class="align-right">-5.4329</td>
+					<td class="align-right">-4.4253</td>
+			</tr>
+			<tr>
+					<td class="align-right">5</td>
+					<td>5fT</td>
+					<td class="align-right">-6.6548</td>
+					<td class="align-right">-6.6977</td>
+					<td class="align-right">-6.4363</td>
+			</tr>
+			<tr>
+					<td class="align-right">6</td>
+					<td>6fT</td>
+					<td class="align-right">-8.3160</td>
+					<td class="align-right">-11.3166</td>
+					<td class="align-right">-8.0471</td>
+			</tr>
+			<tr>
+					<td class="align-right">7</td>
+					<td>7fT</td>
+					<td class="align-right">-9.7015</td>
+					<td class="align-right">-9.8446</td>
+					<td class="align-right">-9.3926</td>
+			</tr>
+			<tr>
+					<td class="align-right">8</td>
+					<td>8fT</td>
+					<td class="align-right">-10.8914</td>
+					<td class="align-right">-11.5165</td>
+					<td class="align-right">-10.5499</td>
+			</tr>
+			<tr>
+					<td class="align-right">9</td>
+					<td>9fT</td>
+					<td class="align-right">-11.9351</td>
+					<td class="align-right">-11.8794</td>
+					<td class="align-right">-11.5648</td>
+			</tr>
+	</tbody>
+</table>
+
+</details>
+
+<hr>
+<h2 id="ltspice-sanity-check-simulation">LTspice (sanity-check simulation)</h2>
+<p>LTspice was used as a simulation cross-check (AC + transient) against the bench measurements and MATLAB model.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/ltspice_schematic_hu_2f8a67c7aadce100.webp 480w, /assets/img/ee319/lab-02/ltspice_schematic_hu_99744505c6e45923.webp 800w, /assets/img/ee319/lab-02/ltspice_schematic_hu_163c1e51286025a5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/ltspice_schematic.jpg" width="3582" height="2070" alt="LTspice schematic" loading="eager" decoding="async">
+    </picture><figcaption>LTspice schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/ltspice_bode_hu_aadca2ae3d9330a9.webp 480w, /assets/img/ee319/lab-02/ltspice_bode_hu_bf4fabea7f04a86a.webp 800w, /assets/img/ee319/lab-02/ltspice_bode_hu_14343162a5d947b8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/ltspice_bode.jpg" width="3582" height="2070" alt="LTspice AC (Bode)" loading="eager" decoding="async">
+    </picture><figcaption>LTspice AC (Bode)</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/ltspice_transient_schematic_hu_b08dc4bba2f1b44.webp 480w, /assets/img/ee319/lab-02/ltspice_transient_schematic_hu_4805f6e3b2096d08.webp 800w, /assets/img/ee319/lab-02/ltspice_transient_schematic_hu_4f5f123968abb959.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/ltspice_transient_schematic.jpg" width="3582" height="2070" alt="LTspice transient setup" loading="eager" decoding="async">
+    </picture><figcaption>LTspice transient setup</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/ltspice_transient_vi_vo_hu_c06df77dce103374.webp 480w, /assets/img/ee319/lab-02/ltspice_transient_vi_vo_hu_a055a7f8de724b84.webp 800w, /assets/img/ee319/lab-02/ltspice_transient_vi_vo_hu_e5060865c1033f60.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/ltspice_transient_vi_vo.jpg" width="3582" height="2070" alt="LTspice transient (vi and vo)" loading="eager" decoding="async">
+    </picture><figcaption>LTspice transient (vi and vo)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="appendix-extra-captures">Appendix (extra captures)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/scope_10hz_hu_3c9379e76a5e35a9.webp 480w, /assets/img/ee319/lab-02/scope_10hz_hu_1fdb0fd5a2cc353.webp 800w, /assets/img/ee319/lab-02/scope_10hz_hu_3f466e458249457a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/scope_10hz.jpg" width="4088" height="2324" alt="Scope capture at 10 Hz" loading="lazy" decoding="async">
+    </picture><figcaption>Scope capture at 10 Hz</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-02/scope_100khz_hu_3476fe0364e4fdda.webp 480w, /assets/img/ee319/lab-02/scope_100khz_hu_fda687562e9ba84d.webp 800w, /assets/img/ee319/lab-02/scope_100khz_hu_ef427914619af1c1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-02/scope_100khz.jpg" width="4088" height="2324" alt="Scope capture at 100 kHz" loading="lazy" decoding="async">
+    </picture><figcaption>Scope capture at 100 kHz</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="reproducibility">Reproducibility</h2>
+<p>If you want to reproduce the plots on your own machine:</p>
+<ul>
+<li>MATLAB script: <code>EE_319_Lab_02_Placzek_fT_1500_Hz.m</code></li>
+<li>Measured WaveForms exports: <code>Measured Data/*.csv</code></li>
+<li>LTspice schematics: <code>LTspice/*.asc</code> (+ <code>LM741_Model.txt</code>)</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

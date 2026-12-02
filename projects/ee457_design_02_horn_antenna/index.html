@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramidal Horn Antenna Design (14 GHz) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Ku-band pyramidal horn fed by WR-62 waveguide; analytical sizing (MATLAB) &#43; full-wave validation (Ansys HFSS).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee457_design_02_horn_antenna/">
+<meta property="og:description" content="Ku-band pyramidal horn fed by WR-62 waveguide; analytical sizing (MATLAB) &#43; full-wave validation (Ansys HFSS).">
+<meta property="og:title" content="Pyramidal Horn Antenna Design (14 GHz)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee457_design_02_horn_antenna/">
+<meta name="keywords" content="waveguide, antenna, impedance-matching, quarter-wave-transformer, HFSS, MATLAB">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee457/design-02/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Pyramidal Horn Antenna Design (14 GHz)</h1>
+
+<p class="lede">Ku-band pyramidal horn fed by WR-62 waveguide; analytical sizing (MATLAB) &#43; full-wave validation (Ansys HFSS).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-457 — Wave Transmission and Reception<br>
+<strong>Project:</strong> Design Project 02
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-10-24
+<strong>Tools:</strong> MATLAB (closed-form sizing + efficiency iteration), Ansys HFSS (3D full-wave EM)</p>
+<p>This project designs and simulates a <strong>Ku-band pyramidal horn antenna</strong> for <strong>14 GHz</strong>, using a <strong>WR-62 rectangular waveguide feed</strong> and a pyramidal flare sized from classic aperture/directivity relationships, then validated in <strong>Ansys HFSS</strong>.</p>
+<hr>
+<h2 id="design-goals--requirements">Design goals / requirements</h2>
+<ul>
+<li><strong>Center frequency:</strong> 14 GHz</li>
+<li><strong>Feed waveguide:</strong> WR-62 (inner dimensions)
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>15.7988</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">a = 15.7988~\text{mm}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>7.8994</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">b = 7.8994~\text{mm}</annotation></semantics></math></span></li>
+</ul>
+</li>
+<li><strong>Target gain (design goal):</strong> ~25 dBi (analytical sizing target)</li>
+<li><strong>Key checks (simulation):</strong>
+<ul>
+<li>good input match (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">S_{11}</annotation></semantics></math></span>)</li>
+<li>stable main beam and reasonable sidelobes</li>
+<li>expected beamwidth vs. aperture size</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="analytical-sizing-matlab">Analytical sizing (MATLAB)</h2>
+<h3 id="1-aperture-area-from-gaindirectivity">1. Aperture area from gain/directivity</h3>
+<p>A pyramidal horn can be estimated as an “efficient aperture”:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><msup><mi>λ</mi><mn>2</mn></msup></mfrac><mtext> </mtext><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub><mtext> </mtext><mi>A</mi><mtext> </mtext><mi>B</mi></mrow><annotation encoding="application/x-tex">
+D \approx \frac{4\pi}{\lambda^2}\,\varepsilon_{ap}\,A\,B
+</annotation></semantics></math></span><p>where:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> = aperture width (H-plane), <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> = aperture height (E-plane)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}</annotation></semantics></math></span> = aperture efficiency (includes taper + phase error terms)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>c</mi><mi mathvariant="normal">/</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\lambda = c/f</annotation></semantics></math></span> is the free-space wavelength</li>
+</ul>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>14</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">f = 14~\text{GHz}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>21.43</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">\lambda \approx 21.43~\text{mm}</annotation></semantics></math></span>.</p>
+<h3 id="2-optimum-pyramidal-horn-curvature-parameters">2. “Optimum” pyramidal horn curvature parameters</h3>
+<p>The horn sizing follows the standard “optimum” phase-error choices:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mn>0</mn><mi>H</mi></mrow></msub><mo>=</mo><mfrac><msup><mi>A</mi><mn>2</mn></msup><mrow><mn>3</mn><mi>λ</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>R</mi><mrow><mn>0</mn><mi>E</mi></mrow></msub><mo>=</mo><mfrac><msup><mi>B</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+R_{0H}=\frac{A^2}{3\lambda},\qquad R_{0E}=\frac{B^2}{2\lambda}
+</annotation></semantics></math></span><p>and the flare angles (degrees) are:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>α</mi><mi>H</mi></msub><mo>=</mo><msup><mrow><mi>tan</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>A</mi><mrow><mn>2</mn><msub><mi>R</mi><mrow><mn>0</mn><mi>H</mi></mrow></msub></mrow></mfrac><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mi>α</mi><mi>E</mi></msub><mo>=</mo><msup><mrow><mi>tan</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>B</mi><mrow><mn>2</mn><msub><mi>R</mi><mrow><mn>0</mn><mi>E</mi></mrow></msub></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\alpha_H=\tan^{-1}\!\left(\frac{A}{2R_{0H}}\right),\qquad
+\alpha_E=\tan^{-1}\!\left(\frac{B}{2R_{0E}}\right)
+</annotation></semantics></math></span><h3 id="3-iterating-aperture-efficiency-fresnel-integral-model">3. Iterating aperture efficiency (Fresnel-integral model)</h3>
+<p>The MATLAB workflow iterates <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}</annotation></semantics></math></span> to convergence:</p>
+<ol>
+<li>assume <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}</annotation></semantics></math></span> (start at ~0.50)</li>
+<li>solve for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> that meet the desired directivity</li>
+<li>compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}</annotation></semantics></math></span> from E-plane + H-plane phase-error integrals</li>
+<li>repeat until <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}</annotation></semantics></math></span> stabilizes</li>
+</ol>
+<p>For the final geometry, the analytical breakdown is approximately:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Term</th>
+					<th>Meaning</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">e_t</annotation></semantics></math></span></td>
+					<td>taper factor</td>
+					<td class="align-right">0.811</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">e_E</annotation></semantics></math></span></td>
+					<td>E-plane phase term</td>
+					<td class="align-right">0.803</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">e_H</annotation></semantics></math></span></td>
+					<td>H-plane phase term</td>
+					<td class="align-right">0.796</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>e</mi><mi>t</mi></msub><msub><mi>e</mi><mi>E</mi></msub><msub><mi>e</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}=e_t e_E e_H</annotation></semantics></math></span></td>
+					<td>aperture efficiency</td>
+					<td class="align-right">0.518</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="final-geometry-used-in-hfss">Final geometry (used in HFSS)</h2>
+<p><strong>Free-space wavelength:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>21.43</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">\lambda \approx 21.43~\text{mm}</annotation></semantics></math></span></p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Value</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Throat <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>×</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a \times b</annotation></semantics></math></span></td>
+					<td class="align-right">15.7988 mm × 7.8994 mm</td>
+					<td>WR-62</td>
+			</tr>
+			<tr>
+					<td>Aperture <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>×</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A \times B</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>161.97 mm × 127.74 mm</strong></td>
+					<td>pyramidal opening</td>
+			</tr>
+			<tr>
+					<td>Horn length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">R_p</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>275.37 mm</strong></td>
+					<td>axial length (approx.)</td>
+			</tr>
+			<tr>
+					<td>Flare angle <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_H</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>14.18°</strong></td>
+					<td>H-plane</td>
+			</tr>
+			<tr>
+					<td>Flare angle <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_E</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>12.05°</strong></td>
+					<td>E-plane</td>
+			</tr>
+			<tr>
+					<td>Estimated <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{ap}</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>≈ 52%</strong></td>
+					<td>from the design iteration</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/profile_h_plane_hu_cb8e32a925c8bc51.webp 480w, /assets/img/ee457/design-02/profile_h_plane_hu_f8f0880b437f4494.webp 800w, /assets/img/ee457/design-02/profile_h_plane_hu_7b27ccba214fb14b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/profile_h_plane.png" width="2000" height="800" alt="H-plane linear flare (width: a → A over Rp)" loading="eager" decoding="async">
+    </picture><figcaption>H-plane linear flare (width: a → A over Rp)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/profile_e_plane_hu_a933f3f9eda1f01e.webp 480w, /assets/img/ee457/design-02/profile_e_plane_hu_83e8d7d1a9f2a5ed.webp 800w, /assets/img/ee457/design-02/profile_e_plane_hu_26daf644623184da.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/profile_e_plane.png" width="2000" height="800" alt="E-plane linear flare (height: b → B over Rp)" loading="eager" decoding="async">
+    </picture><figcaption>E-plane linear flare (height: b → B over Rp)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Simplified 2D flare profiles (generated for documentation). The HFSS model is a full 3D pyramidal flare.
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/hfss_model_hu_5e487e9722758d.webp 480w, /assets/img/ee457/design-02/hfss_model_hu_cf623caed2c69693.webp 800w, /assets/img/ee457/design-02/hfss_model_hu_8e78ab44a885557c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/hfss_model.png" width="1544" height="1118" alt="HFSS geometry view of the pyramidal horn" loading="eager" decoding="async">
+    </picture><figcaption>HFSS geometry view of the pyramidal horn</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="hfss-simulation-results">HFSS simulation results</h2>
+<h3 id="input-match-s_11">Input match (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">S_{11}</annotation></semantics></math></span>)</h3>
+<p>The original HFSS export is included below, along with a <em>digitized</em> curve for easier reading.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/sparam_digitized_hu_446228e8b4dfa090.webp 480w, /assets/img/ee457/design-02/sparam_digitized_hu_b5265d76c1ad953f.webp 800w, /assets/img/ee457/design-02/sparam_digitized_hu_a978a9318615e82e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/sparam_digitized.png" width="1600" height="640" alt="Digitized S11 trace (12.5–15.5 GHz)" loading="eager" decoding="async">
+    </picture><figcaption>Digitized S11 trace (12.5–15.5 GHz)</figcaption></figure>
+  </div>
+</div>
+<p>Key observations (from digitizing the HFSS plot):</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">(</mo><mn>14</mn><mtext> GHz</mtext><mo stretchy="false">)</mo><mo>≈</mo><mo>−</mo><mn>29.2</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">S_{11}(14~\text{GHz}) \approx -29.2~\text{dB}</annotation></semantics></math></span></li>
+<li>Over 12.5–15.5 GHz, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">S_{11}</annotation></semantics></math></span> stays roughly between <strong>-35 dB</strong> (best) and <strong>-27.7 dB</strong> (worst)</li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/sparam_hu_8973c3b7c27adbbc.webp 480w, /assets/img/ee457/design-02/sparam_hu_f2c68f41564e03dd.webp 800w, /assets/img/ee457/design-02/sparam_hu_8b5da740ac79bbd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/sparam.png" width="1600" height="463" alt="Original HFSS S-parameter export (as generated)" loading="lazy" decoding="async">
+    </picture><figcaption>Original HFSS S-parameter export (as generated)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h3 id="radiation-pattern-and-gain-14-ghz">Radiation pattern and gain (14 GHz)</h3>
+<p>The antenna produces a <strong>single dominant forward main lobe</strong> with narrow beamwidths set primarily by the aperture size.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/gain_polar_hu_abd537d229ca6905.webp 480w, /assets/img/ee457/design-02/gain_polar_hu_101cd03e148dcb1d.webp 800w, /assets/img/ee457/design-02/gain_polar_hu_ac7f4786826e813e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/gain_polar.png" width="1600" height="1045" alt="Gain polar cut (HFSS, 14 GHz) — φ = 0° and φ = 90°" loading="eager" decoding="async">
+    </picture><figcaption>Gain polar cut (HFSS, 14 GHz) — φ = 0° and φ = 90°</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/gain_cut_hu_f3c2441a59c06533.webp 480w, /assets/img/ee457/design-02/gain_cut_hu_c0aa42b639d81459.webp 800w, /assets/img/ee457/design-02/gain_cut_hu_e15ce168dbeab36f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/gain_cut.png" width="1600" height="1045" alt="Gain vs. θ (HFSS, 14 GHz) — φ = 0° and φ = 90°" loading="eager" decoding="async">
+    </picture><figcaption>Gain vs. θ (HFSS, 14 GHz) — φ = 0° and φ = 90°</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  From the HFSS result tables embedded in the plots: peak gain at 14 GHz is about <b>23.64 dB</b> with 3 dB beamwidths of <b>11.23°</b> (φ=0°) and <b>9.44°</b> (φ=90°).
+</div>
+<p>For a qualitative “3D view” of the main beam shape, MATLAB-generated pattern visualizations are also included:</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/matlab_pattern1_hu_6ce3b0bb275b8dff.webp 480w, /assets/img/ee457/design-02/matlab_pattern1_hu_4885a12bb9f3830d.webp 800w, /assets/img/ee457/design-02/matlab_pattern1_hu_f2b67c54cc1fa013.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/matlab_pattern1.png" width="1333" height="1271" alt="MATLAB 3D pattern visualization (view 1)" loading="lazy" decoding="async">
+    </picture><figcaption>MATLAB 3D pattern visualization (view 1)</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee457/design-02/matlab_pattern2_hu_45e6afb908f89c6c.webp 480w, /assets/img/ee457/design-02/matlab_pattern2_hu_f17554829092829b.webp 800w, /assets/img/ee457/design-02/matlab_pattern2_hu_6fb634f019f20c68.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee457/design-02/matlab_pattern2.png" width="1333" height="1278" alt="MATLAB 3D pattern visualization (view 2)" loading="lazy" decoding="async">
+    </picture><figcaption>MATLAB 3D pattern visualization (view 2)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="quick-theory--simulation-comparison">Quick theory ↔ simulation comparison</h2>
+<p>Using the aperture estimate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><msup><mi>λ</mi><mn>2</mn></msup></mfrac><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">D \approx \frac{4\pi}{\lambda^2}\varepsilon_{ap}AB</annotation></semantics></math></span> with:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>×</mo><mi>B</mi><mo>=</mo><mn>161.97</mn><mtext> mm</mtext><mo>×</mo><mn>127.74</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">A \times B = 161.97~\text{mm} \times 127.74~\text{mm}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>a</mi><mi>p</mi></mrow></msub><mo>≈</mo><mn>0.52</mn></mrow><annotation encoding="application/x-tex">\varepsilon_{ap} \approx 0.52</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>21.43</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">\lambda \approx 21.43~\text{mm}</annotation></semantics></math></span></li>
+</ul>
+<p>gives an estimated directivity:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>≈</mo><mn>24.7</mn><mtext> dBi</mtext></mrow><annotation encoding="application/x-tex">
+D \approx 24.7~\text{dBi}
+</annotation></semantics></math></span><p>HFSS peak gain is about <strong>23.64 dB</strong>, implying an overall efficiency (relative to the idealized aperture estimate) of roughly:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>η</mi><mo>≈</mo><msup><mn>10</mn><mrow><mo stretchy="false">(</mo><mn>23.64</mn><mo>−</mo><mn>24.69</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>10</mn></mrow></msup><mo>≈</mo><mn>0.78</mn></mrow><annotation encoding="application/x-tex">
+\eta \approx 10^{(23.64-24.69)/10}\approx 0.78
+</annotation></semantics></math></span><p>Beamwidth sanity-check (common horn approximations):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>HPBW</mtext><mi>H</mi></msub><mo>≈</mo><mn>68.8</mn><mtext> </mtext><mfrac><mi>λ</mi><mi>A</mi></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mtext>HPBW</mtext><mi>E</mi></msub><mo>≈</mo><mn>50.6</mn><mtext> </mtext><mfrac><mi>λ</mi><mi>B</mi></mfrac></mrow><annotation encoding="application/x-tex">
+\text{HPBW}_H \approx 68.8\,\frac{\lambda}{A},\qquad
+\text{HPBW}_E \approx 50.6\,\frac{\lambda}{B}
+</annotation></semantics></math></span><p>which predicts ~9–9.5° class beamwidths, consistent with the simulated 9.44–11.23° values.</p>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<ul>
+<li><strong>MATLAB sizing / efficiency iteration:</strong> <code>ee457_Horn_Antenna_Design_Placzek_v2.m</code> + <code>EE457_Horn_Analysis.m</code></li>
+<li><strong>HFSS model + sweep:</strong> <code>ee457_Design_Project_02_Placzek.aedt</code> (Ansys HFSS project)</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

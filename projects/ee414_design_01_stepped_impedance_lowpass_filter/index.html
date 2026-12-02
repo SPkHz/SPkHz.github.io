@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seventh-Order Stepped-Impedance Chebyshev Lowpass Filter · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A Chebyshev lowpass design compared as a lumped ladder, stepped transmission lines, and microstrip circuit and layout models.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee414_design_01_stepped_impedance_lowpass_filter/">
+<meta property="og:description" content="A Chebyshev lowpass design compared as a lumped ladder, stepped transmission lines, and microstrip circuit and layout models.">
+<meta property="og:title" content="Seventh-Order Stepped-Impedance Chebyshev Lowpass Filter">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee414_design_01_stepped_impedance_lowpass_filter/">
+<meta name="keywords" content="rf, filters">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Seventh-Order Stepped-Impedance Chebyshev Lowpass Filter</h1>
+
+<p class="lede">A Chebyshev lowpass design compared as a lumped ladder, stepped transmission lines, and microstrip circuit and layout models.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-414 — Microwave Engineering<br>
+<strong>Project:</strong> Design Project 01<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-03-03<br>
+<strong>Tools:</strong> ADS and Momentum</p>
+<p>The design translates a shunt-first Chebyshev ladder into alternating low- and high-impedance lines. The presentation follows the same filter through an ideal transmission-line model, a microstrip circuit, and a layout-level electromagnetic simulation.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Target</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Response and order</td>
+					<td>Chebyshev I lowpass, order 7</td>
+			</tr>
+			<tr>
+					<td>Passband edge</td>
+					<td>8 GHz</td>
+			</tr>
+			<tr>
+					<td>Stopband edge</td>
+					<td>12 GHz</td>
+			</tr>
+			<tr>
+					<td>Reference impedance</td>
+					<td>50 Ω</td>
+			</tr>
+			<tr>
+					<td>Passband insertion loss</td>
+					<td>At most 0.2 dB</td>
+			</tr>
+			<tr>
+					<td>Passband return loss</td>
+					<td>At least 22 dB</td>
+			</tr>
+			<tr>
+					<td>Stopband attenuation</td>
+					<td>At least 25 dB</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="from-ladder-to-microstrip">From ladder to microstrip</h2>
+<p>The low-impedance line sections represent the shunt capacitors; the high-impedance sections represent the series inductors. After tuning the line angles, the design uses the guided wavelength of each synthesized section to convert its electrical length to a physical length:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mi>θ</mi><msup><mn>360</mn><mo lspace="0em" rspace="0em">∘</mo></msup></mfrac><msub><mi>λ</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">L = \frac{\theta}{360^{\circ}}\lambda_g</annotation></semantics></math></span><p>The circuit model then adds the microstrip step discontinuities. The Momentum layout model includes conductor and dielectric losses.</p>
+<h2 id="simulated-performance">Simulated performance</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Model</th>
+					<th class="align-right">Passband insertion loss (dB)</th>
+					<th class="align-right">Passband return loss (dB)</th>
+					<th class="align-right">Stopband attenuation (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Lumped ladder</td>
+					<td class="align-right">0.020</td>
+					<td class="align-right">23.37</td>
+					<td class="align-right">29.15</td>
+			</tr>
+			<tr>
+					<td>Tuned microstrip circuit</td>
+					<td class="align-right">0.338</td>
+					<td class="align-right">22.22</td>
+					<td class="align-right">21.12</td>
+			</tr>
+			<tr>
+					<td>Momentum layout model</td>
+					<td class="align-right">1.520</td>
+					<td class="align-right">9.03</td>
+					<td class="align-right">30.36</td>
+			</tr>
+	</tbody>
+</table>
+<p>The lumped simulation meets all three loss targets. The tuned circuit model meets the return-loss target, while the layout simulation meets the stopband target. The presentation attributes the increase in loss in part to the narrow high-impedance lines.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-1_hu_752bd0a1622af630.webp 480w, /assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-1_hu_b7a57ceeff2f9ea1.webp 800w, /assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-1_hu_95fdb4a1defbc62f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-1.png" width="882" height="552" alt="Lumped-ladder transmission response plotted across the passband and stopband" loading="lazy" decoding="async">
+</picture><figcaption>Lumped-ladder transmission response plotted across the passband and stopband</figcaption></figure>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-2_hu_2ddfa5bbccba8d2f.webp 480w, /assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-2_hu_888b256ffa7948b8.webp 800w, /assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-2_hu_ae2ff9c31a06e531.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee414/ee414_design_01_stepped_impedance_lowpass_filter/figure-2.png" width="882" height="552" alt="Momentum layout-model transmission response with the passband and stopband markers" loading="lazy" decoding="async">
+</picture><figcaption>Momentum layout-model transmission response with the passband and stopband markers</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee414/EE_414_Design_Project_01_Presentation_Placzek.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-Ended Circular Waveguide Antenna · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="An open-ended circular waveguide with a probe feed, checked for impedance match, gain and beamwidth.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee615_design_00_circular_waveguide_antenna/">
+<meta property="og:description" content="An open-ended circular waveguide with a probe feed, checked for impedance match, gain and beamwidth.">
+<meta property="og:title" content="Open-Ended Circular Waveguide Antenna">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee615_design_00_circular_waveguide_antenna/">
+<meta name="keywords" content="rf, antenna">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee615/ee615_design_00_circular_waveguide_antenna/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Open-Ended Circular Waveguide Antenna</h1>
+
+<p class="lede">An open-ended circular waveguide with a probe feed, checked for impedance match, gain and beamwidth.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-615 — Antenna Theory and Design<br>
+<strong>Project:</strong> Design Project 00<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-05-08<br>
+<strong>Tools:</strong> MATLAB and HFSS</p>
+<p>The antenna uses an open circular aperture and a Type-N probe feed. The operating frequency lies between the calculated cutoffs of the first two circular-waveguide modes. The calculated guided wavelength sets the probe&rsquo;s spacing from the back short.</p>
+<h2 id="design-targets">Design targets</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Inner radius of the guide</td>
+					<td>42.5000 mm</td>
+			</tr>
+			<tr>
+					<td>Guide length</td>
+					<td>104.0000 mm</td>
+			</tr>
+			<tr>
+					<td>Operating frequency</td>
+					<td>2.6600 GHz</td>
+			</tr>
+			<tr>
+					<td>Mode window</td>
+					<td>Above the dominant-mode cutoff and below the next-mode cutoff</td>
+			</tr>
+			<tr>
+					<td>Input reflection at the operating frequency</td>
+					<td>At or below −25 dB</td>
+			</tr>
+			<tr>
+					<td>Frequency sweep</td>
+					<td>0.5 GHz on either side of the operating frequency</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="full-wave-results">Full-wave results</h2>
+<p>The simulated input reflection meets the target at the operating frequency. The H-plane beam is broader than the E-plane beam. The presentation relates that difference to the asymmetry introduced by the feed.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Simulated value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Input reflection at the operating frequency</td>
+					<td class="align-right">−32.3458 dB</td>
+			</tr>
+			<tr>
+					<td>Bandwidth at the −10 dB crossing</td>
+					<td class="align-right">320.0000 MHz</td>
+			</tr>
+			<tr>
+					<td>Forward gain</td>
+					<td class="align-right">8.8790 dB</td>
+			</tr>
+			<tr>
+					<td>E-plane beamwidth</td>
+					<td class="align-right">25.3327°</td>
+			</tr>
+			<tr>
+					<td>H-plane beamwidth</td>
+					<td class="align-right">72.1503°</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee615/ee615_design_00_circular_waveguide_antenna/figure-1_hu_622daf7817afa858.webp 480w, /assets/img/ee615/ee615_design_00_circular_waveguide_antenna/figure-1_hu_8049473706d7df9e.webp 800w, /assets/img/ee615/ee615_design_00_circular_waveguide_antenna/figure-1_hu_caa8a48e674553bb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee615/ee615_design_00_circular_waveguide_antenna/figure-1.png" width="939" height="567" alt="Simulated E-plane gain traces from the circular waveguide antenna" loading="lazy" decoding="async">
+</picture><figcaption>Simulated E-plane gain traces from the circular waveguide antenna</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee615/EE_615_Design_Project_00_Placzek_Presentation.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

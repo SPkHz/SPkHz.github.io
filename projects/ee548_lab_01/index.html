@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Beam Quality (M²) Measurements for Single-Mode and Multimode Fiber · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="ISO 11146 beam-quality comparison of single-mode (1550 nm) vs. multimode (850 nm) propagation through optical fiber.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_lab_01/">
+<meta property="og:description" content="ISO 11146 beam-quality comparison of single-mode (1550 nm) vs. multimode (850 nm) propagation through optical fiber.">
+<meta property="og:title" content="Laser Beam Quality (M²) Measurements for Single-Mode and Multimode Fiber">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_lab_01/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/lab-01/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Laser Beam Quality (M²) Measurements for Single-Mode and Multimode Fiber</h1>
+
+<p class="lede">ISO 11146 beam-quality comparison of single-mode (1550 nm) vs. multimode (850 nm) propagation through optical fiber.</p>
+
+
+<p><strong>Course:</strong> EE-548 Silicon Photonics<br>
+<strong>Lab:</strong> 01 (Assigned <strong>2025-09-03</strong>)<br>
+<strong>Measurement date (instrument export):</strong> 2025-09-12</p>
+<hr>
+<h2 id="overview">Overview</h2>
+<p>This lab characterizes <strong>laser beam quality</strong> using the <strong>beam propagation ratio</strong> (beam quality factor) <strong>M²</strong>, following the measurement conventions of <strong>ISO 11146</strong>. Two fiber-coupled configurations were compared:</p>
+<ul>
+<li><strong>Setup A (Single-mode behavior):</strong> 1550 nm light launched into a fiber designed to be single-mode at 1550 nm.</li>
+<li><strong>Setup B (Multimode behavior):</strong> 850 nm light launched into a <strong>polarization-maintaining (PM) fiber</strong> with a cutoff wavelength near <strong>1250 nm</strong>, so 850 nm propagation supports multiple spatial modes.</li>
+</ul>
+<p>The core idea: a nearly ideal Gaussian beam has <strong>M² ≈ 1</strong>, while multimode content and spatial distortion increase <strong>M²</strong>, widen the divergence, and distort the beam profile.</p>
+<blockquote>
+<p><strong>Key takeaway:</strong> At 1550 nm, the output beam remained near-Gaussian (<strong>M² ~ 1.03–1.04</strong>). At 850 nm, multimode propagation degraded beam quality, producing a strongly <strong>asymmetric</strong> beam with <strong>Mx² ≈ 1.82</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="theory">Theory</h2>
+<h3 id="gaussian-beam-propagation">Gaussian beam propagation</h3>
+<p>For an ideal Gaussian beam, the beam radius (1/e² intensity radius) varies with propagation distance as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>W</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>+</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub></mrow><msub><mi>z</mi><mi>R</mi></msub></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+W(z) = W_0\sqrt{1 + \left(\frac{z - z_0}{z_R}\right)^2}
+</annotation></semantics></math></span><p>where:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">W_0</annotation></semantics></math></span> is the <strong>beam waist radius</strong> (minimum spot size),</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">z_0</annotation></semantics></math></span> is the <strong>waist location</strong>,</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">z_R</annotation></semantics></math></span> is the <strong>Rayleigh length</strong>.</li>
+</ul>
+<h3 id="beam-quality-factor-m">Beam quality factor (M²)</h3>
+<p>Real beams deviate from the ideal Gaussian. <strong>M²</strong> quantifies this deviation:</p>
+<ul>
+<li><strong>M² = 1</strong>: ideal TEM<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow></mrow><mn>00</mn></msub></mrow><annotation encoding="application/x-tex">_{00}</annotation></semantics></math></span> Gaussian beam</li>
+<li><strong>M² &gt; 1</strong>: increased divergence and/or non-Gaussian spatial structure</li>
+</ul>
+<p>In practice (per ISO 11146), M² is determined from measured beam diameters through the focus by fitting the propagation trend and extracting waist size and divergence.</p>
+<hr>
+<h2 id="experimental-setup">Experimental setup</h2>
+<p>Two optical bench configurations were measured with a <strong>Thorlabs BP209</strong> beam profiler on a translation stage, sampling beam diameters through the focus.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/experiment-schematic_hu_d9998de64944f58a.webp 480w, /assets/img/ee548/lab-01/experiment-schematic_hu_3196d33d8ef635aa.webp 800w, /assets/img/ee548/lab-01/experiment-schematic_hu_8180c6b8c334c0d6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/experiment-schematic.png" width="2160" height="756" alt="Experimental schematic for Setup A and Setup B (fiber-collimated beam, focusing lens, and translation-stage beam profiler)." loading="eager" decoding="async">
+    </picture><figcaption>Experimental schematic for Setup A and Setup B (fiber-collimated beam, focusing lens, and translation-stage beam profiler).</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Clean schematic (programmatically generated) matching the bench workflow used for ISO 11146-style M² acquisition.
+</div>
+<hr>
+<h2 id="procedure-iso-11146-style-workflow">Procedure (ISO 11146-style workflow)</h2>
+<p>The acquisition sequence followed the ISO 11146 idea of measuring beam diameters through a focus and fitting the propagation trend:</p>
+<ol>
+<li><strong>Align</strong> the fiber-coupled laser source on kinematic mounts.</li>
+<li><strong>Collimate</strong> the output using a fiber collimator.</li>
+<li>Capture a <strong>reference</strong> beam image (no focusing lens) to confirm alignment and centering.</li>
+<li>Install the <strong>focusing lens</strong> (magnetic mount) to create a waist within the translation range.</li>
+<li>Translate the beam profiler along <strong>z</strong> and record beam diameters at multiple positions spanning the focus and the surrounding Rayleigh region.</li>
+<li>Use the instrument software fit to estimate <strong>waist diameter</strong>, <strong>waist location</strong>, <strong>Rayleigh length</strong>, <strong>divergence</strong>, and <strong>M²</strong>.</li>
+</ol>
+<p><strong>Beam diameter definition:</strong> Thorlabs “Beam Width Clip (1/e²)” was used for the beam diameter values exported in the CSV files.</p>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="summary-table-from-thorlabs-beam-m-export">Summary table (from Thorlabs Beam M² export)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Setup A (1550 nm, single-mode)</th>
+					<th class="align-right">Setup B (850 nm, multimode)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Wavelength</td>
+					<td class="align-right">1550 nm</td>
+					<td class="align-right">850 nm</td>
+			</tr>
+			<tr>
+					<td>Beam quality (Mx², My²)</td>
+					<td class="align-right">1.04, 1.03</td>
+					<td class="align-right">1.82, 1.05</td>
+			</tr>
+			<tr>
+					<td>Mean M²</td>
+					<td class="align-right">1.03</td>
+					<td class="align-right">1.44</td>
+			</tr>
+			<tr>
+					<td>Waist diameter (X, Y)</td>
+					<td class="align-right">234 µm, 231 µm</td>
+					<td class="align-right">175 µm, 133 µm</td>
+			</tr>
+			<tr>
+					<td>Rayleigh length (X, Y)</td>
+					<td class="align-right">26.64 mm, 26.36 mm</td>
+					<td class="align-right">15.58 mm, 15.67 mm</td>
+			</tr>
+			<tr>
+					<td>Waist position (X, Y)</td>
+					<td class="align-right">123.29 mm, 122.99 mm</td>
+					<td class="align-right">52.80 mm, 52.07 mm</td>
+			</tr>
+			<tr>
+					<td>Divergence (X, Y)</td>
+					<td class="align-right">8.78 mrad, 8.78 mrad</td>
+					<td class="align-right">11.25 mrad, 8.51 mrad</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/m2-comparison_hu_a06f28b480643fe7.webp 480w, /assets/img/ee548/lab-01/m2-comparison_hu_ef83fcd8d77fc064.webp 800w, /assets/img/ee548/lab-01/m2-comparison_hu_a68757532b6f8d8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/m2-comparison.png" width="1440" height="810" alt="M² comparison across X and Y axes for single-mode vs multimode cases." loading="lazy" decoding="async">
+    </picture><figcaption>M² comparison across X and Y axes for single-mode vs multimode cases.</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Beam-quality factor comparison. The multimode case shows a pronounced axis-dependent degradation.
+</div>
+<hr>
+<h2 id="beam-diameter-vs-propagation-distance">Beam diameter vs. propagation distance</h2>
+<p>The plots below were regenerated directly from the exported <strong>BEAM DIAMETERS</strong> section of the Thorlabs data files (beam diameter measured using a 1/e² clip method). A Gaussian-beam-style fit curve is overlaid using the exported Rayleigh length and waist location.</p>
+<div class="row">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/setup-a-beam-diameter_hu_c490b91f4b233534.webp 480w, /assets/img/ee548/lab-01/setup-a-beam-diameter_hu_10f140c368f169ea.webp 800w, /assets/img/ee548/lab-01/setup-a-beam-diameter_hu_5b862621e475e676.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/setup-a-beam-diameter.png" width="1800" height="900" alt="Setup A beam diameter vs. z (X and Y)." loading="lazy" decoding="async">
+    </picture><figcaption>Setup A beam diameter vs. z (X and Y).</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/setup-b-beam-diameter_hu_1c083fd887fb9fcd.webp 480w, /assets/img/ee548/lab-01/setup-b-beam-diameter_hu_672c17c7f2ef3f58.webp 800w, /assets/img/ee548/lab-01/setup-b-beam-diameter_hu_e1968bcc8de7acf9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/setup-b-beam-diameter.png" width="1800" height="900" alt="Setup B beam diameter vs. z (X and Y)." loading="lazy" decoding="async">
+    </picture><figcaption>Setup B beam diameter vs. z (X and Y).</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Setup A maintains near-symmetric propagation about the focus. Setup B shows significant axis asymmetry and faster divergence.
+</div>
+<hr>
+<h2 id="beam-profiles">Beam profiles</h2>
+<p>The multimode case not only increases M², but also distorts the transverse intensity distribution.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-5 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/beam-profile-setup-a_hu_87daa8839e251ac4.webp 480w, /assets/img/ee548/lab-01/beam-profile-setup-a_hu_1a6d04da1e2864f0.webp 800w, /assets/img/ee548/lab-01/beam-profile-setup-a_hu_95a5c9dfd69c6d15.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/beam-profile-setup-a.png" width="944" height="1106" alt="Single-mode output (1550 nm): approximately Gaussian." loading="lazy" decoding="async">
+    </picture><figcaption>Single-mode output (1550 nm): approximately Gaussian.</figcaption></figure>
+  </div>
+  <div class="col-sm-5 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/beam-profile-setup-b_hu_c2090cc9e209b579.webp 480w, /assets/img/ee548/lab-01/beam-profile-setup-b_hu_f9eec64945699c87.webp 800w, /assets/img/ee548/lab-01/beam-profile-setup-b_hu_8759cbfb0eb4210b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/beam-profile-setup-b.png" width="956" height="1106" alt="Multimode output (850 nm): distorted / lobe-like structure." loading="lazy" decoding="async">
+    </picture><figcaption>Multimode output (850 nm): distorted / lobe-like structure.</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Cropped transverse beam maps (right-hand panels) from the lab instrument export. The multimode condition exhibits a visibly non-Gaussian profile.
+</div>
+<hr>
+<h2 id="full-instrument-exports-for-reference">Full instrument exports (for reference)</h2>
+<div class="row">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/setup-a-results_hu_fafec9c014f77bc0.webp 480w, /assets/img/ee548/lab-01/setup-a-results_hu_7c0cad87d91f3695.webp 800w, /assets/img/ee548/lab-01/setup-a-results_hu_1803dc5be5616d57.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/setup-a-results.png" width="2049" height="1418" alt="Setup A: full Thorlabs export view (1550 nm)." loading="lazy" decoding="async">
+    </picture><figcaption>Setup A: full Thorlabs export view (1550 nm).</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-01/setup-b-results_hu_2822283669c6a60.webp 480w, /assets/img/ee548/lab-01/setup-b-results_hu_42a7ce27d35e5bad.webp 800w, /assets/img/ee548/lab-01/setup-b-results_hu_ae6eea756fc660f6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-01/setup-b-results.png" width="2073" height="1418" alt="Setup B: full Thorlabs export view (850 nm)." loading="lazy" decoding="async">
+    </picture><figcaption>Setup B: full Thorlabs export view (850 nm).</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Full screenshots from the instrument export (included as non-handwritten images). These contain both the beam-diameter fit view and the transverse beam map.
+</div>
+<hr>
+<h2 id="discussion">Discussion</h2>
+<h3 id="single-mode-vs-multimode-propagation">Single-mode vs. multimode propagation</h3>
+<ul>
+<li>In <strong>Setup A</strong>, the fiber supports primarily the fundamental spatial mode at 1550 nm, producing a near-Gaussian output with <strong>M² ≈ 1.03–1.04</strong>.</li>
+<li>In <strong>Setup B</strong>, operating far below the PM fiber cutoff (850 nm vs ~1250 nm cutoff) increases the normalized modal parameter and allows <strong>multiple transverse modes</strong> to propagate.</li>
+</ul>
+<p>The measured consequence is a higher beam propagation ratio, especially in the <strong>X axis</strong> where <strong>Mx² ≈ 1.82</strong>, along with a larger divergence.</p>
+<h3 id="why-the-distortion-is-asymmetric-in-setup-b">Why the distortion is asymmetric in Setup B</h3>
+<p>The strong difference between <strong>Mx²</strong> and <strong>My²</strong> is consistent with a PM fiber’s internal stress structure (stress rods) creating an <strong>anisotropic index profile</strong>. Below cutoff, multiple modes can propagate and couple differently along each principal axis, leading to:</p>
+<ul>
+<li>unequal waist diameters (175 µm vs 133 µm),</li>
+<li>unequal divergences (11.25 mrad vs 8.51 mrad),</li>
+<li>a non-Gaussian / multi-lobed intensity map.</li>
+</ul>
+<hr>
+<h2 id="sources-of-error">Sources of error</h2>
+<ol>
+<li><strong>Launch and alignment sensitivity:</strong> small coupling changes can alter mode excitation, especially for the multimode case.</li>
+<li><strong>Stage positioning accuracy:</strong> z-axis offsets shift the inferred waist location <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">z_0</annotation></semantics></math></span>.</li>
+<li><strong>Ambient vibration / air currents:</strong> can introduce centroid jitter during acquisition.</li>
+<li><strong>Power stability and camera noise:</strong> impacts diameter estimation at low signal levels.</li>
+</ol>
+<hr>
+<h2 id="references">References</h2>
+<ol>
+<li>ISO 11146-1:2005 — <em>Test methods for laser beam widths, divergence angles and beam propagation ratios</em>.</li>
+<li>A. E. Siegman, “How to (Maybe) Measure Laser Beam Quality,” <em>OSA TOPS Vol. 17</em>, 1998.</li>
+<li>G. P. Agrawal, <em>Fiber-Optic Communication Systems</em>, 4th ed., Wiley, 2010.</li>
+<li>B. E. A. Saleh and M. C. Teich, <em>Fundamentals of Photonics</em>, 3rd ed., Wiley, 2019.</li>
+</ol>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

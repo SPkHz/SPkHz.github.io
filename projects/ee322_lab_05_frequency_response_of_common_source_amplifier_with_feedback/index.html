@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency Response Analysis of a Common-Source Amplifier with Feedback · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Measured Bode magnitude/phase, −3 dB bandwidth, and gain-bandwidth product for a drain-to-gate feedback common-source MOSFET amplifier (ALD1105).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_05_frequency_response_of_common_source_amplifier_with_feedback/">
+<meta property="og:description" content="Measured Bode magnitude/phase, −3 dB bandwidth, and gain-bandwidth product for a drain-to-gate feedback common-source MOSFET amplifier (ALD1105).">
+<meta property="og:title" content="Frequency Response Analysis of a Common-Source Amplifier with Feedback">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_05_frequency_response_of_common_source_amplifier_with_feedback/">
+<meta name="keywords" content="common-source amplifier, drain-to-gate feedback, bode magnitude, -3db bandwidth, gain-bandwidth product, ald1105, ltspice, bench measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-05/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Frequency Response Analysis of a Common-Source Amplifier with Feedback</h1>
+
+<p class="lede">Measured Bode magnitude/phase, −3 dB bandwidth, and gain-bandwidth product for a drain-to-gate feedback common-source MOSFET amplifier (ALD1105).</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#circuit">Circuit</a>
+      <ul>
+        <li><a href="#key-parameters">Key parameters</a></li>
+      </ul>
+    </li>
+    <li><a href="#measurement-workflow">Measurement workflow</a>
+      <ul>
+        <li><a href="#dc-operating-point">DC operating point</a></li>
+        <li><a href="#ac--frequency-response-measurement">AC / frequency-response measurement</a></li>
+      </ul>
+    </li>
+    <li><a href="#data-processing">Data processing</a>
+      <ul>
+        <li><a href="#phase-correction">Phase correction</a></li>
+        <li><a href="#3-db-cutoffs">−3 dB cutoffs</a></li>
+      </ul>
+    </li>
+    <li><a href="#results">Results</a>
+      <ul>
+        <li><a href="#measured-magnitude-and-phase">Measured magnitude and phase</a></li>
+        <li><a href="#extracted-metrics-measured">Extracted metrics (measured)</a></li>
+      </ul>
+    </li>
+    <li><a href="#discussion">Discussion</a>
+      <ul>
+        <li><a href="#feedback-set-gain-ideal-expectation">Feedback-set gain (ideal expectation)</a></li>
+        <li><a href="#bandwidth-and-phase-behavior">Bandwidth and phase behavior</a></li>
+      </ul>
+    </li>
+    <li><a href="#files">Files</a></li>
+    <li><a href="#reproducibility-notes">Reproducibility notes</a></li>
+  </ul>
+</nav></nav>
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 05 &ndash; Frequency Response Analysis of a Common-Source Amplifier with Feedback</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-03-18</li>
+<li><strong>Tools:</strong> Bench measurement (oscilloscope + function generator) • LTspice • Python</li>
+</ul>
+<hr>
+<h2 id="objectives">Objectives</h2>
+<ol>
+<li>Modify the common-source amplifier (from Lab 04) by adding <strong>drain-to-gate negative feedback</strong>.</li>
+<li>Adjust the bias network so the circuit operates at the specified DC current (handout target: <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>T</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow><annotation encoding="application/x-tex">I_{Total}=1\,\mathrm{mA}</annotation></semantics></math></span></strong>).</li>
+<li>Measure the amplifier’s frequency response and extract:
+<ul>
+<li>midband gain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|G_v(\mathrm{mid})|</annotation></semantics></math></span></li>
+<li>cutoff frequencies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span></li>
+<li>bandwidth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">BW</annotation></semantics></math></span></li>
+<li>gain-bandwidth product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>B</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">GBP</annotation></semantics></math></span></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="circuit">Circuit</h2>
+<div class="row">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-05/circuit_schematic_hu_bc4b05eab14d3bb3.webp 480w, /assets/img/ee322/lab-05/circuit_schematic_hu_a23493ad157cb9f9.webp 800w, /assets/img/ee322/lab-05/circuit_schematic_hu_9d2981b4fce6d76b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-05/circuit_schematic.png" width="1081" height="895" alt="Lab 05 circuit: common-source amplifier with drain-to-gate feedback" loading="eager" decoding="async">
+    </picture><figcaption>Lab 05 circuit: common-source amplifier with drain-to-gate feedback</figcaption></figure>
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-05/ald1105_pinout_hu_a521f28bdb97a470.webp 480w, /assets/img/ee322/lab-05/ald1105_pinout_hu_1480fa1c4609a0ef.webp 800w, /assets/img/ee322/lab-05/ald1105_pinout_hu_ac5c12a6d0e780d7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-05/ald1105_pinout.png" width="1423" height="476" alt="ALD1105 pinout and internal device mapping" loading="eager" decoding="async">
+    </picture><figcaption>ALD1105 pinout and internal device mapping</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The feedback resistor <code>R<sub>F</sub></code> returns a portion of the output voltage to the MOSFET gate node, implementing negative feedback.
+</div>
+<h3 id="key-parameters">Key parameters</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{DD}</annotation></semantics></math></span></td>
+					<td class="align-right">10 V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">R_F</annotation></semantics></math></span></td>
+					<td class="align-right">330 kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{sig}</annotation></semantics></math></span></td>
+					<td class="align-right">100 kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> (potentiometer)</td>
+					<td class="align-right">25 kΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">R_L</annotation></semantics></math></span> (probe)</td>
+					<td class="align-right">10 MΩ</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">C_B</annotation></semantics></math></span></td>
+					<td class="align-right">0.022 µF</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C_1</annotation></semantics></math></span></td>
+					<td class="align-right">10 pF</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C_2</annotation></semantics></math></span></td>
+					<td class="align-right">3.3 pF</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">C_3</annotation></semantics></math></span> (probe)</td>
+					<td class="align-right">22 pF + 15 pF</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">C_4</annotation></semantics></math></span></td>
+					<td class="align-right">3.3 pF</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">C_5</annotation></semantics></math></span></td>
+					<td class="align-right">22 pF</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="measurement-workflow">Measurement workflow</h2>
+<h3 id="dc-operating-point">DC operating point</h3>
+<p>Per the handout, the potentiometer was adjusted to set the total current to approximately <strong>1 mA</strong>, then node voltages/currents were recorded.</p>
+<h3 id="ac--frequency-response-measurement">AC / frequency-response measurement</h3>
+<ul>
+<li>Instrument method: oscilloscope frequency-response / Bode function (input on <strong>C1</strong>, output on <strong>C2</strong>).</li>
+<li>Sweep range (exported dataset): <strong>10 Hz → 1 MHz</strong>.</li>
+<li>Input amplitude in the exported dataset: <strong>100 mVpp</strong>.</li>
+</ul>
+<hr>
+<h2 id="data-processing">Data processing</h2>
+<h3 id="phase-correction">Phase correction</h3>
+<p>The oscilloscope export reports phase in a <strong>0° to 360°</strong> format. For standard Bode interpretation of an inverting amplifier (phase near <strong>−180°</strong> in the midband), the plotted phase was shifted by <strong>−360°</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ϕ</mi><mrow><mi>p</mi><mi>l</mi><mi>o</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ϕ</mi><mrow><mi>e</mi><mi>x</mi><mi>p</mi><mi>o</mi><mi>r</mi><mi>t</mi></mrow></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>−</mo><msup><mn>360</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">
+\phi_{plot}(f)=\phi_{export}(f)-360^\circ
+</annotation></semantics></math></span><h3 id="3-db-cutoffs">−3 dB cutoffs</h3>
+<ul>
+<li>Midband gain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|G_v(\mathrm{mid})|</annotation></semantics></math></span> was computed as the <strong>average gain from 1 kHz to 10 kHz</strong>.</li>
+<li>The −3 dB cutoff frequencies were found by interpolating the gain crossings of:</li>
+</ul>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mrow><mi>d</mi><mi>B</mi></mrow></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>G</mi><mrow><mi>d</mi><mi>B</mi></mrow></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo><mo>−</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">
+G_{dB}(f)=G_{dB}(\mathrm{mid})-3\,\mathrm{dB}
+</annotation></semantics></math></span><hr>
+<h2 id="results">Results</h2>
+<h3 id="measured-magnitude-and-phase">Measured magnitude and phase</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-05/bode_gain_phase_measured_hu_525c5661c072145d.webp 480w, /assets/img/ee322/lab-05/bode_gain_phase_measured_hu_54c79b366f925552.webp 800w, /assets/img/ee322/lab-05/bode_gain_phase_measured_hu_4a3b269f886aa2a6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-05/bode_gain_phase_measured.png" width="1200" height="900" alt="Measured Bode magnitude and phase (phase shifted by −360°)" loading="eager" decoding="async">
+    </picture><figcaption>Measured Bode magnitude and phase (phase shifted by −360°)</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-05/bode_gain_measured_hu_c4c055f1bb8fb9e5.webp 480w, /assets/img/ee322/lab-05/bode_gain_measured_hu_6bd339b820445525.webp 800w, /assets/img/ee322/lab-05/bode_gain_measured_hu_c01745eb61e1d670.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-05/bode_gain_measured.png" width="1200" height="720" alt="Measured Bode magnitude with midband, −3 dB level, and ideal feedback-gain reference" loading="lazy" decoding="async">
+    </picture><figcaption>Measured Bode magnitude with midband, −3 dB level, and ideal feedback-gain reference</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-05/bode_phase_measured_hu_7b7084a89cd08a0b.webp 480w, /assets/img/ee322/lab-05/bode_phase_measured_hu_53a35868cc6b3e70.webp 800w, /assets/img/ee322/lab-05/bode_phase_measured_hu_6e9a3830e1676149.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-05/bode_phase_measured.png" width="1200" height="720" alt="Measured Bode phase (shifted by −360°) with −180° reference" loading="lazy" decoding="async">
+    </picture><figcaption>Measured Bode phase (shifted by −360°) with −180° reference</figcaption></figure>
+  </div>
+</div>
+<h3 id="extracted-metrics-measured">Extracted metrics (measured)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Measured value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | G_v(\mathrm{mid}) | </annotation></semantics></math></span> (V/V)</td>
+					<td class="align-right">3.05 V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | G_v(\mathrm{mid}) | </annotation></semantics></math></span> (dB)</td>
+					<td class="align-right">9.67 dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span></td>
+					<td class="align-right">79.8 Hz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span></td>
+					<td class="align-right">71.8 kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>W</mi><mo>=</mo><msub><mi>f</mi><mi>H</mi></msub><mo>−</mo><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">BW = f_H - f_L</annotation></semantics></math></span></td>
+					<td class="align-right">71.7 kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mi>B</mi><mi>P</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>⋅</mo><mi>B</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">GBP = | G_v(\mathrm{mid}) | \cdot BW</annotation></semantics></math></span></td>
+					<td class="align-right">218 kHz</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="discussion">Discussion</h2>
+<h3 id="feedback-set-gain-ideal-expectation">Feedback-set gain (ideal expectation)</h3>
+<p>With drain-to-gate feedback and a large gate impedance, the closed-loop midband gain is approximately set by the resistor ratio:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mi mathvariant="normal">∣</mi><mo>≈</mo><mfrac><msub><mi>R</mi><mi>F</mi></msub><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">
+|G_v| \approx \frac{R_F}{R_{sig}}
+</annotation></semantics></math></span><p>Using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>F</mi></msub><mo>=</mo><mn>330</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_F = 330\,\mathrm{k\Omega}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mrow><annotation encoding="application/x-tex">R_{sig}=100\,\mathrm{k\Omega}</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><msub><mi mathvariant="normal">∣</mi><mrow><mi>i</mi><mi>d</mi><mi>e</mi><mi>a</mi><mi>l</mi></mrow></msub><mo>=</mo><mn>3.3</mn><mtext>  </mtext><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">V</mi></mrow><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mn>20</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mo stretchy="false">(</mo><mn>3.3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>10.37</mn><mtext> </mtext><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">B</mi></mrow></mrow><annotation encoding="application/x-tex">
+|G_v|_{ideal} = 3.3\;\mathrm{V/V} \;\Rightarrow\; 20\log_{10}(3.3)=10.37\,\mathrm{dB}
+</annotation></semantics></math></span><p>The measured midband gain (9.67 dB) is slightly lower than this ideal estimate, which is consistent with:</p>
+<ul>
+<li>finite open-loop gain of the MOSFET stage,</li>
+<li>device variation and bias-point sensitivity,</li>
+<li>loading and parasitic capacitances (including the probe model capacitance in the handout).</li>
+</ul>
+<h3 id="bandwidth-and-phase-behavior">Bandwidth and phase behavior</h3>
+<ul>
+<li>The response is effectively <strong>band-pass</strong> over the sweep range: low-frequency rise (coupling/bypass caps), midband plateau, and high-frequency roll-off.</li>
+<li>The midband phase is near <strong>−180°</strong>, consistent with an <strong>inverting</strong> common-source stage.</li>
+</ul>
+<hr>
+<h2 id="files">Files</h2>
+<p>All figures and supporting files are intended to live under:</p>
+<ul>
+<li><code>assets/img/ee322/lab-05/</code></li>
+</ul>
+<p>Included in the provided asset pack:</p>
+<ul>
+<li>Plots (generated from the exported CSV):
+<ul>
+<li><code>bode_gain_measured.png</code></li>
+<li><code>bode_phase_measured.png</code></li>
+<li><code>bode_gain_phase_measured.png</code></li>
+</ul>
+</li>
+<li>Circuit / device figures:
+<ul>
+<li><code>circuit_schematic.png</code></li>
+<li><code>ald1105_pinout.png</code></li>
+</ul>
+</li>
+<li>Raw data:
+<ul>
+<li><code>data/Lab_05_Bode_Phase.CSV</code></li>
+<li><code>data/Lab_05_WFM02.CSV</code></li>
+<li><code>data/LAB5IM01.CSV</code></li>
+</ul>
+</li>
+<li>PDFs:
+<ul>
+<li><code>docs/EE322_Lab_5.pdf</code> (handout)</li>
+<li><code>docs/EE322_Lab_5_with_Bode.pdf</code> (notebook copy with plots)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<p>If re-processing the Bode export in Python, the main steps are:</p>
+<ol>
+<li>Load the CSV.</li>
+<li>Compute midband gain from a flat region (here: 1–10 kHz).</li>
+<li>Interpolate the −3 dB crossings for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span>.</li>
+<li>Shift phase by −360° (or unwrap) if the instrument exports phase in 0–360°.</li>
+</ol>
+<details>
+  <summary><b>Minimal Python snippet</b> (click to expand)</summary>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&#34;Lab_05_Bode_Phase.CSV&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">f</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&#34;Frequency in Hz&#34;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">g_db</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&#34;Gain in dB&#34;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">phase</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&#34;Phase in °&#34;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="mi">360</span>  <span class="c1"># phase correction</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># midband (example): average 1 kHz to 10 kHz</span>
+</span></span><span class="line"><span class="cl"><span class="n">mid_mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span> <span class="o">&gt;=</span> <span class="mf">1e3</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">f</span> <span class="o">&lt;=</span> <span class="mf">1e4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">mid_db</span> <span class="o">=</span> <span class="n">g_db</span><span class="p">[</span><span class="n">mid_mask</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">lvl</span> <span class="o">=</span> <span class="n">mid_db</span> <span class="o">-</span> <span class="mi">3</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># find -3 dB crossings and linearly interpolate</span>
+</span></span><span class="line"><span class="cl"><span class="n">idx_l</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g_db</span> <span class="o">&gt;=</span> <span class="n">lvl</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">fl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">lvl</span><span class="p">,</span> <span class="p">[</span><span class="n">g_db</span><span class="p">[</span><span class="n">idx_l</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">g_db</span><span class="p">[</span><span class="n">idx_l</span><span class="p">]],</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="n">idx_l</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">idx_l</span><span class="p">]])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">idx_r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">g_db</span> <span class="o">&gt;=</span> <span class="n">lvl</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="n">fh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">lvl</span><span class="p">,</span> <span class="p">[</span><span class="n">g_db</span><span class="p">[</span><span class="n">idx_r</span><span class="p">],</span> <span class="n">g_db</span><span class="p">[</span><span class="n">idx_r</span><span class="o">+</span><span class="mi">1</span><span class="p">]],</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="n">idx_r</span><span class="p">],</span> <span class="n">f</span><span class="p">[</span><span class="n">idx_r</span><span class="o">+</span><span class="mi">1</span><span class="p">]])</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">bw</span> <span class="o">=</span> <span class="n">fh</span> <span class="o">-</span> <span class="n">fl</span>
+</span></span><span class="line"><span class="cl"><span class="n">mid_vv</span> <span class="o">=</span> <span class="mi">10</span><span class="o">**</span><span class="p">(</span><span class="n">mid_db</span><span class="o">/</span><span class="mi">20</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">gbp</span> <span class="o">=</span> <span class="n">mid_vv</span> <span class="o">*</span> <span class="n">bw</span>
+</span></span></code></pre></div></details>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

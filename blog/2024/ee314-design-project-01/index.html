@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHz Transmission-Line Matching Networks with ADS and Microstrip Layout · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Electrical engineering portfolio showcasing design projects, coursework, and research in RF wireless power transfer systems, analog, mixed-signal design, SDR signal processing, and measurement-driven project work.">
+<link rel="canonical" href="https://spkhz.github.io/blog/2024/ee314-design-project-01/">
+
+<meta property="og:title" content="GHz Transmission-Line Matching Networks with ADS and Microstrip Layout">
+<meta property="og:url" content="https://spkhz.github.io/blog/2024/ee314-design-project-01/">
+<meta name="keywords" content="rf, microwave, transmission-lines, impedance-matching, smith-chart, microstrip, s-parameters, ads">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee314/Shunt_Stub_Soln_1_OC_Plots.JPG">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>GHz Transmission-Line Matching Networks with ADS and Microstrip Layout</h1>
+
+<p class="byline">Created on <time datetime="2024-11-18T09:00:00-05:00">November 18, 2024</time>
+</p>
+<p class="tags"><a href="/blog/2024/">2024</a>
+ <a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/transmission-lines/">transmission-lines</a> <a href="/blog/tag/impedance-matching/">impedance-matching</a> <a href="/blog/tag/smith-chart/">smith-chart</a> <a href="/blog/tag/microstrip/">microstrip</a> <a href="/blog/tag/s-parameters/">s-parameters</a> <a href="/blog/tag/ads/">ads</a>
+ <a href="/blog/category/coursework/">coursework</a></p>
+
+
+<p>I’ve published my <strong>EE-314 (Electromagnetic Fields and Waves)</strong> final design project: <strong>Millimeter-Wave Impedance Matching Network Designs</strong>.</p>
+<p>This project implements and verifies <strong>two canonical transmission-line impedance matching topologies</strong> in <strong>Keysight ADS</strong>—first as <strong>ideal TL models</strong>, then as <strong>realistic microstrip implementations</strong> using a defined substrate stackup and <strong>layout-level validation</strong>.</p>
+<hr>
+<h2 id="scope">Scope</h2>
+<p>Two matching network families were designed for a GHz-range target and evaluated over a wideband sweep (on the order of a <strong>3.5–4.5 GHz</strong> span in the provided schematics):</p>
+<ol>
+<li><strong>Single shunt-stub matching</strong>
+<ul>
+<li>Multiple valid Smith-chart solutions (alternative stub types and placements)</li>
+<li>Implemented with <strong>open-circuit</strong> and <strong>short-circuit</strong> stub variants</li>
+</ul>
+</li>
+<li><strong>Quarter-wave transformer (λ/4) matching</strong>
+<ul>
+<li>Implemented using standard impedance-transformer synthesis</li>
+<li>Includes <strong>short/long electrical-length</strong> alternatives</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="methodology-and-verification">Methodology and verification</h2>
+<ul>
+<li><strong>Smith chart synthesis</strong>
+<ul>
+<li>Determined required electrical lengths and characteristic impedances to achieve target match</li>
+</ul>
+</li>
+<li><strong>S-parameter simulation in ADS</strong>
+<ul>
+<li>Verified input match/return loss behavior across frequency for each topology</li>
+</ul>
+</li>
+<li><strong>Microstrip realization</strong>
+<ul>
+<li>Converted TL electrical parameters into physical microstrip dimensions using the given substrate definition</li>
+</ul>
+</li>
+<li><strong>Layout verification</strong>
+<ul>
+<li>Confirmed realizable geometry, correct connectivity, and consistent port definitions</li>
+<li>Re-simulated the physical implementation to compare against the ideal TL baseline (capturing loss/dispersion effects)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="repository-contents">Repository contents</h2>
+<ul>
+<li>Final submitted report (PDF)</li>
+<li>ADS workspaces (ideal TL + microstrip + layout)</li>
+<li>Exported schematics, plots, and layout screenshots</li>
+<li>Smith-chart scans and handwritten derivations</li>
+</ul>
+
+</article>
+
+<nav class="related" aria-label="Related articles"><h2>Related articles</h2>
+<ul>
+<li><a href="/blog/2025/ee456-design-project-05/">Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</a></li>
+<li><a href="/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/">Optimized Silicon Solar Cell Design</a></li>
+<li><a href="/blog/2025/ee322-final-lab-portfolio-detailed-announcement/">Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</a></li>
+<li><a href="/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/">Single-Phase H-Bridge Inverter Analysis</a></li>
+<li><a href="/blog/2025/ee302-design-project-01/">Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</a></li></ul></nav>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

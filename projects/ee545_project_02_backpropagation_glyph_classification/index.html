@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE-545 Project 02: Backpropagation Glyph Classification · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Backpropagation-trained MLP (MATLAB patternnet) for 12×10 glyph classification across letters, fonts, and letter&#43;font pairs; robustness to bit-flip and replacement noise.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee545_project_02_backpropagation_glyph_classification/">
+<meta property="og:description" content="Backpropagation-trained MLP (MATLAB patternnet) for 12×10 glyph classification across letters, fonts, and letter&#43;font pairs; robustness to bit-flip and replacement noise.">
+<meta property="og:title" content="EE-545 Project 02: Backpropagation Glyph Classification">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee545_project_02_backpropagation_glyph_classification/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee545/project-02/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>EE-545 Project 02: Backpropagation Glyph Classification</h1>
+
+<p class="lede">Backpropagation-trained MLP (MATLAB patternnet) for 12×10 glyph classification across letters, fonts, and letter&#43;font pairs; robustness to bit-flip and replacement noise.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p>This project implements a <strong>multi-layer perceptron (MLP)</strong> trained via <strong>backpropagation</strong> to classify small <strong>binary glyph bitmaps</strong>.<br>
+The dataset consists of <strong>21 total samples</strong> (<strong>7 letters × 3 fonts</strong>), where each glyph is a <strong>12×10</strong> character grid flattened into a <strong>120-dimensional</strong> feature vector.</p>
+<p><strong>Course:</strong> EE-545 – Neural Networks / Deep Learning<br>
+<strong>Project:</strong> 02 (dated <strong>2025-11-17</strong>)<br>
+<strong>Tools:</strong> MATLAB (Deep Learning / Neural Network Toolbox), custom MATLAB utilities for preprocessing + evaluation<br>
+<strong>Focus:</strong> Backprop training + robustness evaluation under controlled input corruption</p>
+<hr>
+<h2 id="dataset">Dataset</h2>
+<p>Each glyph is stored as a 12×10 grid of <code>'#'</code> / <code>'.'</code> characters.<br>
+For training, the grids are converted to a flattened vector:</p>
+<ul>
+<li><code>'#' → +1</code> (ink / foreground)</li>
+<li><code>'.' → -1</code> (background)</li>
+</ul>
+<p>This yields a bipolar feature vector <strong>x ∈ {−1,+1}¹²⁰</strong> per glyph.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-12 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/glyphs_dataset_grid_hu_329458140e612563.webp 480w, /assets/img/ee545/project-02/glyphs_dataset_grid_hu_e830d1fe73fae57b.webp 800w, /assets/img/ee545/project-02/glyphs_dataset_grid_hu_66d4e5acc258fa53.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/glyphs_dataset_grid.png" width="2939" height="1440" alt="Glyph dataset (7 letters × 3 fonts)" loading="eager" decoding="async">
+    </picture><figcaption>Glyph dataset (7 letters × 3 fonts)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+7 letters (A, B, C, D, E, J, K) shown in 3 fonts. Each glyph is a 12×10 binary pattern.
+</div>
+<hr>
+<h2 id="classification-tasks">Classification tasks</h2>
+<p>The project is organized into three task definitions (matching the typical EE-545 “modes” pattern):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Task</th>
+					<th class="align-right">Objective</th>
+					<th class="align-right"># Classes</th>
+					<th>Output meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Task 1</strong></td>
+					<td class="align-right">Letter classification (font-invariant)</td>
+					<td class="align-right">7</td>
+					<td>A / B / C / D / E / J / K</td>
+			</tr>
+			<tr>
+					<td><strong>Task 2</strong></td>
+					<td class="align-right">Font classification (letter-invariant)</td>
+					<td class="align-right">3</td>
+					<td>Font 1 / Font 2 / Font 3</td>
+			</tr>
+			<tr>
+					<td><strong>Task 3</strong></td>
+					<td class="align-right">Joint classification</td>
+					<td class="align-right">21</td>
+					<td>(Letter, Font) pair</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="model">Model</h2>
+<p>All tasks use a standard <strong>feedforward MLP</strong>:</p>
+<ul>
+<li><strong>Input layer:</strong> 120 features (flattened 12×10 glyph)</li>
+<li><strong>Hidden layers:</strong> <code>tansig</code> nonlinearity
+<ul>
+<li>Task 1: <code>[64, 32]</code></li>
+<li>Task 2: <code>[32]</code></li>
+<li>Task 3: <code>[64, 32]</code></li>
+</ul>
+</li>
+<li><strong>Output layer:</strong> <code>softmax</code> (task-dependent dimension)</li>
+</ul>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/mlp_architecture_hu_6e7cf7d158a69cf2.webp 480w, /assets/img/ee545/project-02/mlp_architecture_hu_28e8add51c3a13d7.webp 800w, /assets/img/ee545/project-02/mlp_architecture_hu_fa0f2231a4def77b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/mlp_architecture.png" width="2617" height="809" alt="MLP architecture" loading="eager" decoding="async">
+    </picture><figcaption>MLP architecture</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+A compact MLP is sufficient because the dataset is small and strongly structured. Output dimensionality depends on the task.
+</div>
+<hr>
+<h2 id="backpropagation-what-is-being-optimized">Backpropagation (what is being optimized)</h2>
+<p>For a feedforward network with layers <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">l = 1,\dots,L</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="bold">z</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><msup><mi mathvariant="bold">W</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><msup><mi mathvariant="bold">a</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo>+</mo><msup><mi mathvariant="bold">b</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><msup><mi mathvariant="bold">a</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mi>f</mi><mrow><mo fence="true">(</mo><msup><mi mathvariant="bold">z</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbf{z}^{(l)} = \mathbf{W}^{(l)}\mathbf{a}^{(l-1)} + \mathbf{b}^{(l)}, \quad
+\mathbf{a}^{(l)} = f\left(\mathbf{z}^{(l)}\right)
+</annotation></semantics></math></span><p>Given a loss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msup><mi mathvariant="bold">a</mi><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mi mathvariant="bold">y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}(\mathbf{a}^{(L)}, \mathbf{y})</annotation></semantics></math></span>, backpropagation computes error signals:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="bold-italic">δ</mi><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi mathvariant="bold">z</mi><mrow><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><msup><mi mathvariant="bold-italic">δ</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mrow><mo fence="true">(</mo><msup><mi mathvariant="bold">W</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">⊤</mi></mrow></msup><msup><mi mathvariant="bold-italic">δ</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow><mo>⊙</mo><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mrow><mo fence="true">(</mo><msup><mi mathvariant="bold">z</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\boldsymbol{\delta}^{(L)} = \frac{\partial \mathcal{L}}{\partial \mathbf{z}^{(L)}}, \quad
+\boldsymbol{\delta}^{(l)} = \left(\mathbf{W}^{(l+1)\top}\boldsymbol{\delta}^{(l+1)}\right) \odot f&#x27;\left(\mathbf{z}^{(l)}\right)
+</annotation></semantics></math></span><p>and gradients:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi mathvariant="bold">W</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi mathvariant="bold-italic">δ</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup><msup><mi mathvariant="bold">a</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">⊤</mi></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msup><mi mathvariant="bold">b</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac><mo>=</mo><msup><mi mathvariant="bold-italic">δ</mi><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">
+\frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)}\mathbf{a}^{(l-1)\top}, \quad
+\frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(l)}} = \boldsymbol{\delta}^{(l)}
+</annotation></semantics></math></span><p>In MATLAB, <code>patternnet(...,'trainscg')</code> uses <strong>scaled conjugate gradient (SCG)</strong>, which is still driven by backpropagated gradients, but updates weights using a conjugate-gradient style step selection.</p>
+<hr>
+<h2 id="robustness-experiments">Robustness experiments</h2>
+<p>To evaluate robustness, inputs are corrupted using two synthetic noise models:</p>
+<ol>
+<li><strong>Bit-flip noise:</strong> randomly flip <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> pixels (<code>0↔1</code> or <code>−1↔+1</code>)</li>
+<li><strong>Replacement noise:</strong> randomly select <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> pixels and force them to <strong>ink</strong> (<code>1</code> / <code>'#'</code>)</li>
+</ol>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/noise_models_example_hu_7b35b558f044ec01.webp 480w, /assets/img/ee545/project-02/noise_models_example_hu_ea096daf12593793.webp 800w, /assets/img/ee545/project-02/noise_models_example_hu_9746804235a8df01.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/noise_models_example.png" width="2376" height="960" alt="Noise models" loading="eager" decoding="async">
+    </picture><figcaption>Noise models</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+Example of corruption models used during robustness testing. Bit-flip noise toggles pixels, while replacement noise only adds ink.
+</div>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="clean-classification-accuracy">Clean classification accuracy</h3>
+<p>On the clean dataset, all three tasks reached <strong>100% accuracy</strong> on the available glyph set (21/21 correct), reflecting that the classes are separable with a modest MLP.</p>
+<h3 id="noise-robustness">Noise robustness</h3>
+<p>Below are the robustness curves for each task (accuracy as corruption level increases).</p>
+<h4 id="task-1--letters">Task 1 — Letters</h4>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/Task1_FlippedK_hu_9c67925a29d781ee.webp 480w, /assets/img/ee545/project-02/Task1_FlippedK_hu_79fd3ae1a984ca59.webp 800w, /assets/img/ee545/project-02/Task1_FlippedK_hu_ee4a93054d22709c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/Task1_FlippedK.png" width="4034" height="2560" alt="Task 1 bit-flip noise" loading="eager" decoding="async">
+    </picture><figcaption>Task 1 bit-flip noise</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/Task1_NoiseReplace_hu_749fd9664fc954d3.webp 480w, /assets/img/ee545/project-02/Task1_NoiseReplace_hu_fc7324a6aad6f1c2.webp 800w, /assets/img/ee545/project-02/Task1_NoiseReplace_hu_7f12f23b3c0fbbbf.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/Task1_NoiseReplace.png" width="4034" height="2560" alt="Task 1 replacement noise" loading="eager" decoding="async">
+    </picture><figcaption>Task 1 replacement noise</figcaption></figure>
+  </div>
+</div>
+<p>Key observation: <strong>Task 1</strong> is the most sensitive to corruption (as expected, since it must ignore font differences and focus on shape).<br>
+Worst-case accuracy observed in these runs was <strong>~95.2%</strong> (20/21 correct) at the highest tested corruption levels.</p>
+<h4 id="task-2--fonts">Task 2 — Fonts</h4>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/Task2_FlippedK_hu_b53b9c4fa9b6e0ba.webp 480w, /assets/img/ee545/project-02/Task2_FlippedK_hu_45c5b4f7e83a561f.webp 800w, /assets/img/ee545/project-02/Task2_FlippedK_hu_7b61a0114c6e9ead.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/Task2_FlippedK.png" width="4034" height="2560" alt="Task 2 bit-flip noise" loading="eager" decoding="async">
+    </picture><figcaption>Task 2 bit-flip noise</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/Task2_NoiseReplace_hu_bd10a2c556d4ea3.webp 480w, /assets/img/ee545/project-02/Task2_NoiseReplace_hu_c00a0af2b2495883.webp 800w, /assets/img/ee545/project-02/Task2_NoiseReplace_hu_b53eaadb13c360ab.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/Task2_NoiseReplace.png" width="4034" height="2560" alt="Task 2 replacement noise" loading="eager" decoding="async">
+    </picture><figcaption>Task 2 replacement noise</figcaption></figure>
+  </div>
+</div>
+<p>Key observation: <strong>Task 2</strong> remained at <strong>100%</strong> across the tested corruption range (0–10 flips / replacements), suggesting the font “style” cues are highly redundant in the 120-pixel representation.</p>
+<h4 id="task-3--letter--font">Task 3 — Letter + Font</h4>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/Task3_FlippedK_hu_fd14b11fc07262c9.webp 480w, /assets/img/ee545/project-02/Task3_FlippedK_hu_b4a367fc94268790.webp 800w, /assets/img/ee545/project-02/Task3_FlippedK_hu_7933392b1633807f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/Task3_FlippedK.png" width="4034" height="2560" alt="Task 3 bit-flip noise" loading="eager" decoding="async">
+    </picture><figcaption>Task 3 bit-flip noise</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee545/project-02/Task3_NoiseReplace_hu_97c95a44b034b79a.webp 480w, /assets/img/ee545/project-02/Task3_NoiseReplace_hu_8c53220aa86a2795.webp 800w, /assets/img/ee545/project-02/Task3_NoiseReplace_hu_50efaf413577ac35.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee545/project-02/Task3_NoiseReplace.png" width="4034" height="2560" alt="Task 3 replacement noise" loading="eager" decoding="async">
+    </picture><figcaption>Task 3 replacement noise</figcaption></figure>
+  </div>
+</div>
+<p>Key observation: <strong>Task 3</strong> also remained at <strong>100%</strong> across the tested corruption range.<br>
+Because each (letter,font) pair is its own class, the network can use both letter identity and font cues jointly.</p>
+<hr>
+<h2 id="implementation-notes">Implementation notes</h2>
+<ul>
+<li>The glyph data is loaded from <code>glyphs.mat</code> and converted to 120×21 feature matrices.</li>
+<li>Targets are generated per task (letter-only, font-only, letter+font).</li>
+<li>Training uses <code>patternnet</code> with <code>trainscg</code> and deterministic seeding (<code>rng(545)</code>).</li>
+</ul>
+<hr>
+<h2 id="reproducibility">Reproducibility</h2>
+<p>If you keep the same dataset file names/paths, you can regenerate the plots by running the MATLAB driver script used for the final figures:</p>
+<ul>
+<li><code>EE_545_Project_02_Placzek_v2_fixed.m</code></li>
+</ul>
+<p>This script:</p>
+<ol>
+<li>Loads and visualizes glyphs,</li>
+<li>Trains three networks (Tasks 1–3),</li>
+<li>Runs noise robustness sweeps,</li>
+<li>Exports plots into <code>results/plots/</code>.</li>
+</ol>
+<hr>
+<h2 id="assets-for-this-page">Assets for this page</h2>
+<p>Place the provided images into:</p>
+<pre tabindex="0"><code>assets/img/ee545/project-02/
+</code></pre><p>This page expects the following key files (included in the ZIP):</p>
+<ul>
+<li><code>cover.png</code></li>
+<li><code>glyphs_dataset_grid.png</code></li>
+<li><code>mlp_architecture.png</code></li>
+<li><code>noise_models_example.png</code></li>
+<li><code>Task1_*.png</code>, <code>Task2_*.png</code>, <code>Task3_*.png</code></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

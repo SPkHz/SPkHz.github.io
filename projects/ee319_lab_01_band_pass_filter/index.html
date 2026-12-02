@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive RC Band-Pass Filter Measurement and Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Two-pole passive RC band-pass filter: analytic frequency response &#43; LTspice AC sweep &#43; Analog Discovery Studio measurements (MATLAB post-processing).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319_lab_01_band_pass_filter/">
+<meta property="og:description" content="Two-pole passive RC band-pass filter: analytic frequency response &#43; LTspice AC sweep &#43; Analog Discovery Studio measurements (MATLAB post-processing).">
+<meta property="og:title" content="Passive RC Band-Pass Filter Measurement and Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319_lab_01_band_pass_filter/">
+<meta name="keywords" content="passive band-pass filter, rc filter, bode plot, ltspice, analog discovery, matlab, frequency response">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-01/bpf/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Passive RC Band-Pass Filter Measurement and Analysis</h1>
+
+<p class="lede">Two-pole passive RC band-pass filter: analytic frequency response &#43; LTspice AC sweep &#43; Analog Discovery Studio measurements (MATLAB post-processing).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-319 — Electronics Lab I
+<strong>Project/Assignment:</strong> Laboratory 02
+<strong>Team:</strong> Steven Placzek, Jeremy Burke<br>
+<strong>Tools:</strong> MATLAB • LTspice • Analog Discovery Studio (WaveForms)</p>
+<p>This lab analyzes a <strong>passive RC band-pass filter</strong> using three parallel methods:</p>
+<ol>
+<li><strong>Closed-form frequency-domain analysis</strong> (transfer function + Bode asymptotes)</li>
+<li><strong>LTspice AC sweep</strong> (SPICE validation)</li>
+<li><strong>Hardware measurement</strong> using a <strong>Digilent Analog Discovery Studio</strong>, with MATLAB used for post-processing and overlay plots.</li>
+</ol>
+<hr>
+<h2 id="circuit">Circuit</h2>
+<p>The circuit is a <strong>2-pole RC band-pass</strong> formed by a <strong>series coupling capacitor</strong> (sets the low cutoff) and a <strong>shunt capacitor</strong> (sets the high cutoff), with source/load resistances providing the real parts.</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right">Component</th>
+					<th class="align-right">Value</th>
+					<th>Role</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_1</annotation></semantics></math></span></td>
+					<td class="align-right">10 kΩ</td>
+					<td>Source series resistance</td>
+			</tr>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_2</annotation></semantics></math></span></td>
+					<td class="align-right">10 kΩ</td>
+					<td>Load resistance (output across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_2</annotation></semantics></math></span>)</td>
+			</tr>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C_1</annotation></semantics></math></span></td>
+					<td class="align-right">3.3 nF</td>
+					<td>Shunt capacitor → high cutoff</td>
+			</tr>
+			<tr>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C_2</annotation></semantics></math></span></td>
+					<td class="align-right">56 nF</td>
+					<td>Series capacitor → low cutoff</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/ltspice_schematic_hu_9b90516f32ba2dc9.webp 480w, /assets/img/ee319/lab-01/bpf/ltspice_schematic_hu_7eff7948cf0463cf.webp 800w, /assets/img/ee319/lab-01/bpf/ltspice_schematic_hu_8a1f717a72bbdd8f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/ltspice_schematic.png" width="2652" height="1500" alt="LTspice schematic (parameterized component values)" loading="eager" decoding="async">
+    </picture><figcaption>LTspice schematic (parameterized component values)</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/protoboard_closeup_hu_ff5a5c873a3c4979.webp 480w, /assets/img/ee319/lab-01/bpf/protoboard_closeup_hu_24d5d7265870fcab.webp 800w, /assets/img/ee319/lab-01/bpf/protoboard_closeup_hu_daae32ac43013a2d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/protoboard_closeup.jpg" width="2606" height="1468" alt="Hardware build (Analog Discovery Studio protoboard)" loading="eager" decoding="async">
+    </picture><figcaption>Hardware build (Analog Discovery Studio protoboard)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The lab compares theory, LTspice, and hardware measurements of the same passive network.
+</div>
+<hr>
+<h2 id="frequency-domain-model">Frequency-Domain Model</h2>
+<h3 id="midband-gain-intuitive-check">Midband gain (intuitive check)</h3>
+<p>Between the two corner frequencies, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C_2</annotation></semantics></math></span> behaves approximately like a short and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C_1</annotation></semantics></math></span> behaves approximately like an open, so the circuit reduces to a simple divider:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo><mo>≈</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+A_v(\text{mid}) \approx \frac{R_2}{R_1 + R_2}
+</annotation></semantics></math></span><p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">R_1 = R_2</annotation></semantics></math></span>, the _first-order intuition* is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo><mo>≈</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">A_v(\text{mid})\approx 0.5</annotation></semantics></math></span> (≈ −6.02 dB). The full network (exact nodal analysis) predicts a slightly smaller midband gain due to loading interaction between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">C_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">C_2</annotation></semantics></math></span>.</p>
+<h3 id="corner-frequency-estimates">Corner-frequency estimates</h3>
+<p>A useful estimate for the band edges comes from the effective resistance each capacitor “sees” in its limiting regime:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>L</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo stretchy="false">)</mo><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>H</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mo stretchy="false">(</mo><msub><mi>R</mi><mn>1</mn></msub><mo>∥</mo><msub><mi>R</mi><mn>2</mn></msub><mo stretchy="false">)</mo><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+ f_L &amp;\approx \frac{1}{2\pi (R_1 + R_2) C_2} \\
+ f_H &amp;\approx \frac{1}{2\pi (R_1 \parallel R_2) C_1}
+\end{aligned}
+</annotation></semantics></math></span><p>From these, the center frequency and quality factor (using the standard narrow-to-moderate band approximations) are:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mn>0</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><msqrt><mrow><msub><mi>f</mi><mi>L</mi></msub><msub><mi>f</mi><mi>H</mi></msub></mrow></msqrt></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>B</mi><msub><mi>W</mi><mi>f</mi></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><msub><mi>f</mi><mi>H</mi></msub><mo>−</mo><msub><mi>f</mi><mi>L</mi></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mi>Q</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mfrac><msub><mi>f</mi><mn>0</mn></msub><mrow><mi>B</mi><msub><mi>W</mi><mi>f</mi></msub></mrow></mfrac></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+ f_0 &amp;\approx \sqrt{f_L f_H} \\
+ BW_f &amp;\approx f_H - f_L \\
+ Q &amp;\approx \frac{f_0}{BW_f}
+\end{aligned}
+</annotation></semantics></math></span><hr>
+<h2 id="ltspice-simulation">LTspice Simulation</h2>
+<p>An AC sweep from <strong>10 Hz → 100 kHz</strong> validates the analytic response.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/ltspice_ac_sweep_hu_1a62d0b11e9abca3.webp 480w, /assets/img/ee319/lab-01/bpf/ltspice_ac_sweep_hu_3deeb1d1aae51c6f.webp 800w, /assets/img/ee319/lab-01/bpf/ltspice_ac_sweep_hu_c09e20ecbdfa0a99.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/ltspice_ac_sweep.png" width="2643" height="1500" alt="LTspice AC sweep (magnitude &#43; phase)" loading="eager" decoding="async">
+    </picture><figcaption>LTspice AC sweep (magnitude + phase)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="hardware-measurement-setup">Hardware Measurement Setup</h2>
+<p>The filter was built directly on the <strong>Analog Discovery Studio protoboard</strong> and characterized using the WaveForms instruments (scope + Bode tools).</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/protoboard_diagram_hu_7e5fa7bedf590831.webp 480w, /assets/img/ee319/lab-01/bpf/protoboard_diagram_hu_85815906692bd3cd.webp 800w, /assets/img/ee319/lab-01/bpf/protoboard_diagram_hu_2841179b315a01b9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/protoboard_diagram.png" width="2590" height="1410" alt="Analog Discovery Studio protoboard (reference)" loading="eager" decoding="async">
+    </picture><figcaption>Analog Discovery Studio protoboard (reference)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/protoboard_layout_hu_41a592ed40f99e27.webp 480w, /assets/img/ee319/lab-01/bpf/protoboard_layout_hu_88dd78648be950c0.webp 800w, /assets/img/ee319/lab-01/bpf/protoboard_layout_hu_b80d3e1a4aa6a98b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/protoboard_layout.jpg" width="2577" height="1426" alt="Wiring layout during measurement" loading="eager" decoding="async">
+    </picture><figcaption>Wiring layout during measurement</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/measured_bode_hu_164b6b1e13d237d2.webp 480w, /assets/img/ee319/lab-01/bpf/measured_bode_hu_a21cd8b5860be6a7.webp 800w, /assets/img/ee319/lab-01/bpf/measured_bode_hu_7a81f28391c46c2d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/measured_bode.png" width="4088" height="2324" alt="WaveForms Bode plot measurement (magnitude &#43; phase)" loading="eager" decoding="async">
+    </picture><figcaption>WaveForms Bode plot measurement (magnitude + phase)</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="bode-magnitude--phase-overlays">Bode magnitude + phase overlays</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/bode_mag_calc_sim_meas_hu_4306c79e9dcbcc9.webp 480w, /assets/img/ee319/lab-01/bpf/bode_mag_calc_sim_meas_hu_27ceea118e3a2b5b.webp 800w, /assets/img/ee319/lab-01/bpf/bode_mag_calc_sim_meas_hu_25341430e474bdc4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/bode_mag_calc_sim_meas.jpg" width="4096" height="2352" alt="Magnitude: calculated vs LTspice vs measured" loading="eager" decoding="async">
+    </picture><figcaption>Magnitude: calculated vs LTspice vs measured</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Overlay comparison of the band-pass magnitude response. The measured trace tracks the predicted curve closely, with small shifts consistent with component tolerance and instrument loading.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/bode_mag_zoom_hu_9380661b5693fffb.webp 480w, /assets/img/ee319/lab-01/bpf/bode_mag_zoom_hu_353abb6d414729ff.webp 800w, /assets/img/ee319/lab-01/bpf/bode_mag_zoom_hu_2edfbad9f53d0f18.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/bode_mag_zoom.jpg" width="4096" height="2352" alt="Magnitude (zoomed near midband)" loading="eager" decoding="async">
+    </picture><figcaption>Magnitude (zoomed near midband)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/phase_unwrapped_hu_9e50cb604381ea70.webp 480w, /assets/img/ee319/lab-01/bpf/phase_unwrapped_hu_6e7012fe4c548ff1.webp 800w, /assets/img/ee319/lab-01/bpf/phase_unwrapped_hu_d1000dfcc1b0632d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/phase_unwrapped.jpg" width="1920" height="1000" alt="Phase (unwrapped)" loading="eager" decoding="async">
+    </picture><figcaption>Phase (unwrapped)</figcaption></figure>
+  </div>
+</div>
+<h3 id="key-numeric-results">Key numeric results</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Calculated</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_v(\text{mid})</annotation></semantics></math></span></td>
+					<td class="align-right">485.6895</td>
+					<td class="align-right">485.6895</td>
+					<td class="align-right">483.2372</td>
+					<td>mV/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo><msub><mi mathvariant="normal">∣</mi><mrow><mi>d</mi><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> | A_v(\text{mid}) | _{dB}</annotation></semantics></math></span></td>
+					<td class="align-right">−6.2728</td>
+					<td class="align-right">−6.2728</td>
+					<td class="align-right">−6.3168</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">f_L</annotation></semantics></math></span></td>
+					<td class="align-right">136.1683</td>
+					<td class="align-right">136.1683</td>
+					<td class="align-right">131.6514</td>
+					<td>Hz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span></td>
+					<td class="align-right">1.1708</td>
+					<td class="align-right">1.1708</td>
+					<td class="align-right">1.0906</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span></td>
+					<td class="align-right">10.0661</td>
+					<td class="align-right">10.0661</td>
+					<td class="align-right">9.8537</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>W</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">BW_f</annotation></semantics></math></span></td>
+					<td class="align-right">9.9210</td>
+					<td class="align-right">9.9210</td>
+					<td class="align-right">9.7221</td>
+					<td>kHz</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span></td>
+					<td class="align-right">0.1179</td>
+					<td class="align-right">0.1179</td>
+					<td class="align-right">0.1122</td>
+					<td>Hz/Hz</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Calculated vs simulated matched essentially identically.</li>
+<li>The maximum measured deviation was at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span> (≈ 7.09%), which is consistent with component tolerance and practical measurement non-idealities.</li>
+</ul>
+<hr>
+<h2 id="time-domain-spot-checks">Time-Domain Spot Checks</h2>
+<p>Oscilloscope captures at representative frequencies show the expected behavior: strong attenuation at very low / very high frequency, with near-max output around <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/scope_10Hz_hu_5f3f2cfc23958c32.webp 480w, /assets/img/ee319/lab-01/bpf/scope_10Hz_hu_d13774732c499cbf.webp 800w, /assets/img/ee319/lab-01/bpf/scope_10Hz_hu_6505d3552d23370e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/scope_10Hz.png" width="4088" height="2324" alt="Scope @ 10 Hz" loading="eager" decoding="async">
+    </picture><figcaption>Scope @ 10 Hz</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/scope_fL_131_6514Hz_hu_fc0d9db534262ace.webp 480w, /assets/img/ee319/lab-01/bpf/scope_fL_131_6514Hz_hu_8f948561f0575338.webp 800w, /assets/img/ee319/lab-01/bpf/scope_fL_131_6514Hz_hu_9982b4b734a54396.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/scope_fL_131_6514Hz.png" width="4088" height="2324" alt="Scope @ f_L = 131.65 Hz" loading="eager" decoding="async">
+    </picture><figcaption>Scope @ f_L = 131.65 Hz</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/scope_f0_1_0906kHz_hu_cbc6f9f097f4259d.webp 480w, /assets/img/ee319/lab-01/bpf/scope_f0_1_0906kHz_hu_d8740ffbb98d8d49.webp 800w, /assets/img/ee319/lab-01/bpf/scope_f0_1_0906kHz_hu_f20710fde957ab3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/scope_f0_1_0906kHz.png" width="4088" height="2324" alt="Scope @ f_0 = 1.0906 kHz" loading="eager" decoding="async">
+    </picture><figcaption>Scope @ f_0 = 1.0906 kHz</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/scope_fH_9_8537kHz_hu_a54f8b2430bd25a.webp 480w, /assets/img/ee319/lab-01/bpf/scope_fH_9_8537kHz_hu_af7e59756df5f420.webp 800w, /assets/img/ee319/lab-01/bpf/scope_fH_9_8537kHz_hu_5dfc2c286b8f93d9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/scope_fH_9_8537kHz.png" width="4088" height="2324" alt="Scope @ f_H = 9.8537 kHz" loading="eager" decoding="async">
+    </picture><figcaption>Scope @ f_H = 9.8537 kHz</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/bpf/scope_100kHz_hu_bfdb27f83e407049.webp 480w, /assets/img/ee319/lab-01/bpf/scope_100kHz_hu_3a974760772d1090.webp 800w, /assets/img/ee319/lab-01/bpf/scope_100kHz_hu_3b2c8787ad62fba0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/bpf/scope_100kHz.png" width="4088" height="2324" alt="Scope @ 100 kHz" loading="eager" decoding="async">
+    </picture><figcaption>Scope @ 100 kHz</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="downloads">Downloads</h2>
+<ul>
+<li><strong>Presentation PDF:</strong> <a href="/assets/img/ee319/lab-01/bpf/files/EE319_Lab01_BPF_Presentation.pdf">EE319_Lab01_BPF_Presentation.pdf</a></li>
+<li><strong>MATLAB script:</strong> <a href="/assets/img/ee319/lab-01/bpf/files/EE_319_Lab_01_BPF_Placzek.m">EE_319_Lab_01_BPF_Placzek.m</a></li>
+<li><strong>LTspice schematic:</strong> <a href="/assets/img/ee319/lab-01/bpf/files/EE319_Lab01_BPF_Bode.asc">EE319_Lab01_BPF_Bode.asc</a></li>
+<li><strong>Measured Bode data (CSV):</strong> <a href="/assets/img/ee319/lab-01/bpf/files/EE319_Lab01_Measured_Bode.csv">EE319_Lab01_Measured_Bode.csv</a></li>
+<li><strong>Results sheet (XLSX):</strong> <a href="/assets/img/ee319/lab-01/bpf/files/EE319_Lab01_BPF_Results.xlsx">EE319_Lab01_BPF_Results.xlsx</a></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

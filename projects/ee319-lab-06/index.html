@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring the Non-Ideal Characteristics of an Operational Amplifier (LM741 Op-Amp) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Non-ideal op-amp characteristics measured in LTspice—offset voltage, input bias currents, slew rate, and gain-bandwidth product.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319-lab-06/">
+<meta property="og:description" content="Non-ideal op-amp characteristics measured in LTspice—offset voltage, input bias currents, slew rate, and gain-bandwidth product.">
+<meta property="og:title" content="Measuring the Non-Ideal Characteristics of an Operational Amplifier (LM741 Op-Amp)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319-lab-06/">
+<meta name="keywords" content="op-amp non-idealities, lm741, slew rate, gain-bandwidth, input bias current, offset voltage, ltspice">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-06/cover-bode-3db.jpg">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Measuring the Non-Ideal Characteristics of an Operational Amplifier (LM741 Op-Amp)</h1>
+
+<p class="lede">Non-ideal op-amp characteristics measured in LTspice—offset voltage, input bias currents, slew rate, and gain-bandwidth product.</p>
+
+
+<p>This lab explores <strong>non-ideal characteristics</strong> of the <strong>LM741</strong> operational amplifier using a set of DC test circuits and frequency/time-domain measurements:</p>
+<ul>
+<li><strong>DC imperfections:</strong> input offset voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OS}</annotation></semantics></math></span> and input bias currents <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BN}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BP}</annotation></semantics></math></span></li>
+<li><strong>Dynamic limits:</strong> <strong>slew rate</strong> (large-signal step response)</li>
+<li><strong>Small-signal behavior:</strong> <strong>Bode magnitude</strong>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_{H}</annotation></semantics></math></span> (−3 dB frequency), and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">f_{t}</annotation></semantics></math></span> (unity-gain / gain-bandwidth)</li>
+</ul>
+<p><strong>Tools:</strong> LTspice (operating point, transient, AC analysis) + MATLAB (solving for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OS}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BN}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BP}</annotation></semantics></math></span>).</p>
+<hr>
+<h2 id="key-results">Key results</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Quantity</th>
+					<th class="align-right">Result</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Input offset voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OS}</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>999.9573 µV</strong></td>
+			</tr>
+			<tr>
+					<td>Input bias current (−) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BN}</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>101.8587 nA</strong></td>
+			</tr>
+			<tr>
+					<td>Input bias current (+) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BP}</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>57.8650 nA</strong></td>
+			</tr>
+			<tr>
+					<td>Slew rate (measured from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>v</mi><mi>o</mi></msub><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">d v_o / dt</annotation></semantics></math></span>)</td>
+					<td class="align-right"><strong>0.3235 V/µs</strong></td>
+			</tr>
+			<tr>
+					<td>Closed-loop gain (low frequency)</td>
+					<td class="align-right"><strong>20.8267 dB (10.9985 V/V)</strong></td>
+			</tr>
+			<tr>
+					<td>−3 dB frequency <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>91.2795 kHz</strong></td>
+			</tr>
+			<tr>
+					<td>Unity-gain / <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">f_t</annotation></semantics></math></span></td>
+					<td class="align-right"><strong>954.9926 kHz</strong></td>
+			</tr>
+			<tr>
+					<td>Gain-bandwidth product (GBP)</td>
+					<td class="align-right"><strong>1.0039 MHz</strong></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="setup">Setup</h2>
+<ul>
+<li><strong>Op-amp:</strong> LM741</li>
+<li><strong>Supplies:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">\pm 12\,\text{V}</annotation></semantics></math></span></li>
+<li><strong>Resistors:</strong> 470 Ω, 4.7 kΩ, 1 MΩ</li>
+</ul>
+<hr>
+<h2 id="non-ideal-model-used-for-dc-analysis">Non-ideal model used for DC analysis</h2>
+<p>The DC imperfection model adds:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OS}</annotation></semantics></math></span>: a small differential input offset voltage</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BN}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BP}</annotation></semantics></math></span>: bias currents flowing into the (−) and (+) input terminals</li>
+</ul>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/schematic-nonideal-model_hu_b1a5414af5afbf3a.webp 480w, /assets/img/ee319/lab-06/schematic-nonideal-model_hu_227c121151fe2186.webp 800w, /assets/img/ee319/lab-06/schematic-nonideal-model_hu_e36c88e860e218dd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/schematic-nonideal-model.png" width="950" height="607" alt="Non-ideal LM741 input model used for DC calculations" loading="eager" decoding="async">
+    </picture><figcaption>Non-ideal LM741 input model used for DC calculations</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="part-a--dc-imperfections-operating-point">Part A — DC imperfections (operating point)</h2>
+<p>Four DC test circuits were simulated using LTspice <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">.</mi><mi>o</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">.op</annotation></semantics></math></span>. By changing the external resistances, the output offset changes in a way that allows solving for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>O</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{OS}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>N</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BN}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BP}</annotation></semantics></math></span> (using KCL at the input nodes).</p>
+<h3 id="ltspice-schematics-circuits-13">LTspice schematics (Circuits 1–3)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit1-schematic_hu_23f9d74d984c2e.webp 480w, /assets/img/ee319/lab-06/dc-circuit1-schematic_hu_f7012db9464549b5.webp 800w, /assets/img/ee319/lab-06/dc-circuit1-schematic_hu_e02f6a5d6fc8d2ee.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit1-schematic.jpg" width="1247" height="552" alt="Circuit 1 — DC offset follower (.op)" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 1 — DC offset follower (.op)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit2-schematic_hu_fd87d006feb95cff.webp 480w, /assets/img/ee319/lab-06/dc-circuit2-schematic_hu_2ae897adae4ce45e.webp 800w, /assets/img/ee319/lab-06/dc-circuit2-schematic_hu_4883d8f110396f37.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit2-schematic.jpg" width="1247" height="618" alt="Circuit 2 — DC test with R1=470Ω, R2=4.7kΩ (.op)" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 2 — DC test with R1=470Ω, R2=4.7kΩ (.op)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit3-schematic_hu_5fa15c5231f451cc.webp 480w, /assets/img/ee319/lab-06/dc-circuit3-schematic_hu_8a28c759629415.webp 800w, /assets/img/ee319/lab-06/dc-circuit3-schematic_hu_67a917be65e08fb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit3-schematic.jpg" width="1247" height="535" alt="Circuit 3 — DC test with R2=1MΩ (.op)" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 3 — DC test with R2=1MΩ (.op)</figcaption></figure>
+  </div>
+</div>
+<h3 id="ltspice-operating-point-outputs">LTspice operating point outputs</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit1-op_hu_914dfb50182d98cd.webp 480w, /assets/img/ee319/lab-06/dc-circuit1-op_hu_4020a8726cfd6a77.webp 800w, /assets/img/ee319/lab-06/dc-circuit1-op_hu_95c1f44772b8784c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit1-op.png" width="756" height="322" alt="Circuit 1 — .op output" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 1 — .op output</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit2-op_hu_1fc17eb347db97b.webp 480w, /assets/img/ee319/lab-06/dc-circuit2-op_hu_a362e2c61cd0c8fd.webp 800w, /assets/img/ee319/lab-06/dc-circuit2-op_hu_dcf04ee4f95c2912.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit2-op.png" width="756" height="402" alt="Circuit 2 — .op output" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 2 — .op output</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit3-op_hu_9dafb5133d237b83.webp 480w, /assets/img/ee319/lab-06/dc-circuit3-op_hu_1c74652de2a4e007.webp 800w, /assets/img/ee319/lab-06/dc-circuit3-op_hu_ab195f224a85fa25.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit3-op.png" width="762" height="382" alt="Circuit 3 — .op output" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 3 — .op output</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/dc-circuit4-op_hu_96e30d7571ffb5c6.webp 480w, /assets/img/ee319/lab-06/dc-circuit4-op_hu_a4cbe25415381a17.webp 800w, /assets/img/ee319/lab-06/dc-circuit4-op_hu_c75e1a1f5b032031.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/dc-circuit4-op.png" width="764" height="466" alt="Circuit 4 — .op output (large DC shift)" loading="lazy" decoding="async">
+    </picture><figcaption>Circuit 4 — .op output (large DC shift)</figcaption></figure>
+  </div>
+</div>
+<h3 id="dc-output-summary">DC output summary</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Test circuit</th>
+					<th>Purpose</th>
+					<th class="align-right">Simulated <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">V_o</annotation></semantics></math></span></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Circuit 1</td>
+					<td>Observe baseline output offset</td>
+					<td class="align-right">1.0000108 mV</td>
+			</tr>
+			<tr>
+					<td>Circuit 2</td>
+					<td>Add bias-current sensitivity (R1/R2)</td>
+					<td class="align-right">11.478266 mV</td>
+			</tr>
+			<tr>
+					<td>Circuit 3</td>
+					<td>Increase bias-current effect (large R2)</td>
+					<td class="align-right">102.85864 mV</td>
+			</tr>
+			<tr>
+					<td>Circuit 4</td>
+					<td>Configuration emphasizing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>B</mi><mi>P</mi></mrow></msub></mrow><annotation encoding="application/x-tex">I_{BP}</annotation></semantics></math></span></td>
+					<td class="align-right">10.8565 V</td>
+			</tr>
+	</tbody>
+</table>
+<p>(Optional) The original tables from the report:</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/tables-dc-results_hu_237cbf0f9049fb82.webp 480w, /assets/img/ee319/lab-06/tables-dc-results_hu_7bce93c428e26c39.webp 800w, /assets/img/ee319/lab-06/tables-dc-results_hu_18d3442584d04aeb.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/tables-dc-results.png" width="950" height="634" alt="Report tables — resistor values and DC output summary" loading="lazy" decoding="async">
+    </picture><figcaption>Report tables — resistor values and DC output summary</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="part-b--slew-rate-large-signal-step-response">Part B — Slew rate (large-signal step response)</h2>
+<p>A <strong>1 V</strong> square wave was applied and the frequency was increased until the output became <strong>trapezoidal</strong>, indicating the output slope is limited by the amplifier’s <strong>slew rate</strong>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/squarewave-1khz-schematic_hu_9a737a3cb8af2389.webp 480w, /assets/img/ee319/lab-06/squarewave-1khz-schematic_hu_e5db33e3c96567cd.webp 800w, /assets/img/ee319/lab-06/squarewave-1khz-schematic_hu_ae754cb43af2107e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/squarewave-1khz-schematic.jpg" width="1247" height="765" alt="Square wave test — circuit schematic" loading="lazy" decoding="async">
+    </picture><figcaption>Square wave test — circuit schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/squarewave-1khz-plot_hu_a1cc4b1ff5ce0ae.webp 480w, /assets/img/ee319/lab-06/squarewave-1khz-plot_hu_299397fff854d74a.webp 800w, /assets/img/ee319/lab-06/squarewave-1khz-plot_hu_2fdf1d718dcf4b47.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/squarewave-1khz-plot.jpg" width="1247" height="770" alt="1 kHz square wave — output tracks with finite edge slope" loading="lazy" decoding="async">
+    </picture><figcaption>1 kHz square wave — output tracks with finite edge slope</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/slewrate-schematic_hu_c6f1e12ed72e0d9f.webp 480w, /assets/img/ee319/lab-06/slewrate-schematic_hu_2853cb635a1e367b.webp 800w, /assets/img/ee319/lab-06/slewrate-schematic_hu_98042d2c87a26949.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/slewrate-schematic.jpg" width="1247" height="598" alt="Slew-rate measurement setup (frequency tuned to trapezoid)" loading="lazy" decoding="async">
+    </picture><figcaption>Slew-rate measurement setup (frequency tuned to trapezoid)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/slewrate-plot_hu_5323fe263bb85ea2.webp 480w, /assets/img/ee319/lab-06/slewrate-plot_hu_fb5edb4c4822fbf5.webp 800w, /assets/img/ee319/lab-06/slewrate-plot_hu_21c8ae57572bccf.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/slewrate-plot.jpg" width="1247" height="762" alt="Measured dV/dt cursor → SR ≈ 0.3235 V/µs" loading="lazy" decoding="async">
+    </picture><figcaption>Measured dV/dt cursor → SR ≈ 0.3235 V/µs</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="part-c--sine-wave-distortion-from-slew-rate-limiting">Part C — Sine-wave distortion from slew-rate limiting</h2>
+<p>At low frequency (1 kHz), the output remains sinusoidal. At high frequency (100 kHz), the output becomes <strong>more triangular</strong>, consistent with a slew-rate limit.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/sine-1khz-schematic_hu_4e78a0076464acb1.webp 480w, /assets/img/ee319/lab-06/sine-1khz-schematic_hu_1d85baf506d62d7a.webp 800w, /assets/img/ee319/lab-06/sine-1khz-schematic_hu_a2496c90a558cbc2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/sine-1khz-schematic.jpg" width="1247" height="606" alt="Sine test — 1 kHz schematic" loading="lazy" decoding="async">
+    </picture><figcaption>Sine test — 1 kHz schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/sine-1khz-plot_hu_be695ec8e3c1dfa8.webp 480w, /assets/img/ee319/lab-06/sine-1khz-plot_hu_ddfc198e283de870.webp 800w, /assets/img/ee319/lab-06/sine-1khz-plot_hu_fc4a855fbeed88a5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/sine-1khz-plot.jpg" width="1247" height="765" alt="1 kHz sine — sinusoidal output" loading="lazy" decoding="async">
+    </picture><figcaption>1 kHz sine — sinusoidal output</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/sine-100khz-schematic_hu_8b773b5c597b007.webp 480w, /assets/img/ee319/lab-06/sine-100khz-schematic_hu_4818f43159737ef3.webp 800w, /assets/img/ee319/lab-06/sine-100khz-schematic_hu_b69a266a2b3a9a8c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/sine-100khz-schematic.jpg" width="1247" height="571" alt="Sine test — 100 kHz schematic" loading="lazy" decoding="async">
+    </picture><figcaption>Sine test — 100 kHz schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/sine-100khz-plot_hu_7bb8a891f8d7d2f5.webp 480w, /assets/img/ee319/lab-06/sine-100khz-plot_hu_2064d0e1ad2005c7.webp 800w, /assets/img/ee319/lab-06/sine-100khz-plot_hu_8bfbe78ae2023686.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/sine-100khz-plot.jpg" width="1247" height="700" alt="100 kHz sine — triangular distortion from SR limit" loading="lazy" decoding="async">
+    </picture><figcaption>100 kHz sine — triangular distortion from SR limit</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="part-d--bode-plot-f_h-and-gain-bandwidth">Part D — Bode plot, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span>, and gain-bandwidth</h2>
+<p>An AC sweep from <strong>100 Hz to 10 MHz</strong> was used to measure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_v(f)</annotation></semantics></math></span>, then:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span> was found at the <strong>−3 dB</strong> point from the low-frequency gain</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">f_t</annotation></semantics></math></span> was found at (approximately) <strong>0 dB</strong> gain</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>GBP</mtext><mo>≈</mo><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>⋅</mo><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">\text{GBP} \approx A_v(0) \cdot f_H</annotation></semantics></math></span></li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/bode-schematic_hu_884e9381360177d9.webp 480w, /assets/img/ee319/lab-06/bode-schematic_hu_642c6b9cab460b9e.webp 800w, /assets/img/ee319/lab-06/bode-schematic_hu_259ba31c0d42563c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/bode-schematic.jpg" width="1247" height="605" alt="AC analysis setup" loading="lazy" decoding="async">
+    </picture><figcaption>AC analysis setup</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/bode-plot-lowfreqgain_hu_ac5e5d36d6e927a3.webp 480w, /assets/img/ee319/lab-06/bode-plot-lowfreqgain_hu_1e27d691cf838bb6.webp 800w, /assets/img/ee319/lab-06/bode-plot-lowfreqgain_hu_83a9bc4fffcafcff.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/bode-plot-lowfreqgain.jpg" width="1247" height="688" alt="Bode plot — low-frequency gain cursor" loading="lazy" decoding="async">
+    </picture><figcaption>Bode plot — low-frequency gain cursor</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/cover-bode-3db_hu_2979f47685ea75f9.webp 480w, /assets/img/ee319/lab-06/cover-bode-3db_hu_2d9402c4d18654b7.webp 800w, /assets/img/ee319/lab-06/cover-bode-3db_hu_fcc72b82016c63ae.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/cover-bode-3db.jpg" width="1247" height="693" alt="Bode plot — −3 dB frequency (f_H) measurement" loading="lazy" decoding="async">
+    </picture><figcaption>Bode plot — −3 dB frequency (f_H) measurement</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-06/bode-plot-ft_hu_8dd8a0d901b37f23.webp 480w, /assets/img/ee319/lab-06/bode-plot-ft_hu_2386c91cb0a01e.webp 800w, /assets/img/ee319/lab-06/bode-plot-ft_hu_f5f905ad70cb0d25.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-06/bode-plot-ft.jpg" width="1247" height="760" alt="Bode plot — f_t (unity gain) measurement" loading="lazy" decoding="async">
+    </picture><figcaption>Bode plot — f_t (unity gain) measurement</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>Values shown are from the LTspice + MATLAB workflow described in the lab report.</li>
+<li>To keep this page reproducible on GitHub Pages, all figures are stored under: <code>assets/img/ee319/lab-06/</code></li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

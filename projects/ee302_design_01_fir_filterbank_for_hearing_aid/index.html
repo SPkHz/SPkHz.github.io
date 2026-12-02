@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIR Filter-Bank for Hearing Aid Audio Response · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Audiogram-driven FIR filter-bank audio equalizer (MATLAB • fir1/fir2 • linear-phase FIR).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee302_design_01_fir_filterbank_for_hearing_aid/">
+<meta property="og:description" content="Audiogram-driven FIR filter-bank audio equalizer (MATLAB • fir1/fir2 • linear-phase FIR).">
+<meta property="og:title" content="FIR Filter-Bank for Hearing Aid Audio Response">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee302_design_01_fir_filterbank_for_hearing_aid/">
+<meta name="keywords" content="fir filter bank, hearing aid, audiogram compensation, linear-phase, matlab, fir1, fir2, equalization">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee302/design01/design1/Audiogram__FilterBank_Response_Direct_Sum.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>FIR Filter-Bank for Hearing Aid Audio Response</h1>
+
+<p class="lede">Audiogram-driven FIR filter-bank audio equalizer (MATLAB • fir1/fir2 • linear-phase FIR).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-302 Introduction to Digital Signal Processing
+<strong>Project:</strong> Design Project 01 - FIR Filter Bank for Hearing Aid Audio Response
+<strong>Team:</strong> Steven Placzek, Bryam Garcia Yanza
+<strong>Date:</strong> 2025-04-29</p>
+<p>This project designs a <strong>personalized &ldquo;virtual hearing aid&rdquo; audio equalizer</strong> using <strong>FIR filter-banks</strong>. Given a user audiogram (hearing loss vs. frequency), the goal is to generate a composite FIR response that <strong>adds frequency-dependent gain</strong> to counteract the loss—ideally pulling the effective response back toward <strong>0 dB</strong> across the audible band of interest (0–10 kHz at <strong>fs = 20 kHz</strong>).</p>
+<p><strong>Tools:</strong> MATLAB (<code>fir1</code>, <code>fir2</code>, <code>freqz</code>, <code>pwelch</code>, <code>audioread</code>, <code>audiowrite</code>)</p>
+<hr>
+<h2 id="problem-setup-audiogram--compensation-target">Problem Setup: Audiogram → Compensation Target</h2>
+<p>The audiogram is represented by key loss points (dB) and then smoothed using <strong>PCHIP interpolation</strong> with a small ±200 Hz padding around each point to avoid sharp transitions. Gains are mapped from loss in dB to linear amplitude via:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mtext>linear</mtext></msub><mo>=</mo><msup><mn>10</mn><mrow><mo stretchy="false">(</mo><msub><mtext>Loss</mtext><mrow><mi>d</mi><mi>B</mi></mrow></msub><mi mathvariant="normal">/</mi><mn>20</mn><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">
+G_{\text{linear}} = 10^{(\text{Loss}_{dB}/20)}
+</annotation></semantics></math></span><table>
+	<thead>
+			<tr>
+					<th class="align-right">Frequency (Hz)</th>
+					<th class="align-right">Loss (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">0</td>
+					<td class="align-right">0</td>
+			</tr>
+			<tr>
+					<td class="align-right">1250</td>
+					<td class="align-right">20</td>
+			</tr>
+			<tr>
+					<td class="align-right">2500</td>
+					<td class="align-right">10</td>
+			</tr>
+			<tr>
+					<td class="align-right">3750</td>
+					<td class="align-right">30</td>
+			</tr>
+			<tr>
+					<td class="align-right">5000</td>
+					<td class="align-right">15</td>
+			</tr>
+			<tr>
+					<td class="align-right">6250</td>
+					<td class="align-right">45</td>
+			</tr>
+			<tr>
+					<td class="align-right">7500</td>
+					<td class="align-right">5</td>
+			</tr>
+			<tr>
+					<td class="align-right">8750</td>
+					<td class="align-right">70</td>
+			</tr>
+			<tr>
+					<td class="align-right">10000</td>
+					<td class="align-right">80</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="two-filter-bank-architectures">Two Filter-Bank Architectures</h2>
+<h3 id="design-1--band-based-fir-filter-bank-fir2-n--300">Design 1 — Band-Based FIR Filter-Bank (fir2, N = 300)</h3>
+<p>A straightforward approach: <strong>8 overlapping band filters</strong> spanning 0–10 kHz. Each band is shaped using <code>fir2</code> (frequency-sampling method) with a custom amplitude “plateau/triangle” profile, then scaled by the corresponding audiogram gain. This tends to produce a <strong>smoother overall correction</strong>, at the cost of more filters.</p>
+<h3 id="design-2--center-frequency-band-pass-fir-filter-bank-fir1-n--51">Design 2 — Center-Frequency Band-Pass FIR Filter-Bank (fir1, N = 51)</h3>
+<p>A more efficient approach: <strong>5 Hamming-window band-pass filters</strong> designed with <code>fir1</code>, centered near key audiogram regions. Bandwidths are chosen so that a single filter can cover multiple audiogram points where reasonable. This reduces computational load but can <strong>approximate</strong> (rather than explicitly hit) every point.</p>
+<hr>
+<h2 id="results-frequency-response">Results (Frequency Response)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design01/design1/Audiogram_with_Bandwidth-Expanded_Key_Points_hu_aa0f1b520c4cfe46.webp 480w, /assets/img/ee302/design01/design1/Audiogram_with_Bandwidth-Expanded_Key_Points_hu_92c0b4659e9a7565.webp 800w, /assets/img/ee302/design01/design1/Audiogram_with_Bandwidth-Expanded_Key_Points_hu_4d0add4a338509c1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design01/design1/Audiogram_with_Bandwidth-Expanded_Key_Points.png" width="875" height="656" alt="Audiogram (PCHIP smoothed)" loading="eager" decoding="async">
+    </picture><figcaption>Audiogram (PCHIP smoothed)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design01/design1/Individual_Filter_Responses_v2_hu_c5868906c79d772a.webp 480w, /assets/img/ee302/design01/design1/Individual_Filter_Responses_v2_hu_b32929e0019d93a4.webp 800w, /assets/img/ee302/design01/design1/Individual_Filter_Responses_v2_hu_cafcd8a3c4dc5cb0.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design01/design1/Individual_Filter_Responses_v2.png" width="1791" height="1160" alt="Design 01 — Individual filter responses" loading="eager" decoding="async">
+    </picture><figcaption>Design 01 — Individual filter responses</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design01/design1/Audiogram__FilterBank_Response_Direct_Sum_hu_6a18337a23d92d1b.webp 480w, /assets/img/ee302/design01/design1/Audiogram__FilterBank_Response_Direct_Sum_hu_1918a882857fdb87.webp 800w, /assets/img/ee302/design01/design1/Audiogram__FilterBank_Response_Direct_Sum_hu_3b918588a054d0c3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design01/design1/Audiogram__FilterBank_Response_Direct_Sum.png" width="875" height="656" alt="Design 1 — Compensation check (audiogram &#43; filter-bank)" loading="eager" decoding="async">
+    </picture><figcaption>Design 1 — Compensation check (audiogram + filter-bank)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Design 1:</b> The smoothed audiogram drives 8 overlapping FIR bands. The direct-sum plot verifies compensation by adding the filter-bank magnitude (dB) to the inverse audiogram; the target is a curve near <b>0 dB</b>.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design2/Individual_Band-Pass_Filters_Centered_at_Specific_Frequencies_hu_6ff3cce7df79e849.webp 480w, /assets/img/ee302/design2/Individual_Band-Pass_Filters_Centered_at_Specific_Frequencies_hu_701183c7176f759a.webp 800w, /assets/img/ee302/design2/Individual_Band-Pass_Filters_Centered_at_Specific_Frequencies_hu_7e48cb3b70e7c6de.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design2/Individual_Band-Pass_Filters_Centered_at_Specific_Frequencies.png" width="875" height="656" alt="Design 2 — Individual band-pass filters" loading="eager" decoding="async">
+    </picture><figcaption>Design 2 — Individual band-pass filters</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design2/Combined_FilterBank_Response_hu_bd6fb2ee997fbbe8.webp 480w, /assets/img/ee302/design2/Combined_FilterBank_Response_hu_9b652216d33fbbe.webp 800w, /assets/img/ee302/design2/Combined_FilterBank_Response_hu_48a4c2a29994723e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design2/Combined_FilterBank_Response.png" width="875" height="656" alt="Design 2 — Combined filter-bank response" loading="eager" decoding="async">
+    </picture><figcaption>Design 2 — Combined filter-bank response</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design2/Audiogram__FilterBank_Response_Design_2_hu_138c34794e7870da.webp 480w, /assets/img/ee302/design2/Audiogram__FilterBank_Response_Design_2_hu_2229e0a941ae2e46.webp 800w, /assets/img/ee302/design2/Audiogram__FilterBank_Response_Design_2_hu_b67c67858d33142.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design2/Audiogram__FilterBank_Response_Design_2.png" width="875" height="656" alt="Design 2 — Compensation check (audiogram &#43; filter-bank)" loading="eager" decoding="async">
+    </picture><figcaption>Design 2 — Compensation check (audiogram + filter-bank)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Design 2:</b> Fewer filters (5 total) using <code>fir1</code> + Hamming window. The combined response still tracks the compensation target while reducing filter-bank complexity.
+</div>
+<hr>
+<h2 id="real-audio-processing-time--spectrum">Real Audio Processing (Time + Spectrum)</h2>
+<p>To validate practical behavior, the composite FIR filter-bank was applied to real audio (speech/music/noise). Spectral comparisons use <strong>Welch PSD</strong> with a <strong>Taylor window</strong>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design01/Fur_Spec_hu_b5f277d83e0dcd24.webp 480w, /assets/img/ee302/design01/Fur_Spec_hu_3f3a261bbfb5bcfb.webp 800w, /assets/img/ee302/design01/Fur_Spec_hu_ee30c9b7717153f3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design01/Fur_Spec.jpg" width="560" height="420" alt="Fur Elise — Welch spectrum (input vs filtered)" loading="eager" decoding="async">
+    </picture><figcaption>Fur Elise — Welch spectrum (input vs filtered)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design01/Beethoven_Spec_hu_57adbbd6f4fe3703.webp 480w, /assets/img/ee302/design01/Beethoven_Spec_hu_4c77ade714458359.webp 800w, /assets/img/ee302/design01/Beethoven_Spec_hu_d2e6ddc7d05f2d01.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design01/Beethoven_Spec.jpg" width="560" height="420" alt="Beethoven — Welch spectrum (input vs filtered)" loading="eager" decoding="async">
+    </picture><figcaption>Beethoven — Welch spectrum (input vs filtered)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee302/design01/Bensound_Spec_hu_b696e3149c1e976.webp 480w, /assets/img/ee302/design01/Bensound_Spec_hu_d05e5549c1b09142.webp 800w, /assets/img/ee302/design01/Bensound_Spec_hu_b3205058bc66eeff.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee302/design01/Bensound_Spec.jpg" width="560" height="420" alt="Bensound — Welch spectrum (input vs filtered)" loading="eager" decoding="async">
+    </picture><figcaption>Bensound — Welch spectrum (input vs filtered)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Filter-bank equalization shifts spectral energy upward in frequency regions associated with higher hearing-loss compensation targets.
+</div>
+<hr>
+<h2 id="reproducibility">Reproducibility</h2>
+<ul>
+<li><strong>Design 1 (fir2):</strong> Appendix/Matlab/Design_1_Final.m</li>
+<li><strong>Design 2 (fir1):</strong> Appendix/Matlab/Design_2_Final.m</li>
+</ul>
+<hr>
+<h2 id="notes">Notes</h2>
+<p>This is a DSP design study and not a medical device. Real hearing aids must also address loudness growth, compression, feedback, latency constraints, and safety limits.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

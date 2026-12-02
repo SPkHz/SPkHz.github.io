@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boost Converter Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="DC waveform analysis and boost converter duty cycle calculations (Week 13 Assignment • DC-DC Converters • Switching Power Supplies).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_13_boost_converter_analysis/">
+<meta property="og:description" content="DC waveform analysis and boost converter duty cycle calculations (Week 13 Assignment • DC-DC Converters • Switching Power Supplies).">
+<meta property="og:title" content="Boost Converter Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_13_boost_converter_analysis/">
+<meta name="keywords" content="boost converter, duty cycle, inductor current ripple, dc-dc converter, power electronics, switching waveforms">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-13/boost_converter_circuit.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Boost Converter Analysis</h1>
+
+<p class="lede">DC waveform analysis and boost converter duty cycle calculations (Week 13 Assignment • DC-DC Converters • Switching Power Supplies).</p>
+
+
+<p>This assignment explores <strong>DC-DC power conversion</strong> fundamentals, focusing on <strong>boost converters</strong> and their operating characteristics. The problems cover waveform DC value analysis and a complete boost converter design calculation including duty cycle determination and average current analysis.</p>
+<p><strong>Author:</strong> Steven Placzek<br>
+<strong>Course:</strong> EE-336 Electrical Energy Systems<br>
+<strong>Date:</strong> April 21, 2025</p>
+<hr>
+<h2 id="problem-1-waveform-dc-value-comparison">Problem 1: Waveform DC Value Comparison</h2>
+<p>Given three periodic waveforms (A, B, and C), determine which has the highest and lowest DC (average) value.</p>
+<h3 id="solution">Solution</h3>
+<p>The <strong>DC value</strong> of a periodic waveform is simply its <strong>time-average</strong> over one complete period:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>C</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">
+V_{DC} = \frac{1}{T} \int_0^T v(t) \, dt
+</annotation></semantics></math></span><p>Graphically, this corresponds to the horizontal line that makes the area above and below it equal.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-13/waveform_dc_comparison_hu_8bedf6be7001e669.webp 480w, /assets/img/ee336/assignment-13/waveform_dc_comparison_hu_77c9689a01d25737.webp 800w, /assets/img/ee336/assignment-13/waveform_dc_comparison_hu_656dad6e2ea29a13.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-13/waveform_dc_comparison.png" width="1480" height="1181" alt="Waveform DC Value Comparison" loading="eager" decoding="async">
+    </picture><figcaption>Waveform DC Value Comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Three waveforms with different DC offsets. Waveform A (blue) has the highest DC value at 3.0V, while Waveform C (orange) has the lowest at -1.0V. The dashed red lines indicate the average (DC) value of each waveform.
+</div>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Waveform A</strong> has the <strong>highest</strong> DC value</li>
+<li><strong>Waveform C</strong> has the <strong>smallest</strong> DC value</li>
+</ul>
+<hr>
+<h2 id="problem-2-boost-converter-analysis">Problem 2: Boost Converter Analysis</h2>
+<p>A boost converter circuit is given with the following specifications:</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Input Voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{in}</annotation></semantics></math></span></td>
+					<td class="align-right">9 V</td>
+			</tr>
+			<tr>
+					<td class="align-left">Output Voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{out}</annotation></semantics></math></span></td>
+					<td class="align-right">12 V</td>
+			</tr>
+			<tr>
+					<td class="align-left">Average Output Current <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>I</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">\langle I_{out} \rangle</annotation></semantics></math></span></td>
+					<td class="align-right">9 A</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="circuit-topology">Circuit Topology</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-13/boost_converter_circuit_hu_a7f01fd0a8786e72.webp 480w, /assets/img/ee336/assignment-13/boost_converter_circuit_hu_8f4183630d446da4.webp 800w, /assets/img/ee336/assignment-13/boost_converter_circuit_hu_4990511832d9d54b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-13/boost_converter_circuit.png" width="1270" height="838" alt="Boost Converter Circuit Schematic" loading="eager" decoding="async">
+    </picture><figcaption>Boost Converter Circuit Schematic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Boost converter topology showing the inductor L, main switch SW1, freewheeling diode SW2, output capacitor C, and load resistor R. The input supplies 9V and the output delivers 12V.
+</div>
+<h3 id="part-a-duty-cycle-calculation">Part A: Duty Cycle Calculation</h3>
+<p>The boost converter voltage transfer function in <strong>continuous conduction mode (CCM)</strong> is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{V_{out}}{V_{in}} = \frac{1}{1-D}
+</annotation></semantics></math></span><p>where </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><p> is the duty cycle (fraction of the switching period that SW1 is closed).</p>
+<p><strong>Solution:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>12</mn><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{12}{9} = \frac{1}{1-D}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mo>=</mo><mfrac><mn>9</mn><mn>12</mn></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">
+1-D = \frac{9}{12} = 0.75
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mi>D</mi><mo>=</mo><mn>0.25</mn><mo>=</mo><mn>25</mn><mi mathvariant="normal">%</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{D = 0.25 = 25\%}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-13/voltage_gain_vs_duty_cycle_hu_99520073393f2613.webp 480w, /assets/img/ee336/assignment-13/voltage_gain_vs_duty_cycle_hu_3aab577a4468b62d.webp 800w, /assets/img/ee336/assignment-13/voltage_gain_vs_duty_cycle_hu_72f4c877b4587c9b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-13/voltage_gain_vs_duty_cycle.png" width="1480" height="880" alt="Boost Converter Voltage Gain" loading="eager" decoding="async">
+    </picture><figcaption>Boost Converter Voltage Gain</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Voltage gain characteristic of a boost converter. The operating point at D = 25% yields a gain of 1.33, stepping up 9V to 12V. Higher duty cycles produce larger voltage boosts but increase component stress.
+</div>
+<h3 id="part-b-switch-timing-analysis">Part B: Switch Timing Analysis</h3>
+<p>Since </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mn>25</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">D = 25\%</annotation></semantics></math></span><p>:</p>
+<ul>
+<li><strong>SW1 (main switch)</strong> is closed for
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>⋅</mo><mi>T</mi><mo>=</mo><mn>0.25</mn><mi>T</mi></mrow><annotation encoding="application/x-tex">D \cdot T = 0.25T</annotation></semantics></math></span>each period</li>
+<li><strong>SW2 (diode)</strong> conducts for
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>T</mi><mo>=</mo><mn>0.75</mn><mi>T</mi></mrow><annotation encoding="application/x-tex">(1-D) \cdot T = 0.75T</annotation></semantics></math></span>each period</li>
+</ul>
+<p><strong>Conclusion:</strong> SW1 is closed for a <strong>shorter</strong> duration than SW2 conducts each switching period. In other words, <strong>SW2 conducts longer than SW1 is closed</strong>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-13/switching_waveforms_hu_9de7b04c3fd0382d.webp 480w, /assets/img/ee336/assignment-13/switching_waveforms_hu_41bfe5632dbfd9d0.webp 800w, /assets/img/ee336/assignment-13/switching_waveforms_hu_a11e3fd25389db0c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-13/switching_waveforms.png" width="1630" height="1181" alt="Switching Waveforms" loading="eager" decoding="async">
+    </picture><figcaption>Switching Waveforms</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Complementary switching waveforms for SW1 and SW2. With D = 25%, SW1 is ON for only 25% of each period while SW2 (the diode path) conducts for the remaining 75%.
+</div>
+<h3 id="part-c-average-inductor-current">Part C: Average Inductor Current</h3>
+<p>In steady-state, the average inductor current relates to the average output current by:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>I</mi><mi>L</mi></msub><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">⟨</mo><msub><mi>I</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">⟩</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\langle I_L \rangle = \frac{\langle I_{out} \rangle}{1-D}
+</annotation></semantics></math></span><p>This relationship arises because current flows to the output <strong>only</strong> when SW2 is conducting (the </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1-D)</annotation></semantics></math></span><p> portion of each cycle).</p>
+<p><strong>Solution:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>I</mi><mi>L</mi></msub><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mrow><mn>9</mn><mtext> A</mtext></mrow><mrow><mn>1</mn><mo>−</mo><mn>0.25</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9</mn><mtext> A</mtext></mrow><mn>0.75</mn></mfrac><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>12</mn><mtext> A</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\langle I_L \rangle = \frac{9\text{ A}}{1-0.25} = \frac{9\text{ A}}{0.75} = \boxed{12\text{ A}}
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-13/inductor_current_waveform_hu_d39ed610286dc595.webp 480w, /assets/img/ee336/assignment-13/inductor_current_waveform_hu_45db877cf22d5d04.webp 800w, /assets/img/ee336/assignment-13/inductor_current_waveform_hu_3d5f75c0981aaa2e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-13/inductor_current_waveform.png" width="1630" height="1034" alt="Current Waveforms" loading="eager" decoding="async">
+    </picture><figcaption>Current Waveforms</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Inductor and output current waveforms. The inductor current has a triangular ripple with an average of 12A. Output current only flows during the SW2 conduction interval (75% of each period), resulting in a 9A average.
+</div>
+<hr>
+<h2 id="summary-of-results">Summary of Results</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-13/boost_converter_summary_hu_fded7316a04847f.webp 480w, /assets/img/ee336/assignment-13/boost_converter_summary_hu_21c794c73723f8a8.webp 800w, /assets/img/ee336/assignment-13/boost_converter_summary_hu_1175fb5791e0c49a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-13/boost_converter_summary.png" width="1192" height="953" alt="Solution Summary" loading="eager" decoding="async">
+    </picture><figcaption>Solution Summary</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Complete summary of the boost converter analysis showing given values, key equations, solution steps, and final answers.
+</div>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Problem</th>
+					<th class="align-left">Question</th>
+					<th class="align-left">Answer</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">1</td>
+					<td class="align-left">Highest DC waveform</td>
+					<td class="align-left"><strong>Waveform A</strong></td>
+			</tr>
+			<tr>
+					<td class="align-left">1</td>
+					<td class="align-left">Smallest DC waveform</td>
+					<td class="align-left"><strong>Waveform C</strong></td>
+			</tr>
+			<tr>
+					<td class="align-left">2a</td>
+					<td class="align-left">Duty cycle <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span></td>
+					<td class="align-left"><strong>25%</strong></td>
+			</tr>
+			<tr>
+					<td class="align-left">2b</td>
+					<td class="align-left">Which switch conducts longer?</td>
+					<td class="align-left"><strong>SW2</strong> (diode)</td>
+			</tr>
+			<tr>
+					<td class="align-left">2c</td>
+					<td class="align-left">Average inductor current</td>
+					<td class="align-left"><strong>12 A</strong></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="key-equations-reference">Key Equations Reference</h2>
+<p><strong>Boost Converter (CCM):</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{V_{out}}{V_{in}} = \frac{1}{1-D}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">⟨</mo><msub><mi>I</mi><mi>L</mi></msub><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">⟨</mo><msub><mi>I</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">⟩</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>D</mi></mrow></mfrac><mo>=</mo><mo stretchy="false">⟨</mo><msub><mi>I</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">
+\langle I_L \rangle = \frac{\langle I_{out} \rangle}{1-D} = \langle I_{in} \rangle
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>⋅</mo><mo stretchy="false">⟨</mo><msub><mi>I</mi><mi>L</mi></msub><mo stretchy="false">⟩</mo><mo>=</mo><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>⋅</mo><mo stretchy="false">⟨</mo><msub><mi>I</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo stretchy="false">⟩</mo></mrow><annotation encoding="application/x-tex">
+P_{in} = P_{out} \quad \Rightarrow \quad V_{in} \cdot \langle I_L \rangle = V_{out} \cdot \langle I_{out} \rangle
+</annotation></semantics></math></span><hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>All analysis assumes <strong>continuous conduction mode (CCM)</strong> where the inductor current never falls to zero.</li>
+<li>Ideal components are assumed (no losses in switches, inductor, or capacitor).</li>
+<li>The duty cycle
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>must remain below 1 for proper boost operation; practical designs typically limit
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">D &lt; 0.8</annotation></semantics></math></span>to avoid excessive component stress.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common-Source MOSFET Amplifier Characterization · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="MOSFET amplification with the ALD1105 dual complementary pair NMOS/PMOS transistors (MATLAB • LTspice • Analog Discovery Studio).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319_lab_04/">
+<meta property="og:description" content="MOSFET amplification with the ALD1105 dual complementary pair NMOS/PMOS transistors (MATLAB • LTspice • Analog Discovery Studio).">
+<meta property="og:title" content="Common-Source MOSFET Amplifier Characterization">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319_lab_04/">
+<meta name="keywords" content="common-source mosfet, ald1105, frequency response, mosfet amplifier, ltspice, analog discovery, matlab, biasing">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-04/circuit_schematic.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Common-Source MOSFET Amplifier Characterization</h1>
+
+<p class="lede">MOSFET amplification with the ALD1105 dual complementary pair NMOS/PMOS transistors (MATLAB • LTspice • Analog Discovery Studio).</p>
+
+
+<p>This project examines the input-output characteristics of a <strong>common source MOSFET amplifier</strong> employing an active current source load. The amplifier is biased to achieve </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>≈</mo><mn>0</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex"> V_O \approx 0 \text{ V} </annotation></semantics></math></span><p> at the operating point, and the small-signal voltage gain is determined through hand calculations, LTspice simulation, and hardware measurements using the Analog Discovery Studio.</p>
+<p><strong>Course:</strong> EE 319 — Electronics Lab I (Fall 2024)
+<strong>Project:</strong> Lab 04 - Common-Source MOSFET Amplifier Characterization
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Tools:</strong> MATLAB, LTspice XVII, Digilent Analog Discovery Studio</p>
+<hr>
+<h2 id="circuit-overview">Circuit Overview</h2>
+<p>The amplifier topology uses the <strong>ALD1105</strong> dual complementary pair IC containing matched NMOS (ALD1106) and PMOS (ALD1107) transistors. The circuit implements a common source configuration with Q1 (NMOS) as the input transistor and Q2 (PMOS) as an active current source load, achieving high voltage gain through the high output impedance of the current mirror.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/circuit_schematic_hu_4c092c951aaad3df.webp 480w, /assets/img/ee319/lab-04/circuit_schematic_hu_8261e64b1198b55a.webp 800w, /assets/img/ee319/lab-04/circuit_schematic_hu_35ebf6afe0fa82df.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/circuit_schematic.png" width="2000" height="1125" alt="Circuit Schematic" loading="eager" decoding="async">
+        </picture><figcaption>Circuit Schematic</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/protoboard_layout_hu_14f4c66de1260c19.webp 480w, /assets/img/ee319/lab-04/protoboard_layout_hu_c8583533bfb14ef.webp 800w, /assets/img/ee319/lab-04/protoboard_layout_hu_ed253cf432b5cc12.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/protoboard_layout.png" width="2000" height="1125" alt="Protoboard Implementation" loading="eager" decoding="async">
+        </picture><figcaption>Protoboard Implementation</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Left: Common source amplifier schematic with active current source load. Right: Physical implementation on the Analog Discovery Studio protoboard.
+</div>
+<h3 id="circuit-parameters">Circuit Parameters</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> +V_{DD} </annotation></semantics></math></span></td>
+					<td class="align-right">+5 V</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> -V_{SS} </annotation></semantics></math></span></td>
+					<td class="align-right">−5 V</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex"> R </annotation></semantics></math></span></td>
+					<td class="align-right">15 kΩ</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>K</mi><mi>n</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow><annotation encoding="application/x-tex"> K_n&#x27; </annotation></semantics></math></span></td>
+					<td class="align-right">136 µA/V²</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>K</mi><mi>p</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow><annotation encoding="application/x-tex"> K_p&#x27; </annotation></semantics></math></span></td>
+					<td class="align-right">100 µA/V²</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> V_{Tn} </annotation></semantics></math></span></td>
+					<td class="align-right">+0.6 V</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> V_{Tp} </annotation></semantics></math></span></td>
+					<td class="align-right">−0.6 V</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex"> \lambda_n </annotation></semantics></math></span></td>
+					<td class="align-right">0.02 V⁻¹</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex"> \lambda_p </annotation></semantics></math></span></td>
+					<td class="align-right">0.03 V⁻¹</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex"> L </annotation></semantics></math></span> (all devices)</td>
+					<td class="align-right">10 µm</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex"> W_1 </annotation></semantics></math></span> (Q1 NMOS)</td>
+					<td class="align-right">50 µm</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex"> W_2 </annotation></semantics></math></span> (Q2 PMOS)</td>
+					<td class="align-right">20 µm</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex"> W_3 </annotation></semantics></math></span> (Q3 PMOS)</td>
+					<td class="align-right">20 µm</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="dc-operating-point-analysis">DC Operating Point Analysis</h2>
+<p>The bias current is established by the PMOS current mirror (Q3) through resistor R. Q3 operates with its gate connected to its drain, forcing it into saturation. The current is mirrored to Q2, which loads the common source stage formed by Q1.</p>
+<h3 id="hand-calculation-methodology">Hand Calculation Methodology</h3>
+<p>The analysis proceeds in three stages:</p>
+<p><strong>1. Q3 (PMOS Current Source Reference):</strong> Solving the quadratic equation for overdrive voltage:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>⋅</mo><msub><mi>K</mi><mn>3</mn></msub><mo>⋅</mo><msubsup><mi>V</mi><mrow><mi>o</mi><mi>v</mi><mn>3</mn></mrow><mn>2</mn></msubsup><mo>+</mo><msub><mi>V</mi><mrow><mi>o</mi><mi>v</mi><mn>3</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>T</mi><mi>p</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>−</mo><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">
+R \cdot K_3 \cdot V_{ov3}^2 + V_{ov3} + (|V_{Tp}| - V_{DD} - V_{SS}) = 0
+</annotation></semantics></math></span><p><strong>2. Q2 (PMOS Active Load):</strong> The current mirror copies the reference current:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi>D</mi><mn>3</mn></mrow></msub><mo>=</mo><msub><mi>K</mi><mn>3</mn></msub><mo>⋅</mo><msubsup><mi>V</mi><mrow><mi>o</mi><mi>v</mi><mn>3</mn></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">
+I_{D2} = I_{D3} = K_3 \cdot V_{ov3}^2
+</annotation></semantics></math></span><p><strong>3. Q1 (NMOS Input Stage):</strong> With </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex"> V_O = 0 </annotation></semantics></math></span><p> at the operating point:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>v</mi><mn>1</mn></mrow></msub><mo>=</mo><msqrt><mfrac><msub><mi>I</mi><mrow><mi>D</mi><mn>1</mn></mrow></msub><msub><mi>K</mi><mn>1</mn></msub></mfrac></msqrt><mo separator="true">,</mo><mspace width="1em"/><msub><mi>V</mi><mi>I</mi></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>S</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>o</mi><mi>v</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>S</mi><mi>S</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
+V_{ov1} = \sqrt{\frac{I_{D1}}{K_1}}, \quad V_I = V_{GS1} + V_{S1} = V_{ov1} + V_{Tn} - V_{SS}
+</annotation></semantics></math></span><h3 id="small-signal-parameters">Small-Signal Parameters</h3>
+<p>The low-frequency voltage gain derives from the small-signal model:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>L</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mfrac><mrow><mo>−</mo><msub><mi>g</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>g</mi><mrow><mi>o</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>g</mi><mrow><mi>o</mi><mn>2</mn></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+A_{v(LF)} = \frac{-g_{m1}}{g_{o1} + g_{o2}}
+</annotation></semantics></math></span><p>where the transconductance and output conductance account for channel-length modulation:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mi>I</mi><mi>D</mi></msub></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>o</mi><mi>v</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><msqrt><mrow><mn>1</mn><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></msqrt><mo separator="true">,</mo><mspace width="1em"/><msub><mi>g</mi><mi>o</mi></msub><mo>=</mo><mfrac><mrow><mi>λ</mi><msub><mi>I</mi><mi>D</mi></msub></mrow><mrow><mn>1</mn><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+g_m = \frac{2 I_D}{|V_{ov}|} \sqrt{1 + \lambda |V_{DS}|}, \quad g_o = \frac{\lambda I_D}{1 + \lambda |V_{DS}|}
+</annotation></semantics></math></span><hr>
+<h2 id="results-comparison">Results Comparison</h2>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/results_table_hu_dbf085f863c38a36.webp 480w, /assets/img/ee319/lab-04/results_table_hu_a7d64dad892035a.webp 800w, /assets/img/ee319/lab-04/results_table_hu_3cf6ea38d4841109.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/results_table.png" width="2000" height="1125" alt="Results Summary" loading="eager" decoding="async">
+        </picture><figcaption>Results Summary</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Comparison of calculated, simulated, and measured results.
+</div>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-center">Calculated</th>
+					<th class="align-center">Simulated</th>
+					<th class="align-center">Measured</th>
+					<th class="align-right">Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex"> V_I </annotation></semantics></math></span></td>
+					<td class="align-center">−3.2112</td>
+					<td class="align-center">−3.2252</td>
+					<td class="align-center">−3.0949</td>
+					<td class="align-right">V</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex"> V_O </annotation></semantics></math></span></td>
+					<td class="align-center">0.0000</td>
+					<td class="align-center">−0.0001</td>
+					<td class="align-center">0.0000</td>
+					<td class="align-right">mV</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>L</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex"> A_{v(LF)} </annotation></semantics></math></span></td>
+					<td class="align-center">−38.6820</td>
+					<td class="align-center">−38.4574</td>
+					<td class="align-center">−40.0811</td>
+					<td class="align-right">V/V</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>A</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>L</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></msub><msub><mi mathvariant="normal">∥</mi><mrow><mi>d</mi><mi>B</mi></mrow></msub></mrow><annotation encoding="application/x-tex"> \|A_{v(LF)}\|_{dB} </annotation></semantics></math></span></td>
+					<td class="align-center">31.6112</td>
+					<td class="align-center">31.6996</td>
+					<td class="align-center">32.0588</td>
+					<td class="align-right">dB</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>i</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex"> V_{pi(max)} </annotation></semantics></math></span></td>
+					<td class="align-center">73.76</td>
+					<td class="align-center">75.00</td>
+					<td class="align-center">68.5</td>
+					<td class="align-right">mV</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex"> V_{po(max)} </annotation></semantics></math></span></td>
+					<td class="align-center">2.8079</td>
+					<td class="align-center">2.9270</td>
+					<td class="align-center">2.4059</td>
+					<td class="align-right">V</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="percent-differences">Percent Differences</h3>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/calc_vs_sim_comparison_hu_79153e41914ffeee.webp 480w, /assets/img/ee319/lab-04/calc_vs_sim_comparison_hu_4f00ec4bac6dedde.webp 800w, /assets/img/ee319/lab-04/calc_vs_sim_comparison_hu_39b707e08248d7a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/calc_vs_sim_comparison.png" width="2000" height="1125" alt="Calculated vs Simulated" loading="eager" decoding="async">
+        </picture><figcaption>Calculated vs Simulated</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/calc_vs_meas_comparison_hu_2da61e9cab9c2e2d.webp 480w, /assets/img/ee319/lab-04/calc_vs_meas_comparison_hu_8d4b0d5af30ccbe9.webp 800w, /assets/img/ee319/lab-04/calc_vs_meas_comparison_hu_78a9dee388279316.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/calc_vs_meas_comparison.png" width="2000" height="1125" alt="Calculated vs Measured" loading="eager" decoding="async">
+        </picture><figcaption>Calculated vs Measured</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Percent differences between calculated/simulated (left) and calculated/measured (right) values.
+</div>
+<p>The calculated and simulated results show excellent agreement (&lt;1% for gain), validating the hand analysis approach. Measured results deviate slightly more due to component tolerances and parasitic effects.</p>
+<hr>
+<h2 id="measured-waveforms">Measured Waveforms</h2>
+<h3 id="small-signal-response-50-mv-input">Small-Signal Response (50 mV Input)</h3>
+<p>With a 50 mV peak sinusoidal input at 100 Hz, the amplifier produces clean amplified output with ~180° phase inversion characteristic of the common source configuration.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_50mv_scope_hu_f2ea7ab666675fb6.webp 480w, /assets/img/ee319/lab-04/measured_50mv_scope_hu_5ec2eeffae986dbd.webp 800w, /assets/img/ee319/lab-04/measured_50mv_scope_hu_7e112cfe6a64fec7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_50mv_scope.png" width="4088" height="2324" alt="Time Domain Response" loading="eager" decoding="async">
+        </picture><figcaption>Time Domain Response</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_50mv_spectrum_hu_720c644ed879f2eb.webp 480w, /assets/img/ee319/lab-04/measured_50mv_spectrum_hu_87e055b15977447f.webp 800w, /assets/img/ee319/lab-04/measured_50mv_spectrum_hu_c539aa6a89be224.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_50mv_spectrum.png" width="4088" height="2324" alt="FFT Spectrum" loading="eager" decoding="async">
+        </picture><figcaption>FFT Spectrum</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Left: Input (blue) and output (orange) waveforms at 100 Hz, 50 mV input. Right: FFT spectrum showing fundamental at 100 Hz with low harmonic content.
+</div>
+<h3 id="transfer-characteristic-xy-plot">Transfer Characteristic (XY Plot)</h3>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_xy_plot_hu_d63ba491a6c86b21.webp 480w, /assets/img/ee319/lab-04/measured_xy_plot_hu_537bb9d6e4a2f95c.webp 800w, /assets/img/ee319/lab-04/measured_xy_plot_hu_88ef52f5fc97df9d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_xy_plot.png" width="4088" height="2324" alt="XY Transfer Plot" loading="eager" decoding="async">
+        </picture><figcaption>XY Transfer Plot</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_xy_ramp_hu_5ed2a34a916e3cda.webp 480w, /assets/img/ee319/lab-04/measured_xy_ramp_hu_e93741be49a659b.webp 800w, /assets/img/ee319/lab-04/measured_xy_ramp_hu_10acb98df13a059e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_xy_ramp.png" width="2514" height="2060" alt="DC Transfer Sweep" loading="eager" decoding="async">
+        </picture><figcaption>DC Transfer Sweep</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Left: XY plot showing </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex"> v_O </annotation></semantics></math></span><p> vs </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>I</mi></msub></mrow><annotation encoding="application/x-tex"> v_I </annotation></semantics></math></span><p> with sinusoidal input. Right: Transfer characteristic measured using triangular input sweep.</p>
+</div>
+
+<h3 id="distortion-threshold-685-mv">Distortion Threshold (68.5 mV)</h3>
+<p>The maximum undistorted input amplitude </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>i</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex"> V_{pi(max)} </annotation></semantics></math></span><p> was determined by increasing input until visible clipping appeared in the output waveform.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_distortion_scope_hu_9711da2cd60cbe4.webp 480w, /assets/img/ee319/lab-04/measured_distortion_scope_hu_2e404bcfe3fa4f43.webp 800w, /assets/img/ee319/lab-04/measured_distortion_scope_hu_3dbff5f605a06035.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_distortion_scope.png" width="4088" height="2324" alt="Distortion Threshold Waveform" loading="eager" decoding="async">
+        </picture><figcaption>Distortion Threshold Waveform</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_distortion_spectrum_hu_cf6699539060134.webp 480w, /assets/img/ee319/lab-04/measured_distortion_spectrum_hu_21dea729ca143e7f.webp 800w, /assets/img/ee319/lab-04/measured_distortion_spectrum_hu_fbb39c55874475c8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_distortion_spectrum.png" width="4088" height="2324" alt="Distortion Spectrum" loading="eager" decoding="async">
+        </picture><figcaption>Distortion Spectrum</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Waveforms at 68.5 mV input—the onset of visible distortion. Note slight asymmetric clipping and increased harmonic content in FFT.
+</div>
+<h3 id="frequency-response-verification">Frequency Response Verification</h3>
+<p>Measurements at 1 Hz, 10 Hz, and 100 Hz confirm consistent gain across the low-frequency band, verifying the &ldquo;low-frequency&rdquo; assumption in the small-signal analysis.</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_1hz_scope_hu_365daa18ffa20a8.webp 480w, /assets/img/ee319/lab-04/measured_1hz_scope_hu_f7e8b819e2c74372.webp 800w, /assets/img/ee319/lab-04/measured_1hz_scope_hu_744db82b8581b0d8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_1hz_scope.png" width="4088" height="2324" alt="1 Hz Response" loading="eager" decoding="async">
+        </picture><figcaption>1 Hz Response</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_10hz_scope_hu_11fe940bc4824a08.webp 480w, /assets/img/ee319/lab-04/measured_10hz_scope_hu_60af093d8d74d073.webp 800w, /assets/img/ee319/lab-04/measured_10hz_scope_hu_b6cc1cc1dcfdd3f6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_10hz_scope.png" width="4088" height="2324" alt="10 Hz Response" loading="eager" decoding="async">
+        </picture><figcaption>10 Hz Response</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/measured_100hz_scope_hu_35e05f4d3626c4b6.webp 480w, /assets/img/ee319/lab-04/measured_100hz_scope_hu_aa787f96e0fd842.webp 800w, /assets/img/ee319/lab-04/measured_100hz_scope_hu_1286e445f7b26013.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/measured_100hz_scope.png" width="4088" height="2324" alt="100 Hz Response" loading="eager" decoding="async">
+        </picture><figcaption>100 Hz Response</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Frequency response at 1 Hz, 10 Hz, and 100 Hz showing consistent gain magnitude across the measurement band.
+</div>
+<hr>
+<h2 id="ltspice-simulation">LTspice Simulation</h2>
+<h3 id="operating-point-analysis">Operating Point Analysis</h3>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_op_schematic_hu_65049f18e2956e7b.webp 480w, /assets/img/ee319/lab-04/ltspice_op_schematic_hu_95b50e813ad7b438.webp 800w, /assets/img/ee319/lab-04/ltspice_op_schematic_hu_66207bdec8e0528d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_op_schematic.png" width="2000" height="1125" alt="LTspice .op Schematic" loading="eager" decoding="async">
+        </picture><figcaption>LTspice .op Schematic</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_op_output_hu_4c5de37257e6b96b.webp 480w, /assets/img/ee319/lab-04/ltspice_op_output_hu_8fb9a414903d7cc0.webp 800w, /assets/img/ee319/lab-04/ltspice_op_output_hu_2692db275b258804.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_op_output.png" width="2000" height="1125" alt="Operating Point Results" loading="eager" decoding="async">
+        </picture><figcaption>Operating Point Results</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    LTspice operating point (.op) simulation showing DC bias conditions and MOSFET operating parameters.
+</div>
+<h3 id="small-signal-transfer-function">Small-Signal Transfer Function</h3>
+<p>The <code>.tf V(vO) vI</code> directive directly computes the DC gain:</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_avlf_schematic_hu_8e3a3f135f587860.webp 480w, /assets/img/ee319/lab-04/ltspice_avlf_schematic_hu_8673bdc0746db512.webp 800w, /assets/img/ee319/lab-04/ltspice_avlf_schematic_hu_3953b81b9bb81072.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_avlf_schematic.png" width="2000" height="1125" alt="Transfer Function Setup" loading="eager" decoding="async">
+        </picture><figcaption>Transfer Function Setup</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_avlf_output_hu_54dd9f5c5834ef.webp 480w, /assets/img/ee319/lab-04/ltspice_avlf_output_hu_1149a9068adeb90e.webp 800w, /assets/img/ee319/lab-04/ltspice_avlf_output_hu_7184c774a25f873f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_avlf_output.png" width="2000" height="1125" alt="Transfer Function Result" loading="eager" decoding="async">
+        </picture><figcaption>Transfer Function Result</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>LTspice .tf analysis yields </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>L</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mo>−</mo><mn>38.46</mn><mtext> V/V</mtext></mrow><annotation encoding="application/x-tex"> A_{v(LF)} = -38.46 \text{ V/V} </annotation></semantics></math></span><p> with input impedance </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>→</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex"> \rightarrow \infty </annotation></semantics></math></span><p> (gate) and output impedance of 4.19 kΩ.</p>
+</div>
+
+<h3 id="dc-sweep-analysis">DC Sweep Analysis</h3>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_dc_sweep_schematic_hu_b1289bb812b23f50.webp 480w, /assets/img/ee319/lab-04/ltspice_dc_sweep_schematic_hu_4eaeb246bb75efa1.webp 800w, /assets/img/ee319/lab-04/ltspice_dc_sweep_schematic_hu_7ffc9d2b55c30379.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_dc_sweep_schematic.png" width="2000" height="1125" alt="DC Sweep Schematic" loading="eager" decoding="async">
+        </picture><figcaption>DC Sweep Schematic</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_dc_sweep_full_hu_d8d0b1c650688583.webp 480w, /assets/img/ee319/lab-04/ltspice_dc_sweep_full_hu_2fa2603ad7f01732.webp 800w, /assets/img/ee319/lab-04/ltspice_dc_sweep_full_hu_53bc3ac7bc7cd474.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_dc_sweep_full.png" width="2000" height="1125" alt="DC Sweep Output" loading="eager" decoding="async">
+        </picture><figcaption>DC Sweep Output</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    DC sweep showing the full transfer characteristic. The linear region slope corresponds to the voltage gain; saturation at the rails defines output swing limits.
+</div>
+<h3 id="maximum-swing-analysis">Maximum Swing Analysis</h3>
+<p>Parametric sweeps of input amplitude determine the output swing limits before distortion:</p>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_vpo_sweep_schematic_hu_1057f24ee3e3ebd1.webp 480w, /assets/img/ee319/lab-04/ltspice_vpo_sweep_schematic_hu_8a560ce5fa82d873.webp 800w, /assets/img/ee319/lab-04/ltspice_vpo_sweep_schematic_hu_865bc3612efc4cd.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_vpo_sweep_schematic.png" width="2000" height="1125" alt="Vpo Sweep Setup" loading="eager" decoding="async">
+        </picture><figcaption>Vpo Sweep Setup</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_vpo_sweep_hu_447faa1400d6f2b2.webp 480w, /assets/img/ee319/lab-04/ltspice_vpo_sweep_hu_31b3e3e2c35a3fa.webp 800w, /assets/img/ee319/lab-04/ltspice_vpo_sweep_hu_c88c5e75bc70264f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_vpo_sweep.png" width="2000" height="1125" alt="Output Voltage Sweep" loading="eager" decoding="async">
+        </picture><figcaption>Output Voltage Sweep</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Parametric transient analysis stepping input amplitude from 30 mV to 100 mV. Clipping becomes evident at larger amplitudes.
+</div>
+<div class="row">
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_vpomax_schematic_hu_4b23e9887b45de73.webp 480w, /assets/img/ee319/lab-04/ltspice_vpomax_schematic_hu_c7e193030692c4.webp 800w, /assets/img/ee319/lab-04/ltspice_vpomax_schematic_hu_240c3715e70ec00e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_vpomax_schematic.png" width="2000" height="1125" alt="Vpomax Setup" loading="eager" decoding="async">
+        </picture><figcaption>Vpomax Setup</figcaption></figure>
+    </div>
+    <div class="col-sm mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/ltspice_vpomax_sweep_hu_e3dc43d58449ec0e.webp 480w, /assets/img/ee319/lab-04/ltspice_vpomax_sweep_hu_c8d2817f20494b4f.webp 800w, /assets/img/ee319/lab-04/ltspice_vpomax_sweep_hu_b2d271a18637038d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/ltspice_vpomax_sweep.png" width="2000" height="1125" alt="Input Voltage Sweep" loading="eager" decoding="async">
+        </picture><figcaption>Input Voltage Sweep</figcaption></figure>
+    </div>
+</div>
+<div class="caption">
+    Detailed sweep near the distortion threshold showing corresponding input waveforms.
+</div>
+<hr>
+<h2 id="class-statistics">Class Statistics</h2>
+<p>The measured gain values were compared across the lab section:</p>
+<div class="row justify-content-sm-center">
+    <div class="col-sm-8 mt-3 mt-md-0">
+        <figure><picture>
+        <source type="image/webp" srcset="/assets/img/ee319/lab-04/class_statistics_hu_755ccc2d6c578f9b.webp 480w, /assets/img/ee319/lab-04/class_statistics_hu_ca21f69a27813c1c.webp 800w, /assets/img/ee319/lab-04/class_statistics_hu_a6aa8de98800b171.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+        <img src="/assets/img/ee319/lab-04/class_statistics.png" width="2000" height="1125" alt="Class Statistics" loading="eager" decoding="async">
+        </picture><figcaption>Class Statistics</figcaption></figure>
+    </div>
+</div>
+<div class="caption"><p>Class-wide statistics for measured </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>L</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex"> A_{v(LF)} </annotation></semantics></math></span><p>.</p>
+</div>
+
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Statistic</th>
+					<th class="align-right">Value</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left">Mean</td>
+					<td class="align-right">−40.7608 V/V</td>
+			</tr>
+			<tr>
+					<td class="align-left">Median</td>
+					<td class="align-right">−40.5131 V/V</td>
+			</tr>
+			<tr>
+					<td class="align-left">Std Dev</td>
+					<td class="align-right">2.3138 V/V</td>
+			</tr>
+			<tr>
+					<td class="align-left">Min</td>
+					<td class="align-right">−46.8932 V/V</td>
+			</tr>
+			<tr>
+					<td class="align-left">Max</td>
+					<td class="align-right">−37.1648 V/V</td>
+			</tr>
+	</tbody>
+</table>
+<p>The low standard deviation indicates consistent performance across ALD1105 samples, validating the matched-pair design of the IC.</p>
+<hr>
+<h2 id="observations">Observations</h2>
+<p><strong>Gain Agreement:</strong> Hand calculations, LTspice simulation, and hardware measurements agree within 4% for </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>L</mi><mi>F</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex"> A_{v(LF)} </annotation></semantics></math></span><p>, demonstrating the accuracy of the square-law MOSFET model with channel-length modulation.</p>
+<p><strong>Output Swing Asymmetry:</strong> The positive and negative output swing limits differ due to the asymmetric biasing—Q1 clips when it enters triode region (positive swing), while Q2 clips when it saturates hard (negative swing).</p>
+<p><strong>Current Source Loading:</strong> The PMOS active load provides significantly higher impedance than a passive resistor of equivalent DC drop, resulting in the high voltage gain (~40 V/V) from a single stage.</p>
+<hr>
+<h2 id="analysis-code">Analysis Code</h2>
+<p>The MATLAB analysis script performs:</p>
+<ul>
+<li>DC operating point calculations for all three transistors</li>
+<li>Small-signal parameter extraction with channel-length modulation</li>
+<li>Gain computation and maximum swing analysis</li>
+<li>Comparison with LTspice transfer function results</li>
+</ul>
+<p>Key equations implemented:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-matlab" data-lang="matlab"><span class="line"><span class="cl"><span class="c">% Small-signal parameters with channel-length modulation</span>
+</span></span><span class="line"><span class="cl"><span class="n">XA1</span> <span class="p">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">lambda_n</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">VDS1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">gm1</span> <span class="p">=</span> <span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">ID1</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">Vov1</span><span class="p">))</span> <span class="o">*</span> <span class="nb">sqrt</span><span class="p">(</span><span class="n">XA1</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="n">go1</span> <span class="p">=</span> <span class="p">(</span><span class="n">lambda_n</span> <span class="o">*</span> <span class="n">ID1</span><span class="p">)</span> <span class="o">/</span> <span class="n">XA1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="n">ro1</span> <span class="p">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">go1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c">% Voltage gain</span>
+</span></span><span class="line"><span class="cl"><span class="n">Go</span> <span class="p">=</span> <span class="n">go1</span> <span class="o">+</span> <span class="n">go2</span><span class="p">;</span>  <span class="c">% Q2 provides the load impedance</span>
+</span></span><span class="line"><span class="cl"><span class="n">Av_LF</span> <span class="p">=</span> <span class="p">(</span><span class="o">-</span><span class="n">gm1</span><span class="p">)</span> <span class="o">/</span> <span class="n">Go</span><span class="p">;</span>
+</span></span></code></pre></div><hr>
+<h2 id="notes">Notes</h2>
+<p>This lab exercise demonstrates fundamental MOSFET amplifier principles covered in Sedra &amp; Smith, <em>Microelectronic Circuits</em> (7th ed.), Chapters 5, 7, and 8. The ALD1105 provides well-matched devices suitable for current mirror applications, though its relatively low transconductance limits achievable gain compared to submicron CMOS processes.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace Transform Applications for System Analysis in Electrical Engineering · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Applications of the Laplace Transform across neural decoding (BCIs), DC-DC converter stability, electromagnetic partial inductance modeling, and memristor simulation.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee301_report_02_laplace_transform/">
+<meta property="og:description" content="Applications of the Laplace Transform across neural decoding (BCIs), DC-DC converter stability, electromagnetic partial inductance modeling, and memristor simulation.">
+<meta property="og:title" content="Laplace Transform Applications for System Analysis in Electrical Engineering">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee301_report_02_laplace_transform/">
+<meta name="keywords" content="laplace transform, system analysis, control systems, memristor modeling, converter stability, neural decoding, transfer functions">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee301/ee301-lt-banner.jpg">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Laplace Transform Applications for System Analysis in Electrical Engineering</h1>
+
+<p class="lede">Applications of the Laplace Transform across neural decoding (BCIs), DC-DC converter stability, electromagnetic partial inductance modeling, and memristor simulation.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-301 Signals and Systems
+<strong>Project:</strong> Project 02 - Laplace Transform Applications for System Analysis in Electrical Engineering
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2024-12-06 09:24 AM</p>
+<p>This project surveys how the Laplace Transform turns time-domain differential equations into s-domain algebra that’s easier to reason about for <strong>stability</strong>, <strong>transient response</strong>, and <strong>system behavior</strong>. The report focuses on four engineering domains where “working in s” is not optional—it’s the cleanest way to see what the system is doing.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/ee301-lt-thumb_hu_547caca36aad3342.webp 480w, /assets/img/ee301/ee301-lt-thumb_hu_515788b1e371cb20.webp 800w, /assets/img/ee301/ee301-lt-thumb_hu_cfaea0e31e45aa3d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/ee301-lt-thumb.jpg" width="800" height="518" alt="Laplace Transform Project 02 overview" loading="eager" decoding="async">
+    </picture><figcaption>Laplace Transform Project 02 overview</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="1-neural-signal-decoding-in-brain-computer-interfaces">1. Neural Signal Decoding in Brain-Computer Interfaces</h2>
+<p>Laplace-domain techniques help unify mixed neural data (discrete spikes + continuous field potentials) into a common framework, improving decoding and filtering workflows used in BCI pipelines.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/bci_intro_hu_2575fa4ff08ed0f.webp 480w, /assets/img/ee301/laplace_transform_project_02/bci_intro_hu_78d6aeaf3016524e.webp 800w, /assets/img/ee301/laplace_transform_project_02/bci_intro_hu_ebc1c2b545ac152a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/bci_intro.png" width="1400" height="988" alt="BCI decoding: Laplace-domain framing" loading="eager" decoding="async">
+    </picture><figcaption>BCI decoding: Laplace-domain framing</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/bci_methods_hu_e44924093f8aa9d4.webp 480w, /assets/img/ee301/laplace_transform_project_02/bci_methods_hu_da7fcda1246c3cd3.webp 800w, /assets/img/ee301/laplace_transform_project_02/bci_methods_hu_7e4088201abd8c95.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/bci_methods.png" width="1400" height="618" alt="BCI decoding: practical Laplace-based methods" loading="eager" decoding="async">
+    </picture><figcaption>BCI decoding: practical Laplace-based methods</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="2-stability-analysis-in-dc-dc-converters">2. Stability Analysis in DC-DC Converters</h2>
+<p>In power electronics, Laplace transforms enable stability analysis and controller design using classic s-domain tools (root locus, Bode, Nyquist). The project frames these tools as direct consequences of converting time-dynamics into pole/zero structure.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/dcdc_overview_hu_b324a1edf279553d.webp 480w, /assets/img/ee301/laplace_transform_project_02/dcdc_overview_hu_ef00d3de9566114a.webp 800w, /assets/img/ee301/laplace_transform_project_02/dcdc_overview_hu_5f5d185dfcb5592c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/dcdc_overview.png" width="1400" height="782" alt="DC-DC converter stability: s-domain modeling" loading="eager" decoding="async">
+    </picture><figcaption>DC-DC converter stability: s-domain modeling</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/dcdc_tools_hu_176f48c657c32502.webp 480w, /assets/img/ee301/laplace_transform_project_02/dcdc_tools_hu_c8886c479842d2ce.webp 800w, /assets/img/ee301/laplace_transform_project_02/dcdc_tools_hu_2a2cfdd3b149673f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/dcdc_tools.png" width="1400" height="511" alt="DC-DC converter stability: Nyquist and Bode contexts" loading="eager" decoding="async">
+    </picture><figcaption>DC-DC converter stability: Nyquist and Bode contexts</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="3-partial-inductance-modeling-of-electromagnetic-systems">3. Partial Inductance Modeling of Electromagnetic Systems</h2>
+<p>For high-frequency electromagnetic structures (where conductors may not form closed loops), Laplace-domain methods support accurate modeling while preserving causality and propagation effects—useful in high-speed PCB design and EMI mitigation.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/partial_inductance_intro_hu_d5d84e807efd0ea7.webp 480w, /assets/img/ee301/laplace_transform_project_02/partial_inductance_intro_hu_975d7336685d222.webp 800w, /assets/img/ee301/laplace_transform_project_02/partial_inductance_intro_hu_7cfc168305b90cb2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/partial_inductance_intro.png" width="1400" height="741" alt="Partial inductance modeling: Laplace-domain motivation" loading="eager" decoding="async">
+    </picture><figcaption>Partial inductance modeling: Laplace-domain motivation</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/partial_inductance_methods_hu_bbdbb2fdcb780acb.webp 480w, /assets/img/ee301/laplace_transform_project_02/partial_inductance_methods_hu_d36259f54b086e29.webp 800w, /assets/img/ee301/laplace_transform_project_02/partial_inductance_methods_hu_874868a723e0ac0a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/partial_inductance_methods.png" width="1400" height="535" alt="Partial inductance modeling: NILT &#43; interpolation methods" loading="eager" decoding="async">
+    </picture><figcaption>Partial inductance modeling: NILT + interpolation methods</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="4-memristor-modeling-and-simulation">4. Memristor Modeling and Simulation</h2>
+<p>Memristors exhibit nonlinear dynamics that benefit from Laplace-domain analysis, especially when translating flux-charge relationships into forms that are easier to simulate and reason about in circuit-level tools.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/memristor_intro_hu_c1c6536dc8aadbf0.webp 480w, /assets/img/ee301/laplace_transform_project_02/memristor_intro_hu_56bdeb2da174951d.webp 800w, /assets/img/ee301/laplace_transform_project_02/memristor_intro_hu_9567241a7f636f2b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/memristor_intro.png" width="1400" height="741" alt="Memristor modeling: Laplace-domain framing" loading="eager" decoding="async">
+    </picture><figcaption>Memristor modeling: Laplace-domain framing</figcaption></figure>
+  </div>
+</div>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/memristor_apps_hu_1ee28ddbae710804.webp 480w, /assets/img/ee301/laplace_transform_project_02/memristor_apps_hu_25ee764ba8752414.webp 800w, /assets/img/ee301/laplace_transform_project_02/memristor_apps_hu_fecec23a842e1685.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/memristor_apps.png" width="1400" height="618" alt="Memristor modeling: practical applications" loading="eager" decoding="async">
+    </picture><figcaption>Memristor modeling: practical applications</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>The through-line across all four domains is the same: Laplace methods expose system structure (poles, dynamics, stability margins, causal behavior) that is hard to see directly in the time domain.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee301/laplace_transform_project_02/conclusion_hu_2e4c8f9d4372fae7.webp 480w, /assets/img/ee301/laplace_transform_project_02/conclusion_hu_aa20755854b45a08.webp 800w, /assets/img/ee301/laplace_transform_project_02/conclusion_hu_48ac4b59341d099e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee301/laplace_transform_project_02/conclusion.png" width="1400" height="576" alt="Report conclusion" loading="eager" decoding="async">
+    </picture><figcaption>Report conclusion</figcaption></figure>
+  </div>
+</div>
+<hr>
+<h2 id="files">Files</h2>
+<ul>
+<li>Full report PDF (recommended): add it to your repo (example) <code>assets/pdf/EE301_Laplace_Transform_Project02_Placzek.pdf</code> and link it here.</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

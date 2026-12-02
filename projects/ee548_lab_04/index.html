@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal Phase-Shifting in Silicon Mach-Zehnder Interferometers · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Broadband spectral characterization of a thermo-optic Mach-Zehnder interferometer (MZI); extracted FSR and π-shift heater power (Pπ).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee548_lab_04/">
+<meta property="og:description" content="Broadband spectral characterization of a thermo-optic Mach-Zehnder interferometer (MZI); extracted FSR and π-shift heater power (Pπ).">
+<meta property="og:title" content="Thermal Phase-Shifting in Silicon Mach-Zehnder Interferometers">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee548_lab_04/">
+
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee548/lab-04/featured.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Thermal Phase-Shifting in Silicon Mach-Zehnder Interferometers</h1>
+
+<p class="lede">Broadband spectral characterization of a thermo-optic Mach-Zehnder interferometer (MZI); extracted FSR and π-shift heater power (Pπ).</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a>
+      <ul>
+        <li><a href="#key-extracted-results">Key extracted results</a></li>
+      </ul>
+    </li>
+    <li><a href="#experimental-setup">Experimental setup</a></li>
+    <li><a href="#theory-summary">Theory summary</a>
+      <ul>
+        <li><a href="#mzi-interference-and-free-spectral-range">MZI interference and free spectral range</a></li>
+        <li><a href="#thermo-optic-phase-shift-and-fringe-translation">Thermo-optic phase shift and fringe translation</a></li>
+      </ul>
+    </li>
+    <li><a href="#results">Results</a>
+      <ul>
+        <li><a href="#1-interference-spectrum-shift">1) Interference spectrum shift</a></li>
+        <li><a href="#2-fsr--path-length-imbalance-derived">2) FSR → path-length imbalance (derived)</a></li>
+        <li><a href="#3-phase-shift-vs-power-and-p_pi">3) Phase shift vs. power and $P_{\pi}$</a></li>
+      </ul>
+    </li>
+    <li><a href="#discussion">Discussion</a></li>
+    <li><a href="#files">Files</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav></nav>
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-548 — Silicon Photonics<br>
+<strong>Lab:</strong> 04 — Thermal Phase-Shifting Mach-Zehnder Interferometers<br>
+<strong>Date:</strong> 2025-11-07</p>
+<p>A <strong>thermo-optic Mach-Zehnder interferometer (MZI)</strong> uses a micro-heater on one arm to change the local refractive index via silicon’s thermo-optic coefficient. This creates a <strong>controllable phase shift</strong> between the interferometer arms, which (1) <strong>slides the broadband interference spectrum</strong> measured on an OSA and (2) can be calibrated into an electrical <strong>π-phase-shift power</strong> (<strong>Pπ</strong>) for later use as a switch/modulator.</p>
+<h3 id="key-extracted-results">Key extracted results</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Symbol</th>
+					<th class="align-right">Value</th>
+					<th>Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Free spectral range</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta\lambda_{\mathrm{FSR}}</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\approx 4\ \mathrm{nm}</annotation></semantics></math></span></td>
+					<td>Measured from adjacent fringes in the 0 V spectrum</td>
+			</tr>
+			<tr>
+					<td>π-phase-shift power</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>48</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">\approx 48\ \mathrm{mW}</annotation></semantics></math></span></td>
+					<td>Linear fit of phase vs. electrical power</td>
+			</tr>
+			<tr>
+					<td>Phase efficiency</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">Φ</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">d</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">\mathrm{d}\Phi/\mathrm{d}P</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>65</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">\approx 65\ \mathrm{rad/W}</annotation></semantics></math></span></td>
+					<td>From <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi mathvariant="normal">/</mi><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">\pi/P_{\pi}</annotation></semantics></math></span></td>
+			</tr>
+	</tbody>
+</table>
+<blockquote>
+<p><strong>Note on figures:</strong> The lab report PDF contained placeholder figure boxes. The plots/diagram shown below are <strong>Python-generated, publication-style illustrations</strong> using the <strong>measured/calibrated parameters</strong> (FSR and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span>), so the page has no handwritten or screenshot-only figures.</p>
+</blockquote>
+<hr>
+<h2 id="experimental-setup">Experimental setup</h2>
+<p>The measurement chain is a standard “broadband source → chip → OSA” arrangement, with a <strong>DC SMU</strong> powering the heater and reading <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span></strong> so electrical power <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>V</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">P = VI</annotation></semantics></math></span> can be computed.</p>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-04/setup_schematic_hu_a2b237000606e7a.webp 480w, /assets/img/ee548/lab-04/setup_schematic_hu_5a3fe67dc491ec85.webp 800w, /assets/img/ee548/lab-04/setup_schematic_hu_c7619e2b9e5950c5.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-04/setup_schematic.png" width="2039" height="679" alt="Lab 04 measurement chain (schematic)" loading="eager" decoding="async">
+    </picture><figcaption>Lab 04 measurement chain (schematic)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Broadband SLD → polarization controller → fiber-coupled silicon MZI (with micro-heater) → OSA. The heater is driven by an SMU/DC source to set electrical power.
+</div>
+<hr>
+<h2 id="theory-summary">Theory summary</h2>
+<h3 id="mzi-interference-and-free-spectral-range">MZI interference and free spectral range</h3>
+<p>The relative phase between the arms can be written (for vacuum wavelength <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>) as</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>L</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\Phi(\lambda) = \frac{2\pi}{\lambda} n_{\mathrm{eff}}(\lambda)\,\Delta L.
+</annotation></semantics></math></span><p>For a balanced MZI, one output intensity follows a cosine interference form:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>I</mi><mn>0</mn></msub><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo fence="true">]</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+I_{\mathrm{out}}(\lambda) = \frac{I_0}{2}\left[1 + \cos\big(\Delta\Phi(\lambda)\big)\right].
+</annotation></semantics></math></span><p>With a broadband source, the spectrum shows periodic fringes in wavelength. The <strong>free spectral range (FSR)</strong> is approximately</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow></msub><mo>≈</mo><mfrac><msup><mi>λ</mi><mn>2</mn></msup><mrow><msub><mi>n</mi><mi>g</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>L</mi></mrow></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">
+\Delta\lambda_{\mathrm{FSR}} \approx \frac{\lambda^2}{n_g\,\Delta L},
+</annotation></semantics></math></span><p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">n_g</annotation></semantics></math></span> is the group index and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\Delta L</annotation></semantics></math></span> is the arm-length (optical path) imbalance.</p>
+<h3 id="thermo-optic-phase-shift-and-fringe-translation">Thermo-optic phase shift and fringe translation</h3>
+<p>Applying heater power changes temperature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math></span>, which changes effective index <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta n_{\mathrm{eff}}</annotation></semantics></math></span> and therefore phase:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi mathvariant="normal">Φ</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>≈</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>n</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>T</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mtext> </mtext><msub><mi>L</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\Phi_{\mathrm{heater}} \approx \frac{2\pi}{\lambda}\left(\frac{\mathrm{d}n_{\mathrm{eff}}}{\mathrm{d}T}\right)\Delta T\,L_{\mathrm{heater}}.
+</annotation></semantics></math></span><p>In a first-order linear thermal model, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi><mo>∝</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\Delta T \propto P</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo>∝</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">\Delta\Phi \propto P</annotation></semantics></math></span>.</p>
+<p>A measured <strong>peak shift</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\Delta\lambda</annotation></semantics></math></span> maps to phase using the “one FSR equals <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>π</mi></mrow><annotation encoding="application/x-tex">2\pi</annotation></semantics></math></span>” relation:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo>≈</mo><mn>2</mn><mi>π</mi><mtext> </mtext><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow></msub></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\Phi \approx 2\pi\,\frac{\Delta\lambda}{\Delta\lambda_{\mathrm{FSR}}}.
+</annotation></semantics></math></span><p>So, a <strong>π phase shift</strong> corresponds to <strong>half an FSR</strong> of wavelength translation:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi><mo>=</mo><mi>π</mi><mspace width="1em"/><mo>⟺</mo><mspace width="1em"/><mi mathvariant="normal">Δ</mi><mi>λ</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow></msub></mrow><mn>2</mn></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta\Phi = \pi \quad\Longleftrightarrow\quad \Delta\lambda = \frac{\Delta\lambda_{\mathrm{FSR}}}{2}.
+</annotation></semantics></math></span><hr>
+<h2 id="results">Results</h2>
+<h3 id="1-interference-spectrum-shift">1) Interference spectrum shift</h3>
+<p>Heating one arm increases refractive index (positive thermo-optic coefficient in silicon), increasing optical path length and shifting fringes toward <strong>longer wavelengths</strong>.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-04/mzi_spectra_modeled_hu_53058ab58c8d940f.webp 480w, /assets/img/ee548/lab-04/mzi_spectra_modeled_hu_fb9a047680cba37f.webp 800w, /assets/img/ee548/lab-04/mzi_spectra_modeled_hu_bb14c79e176eeccf.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-04/mzi_spectra_modeled.png" width="2000" height="900" alt="Modeled spectra illustrating fringe translation (using measured FSR)" loading="eager" decoding="async">
+    </picture><figcaption>Modeled spectra illustrating fringe translation (using measured FSR)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Illustration of a broadband MZI spectrum with FSR ≈ 4 nm. A π phase shift corresponds to a half-FSR translation of the fringe pattern.
+</div>
+<h3 id="2-fsr--path-length-imbalance-derived">2) FSR → path-length imbalance (derived)</h3>
+<p>Using the measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow></msub><mo>≈</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\Delta\lambda_{\mathrm{FSR}} \approx 4\ \mathrm{nm}</annotation></semantics></math></span> and a representative silicon waveguide group index near 1550 nm of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>g</mi></msub><mo>≈</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">n_g \approx 4.2</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>L</mi><mo>≈</mo><mfrac><msup><mi>λ</mi><mn>2</mn></msup><mrow><msub><mi>n</mi><mi>g</mi></msub><mtext> </mtext><mi mathvariant="normal">Δ</mi><msub><mi>λ</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">R</mi></mrow></msub></mrow></mfrac><mo>≈</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>1550</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mo stretchy="false">(</mo><mn>4.2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">)</mo></mrow></mfrac><mo>≈</mo><mn>1.43</mn><mo>×</mo><msup><mn>10</mn><mn>2</mn></msup><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">m</mi></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\Delta L \approx \frac{\lambda^2}{n_g\,\Delta\lambda_{\mathrm{FSR}}}
+\approx \frac{(1550\ \mathrm{nm})^2}{(4.2)(4\ \mathrm{nm})}
+\approx 1.43\times10^2\ \mathrm{\mu m}.
+</annotation></semantics></math></span><p>So the designed imbalance is on the order of <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∼</mo><msup><mn>10</mn><mn>2</mn></msup><mtext> </mtext><mrow><mi>μ</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\sim 10^2\ \mathrm{\mu m}</annotation></semantics></math></span></strong>.</p>
+<h3 id="3-phase-shift-vs-power-and-p_pi">3) Phase shift vs. power and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span></h3>
+<p>A linear fit of extracted phase vs. electrical power gives:</p>
+<ul>
+<li><strong>Measured:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub><mo>≈</mo><mn>48</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">P_{\pi} \approx 48\ \mathrm{mW}</annotation></semantics></math></span></li>
+<li><strong>Lecture model target:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub><mo>≈</mo><mn>41.7</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">P_{\pi} \approx 41.7\ \mathrm{mW}</annotation></semantics></math></span></li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-04/phase_vs_power_hu_fa1b09c350191040.webp 480w, /assets/img/ee548/lab-04/phase_vs_power_hu_144ed29664025fd9.webp 800w, /assets/img/ee548/lab-04/phase_vs_power_hu_f888aafe79f3207c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-04/phase_vs_power.png" width="1900" height="960" alt="Thermo-optic phase shift calibration" loading="eager" decoding="async">
+    </picture><figcaption>Thermo-optic phase shift calibration</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Linear phase-vs-power model showing the lecture prediction and the measured calibration. The π point defines Pπ.
+</div>
+<p>From the measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span>, the phase efficiency is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">Φ</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>P</mi></mrow></mfrac><mo>≈</mo><mfrac><mi>π</mi><msub><mi>P</mi><mi>π</mi></msub></mfrac><mo>≈</mo><mfrac><mi>π</mi><mrow><mn>0.048</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mrow></mfrac><mo>≈</mo><mn>65</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">W</mi></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\mathrm{d}\Phi}{\mathrm{d}P} \approx \frac{\pi}{P_{\pi}} \approx \frac{\pi}{0.048\ \mathrm{W}} \approx 65\ \mathrm{rad/W}.
+</annotation></semantics></math></span><p>Equivalently, expressing phase in units of π:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">Φ</mi></mrow><mi>π</mi></mfrac><mo>≈</mo><mfrac><mi>P</mi><msub><mi>P</mi><mi>π</mi></msub></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\Delta\Phi}{\pi} \approx \frac{P}{P_{\pi}}.
+</annotation></semantics></math></span><div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee548/lab-04/wavelength_shift_vs_power_hu_68d32726e12c5ae4.webp 480w, /assets/img/ee548/lab-04/wavelength_shift_vs_power_hu_920ec1e9ebd02685.webp 800w, /assets/img/ee548/lab-04/wavelength_shift_vs_power_hu_66bf6af5ef1cd46a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee548/lab-04/wavelength_shift_vs_power.png" width="1900" height="960" alt="Modeled fringe shift vs heater power (using measured FSR and Pπ)" loading="eager" decoding="async">
+    </picture><figcaption>Modeled fringe shift vs heater power (using measured FSR and Pπ)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Converting calibrated phase into wavelength shift using the measured FSR: at P = Pπ, the tracked fringe shifts by half an FSR.
+</div>
+<hr>
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>The measured <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub><mo>≈</mo><mn>48</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mrow><annotation encoding="application/x-tex">P_{\pi} \approx 48\ \mathrm{mW}</annotation></semantics></math></span></strong> is within about <strong>15%</strong> of the lecture-model target (<strong>41.7 mW</strong>), which is reasonable given uncertainty in thermal coupling efficiency, heater overlap with the optical mode, and temperature-dependent spreading of heat into the cladding/substrate.</li>
+<li>The <strong>FSR stays approximately constant</strong> during heating for small index perturbations; the dominant effect is a <strong>translation</strong> of the spectrum, not a change in fringe spacing.</li>
+<li>In later labs, this static calibration is reused to bias the MZI at quadrature and measure small-signal bandwidth (thermo-optic time constants typically limit modulation to kHz–low-MHz scales).</li>
+</ul>
+<hr>
+<h2 id="files">Files</h2>
+<ul>
+<li><strong>Full graded report (PDF):</strong> add the PDF to your repo (recommended location: <code>assets/pdf/ee548/lab-04/</code>) and link it here.</li>
+<li><strong>Figures for this page:</strong> place the provided images into <code>assets/img/ee548/lab-04/</code>.</li>
+</ul>
+<hr>
+<h2 id="references">References</h2>
+<ol>
+<li>D. Yuan et al., “Mach-Zehnder Interferometer Biochemical Sensor Based on SOI Rib Waveguide with Large Cross Section,” <em>IEEE Photonics Journal</em>, 2015.</li>
+<li>F. Gardes et al., “New Electro-optic Modulator Highly Insensitive to Temperature,” <em>SBMO/IEEE MTT-S IMOC</em>, 2011.</li>
+<li>J. Parra et al., “Silicon thermo-optic phase shifters: a review of configurations and optimization strategies,” <em>Adv. Photonics Nexus</em>, 2024.</li>
+<li>EE-548 lecture notes/recording (11-03-2025): linear thermal model and predicted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span>.</li>
+<li>EE-548 Lab 04 recording (11-07-2025): marker-based FSR procedure and measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>π</mi></msub></mrow><annotation encoding="application/x-tex">P_{\pi}</annotation></semantics></math></span>.</li>
+</ol>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differential and Instrumentation Amplifier CMRR Characterization · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Differential-mode gain, common-mode gain, and CMRR for a single-op-amp difference amplifier and a 3-op-amp instrumentation amplifier (LM741).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319/lab-07/">
+<meta property="og:description" content="Differential-mode gain, common-mode gain, and CMRR for a single-op-amp difference amplifier and a 3-op-amp instrumentation amplifier (LM741).">
+<meta property="og:title" content="Differential and Instrumentation Amplifier CMRR Characterization">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319/lab-07/">
+<meta name="keywords" content="instrumentation amplifier, difference amplifier, lm741, common-mode gain, differential gain, cmrr, measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-07/hero.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Differential and Instrumentation Amplifier CMRR Characterization</h1>
+
+<p class="lede">Differential-mode gain, common-mode gain, and CMRR for a single-op-amp difference amplifier and a 3-op-amp instrumentation amplifier (LM741).</p>
+
+
+
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#key-definitions">Key definitions</a></li>
+    <li><a href="#circuit-1--single-op-amp-difference-amplifier">Circuit 1 — Single op-amp difference amplifier</a>
+      <ul>
+        <li><a href="#component-values-lab-handout">Component values (lab handout)</a></li>
+        <li><a href="#ideal-transfer-with-general-resistor-values">Ideal transfer (with general resistor values)</a></li>
+        <li><a href="#derivation-notes">Derivation notes</a></li>
+        <li><a href="#measurement-approach">Measurement approach</a></li>
+        <li><a href="#worst-case-resistor-tolerance-why-5-matters">Worst-case resistor tolerance (why 5% matters)</a></li>
+        <li><a href="#ltspice-setup-parameterized-mismatch">LTspice setup (parameterized mismatch)</a></li>
+        <li><a href="#results-fill-in-from-measurements">Results (fill in from measurements)</a></li>
+      </ul>
+    </li>
+    <li><a href="#circuit-2--three-op-amp-instrumentation-amplifier">Circuit 2 — Three op-amp instrumentation amplifier</a>
+      <ul>
+        <li><a href="#component-values-lab-handout-1">Component values (lab handout)</a></li>
+        <li><a href="#ideal-differential-gain-rule-of-thumb">Ideal differential gain (rule-of-thumb)</a></li>
+        <li><a href="#why-cmrr-improves">Why CMRR improves</a></li>
+        <li><a href="#results-fill-in-from-measurements-1">Results (fill in from measurements)</a></li>
+      </ul>
+    </li>
+    <li><a href="#discussion-prompts">Discussion prompts</a></li>
+  </ul>
+</nav></nav>
+
+<h2 id="overview">Overview</h2>
+<p>This lab focused on <strong>measuring</strong>:</p>
+<ul>
+<li><strong>Differential-mode gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>v</mi><mi>o</mi></msub><msub><mi>v</mi><mrow><mi>i</mi><mi>d</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">A_d = \dfrac{v_o}{v_{id}}</annotation></semantics></math></span></li>
+<li><strong>Common-mode gain</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>v</mi><mi>o</mi></msub><msub><mi>v</mi><mrow><mi>i</mi><mi>c</mi><mi>m</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">A_{cm} = \dfrac{v_o}{v_{icm}}</annotation></semantics></math></span></li>
+<li><strong>Common-mode rejection ratio (CMRR)</strong></li>
+</ul>
+<p>for two classic op-amp measurement front ends:</p>
+<ol>
+<li>A <strong>single-op-amp difference amplifier</strong> (1× LM741)</li>
+<li>A <strong>three-op-amp instrumentation amplifier</strong> (3× LM741)</li>
+</ol>
+<p>Both circuits were powered from <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>±</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">\pm 12\,\text{V}</annotation></semantics></math></span> rails</strong> and intentionally used <strong>5% resistors</strong> to highlight how resistor mismatch limits common-mode rejection.</p>
+<hr>
+<h2 id="key-definitions">Key definitions</h2>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/concept_vid_vcm_hu_bbf3f7b88b24e7dc.webp 480w, /assets/img/ee319/lab-07/concept_vid_vcm_hu_90e14ed2a3ea35ee.webp 800w, /assets/img/ee319/lab-07/concept_vid_vcm_hu_5346f8c9912030b3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/concept_vid_vcm.png" width="758" height="589" alt="Differential vs. common-mode signals and why common-mode gain matters" loading="eager" decoding="async">
+</picture><figcaption>Differential vs. common-mode signals and why common-mode gain matters</figcaption></figure>
+<p>For two input signals <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{i1}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{i2}</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mrow><mi>i</mi><mi>d</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mrow><mi>i</mi><mi>c</mi><mi>m</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub></mrow><mn>2</mn></mfrac></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+v_{id} &amp;= v_{i2} - v_{i1}\\
+v_{icm} &amp;= \frac{v_{i1} + v_{i2}}{2}
+\end{align}
+</annotation></semantics></math></span><p>A practical “difference” amplifier output can be modeled as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>o</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><msub><mi>A</mi><mi>d</mi></msub><mtext> </mtext><msub><mi>v</mi><mrow><mi>i</mi><mi>d</mi></mrow></msub><mo>+</mo><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mtext> </mtext><msub><mi>v</mi><mrow><mi>i</mi><mi>c</mi><mi>m</mi></mrow></msub></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+v_o &amp;= A_d\,v_{id} + A_{cm}\,v_{icm}
+\end{align}
+</annotation></semantics></math></span><p>And the common-mode rejection ratio is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>CMRR</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mo fence="true">∣</mo><mfrac><msub><mi>A</mi><mi>d</mi></msub><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mfrac><mo fence="true">∣</mo></mrow></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mtext>CMRR</mtext><mtext>dB</mtext></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mn>20</mn><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>10</mn></msub><mo stretchy="false">(</mo><mtext>CMRR</mtext><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+\text{CMRR} &amp;= \left|\frac{A_d}{A_{cm}}\right| \\
+\text{CMRR}_{\text{dB}} &amp;= 20\log_{10}(\text{CMRR})
+\end{align}
+</annotation></semantics></math></span><hr>
+<h2 id="circuit-1--single-op-amp-difference-amplifier">Circuit 1 — Single op-amp difference amplifier</h2>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/fig1_difference_amplifier_hu_38113ddf4ac2e8e3.webp 480w, /assets/img/ee319/lab-07/fig1_difference_amplifier_hu_fcd0250295d25efa.webp 800w, /assets/img/ee319/lab-07/fig1_difference_amplifier_hu_70d3e95aa1e91e48.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/fig1_difference_amplifier.png" width="1600" height="650" alt="Single-op-amp difference amplifier (Figure 1)" loading="eager" decoding="async">
+</picture><figcaption>Single-op-amp difference amplifier (Figure 1)</figcaption></figure>
+<h3 id="component-values-lab-handout">Component values (lab handout)</h3>
+<ul>
+<li>Op-amp: <strong>LM741</strong></li>
+<li>Supplies: <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">+V_{CC}=+12\,\text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">-V_{EE}=-12\,\text{V}</annotation></semantics></math></span></strong></li>
+<li>Resistors: <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><msub><mi>R</mi><mn>4</mn></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_1=R_2=R_3=R_4=1\,\text{k}\Omega</annotation></semantics></math></span></strong>, <strong>5% tolerance</strong></li>
+</ul>
+<h3 id="ideal-transfer-with-general-resistor-values">Ideal transfer (with general resistor values)</h3>
+<p>Using the standard difference-amplifier topology, the non-inverting node is a divider:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>p</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mo fence="true">(</mo><mfrac><msub><mi>R</mi><mn>4</mn></msub><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>4</mn></msub></mrow></mfrac><mo fence="true">)</mo></mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+v_p &amp;= \left(\frac{R_4}{R_3 + R_4}\right)v_{i2}
+\end{align}
+</annotation></semantics></math></span><p>With an (ideal) op-amp in linear operation: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>≈</mo><msub><mi>v</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">v_n\approx v_p</annotation></semantics></math></span>. The inverting side then gives:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>o</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo fence="true">)</mo></mrow><msub><mi>v</mi><mi>p</mi></msub><mo>−</mo><mrow><mo fence="true">(</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo fence="true">)</mo></mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>=</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo fence="true">)</mo></mrow><mrow><mo fence="true">(</mo><mfrac><msub><mi>R</mi><mn>4</mn></msub><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>4</mn></msub></mrow></mfrac><mo fence="true">)</mo></mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>−</mo><mrow><mo fence="true">(</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo fence="true">)</mo></mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+v_o &amp;= \left(1+\frac{R_2}{R_1}\right)v_p - \left(\frac{R_2}{R_1}\right)v_{i1}\\
+&amp;= \left(1+\frac{R_2}{R_1}\right)\left(\frac{R_4}{R_3 + R_4}\right)v_{i2} - \left(\frac{R_2}{R_1}\right)v_{i1}
+\end{align}
+</annotation></semantics></math></span><p>If the resistor ratios are matched so that:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>R</mi><mn>4</mn></msub><msub><mi>R</mi><mn>3</mn></msub></mfrac></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+\frac{R_2}{R_1} = \frac{R_4}{R_3}
+\end{align}
+</annotation></semantics></math></span><p>then the common-mode term cancels ideally (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_{cm}=0</annotation></semantics></math></span>) and:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>A</mi><mi>d</mi></msub><mo>=</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+A_d = \frac{R_2}{R_1}
+\end{align}
+</annotation></semantics></math></span><h3 id="derivation-notes">Derivation notes</h3>
+<div class="row mt-3">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-07/kcl_node_vp_hu_442be2c2f088b1b3.webp 480w, /assets/img/ee319/lab-07/kcl_node_vp_hu_e4c646414611530c.webp 800w, /assets/img/ee319/lab-07/kcl_node_vp_hu_6a7745f3a45346fc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-07/kcl_node_vp.png" width="758" height="589" alt="KCL at the non-inverting node (v_p)" loading="lazy" decoding="async">
+    </picture><figcaption>KCL at the non-inverting node (v_p)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-07/kcl_node_vn_hu_205c5129e8667353.webp 480w, /assets/img/ee319/lab-07/kcl_node_vn_hu_b84bfadc1a9dd7da.webp 800w, /assets/img/ee319/lab-07/kcl_node_vn_hu_27a67cfa4f7616e7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-07/kcl_node_vn.png" width="758" height="589" alt="KCL at the inverting node (v_n)" loading="lazy" decoding="async">
+    </picture><figcaption>KCL at the inverting node (v_n)</figcaption></figure>
+  </div>
+</div>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/ad_acm_formulas_hu_9aefa7f3a863f820.webp 480w, /assets/img/ee319/lab-07/ad_acm_formulas_hu_825f0c6d5e3af96a.webp 800w, /assets/img/ee319/lab-07/ad_acm_formulas_hu_b85b38734efa8d9f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/ad_acm_formulas.png" width="758" height="589" alt="Separating differential gain (A_d) and common-mode gain (A_cm) highlights the resistor-matching requirement" loading="lazy" decoding="async">
+</picture><figcaption>Separating differential gain (A_d) and common-mode gain (A_cm) highlights the resistor-matching requirement</figcaption></figure>
+<h3 id="measurement-approach">Measurement approach</h3>
+<p><strong>Goal:</strong> measure low-frequency, small-signal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span>, and then compute CMRR.</p>
+<p>Recommended procedure (bench or simulation):</p>
+<ul>
+<li>
+<p><strong>Differential-mode test:</strong> drive equal-and-opposite inputs</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>v</mi><mrow><mi>i</mi><mi>d</mi></mrow></msub><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">v_{i1} = -\dfrac{v_{id}}{2}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>=</mo><mo>+</mo><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>v</mi><mrow><mi>i</mi><mi>d</mi></mrow></msub><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">v_{i2} = +\dfrac{v_{id}}{2}</annotation></semantics></math></span></li>
+<li>Measure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">v_o</annotation></semantics></math></span> amplitude, compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi mathvariant="normal">/</mi><msub><mi>v</mi><mrow><mi>i</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_d = v_o/v_{id}</annotation></semantics></math></span></li>
+</ul>
+</li>
+<li>
+<p><strong>Common-mode test:</strong> drive identical inputs</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>i</mi><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">v_{i1} = v_{i2} = v_{icm}</annotation></semantics></math></span></li>
+<li>Measure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">v_o</annotation></semantics></math></span> amplitude, compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi mathvariant="normal">/</mi><msub><mi>v</mi><mrow><mi>i</mi><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm} = v_o/v_{icm}</annotation></semantics></math></span></li>
+</ul>
+</li>
+</ul>
+<p>Notes:</p>
+<ul>
+<li>Keep frequency low (e.g., <strong>100 Hz–1 kHz</strong>) and amplitudes modest (e.g., <strong>50–200 mVpp</strong>) so the LM741 stays in its linear region.</li>
+<li>When computing gain from the oscilloscope, use the same type of amplitude consistently (<strong>Vpp</strong>, <strong>Vrms</strong>, or <strong>Vpk</strong>).</li>
+</ul>
+<h3 id="worst-case-resistor-tolerance-why-5-matters">Worst-case resistor tolerance (why 5% matters)</h3>
+<p>Even with an ideal op-amp, resistor mismatch produces nonzero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span>. A worst-case 5% mismatch example is:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>4</mn></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>0.05</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1050</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_1=R_4=R_{max}=1\,\text{k}\Omega(1+0.05)=1050\,\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>m</mi><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.05</mn><mo stretchy="false">)</mo><mo>=</mo><mn>950</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_2=R_3=R_{min}=1\,\text{k}\Omega(1-0.05)=950\,\Omega</annotation></semantics></math></span></li>
+</ul>
+<p>For this symmetric worst-case:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>A</mi><mi>d</mi></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>0.952</mn></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>0.0952</mn></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mtext>CMRR</mtext></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>10</mn></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><msub><mtext>CMRR</mtext><mtext>dB</mtext></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>≈</mo><mn>20</mn><mtext> </mtext><mtext>dB</mtext></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+A_d &amp;\approx 0.952\\
+A_{cm} &amp;\approx 0.0952\\
+\text{CMRR} &amp;\approx 10\\
+\text{CMRR}_{\text{dB}} &amp;\approx 20\,\text{dB}
+\end{align}
+</annotation></semantics></math></span><figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/resistor_tolerance_example_hu_ebb8e498b28238f.webp 480w, /assets/img/ee319/lab-07/resistor_tolerance_example_hu_2cdb35d344ad4e9c.webp 800w, /assets/img/ee319/lab-07/resistor_tolerance_example_hu_29920011ced4cbe1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/resistor_tolerance_example.png" width="758" height="589" alt="Back-of-the-envelope view: small ratio errors create a measurable common-mode output" loading="lazy" decoding="async">
+</picture><figcaption>Back-of-the-envelope view: small ratio errors create a measurable common-mode output</figcaption></figure>
+<h3 id="ltspice-setup-parameterized-mismatch">LTspice setup (parameterized mismatch)</h3>
+<div class="row mt-3">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-07/ltspice_diff_amp_ad_nominal_hu_a376621d99128425.webp 480w, /assets/img/ee319/lab-07/ltspice_diff_amp_ad_nominal_hu_a273ddc5fc76b185.webp 800w, /assets/img/ee319/lab-07/ltspice_diff_amp_ad_nominal_hu_2e49b4efc7913c42.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-07/ltspice_diff_amp_ad_nominal.png" width="1010" height="589" alt="Nominal (matched) resistor values for differential gain" loading="lazy" decoding="async">
+    </picture><figcaption>Nominal (matched) resistor values for differential gain</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-07/ltspice_diff_amp_ad_worstcase_hu_3eb6c0d6a52b7d99.webp 480w, /assets/img/ee319/lab-07/ltspice_diff_amp_ad_worstcase_hu_57af546d3addf18b.webp 800w, /assets/img/ee319/lab-07/ltspice_diff_amp_ad_worstcase_hu_a0d34bd322bcf20f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-07/ltspice_diff_amp_ad_worstcase.png" width="1010" height="589" alt="Worst-case mismatch example for differential-mode test" loading="lazy" decoding="async">
+    </picture><figcaption>Worst-case mismatch example for differential-mode test</figcaption></figure>
+  </div>
+</div>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/ltspice_diff_amp_acm_worstcase_hu_d9ba50b871cdb1fa.webp 480w, /assets/img/ee319/lab-07/ltspice_diff_amp_acm_worstcase_hu_48b22d6000d8eb10.webp 800w, /assets/img/ee319/lab-07/ltspice_diff_amp_acm_worstcase_hu_a8086498747243b8.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/ltspice_diff_amp_acm_worstcase.png" width="1010" height="589" alt="Worst-case mismatch example for common-mode test (inputs tied together)" loading="lazy" decoding="async">
+</picture><figcaption>Worst-case mismatch example for common-mode test (inputs tied together)</figcaption></figure>
+<h3 id="results-fill-in-from-measurements">Results (fill in from measurements)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value (V/V)</th>
+					<th class="align-right">Value (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right"></td>
+					<td class="align-right"></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right"></td>
+					<td class="align-right"></td>
+			</tr>
+			<tr>
+					<td>CMRR</td>
+					<td class="align-right"></td>
+					<td class="align-right"></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="circuit-2--three-op-amp-instrumentation-amplifier">Circuit 2 — Three op-amp instrumentation amplifier</h2>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/fig2_instrumentation_amplifier_hu_8cb8f1fad902c2da.webp 480w, /assets/img/ee319/lab-07/fig2_instrumentation_amplifier_hu_9f9a711a8a0f7e30.webp 800w, /assets/img/ee319/lab-07/fig2_instrumentation_amplifier_hu_94581bb24cd10fc3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/fig2_instrumentation_amplifier.png" width="2000" height="930" alt="Three-op-amp instrumentation amplifier (Figure 2)" loading="eager" decoding="async">
+</picture><figcaption>Three-op-amp instrumentation amplifier (Figure 2)</figcaption></figure>
+<h3 id="component-values-lab-handout-1">Component values (lab handout)</h3>
+<ul>
+<li>Op-amps: <strong>3× LM741</strong></li>
+<li>Supplies: <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>=</mo><mo>+</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">+V_{CC}=+12\,\text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>V</mi><mrow><mi>E</mi><mi>E</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">-V_{EE}=-12\,\text{V}</annotation></semantics></math></span></strong></li>
+<li>Resistors:
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><msub><mi>R</mi><mn>3</mn></msub><mo>=</mo><msub><mi>R</mi><mn>4</mn></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_1=R_2=R_3=R_4=1\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>5</mn></msub><mo>=</mo><mn>47</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_5=47\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>6</mn></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_6=1\,\text{k}\Omega</annotation></semantics></math></span> (appears twice in the schematic)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>7</mn></msub><mo>=</mo><mn>47</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_7=47\,\text{k}\Omega</annotation></semantics></math></span></li>
+</ul>
+</li>
+</ul>
+<h3 id="ideal-differential-gain-rule-of-thumb">Ideal differential gain (rule-of-thumb)</h3>
+<p>This is the classic 3-op-amp instrumentation amplifier structure:</p>
+<ul>
+<li>The <strong>first stage</strong> provides most of the differential gain.</li>
+<li>The <strong>second stage</strong> is a difference amplifier (with gain set by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_2/R_1</annotation></semantics></math></span> when the resistor ratios match).</li>
+</ul>
+<p>For the common instrumentation-amp form, a useful ideal approximation is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>A</mi><mi>d</mi></msub><mo>≈</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>2</mn><mi>R</mi></mrow><msub><mi>R</mi><mi>g</mi></msub></mfrac><mo fence="true">)</mo></mrow><mrow><mo fence="true">(</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo fence="true">)</mo></mrow></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+A_d \approx \left(1 + \frac{2R}{R_g}\right)\left(\frac{R_2}{R_1}\right)
+\end{align}
+</annotation></semantics></math></span><p>In this circuit:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≈</mo><mn>47</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R \approx 47\,\text{k}\Omega</annotation></semantics></math></span> (the feedback resistors in the first stage)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">R_g</annotation></semantics></math></span> is the effective resistance between the two inverting nodes. With two <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>6</mn></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_6=1\,\text{k}\Omega</annotation></semantics></math></span> resistors in series, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>g</mi></msub><mo>≈</mo><mn>2</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_g\approx 2\,\text{k}\Omega</annotation></semantics></math></span>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_2/R_1 = 1</annotation></semantics></math></span>.</li>
+</ul>
+<p>So the expected low-frequency differential gain is roughly:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right" columnspacing=""><mtr><mtd class ="mtr-glue"></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>A</mi><mi>d</mi></msub><mo>≈</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>2</mn><mo>⋅</mo><mn>47</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>≈</mo><mn>48</mn></mrow></mstyle></mtd><mtd class ="mtr-glue"></mtd><mtd class ="mml-eqn-num"></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{align}
+A_d \approx 1 + \frac{2\cdot 47\,\text{k}\Omega}{2\,\text{k}\Omega} \approx 48
+\end{align}
+</annotation></semantics></math></span><h3 id="why-cmrr-improves">Why CMRR improves</h3>
+<p>Compared to the single-op-amp difference amplifier, the instrumentation amplifier:</p>
+<ul>
+<li>Buffers each input (high input impedance)</li>
+<li>Applies most gain to the <strong>difference</strong> before the final subtractor</li>
+<li>Still depends on resistor matching in the subtractor stage, but typically achieves much lower effective <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span> in practice</li>
+</ul>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-07/lm741_datasheet_characteristics_hu_6b6dec32e2cc42e2.webp 480w, /assets/img/ee319/lab-07/lm741_datasheet_characteristics_hu_de44d6d8e5cf429b.webp 800w, /assets/img/ee319/lab-07/lm741_datasheet_characteristics_hu_e1043b24efda96a2.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-07/lm741_datasheet_characteristics.png" width="1010" height="590" alt="LM741 datasheet excerpt (example): typical CMRR is much higher than what resistor mismatch alone might allow" loading="lazy" decoding="async">
+</picture><figcaption>LM741 datasheet excerpt (example): typical CMRR is much higher than what resistor mismatch alone might allow</figcaption></figure>
+<h3 id="results-fill-in-from-measurements-1">Results (fill in from measurements)</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Metric</th>
+					<th class="align-right">Value (V/V)</th>
+					<th class="align-right">Value (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span></td>
+					<td class="align-right"></td>
+					<td class="align-right"></td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span></td>
+					<td class="align-right"></td>
+					<td class="align-right"></td>
+			</tr>
+			<tr>
+					<td>CMRR</td>
+					<td class="align-right"></td>
+					<td class="align-right"></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="discussion-prompts">Discussion prompts</h2>
+<ul>
+<li>Compare measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">A_d</annotation></semantics></math></span> for Circuit 1 vs Circuit 2. Does the instrumentation amplifier achieve the expected gain order of magnitude?</li>
+<li>Compare <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>c</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">A_{cm}</annotation></semantics></math></span> and CMRR. Which limitation dominates?
+<ul>
+<li>Resistor ratio mismatch (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">R_2/R_1</annotation></semantics></math></span> vs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>4</mn></msub><mi mathvariant="normal">/</mi><msub><mi>R</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">R_4/R_3</annotation></semantics></math></span>)</li>
+<li>LM741 non-idealities (input offset voltage/current, finite open-loop gain, input common-mode range)</li>
+</ul>
+</li>
+<li>What practical steps most improve CMRR?
+<ul>
+<li>Using <strong>0.1% (or better) matched resistor networks</strong></li>
+<li>Trimming one resistor in the ratio</li>
+<li>Using a modern instrumentation amplifier IC</li>
+</ul>
+</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

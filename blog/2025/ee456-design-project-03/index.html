@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chebyshev Insertion-Loss Matching for a 10–20 GHz pHEMT Amplifier · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Electrical engineering portfolio showcasing design projects, coursework, and research in RF wireless power transfer systems, analog, mixed-signal design, SDR signal processing, and measurement-driven project work.">
+<link rel="canonical" href="https://spkhz.github.io/blog/2025/ee456-design-project-03/">
+
+<meta property="og:title" content="Chebyshev Insertion-Loss Matching for a 10–20 GHz pHEMT Amplifier">
+<meta property="og:url" content="https://spkhz.github.io/blog/2025/ee456-design-project-03/">
+<meta name="keywords" content="rf, microwave, amplifier, phemt, matching-networks, chebyshev, ads, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design03/Design_Objective.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Chebyshev Insertion-Loss Matching for a 10–20 GHz pHEMT Amplifier</h1>
+
+<p class="byline">Created on <time datetime="2025-04-16T09:08:12-05:00">April 16, 2025</time>
+</p>
+<p class="tags"><a href="/blog/2025/">2025</a>
+ <a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/amplifier/">amplifier</a> <a href="/blog/tag/phemt/">phemt</a> <a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/tag/chebyshev/">chebyshev</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a>
+ <a href="/blog/category/coursework/">coursework</a></p>
+
+
+<p>I’ve published <strong>EE-456 (RF &amp; mm-Wave Active Circuits) — Design Project 03</strong>: a <strong>wideband 10–20 GHz amplifier</strong> built around the <strong>NEC NE321000 ultra-low-noise pHEMT</strong> (biased at <strong>VDS = 2 V</strong>, <strong>IDS = 10 mA</strong>) using <strong>Chebyshev-polynomial (insertion-loss) matching synthesis</strong>.</p>
+<p>The focus here is not a single-frequency conjugate match. It’s <strong>response shaping across a decade-class band</strong>: synthesizing <strong>high-order matching networks</strong> that produce a controlled wideband gain profile while maintaining realizable impedances and predictable behavior.</p>
+<hr>
+<h2 id="design-targets">Design targets</h2>
+<ul>
+<li><strong>Amplifier gain:</strong> ~<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.15</mn><mtext> dB</mtext><mo>±</mo><mn>0.17</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">8.15~\text{dB} \pm 0.17~\text{dB}</annotation></semantics></math></span> across <strong>10–20 GHz</strong></li>
+<li><strong>IMN:</strong> <strong>7-element</strong> network synthesized over <strong>9–20 GHz</strong>
+<ul>
+<li>intentionally <strong>sloped response (~6 dB/octave)</strong> with <strong>0.1 dB Chebyshev ripple</strong></li>
+</ul>
+</li>
+<li><strong>OMN:</strong> <strong>7-element</strong> network synthesized over <strong>9–20 GHz</strong>
+<ul>
+<li><strong>non-sloped</strong> response with <strong>0.1 dB ripple</strong></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="what-was-implemented">What was implemented</h2>
+<ul>
+<li>Built Chebyshev <strong>insertion-loss polynomial</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>L</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">IL(s)</annotation></semantics></math></span> for the chosen order and ripple</li>
+<li>Performed <strong>ladder extraction</strong> (series/shunt L/C) to obtain element values</li>
+<li>Applied <strong>impedance scaling / transformer-equivalent steps</strong> to land in a practical <strong>50 Ω environment</strong></li>
+<li>Cascaded the full chain:
+<ul>
+<li><strong>IMN → NE321000 (Touchstone) → OMN</strong></li>
+</ul>
+</li>
+<li>Verified responses using <strong>two independent toolchains</strong>:
+<ul>
+<li><strong>MATLAB:</strong> synthesis + ABCD→S implementation + wideband plots</li>
+<li><strong>ADS:</strong> schematic recreation + simulation + Touchstone export for direct overlays</li>
+</ul>
+</li>
+</ul>
+<p>The final MATLAB vs ADS overlays agree extremely closely (reported in the project summary as effectively negligible difference for the compared metrics).</p>
+<hr>
+<h2 id="whats-included-in-the-repo">What’s included in the repo</h2>
+<ul>
+<li>MATLAB synthesis + verification code (including GPU-accelerated variants for faster sweeps)</li>
+<li>Touchstone files (device + exported networks / full-chain overlays)</li>
+<li>ADS project artifacts (schematic + simulation outputs)</li>
+<li>Tables and figures documenting final element values and performance</li>
+</ul>
+
+</article>
+
+<nav class="related" aria-label="Related articles"><h2>Related articles</h2>
+<ul>
+<li><a href="/blog/2025/ee456-design-project-05/">Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</a></li>
+<li><a href="/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/">Optimized Silicon Solar Cell Design</a></li>
+<li><a href="/blog/2025/ee322-final-lab-portfolio-detailed-announcement/">Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</a></li>
+<li><a href="/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/">Single-Phase H-Bridge Inverter Analysis</a></li>
+<li><a href="/blog/2025/ee302-design-project-01/">Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</a></li></ul></nav>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

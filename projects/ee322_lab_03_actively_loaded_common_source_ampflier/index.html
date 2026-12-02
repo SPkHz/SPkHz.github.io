@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building, Simulating, and Measuring a Common-Source Amplifier with an Active Load · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="DC biasing &#43; small-signal gain sensitivity to Rsig and RL using an ALD1105 MOSFET array (bench &#43; LTspice).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee322_lab_03_actively_loaded_common_source_ampflier/">
+<meta property="og:description" content="DC biasing &#43; small-signal gain sensitivity to Rsig and RL using an ALD1105 MOSFET array (bench &#43; LTspice).">
+<meta property="og:title" content="Building, Simulating, and Measuring a Common-Source Amplifier with an Active Load">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee322_lab_03_actively_loaded_common_source_ampflier/">
+<meta name="keywords" content="common-source amplifier, active load, dc biasing, small-signal gain, ald1105, ltspice, bench measurement">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee322/lab-03/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Building, Simulating, and Measuring a Common-Source Amplifier with an Active Load</h1>
+
+<p class="lede">DC biasing &#43; small-signal gain sensitivity to Rsig and RL using an ALD1105 MOSFET array (bench &#43; LTspice).</p>
+
+
+
+
+  
+  
+  
+
+  
+  
+  
+
+  
+  
+  
+
+<nav class="toc" aria-label="Contents" id="table-of-contents"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#circuit-and-key-parameters">Circuit and key parameters</a></li>
+    <li><a href="#experiment-1--dc-operating-point-v_o-approx-5textv">Experiment 1 — DC operating point (output voltage approximately 5 V)</a>
+      <ul>
+        <li><a href="#procedure">Procedure</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </li>
+    <li><a href="#small-signal-model-midband-intuition">Small-signal model (midband intuition)</a></li>
+    <li><a href="#experiment-2--gain-sensitivity-to-r_sig-r_l--10textmomega">Experiment 2 — Gain sensitivity to signal resistance (load resistance equals 10 megohms)</a>
+      <ul>
+        <li><a href="#simulated-results">Simulated results</a></li>
+      </ul>
+    </li>
+    <li><a href="#experiment-3--gain-sensitivity-to-rl-rsig--1textkomega">Experiment 3 — Gain sensitivity to load resistance (signal resistance equals 1 kilohm)</a>
+      <ul>
+        <li><a href="#correction-applied-graded-notebook">Correction applied (graded notebook)</a></li>
+        <li><a href="#corrected-simulated-results">Corrected simulated results</a></li>
+      </ul>
+    </li>
+    <li><a href="#grounding-issue-observed-on-the-bench-60-hz-interference">Grounding issue observed on the bench (60 Hz interference)</a></li>
+    <li><a href="#reproducibility-notes">Reproducibility notes</a></li>
+  </ul>
+</nav></nav>
+
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Course:</strong> EE-322 — Electronics Lab II</li>
+<li><strong>Project:</strong> Laboratory Portfolio Notebook Entry</li>
+<li><strong>Title:</strong> Lab 03 &ndash; Building, Simulating, and Measuring a Common-Source Amplifier with an Active Load</li>
+<li><strong>Author:</strong> Steven Placzek</li>
+<li><strong>Date:</strong> 2025-02-24</li>
+<li><strong>Tools:</strong> Bench PSU + Function Generator + Oscilloscope • LTspice • LaTeX</li>
+</ul>
+<hr>
+<p>This lab investigates a <strong>common-source MOSFET amplifier</strong> built using the <strong>ALD1105</strong> matched transistor array. The stage uses:</p>
+<ul>
+<li><strong>NMOS (Q1)</strong> as the amplifying device.</li>
+<li><strong>PMOS active load (Q2)</strong> biased by a <strong>PMOS reference device (Q3)</strong> to approximate a current-source load.</li>
+</ul>
+<p>The work is organized into three experiments:</p>
+<ol>
+<li><strong>DC operating point:</strong> adjust the gate-bias supply until the output is near <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>≈</mo><mn>5</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_O \approx 5\,\text{V}</annotation></semantics></math></span></strong>.</li>
+<li><strong>Effect of source resistance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{sig}</annotation></semantics></math></span>:</strong> quantify how generator/source impedance attenuates the input and changes the overall gain.</li>
+<li><strong>Effect of load resistance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">R_L</annotation></semantics></math></span>:</strong> quantify how output loading reduces small-signal gain.</li>
+</ol>
+<blockquote>
+<p><strong>Important bench note (from the graded notebook):</strong> early measurements were contaminated by <strong>60 Hz interference</strong> caused by <strong>ground loops</strong>. The circuit is extremely sensitive to bias-node noise; all instruments must share a <strong>single common ground</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="circuit-and-key-parameters">Circuit and key parameters</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-03/ald1105_pinout_hu_31e49e9cf4c0fb17.webp 480w, /assets/img/ee322/lab-03/ald1105_pinout_hu_4413647143a07303.webp 800w, /assets/img/ee322/lab-03/ald1105_pinout_hu_67c32d0ccc8c7786.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-03/ald1105_pinout.png" width="1452" height="494" alt="ALD1105 pinout and internal device diagram" loading="eager" decoding="async">
+    </picture><figcaption>ALD1105 pinout and internal device diagram</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-03/wiring_diagram_hu_3bc34f99352ab679.webp 480w, /assets/img/ee322/lab-03/wiring_diagram_hu_4e27f6ddcb9e2095.webp 800w, /assets/img/ee322/lab-03/wiring_diagram_hu_279ec94139f2ab2f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-03/wiring_diagram.png" width="1856" height="1058" alt="Wiring diagram used for the actively loaded common-source amplifier" loading="eager" decoding="async">
+    </picture><figcaption>Wiring diagram used for the actively loaded common-source amplifier</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The ALD1105 provides matched MOSFETs. The amplifier biases an NMOS common-source stage using a PMOS active load.
+</div>
+<p><strong>Nominal component/model values (from the lab handout):</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>D</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{DD} = 10\,\text{V}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>15</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R = 15\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>G</mi></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>M</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_G = 10\,\text{M}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>B</mi></msub><mo>=</mo><mn>0.1</mn><mtext> </mtext><mi>μ</mi><mtext>F</mtext></mrow><annotation encoding="application/x-tex">C_B = 0.1\,\mu\text{F}</annotation></semantics></math></span></li>
+<li>NMOS: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>N</mi></msub><mo>=</mo><mn>270</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext><mi mathvariant="normal">/</mi><msup><mtext>V</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K_N = 270\,\mu\text{A}/\text{V}^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>0.573</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{Tn}=0.573\,\text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>N</mi></msub><mo>=</mo><mn>0.0165</mn><mtext> </mtext><msup><mtext>V</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda_N=0.0165\,\text{V}^{-1}</annotation></semantics></math></span></li>
+<li>PMOS: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>P</mi></msub><mo>=</mo><mn>88</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext><mi mathvariant="normal">/</mi><msup><mtext>V</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">K_P = 88\,\mu\text{A}/\text{V}^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>T</mi><mi>p</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>0.647</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{Tp}=-0.647\,\text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>P</mi></msub><mo>=</mo><mn>0.0219</mn><mtext> </mtext><msup><mtext>V</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda_P=0.0219\,\text{V}^{-1}</annotation></semantics></math></span></li>
+</ul>
+<hr>
+<h2 id="experiment-1--dc-operating-point-v_o-approx-5textv">Experiment 1 — DC operating point (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>≈</mo><mn>5</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{O} \approx 5\,\text{V}</annotation></semantics></math></span>)</h2>
+<h3 id="procedure">Procedure</h3>
+<ul>
+<li>Adjust the DC bias supply (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span> / <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>G</mi><mi>G</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{GG}</annotation></semantics></math></span>) until the output node is approximately <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>O</mi></msub><mo>=</mo><mn>5</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_O = 5\,\text{V}</annotation></semantics></math></span></strong>.</li>
+<li>Record node voltages and compute/confirm currents.</li>
+</ul>
+<h3 id="results">Results</h3>
+<p>The table below consolidates:</p>
+<ul>
+<li><strong>Simulated</strong> operating point from LTspice.</li>
+<li><strong>Measured</strong> operating point values recorded in the <strong>graded</strong> notebook.</li>
+</ul>
+<table>
+	<thead>
+			<tr>
+					<th>Device</th>
+					<th class="align-right">Quantity</th>
+					<th class="align-right">Simulated</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Q1 (NMOS)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">494.0</td>
+					<td class="align-right">482.750</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">\mu\text{A}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">1.299</td>
+					<td class="align-right">1.296*</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">1.872</td>
+					<td class="align-right">1.869</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">5.058</td>
+					<td class="align-right">5.322</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">0.000</td>
+					<td class="align-right">0.000</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td>Q2 (PMOS load)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">494.0</td>
+					<td class="align-right">482.750</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">\mu\text{A}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">2.250</td>
+					<td class="align-right">2.158</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">7.103</td>
+					<td class="align-right">7.142</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">5.058</td>
+					<td class="align-right">5.322</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">10.000</td>
+					<td class="align-right">10.000</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td>Q3 (PMOS reference)</td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">I_D</annotation></semantics></math></span></td>
+					<td class="align-right">494.0</td>
+					<td class="align-right">482.750</td>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mtext>A</mtext></mrow><annotation encoding="application/x-tex">\mu\text{A}</annotation></semantics></math></span></td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> | V_{OV} | </annotation></semantics></math></span></td>
+					<td class="align-right">2.250</td>
+					<td class="align-right">2.158</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span></td>
+					<td class="align-right">7.103</td>
+					<td class="align-right">7.142</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">V_D</annotation></semantics></math></span></td>
+					<td class="align-right">7.103</td>
+					<td class="align-right">7.142</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math></span></td>
+					<td class="align-right">10.000</td>
+					<td class="align-right">10.000</td>
+					<td>V</td>
+			</tr>
+	</tbody>
+</table>
+<p>*For Q1, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|V_{OV}|</annotation></semantics></math></span> was computed from measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">V_G</annotation></semantics></math></span> using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi><mo>≈</mo><msub><mi>V</mi><mrow><mi>G</mi><mi>S</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>T</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1.869</mn><mo>−</mo><mn>0.573</mn><mo>=</mo><mn>1.296</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">|V_{OV}| \approx V_{GS}-V_{Tn} = 1.869-0.573 = 1.296\,\text{V}</annotation></semantics></math></span>.</p>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-03/dc_operating_point_voltages_hu_e400c8a81023ab02.webp 480w, /assets/img/ee322/lab-03/dc_operating_point_voltages_hu_9d3788a818b4b0a2.webp 800w, /assets/img/ee322/lab-03/dc_operating_point_voltages_hu_21addda5f2be1291.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-03/dc_operating_point_voltages.png" width="1920" height="880" alt="DC node voltages: simulated vs measured" loading="eager" decoding="async">
+    </picture><figcaption>DC node voltages: simulated vs measured</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Node voltages match closely between simulation and measurement; the measured drain/output voltage settled slightly above 5 V.
+</div>
+<hr>
+<h2 id="small-signal-model-midband-intuition">Small-signal model (midband intuition)</h2>
+<p>With the coupling capacitors treated as AC shorts at the test frequency, a useful approximation is:</p>
+<ul>
+<li><strong>Input divider</strong> (generator source resistance into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">R_G</annotation></semantics></math></span> to AC ground):</li>
+</ul>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>g</mi><mo separator="true">,</mo><mi>a</mi><mi>c</mi></mrow></msub><mo>≈</mo><msub><mi>v</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mtext> </mtext><mfrac><msub><mi>R</mi><mi>G</mi></msub><mrow><msub><mi>R</mi><mi>G</mi></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+ v_{g,ac} \approx v_{sig}\,\frac{R_G}{R_G + R_{sig}}
+</annotation></semantics></math></span><ul>
+<li><strong>Common-source voltage gain</strong> (inverting, midband):</li>
+</ul>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>≈</mo><mo>−</mo><msub><mi>g</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub><mtext> </mtext><msub><mi>R</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mspace width="1em"/><mtext>with</mtext><mspace width="1em"/><msub><mi>R</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>≈</mo><msub><mi>r</mi><mrow><mi>o</mi><mn>1</mn></mrow></msub><mo>∥</mo><msub><mi>r</mi><mrow><mi>o</mi><mn>2</mn></mrow></msub><mo>∥</mo><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">
+A_v \approx -g_{m1}\,R_{out}
+\quad\text{with}\quad
+R_{out} \approx r_{o1} \parallel r_{o2} \parallel R_L
+</annotation></semantics></math></span><p>So the overall measured gain defined in the lab is approximately:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>v</mi></msub><mo>≡</mo><mfrac><msub><mi>v</mi><mi>o</mi></msub><msub><mi>v</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mfrac><mo>≈</mo><mrow><mo fence="true">(</mo><mo>−</mo><msub><mi>g</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub><msub><mi>R</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo fence="true">)</mo></mrow><mfrac><msub><mi>R</mi><mi>G</mi></msub><mrow><msub><mi>R</mi><mi>G</mi></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+G_v \equiv \frac{v_o}{v_{sig}} \approx \left(-g_{m1}R_{out}\right)\frac{R_G}{R_G + R_{sig}}
+</annotation></semantics></math></span><p>Using the simulated Q1 operating point:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi>m</mi><mn>1</mn></mrow></msub><mo>≈</mo><mfrac><mrow><mn>2</mn><msub><mi>I</mi><mi>D</mi></msub></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mrow><mi>O</mi><mi>V</mi></mrow></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mo>≈</mo><mfrac><mrow><mn>2</mn><mo>⋅</mo><mn>494</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow><mrow><mn>1.299</mn><mtext> </mtext><mtext>V</mtext></mrow></mfrac><mo>≈</mo><mn>0.761</mn><mtext> </mtext><mtext>mS</mtext></mrow><annotation encoding="application/x-tex">g_{m1} \approx \frac{2I_D}{|V_{OV}|} \approx \frac{2\cdot 494\,\mu\text{A}}{1.299\,\text{V}} \approx 0.761\,\text{mS}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>o</mi><mn>1</mn></mrow></msub><mo>≈</mo><mfrac><mn>1</mn><mrow><msub><mi>λ</mi><mi>N</mi></msub><msub><mi>I</mi><mi>D</mi></msub></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>0.0165</mn><mo>⋅</mo><mn>494</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow></mfrac><mo>≈</mo><mn>123</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">r_{o1} \approx \frac{1}{\lambda_N I_D} \approx \frac{1}{0.0165\cdot 494\,\mu\text{A}} \approx 123\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>o</mi><mn>2</mn></mrow></msub><mo>≈</mo><mfrac><mn>1</mn><mrow><msub><mi>λ</mi><mi>P</mi></msub><msub><mi>I</mi><mi>D</mi></msub></mrow></mfrac><mo>≈</mo><mfrac><mn>1</mn><mrow><mn>0.0219</mn><mo>⋅</mo><mn>494</mn><mtext> </mtext><mi>μ</mi><mtext>A</mtext></mrow></mfrac><mo>≈</mo><mn>92</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">r_{o2} \approx \frac{1}{\lambda_P I_D} \approx \frac{1}{0.0219\cdot 494\,\mu\text{A}} \approx 92\,\text{k}\Omega</annotation></semantics></math></span></li>
+</ul>
+<p>This yields <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>o</mi><mn>1</mn></mrow></msub><mo>∥</mo><msub><mi>r</mi><mrow><mi>o</mi><mn>2</mn></mrow></msub><mo>≈</mo><mn>53</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">r_{o1}\parallel r_{o2} \approx 53\,\text{k}\Omega</annotation></semantics></math></span>, giving a midband gain estimate:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo>≈</mo><mo>−</mo><mo stretchy="false">(</mo><mn>0.761</mn><mtext> </mtext><mtext>mS</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>53</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>≈</mo><mo>−</mo><mn>40</mn><mtext> </mtext><mtext>V/V</mtext><mtext>  </mtext><mtext>  </mtext><mo stretchy="false">(</mo><mo>≈</mo><mn>32</mn><mtext> </mtext><mtext>dB</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+A_v \approx -(0.761\,\text{mS})(53\,\text{k}\Omega) \approx -40\,\text{V/V} \;\; (\approx 32\,\text{dB})
+</annotation></semantics></math></span><p>The LTspice values below are slightly higher (≈32.8 dB), consistent with model details and the exact bias point.</p>
+<hr>
+<h2 id="experiment-2--gain-sensitivity-to-r_sig-r_l--10textmomega">Experiment 2 — Gain sensitivity to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{sig}</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>M</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_L = 10\,\text{M}\Omega</annotation></semantics></math></span>)</h2>
+<h3 id="simulated-results">Simulated results</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{sig}</annotation></semantics></math></span></th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">G_v</annotation></semantics></math></span> (V/V)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> |     G_v | </annotation></semantics></math></span> (dB)</th>
+					<th class="align-right">Phase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">10 MΩ</td>
+					<td class="align-right">-21.900</td>
+					<td class="align-right">26.809</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+			<tr>
+					<td class="align-right">100 kΩ</td>
+					<td class="align-right">-43.366</td>
+					<td class="align-right">32.743</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+			<tr>
+					<td class="align-right">10 kΩ</td>
+					<td class="align-right">-43.756</td>
+					<td class="align-right">32.821</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+			<tr>
+					<td class="align-right">1 kΩ</td>
+					<td class="align-right">-43.795</td>
+					<td class="align-right">32.829</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-03/gain_vs_rsig_db_hu_8c34b8c07be88406.webp 480w, /assets/img/ee322/lab-03/gain_vs_rsig_db_hu_a6f582731a42ad33.webp 800w, /assets/img/ee322/lab-03/gain_vs_rsig_db_hu_f5e0233efe021528.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-03/gain_vs_rsig_db.png" width="1080" height="630" alt="Voltage gain magnitude vs Rsig (simulated)" loading="eager" decoding="async">
+    </picture><figcaption>Voltage gain magnitude vs Rsig (simulated)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  The gain stays near 32.8 dB until Rsig approaches RG (10 MΩ). At Rsig = RG, the gate sees a 0.5 divider, reducing gain by ≈6.02 dB.
+</div>
+<hr>
+<h2 id="experiment-3--gain-sensitivity-to-rl-rsig--1textkomega">Experiment 3 — Gain sensitivity to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">R_L</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{sig} = 1\,\text{k}\Omega</annotation></semantics></math></span>)</h2>
+<h3 id="correction-applied-graded-notebook">Correction applied (graded notebook)</h3>
+<p>The graded notebook indicates the intention of Experiment 3 is <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{sig}=1\,\text{k}\Omega</annotation></semantics></math></span></strong> (per the lab handout). The raw RL-sweep data file contained gains consistent with an additional <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mtext> </mtext><mtext>M</mtext><mi mathvariant="normal">Ω</mi><mi mathvariant="normal">/</mi><mn>10</mn><mtext> </mtext><mtext>M</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">10\,\text{M}\Omega / 10\,\text{M}\Omega</annotation></semantics></math></span></strong> input divider (i.e., <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">R_{sig}=R_G</annotation></semantics></math></span>), which halves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>g</mi></msub></mrow><annotation encoding="application/x-tex">v_g</annotation></semantics></math></span> and therefore halves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">G_v</annotation></semantics></math></span>.</p>
+<p>Because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">R_{sig}</annotation></semantics></math></span> only affects the <strong>input attenuation</strong> (not the bias point), the corrected RL-sweep values are obtained by removing the extra 0.5 divider:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mo separator="true">,</mo><mtext>corrected</mtext></mrow></msub><mo>≈</mo><mn>2</mn><mtext> </mtext><msub><mi>G</mi><mrow><mi>v</mi><mo separator="true">,</mo><mtext>raw</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">G_{v,\text{corrected}} \approx 2\,G_{v,\text{raw}}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><msub><mi mathvariant="normal">∣</mi><mrow><mi>d</mi><mi>B</mi><mo separator="true">,</mo><mtext>corrected</mtext></mrow></msub><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><msub><mi mathvariant="normal">∣</mi><mrow><mi>d</mi><mi>B</mi><mo separator="true">,</mo><mtext>raw</mtext></mrow></msub><mo>+</mo><mn>6.02</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">|G_v|_{dB,\text{corrected}} = |G_v|_{dB,\text{raw}} + 6.02\,\text{dB}</annotation></semantics></math></span></li>
+</ul>
+<h3 id="corrected-simulated-results">Corrected simulated results</h3>
+<table>
+	<thead>
+			<tr>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">R_L</annotation></semantics></math></span></th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>v</mi></msub></mrow><annotation encoding="application/x-tex">G_v</annotation></semantics></math></span> (V/V)</th>
+					<th class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>G</mi><mi>v</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex"> |     G_v | </annotation></semantics></math></span> (dB)</th>
+					<th class="align-right">Phase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-right">10 MΩ</td>
+					<td class="align-right">-43.800</td>
+					<td class="align-right">32.829</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+			<tr>
+					<td class="align-right">100 kΩ</td>
+					<td class="align-right">-27.885</td>
+					<td class="align-right">28.907</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+			<tr>
+					<td class="align-right">10 kΩ</td>
+					<td class="align-right">-6.480</td>
+					<td class="align-right">16.232</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+			<tr>
+					<td class="align-right">1 kΩ</td>
+					<td class="align-right">-0.747</td>
+					<td class="align-right">-2.535</td>
+					<td class="align-right">≈ -180°</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm-10 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee322/lab-03/gain_vs_rl_db_hu_604bdbc493a66892.webp 480w, /assets/img/ee322/lab-03/gain_vs_rl_db_hu_60e1866159e18c1d.webp 800w, /assets/img/ee322/lab-03/gain_vs_rl_db_hu_b5b21444d4e30a9d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee322/lab-03/gain_vs_rl_db.png" width="1080" height="630" alt="Voltage gain magnitude vs RL (corrected)" loading="eager" decoding="async">
+    </picture><figcaption>Voltage gain magnitude vs RL (corrected)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Decreasing RL loads the output node, reducing Rout and therefore reducing gain.
+</div>
+<hr>
+<h2 id="grounding-issue-observed-on-the-bench-60-hz-interference">Grounding issue observed on the bench (60 Hz interference)</h2>
+<p>During early bench measurements, the observed output waveform was dominated by <strong>60 Hz pickup</strong>. The failure mode was consistent with <strong>ground loops</strong> created by splitting instrument/circuit grounds across different rails.</p>
+<p><strong>Mitigation checklist used after grading feedback:</strong></p>
+<ul>
+<li>Use <strong>one</strong> breadboard rail as the <strong>single ground reference</strong>.</li>
+<li>Tie the following to that same ground point:
+<ul>
+<li>DC power supply negative terminal</li>
+<li>function generator ground/negative terminal</li>
+<li>oscilloscope probe ground clip(s)</li>
+<li>circuit ground rail</li>
+</ul>
+</li>
+<li>Keep all leads <strong>short</strong> (long jumpers behave like antennas).</li>
+<li>Avoid “floating” instrument grounds or mixing ground rails.</li>
+</ul>
+<hr>
+<h2 id="reproducibility-notes">Reproducibility notes</h2>
+<ul>
+<li><strong>LTspice schematics/raw data:</strong> provided in the submitted source folder (`.asc`, `.raw`, `.log`).</li>
+<li><strong>Chart data:</strong> exported to CSV and replotted here in Python for clean, non-handwritten figures.</li>
+</ul>
+<p>If you are reproducing the AC results, use a midband frequency where the coupling capacitors are effectively shorted (e.g., <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo></mrow><annotation encoding="application/x-tex">\ge</annotation></semantics></math></span> 1 kHz for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>B</mi></msub><mo>=</mo><mn>0.1</mn><mtext> </mtext><mi>μ</mi><mtext>F</mtext></mrow><annotation encoding="application/x-tex">C_B = 0.1\,\mu\text{F}</annotation></semantics></math></span> with kΩ–MΩ impedances).</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

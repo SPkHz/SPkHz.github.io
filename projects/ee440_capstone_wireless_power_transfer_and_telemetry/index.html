@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireless Power Transfer and Telemetry for Battery-less Medical Implantable Devices · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A proof of concept that separates inductive power transfer from reflected Bluetooth Low Energy telemetry.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee440_capstone_wireless_power_transfer_and_telemetry/">
+<meta property="og:description" content="A proof of concept that separates inductive power transfer from reflected Bluetooth Low Energy telemetry.">
+<meta property="og:title" content="Wireless Power Transfer and Telemetry for Battery-less Medical Implantable Devices">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee440_capstone_wireless_power_transfer_and_telemetry/">
+<meta name="keywords" content="rf, telemetry, capstone">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee440/ee440_capstone_wireless_power_transfer_and_telemetry/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Wireless Power Transfer and Telemetry for Battery-less Medical Implantable Devices</h1>
+
+<p class="lede">A proof of concept that separates inductive power transfer from reflected Bluetooth Low Energy telemetry.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-436 / EE-440 — Senior Design and Master’s Thesis Continuation<br>
+<strong>Project:</strong> Senior Design Capstone<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-04-22<br>
+<strong>Tools:</strong> HFSS, ADS, Momentum, and KiCad</p>
+<p><strong>Faculty Advisor:</strong> Dr. Burke<br>
+<strong>Co-advisor:</strong> Dr. Magotra</p>
+<p>The prototype separates the power and communication paths. An external coil supplies power at 13.56 MHz. The receive coil and rectifier convert that energy to direct current. An external reader supplies a 2.4 GHz carrier, and an RF switch changes the antenna load so the reader can detect the reflected data.</p>
+<p>An assembled prototype was received after fabrication. Planned work includes testing and characterizing both the power-transfer and backscatter functions.</p>
+<h2 id="verification-and-open-items">Verification and open items</h2>
+<p>The poster reports five passing verification gates and two still open. It presents the design as a simulation-led, block-level proof of concept. Tests at implant-relevant depth and a phone-visible demonstration remain open.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Verification gate</th>
+					<th>Threshold</th>
+					<th>Reported result</th>
+					<th>Status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Control-rail droop</td>
+					<td>At most 100 mV</td>
+					<td>40.4 mV</td>
+					<td>Pass</td>
+			</tr>
+			<tr>
+					<td>Reflection contrast</td>
+					<td>At least 0.2</td>
+					<td>0.3059</td>
+					<td>Pass</td>
+			</tr>
+			<tr>
+					<td>RF return loss</td>
+					<td>At least 10 dB</td>
+					<td>10.10 dB</td>
+					<td>Pass</td>
+			</tr>
+			<tr>
+					<td>Coil linked power</td>
+					<td>At least 40%</td>
+					<td>23.9% in simulation</td>
+					<td>Open</td>
+			</tr>
+			<tr>
+					<td>External clock supply</td>
+					<td>At least 1.9 V at 26.4 mA</td>
+					<td>Rail drops under the clock load</td>
+					<td>Open</td>
+			</tr>
+	</tbody>
+</table>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee440/ee440_capstone_wireless_power_transfer_and_telemetry/figure-1_hu_38551945156d5c1c.webp 480w, /assets/img/ee440/ee440_capstone_wireless_power_transfer_and_telemetry/figure-1_hu_6bb01c78a8960b61.webp 800w, /assets/img/ee440/ee440_capstone_wireless_power_transfer_and_telemetry/figure-1_hu_66a1f9214ef7186b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee440/ee440_capstone_wireless_power_transfer_and_telemetry/figure-1.png" width="4920" height="750" alt="System diagram showing the external power transmitter, implant receive coil and switch, and external reader" loading="lazy" decoding="async">
+</picture><figcaption>System diagram showing the external power transmitter, implant receive coil and switch, and external reader</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee440/Burke_Placzek_EE_440_WPT_and_Data_Telemetry_for_IMDs__Poster.pdf">Download the poster</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

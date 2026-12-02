@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distortion Measurements of a Common-Emmiter BiPolar Junction Transistor · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="BJT common-emitter amplifier (2N3904): DC bias, midband gain, frequency response, and distortion limits.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319-lab-05/">
+<meta property="og:description" content="BJT common-emitter amplifier (2N3904): DC bias, midband gain, frequency response, and distortion limits.">
+<meta property="og:title" content="Distortion Measurements of a Common-Emmiter BiPolar Junction Transistor">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319-lab-05/">
+<meta name="keywords" content="bjt common-emitter, 2n3904, distortion analysis, frequency response, midband gain, emitter degeneration, ltspice, analog discovery">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-05/cover.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Distortion Measurements of a Common-Emmiter BiPolar Junction Transistor</h1>
+
+<p class="lede">BJT common-emitter amplifier (2N3904): DC bias, midband gain, frequency response, and distortion limits.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p>This lab studies a 2N3904 common-emitter amplifier with emitter degeneration, focusing on (1) the DC operating point, (2) the midband small-signal gain, (3) the frequency response (Bode plot), and (4) the maximum input/output swing before visible distortion.</p>
+<h2 id="circuit-under-test">Circuit under test</h2>
+<p>Component values (from the handout):</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{CC}=12\,\text{V}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>C</mi></msub><mo>=</mo><mn>909</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_C=909\,\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>E</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>200</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{E1}=200\,\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>E</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>392</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{E2}=392\,\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>B</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>27</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{B1}=27\,\text{k}\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{B2}=12\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_{sig}=1\,\text{k}\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>L</mi></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_L=10\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>B</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mi>μ</mi><mtext>F</mtext></mrow><annotation encoding="application/x-tex">C_{B1}=10\,\mu\text{F}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>B</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mi>μ</mi><mtext>F</mtext></mrow><annotation encoding="application/x-tex">C_{B2}=10\,\mu\text{F}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>B</mi><mn>3</mn></mrow></msub><mo>=</mo><mn>100</mn><mtext> </mtext><mi>μ</mi><mtext>F</mtext></mrow><annotation encoding="application/x-tex">C_{B3}=100\,\mu\text{F}</annotation></semantics></math></span></li>
+</ul>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/circuit_schematic_hu_30b7142a78081361.webp 480w, /assets/img/ee319/lab-05/circuit_schematic_hu_dccfae75592ac4c0.webp 800w, /assets/img/ee319/lab-05/circuit_schematic_hu_18a92e3fc8eed7f1.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/circuit_schematic.png" width="2496" height="1394" alt="Common-emitter amplifier schematic" loading="eager" decoding="async">
+    </picture><figcaption>Common-emitter amplifier schematic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Common-emitter amplifier with emitter degeneration and input/output coupling capacitors.
+</div>
+<h2 id="measurement-plan">Measurement plan</h2>
+<p>Following the lab procedure, the measurements include:</p>
+<ol>
+<li>DC operating point: measure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">V_B</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">V_C</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math></span> and determine <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">I_C</annotation></semantics></math></span>.</li>
+<li>Gain vs. frequency: measure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mi>o</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msub><mover accent="true"><mi>V</mi><mo>~</mo></mover><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G_v(f)=\tilde{V}_o(f)/\tilde{V}_{sig}(f)</annotation></semantics></math></span> from 10 Hz to 10 MHz.</li>
+<li>Midband gain at 10 kHz: measure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><msub><mi>v</mi><mi>o</mi></msub><mi mathvariant="normal">/</mi><msub><mi>v</mi><mrow><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub></mrow><annotation encoding="application/x-tex">G_{v(\text{mid})}=v_o/v_{sig}</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>kHz</mtext></mrow><annotation encoding="application/x-tex">f=10\,\text{kHz}</annotation></semantics></math></span>.</li>
+<li>Linearity: increase input until output is visibly distorted and record <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>s</mi><mi>i</mi><mi>g</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">V_{psig(max)}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">V_{po(max)}</annotation></semantics></math></span>.</li>
+</ol>
+<h2 id="results-calculated-vs-simulated-vs-measured">Results (calculated vs. simulated vs. measured)</h2>
+<p>The key comparison points are summarized below (sign of gain indicates inversion):</p>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Calculated</th>
+					<th class="align-right">LTspice (sim)</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">V_C</annotation></semantics></math></span></td>
+					<td class="align-right">7.6246</td>
+					<td class="align-right">7.6131</td>
+					<td class="align-right">7.7172</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math></span></td>
+					<td class="align-right">2.8590</td>
+					<td class="align-right">2.8663</td>
+					<td class="align-right">2.7774</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">V_B</annotation></semantics></math></span></td>
+					<td class="align-right">3.5509</td>
+					<td class="align-right">3.5624</td>
+					<td class="align-right">3.4573</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">I_C</annotation></semantics></math></span></td>
+					<td class="align-right">4.8134</td>
+					<td class="align-right">4.8261</td>
+					<td class="align-right">4.7116</td>
+					<td>mA</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">G_{v(\text{mid})}</annotation></semantics></math></span></td>
+					<td class="align-right">-4.0385</td>
+					<td class="align-right">-3.5490</td>
+					<td class="align-right">-3.5206</td>
+					<td>V/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert G_{v(\text{mid})}\rvert</annotation></semantics></math></span></td>
+					<td class="align-right">11.0067</td>
+					<td class="align-right">12.1173</td>
+					<td class="align-right">10.9323</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>s</mi><mi>i</mi><mi>g</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">V_{psig(max)}</annotation></semantics></math></span></td>
+					<td class="align-right">1.1450</td>
+					<td class="align-right">1.0500</td>
+					<td class="align-right">1.0450</td>
+					<td>V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub></mrow><annotation encoding="application/x-tex">V_{po(max)}</annotation></semantics></math></span></td>
+					<td class="align-right">4.0656</td>
+					<td class="align-right">3.5820</td>
+					<td class="align-right">3.7086</td>
+					<td>V</td>
+			</tr>
+	</tbody>
+</table>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/results_table_hu_89357ed3c2090502.webp 480w, /assets/img/ee319/lab-05/results_table_hu_26c5e003019986f5.webp 800w, /assets/img/ee319/lab-05/results_table_hu_a71517310287d523.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/results_table.png" width="2496" height="1404" alt="Calculated vs simulated vs measured results" loading="lazy" decoding="async">
+    </picture><figcaption>Calculated vs simulated vs measured results</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Summary slide used to cross-check the table values.
+</div>
+<h3 id="notes-on-i_c">Notes on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">I_C</annotation></semantics></math></span></h3>
+<p>The measured collector current was obtained from the measured <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">V_C</annotation></semantics></math></span> using
+</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mi>C</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>I</mi><mi>C</mi></msub><mtext> </mtext><msub><mi>R</mi><mi>C</mi></msub><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">(V_{CC}-V_C)=I_C\,R_C,</annotation></semantics></math></span><p>
+which gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mn>4.7116</mn><mtext> </mtext><mtext>mA</mtext></mrow><annotation encoding="application/x-tex">I_C=4.7116\,\text{mA}</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{CC}=12\,\text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>C</mi></msub><mo>=</mo><mn>7.7172</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_C=7.7172\,\text{V}</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>C</mi></msub><mo>=</mo><mn>909</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_C=909\,\Omega</annotation></semantics></math></span>.</p>
+<h2 id="frequency-response-bode-plot">Frequency response (Bode plot)</h2>
+<p>The gain magnitude is flat through the midband and rolls off at low and high frequency, consistent with the coupling/bypass capacitors and the transistor’s high-frequency limits.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/bode_measured_hu_5ea12272f0ed8af9.webp 480w, /assets/img/ee319/lab-05/bode_measured_hu_fac37e05712a9d92.webp 800w, /assets/img/ee319/lab-05/bode_measured_hu_1748c1bb01e0c975.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/bode_measured.png" width="2496" height="1396" alt="Measured Bode plot (10 Hz to 10 MHz)" loading="lazy" decoding="async">
+    </picture><figcaption>Measured Bode plot (10 Hz to 10 MHz)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/bode_ltspice_hu_dc7a12426bcb175d.webp 480w, /assets/img/ee319/lab-05/bode_ltspice_hu_3a592a392b4dad0b.webp 800w, /assets/img/ee319/lab-05/bode_ltspice_hu_e470104bf8bd3caa.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/bode_ltspice.png" width="2496" height="1395" alt="LTspice Bode plot" loading="lazy" decoding="async">
+    </picture><figcaption>LTspice Bode plot</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Measured vs simulated Bode plots over the required 10 Hz to 10 MHz sweep range.
+</div>
+<h2 id="midband-gain--10-khz">Midband gain @ 10 kHz</h2>
+<p>At 10 kHz, the measured midband gain was <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>v</mi><mo stretchy="false">(</mo><mtext>mid</mtext><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mo>−</mo><mn>3.5206</mn><mtext> </mtext><mtext>V/V</mtext></mrow><annotation encoding="application/x-tex">G_{v(\text{mid})}=-3.5206\,\text{V/V}</annotation></semantics></math></span> (10.9323 dB).</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/gv_mid_scope_measurement_hu_78e0a91992bd4caa.webp 480w, /assets/img/ee319/lab-05/gv_mid_scope_measurement_hu_5ba986b70841a90b.webp 800w, /assets/img/ee319/lab-05/gv_mid_scope_measurement_hu_5ccb0893712e8def.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/gv_mid_scope_measurement.png" width="2496" height="1400" alt="Scope measurement used for Gv(mid)" loading="lazy" decoding="async">
+    </picture><figcaption>Scope measurement used for Gv(mid)</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Scope-based measurement used to compute the gain magnitude and confirm ~180° phase inversion.
+</div>
+<h2 id="linearity-and-maximum-undistorted-swing">Linearity and maximum undistorted swing</h2>
+<p>The measured distortion threshold occurred at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>s</mi><mi>i</mi><mi>g</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mn>1.0450</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{psig(max)}=1.0450\,\text{V}</annotation></semantics></math></span>, producing approximately <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>o</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mn>3.7086</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{po(max)}=3.7086\,\text{V}</annotation></semantics></math></span> at the output.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/vpsig_max_scope_hu_9ff37ee84c0488ad.webp 480w, /assets/img/ee319/lab-05/vpsig_max_scope_hu_f2f205e635bfcdf7.webp 800w, /assets/img/ee319/lab-05/vpsig_max_scope_hu_a1d4f6782f12e872.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/vpsig_max_scope.png" width="2496" height="1391" alt="Measured Vpsig(max)" loading="lazy" decoding="async">
+    </picture><figcaption>Measured Vpsig(max)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/vpo_max_scope_hu_df1f5fc3544fdb3f.webp 480w, /assets/img/ee319/lab-05/vpo_max_scope_hu_b7f5d9eef9c0baa.webp 800w, /assets/img/ee319/lab-05/vpo_max_scope_hu_c10b10934aa1e2f6.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/vpo_max_scope.png" width="2489" height="1404" alt="Measured Vpo(max)" loading="lazy" decoding="async">
+    </picture><figcaption>Measured Vpo(max)</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/vpo_max_spectrum_hu_86a4abe47936ec72.webp 480w, /assets/img/ee319/lab-05/vpo_max_spectrum_hu_cff31378ee64fa13.webp 800w, /assets/img/ee319/lab-05/vpo_max_spectrum_hu_84e19ea5ed13d19c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/vpo_max_spectrum.png" width="2464" height="1404" alt="Spectrum capture at Vpsig(max)" loading="lazy" decoding="async">
+    </picture><figcaption>Spectrum capture at Vpsig(max)</figcaption></figure>
+  </div>
+</div>
+<div class="caption"><p>Spectrum capture recorded at the measured distortion threshold, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>s</mi><mi>i</mi><mi>g</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>p</mi><mi>s</mi><mi>i</mi><mi>g</mi><mo stretchy="false">(</mo><mi>m</mi><mi>a</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mn>1.0450</mn><mtext> </mtext><mtext>V</mtext></mrow><annotation encoding="application/x-tex">V_{psig}=V_{psig(max)}=1.0450\,\text{V}</annotation></semantics></math></span>.</p>
+</div>
+
+<h2 id="discussion-what-changed-between-theory-simulation-and-hardware">Discussion (what changed between theory, simulation, and hardware)</h2>
+<ul>
+<li>The DC bias point matched closely: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">V_C</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">V_B</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">I_C</annotation></semantics></math></span> were all within ~3% of calculated values.</li>
+<li>The midband gain in <strong>V/V</strong> differed more (13.7% vs calculated), but the <strong>dB</strong> value was within 0.68 dB, indicating the same general gain level but with expected parameter variation.</li>
+<li>The measured maximum input and output swings were within ~9% of calculated values.</li>
+</ul>
+<h2 id="appendix-hand-calculations-selected">Appendix: hand calculations (selected)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/calc_page_1_hu_3100d2068d7797bb.webp 480w, /assets/img/ee319/lab-05/calc_page_1_hu_18aa2d899f91d033.webp 800w, /assets/img/ee319/lab-05/calc_page_1_hu_94e3997d955effb7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/calc_page_1.png" width="2496" height="1354" alt="Hand calculations (bias and small-signal model)" loading="lazy" decoding="async">
+    </picture><figcaption>Hand calculations (bias and small-signal model)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/calc_page_2_hu_2a9da6d94f2f3e8c.webp 480w, /assets/img/ee319/lab-05/calc_page_2_hu_7340c1ef82c9cfac.webp 800w, /assets/img/ee319/lab-05/calc_page_2_hu_8b9f060e2cc8887a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/calc_page_2.png" width="2496" height="1378" alt="Hand calculations (midband gain)" loading="lazy" decoding="async">
+    </picture><figcaption>Hand calculations (midband gain)</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/calc_page_3_hu_67b4845244c0bb17.webp 480w, /assets/img/ee319/lab-05/calc_page_3_hu_fe9934084bd8b85f.webp 800w, /assets/img/ee319/lab-05/calc_page_3_hu_77ca6bc2dc0d6b05.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/calc_page_3.png" width="2496" height="1404" alt="Hand calculations (low-frequency poles)" loading="lazy" decoding="async">
+    </picture><figcaption>Hand calculations (low-frequency poles)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/calc_page_4_hu_ba7d22a5b7c98be2.webp 480w, /assets/img/ee319/lab-05/calc_page_4_hu_80d43a2c7cab402c.webp 800w, /assets/img/ee319/lab-05/calc_page_4_hu_eac0d59c1541c6e9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/calc_page_4.png" width="2496" height="1404" alt="Hand calculations (additional pole)" loading="lazy" decoding="async">
+    </picture><figcaption>Hand calculations (additional pole)</figcaption></figure>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/calc_page_5_hu_631479b0f376c07a.webp 480w, /assets/img/ee319/lab-05/calc_page_5_hu_d920641daf1bdeea.webp 800w, /assets/img/ee319/lab-05/calc_page_5_hu_53f4ba348d2f0911.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/calc_page_5.png" width="2496" height="1404" alt="Hand calculations (frequency response summary)" loading="lazy" decoding="async">
+    </picture><figcaption>Hand calculations (frequency response summary)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-05/time_constants_hu_509e4b8095c19116.webp 480w, /assets/img/ee319/lab-05/time_constants_hu_16a2e4baa94dd60b.webp 800w, /assets/img/ee319/lab-05/time_constants_hu_d408cdf72de6c89.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-05/time_constants.png" width="2496" height="1259" alt="Time-constants worksheet (low-frequency cutoff estimate)" loading="lazy" decoding="async">
+    </picture><figcaption>Time-constants worksheet (low-frequency cutoff estimate)</figcaption></figure>
+  </div>
+</div>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

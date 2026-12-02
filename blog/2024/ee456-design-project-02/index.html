@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Electrical engineering portfolio showcasing design projects, coursework, and research in RF wireless power transfer systems, analog, mixed-signal design, SDR signal processing, and measurement-driven project work.">
+<link rel="canonical" href="https://spkhz.github.io/blog/2024/ee456-design-project-02/">
+
+<meta property="og:title" content="15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization">
+<meta property="og:url" content="https://spkhz.github.io/blog/2024/ee456-design-project-02/">
+<meta name="keywords" content="rf, microwave, lna, noise-figure, matching-networks, smith-chart, ads, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design02/ADS_Complete_Schematic.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>15 GHz LNA Matching with Joint Gain, Noise, and VSWR Optimization</h1>
+
+<p class="byline">Created on <time datetime="2025-03-28T09:24:48-05:00">March 28, 2025</time>
+</p>
+<p class="tags"><a href="/blog/2025/">2025</a>
+ <a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/lna/">lna</a> <a href="/blog/tag/noise-figure/">noise-figure</a> <a href="/blog/tag/matching-networks/">matching-networks</a> <a href="/blog/tag/smith-chart/">smith-chart</a> <a href="/blog/tag/ads/">ads</a> <a href="/blog/tag/matlab/">matlab</a>
+ <a href="/blog/category/coursework/">coursework</a></p>
+
+
+<p>I’ve published <strong>EE-456 (RF &amp; mm-Wave Active Circuits) — Design Project 02</strong>: a <strong>15 GHz LNA input/output matching design</strong> for the <strong>MGF4941AL InGaAs HEMT</strong> biased at <strong>VDS = 2 V</strong> and <strong>IDS = 10 mA</strong>.</p>
+<p>Unlike a max-gain-only match, this project targets the <strong>feasible intersection</strong> of three constraints at <strong>f0 = 15 GHz</strong>:</p>
+<ul>
+<li><strong>Transducer gain:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub><mo>≥</mo><mn>12</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">G_T \ge 12~\text{dB}</annotation></semantics></math></span></li>
+<li><strong>Noise figure:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>F</mi><mo>≤</mo><mn>0.6</mn><mtext> dB</mtext></mrow><annotation encoding="application/x-tex">NF \le 0.6~\text{dB}</annotation></semantics></math></span></li>
+<li><strong>Input/output match:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>VSWR</mtext><mo>≤</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\text{VSWR} \le 1.5</annotation></semantics></math></span> (both ports)</li>
+</ul>
+<hr>
+<h2 id="design-approach">Design approach</h2>
+<p>The workflow starts from the device <strong>S-parameters + noise parameters</strong> at 15 GHz and treats matching as a constrained selection problem on the Smith chart:</p>
+<ul>
+<li>mapped <strong>available gain circles</strong>, <strong>noise-figure circles</strong>, and <strong>stability constraints</strong></li>
+<li>selected <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_S</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_L</annotation></semantics></math></span> from the <strong>overlap region</strong> that satisfies all targets simultaneously</li>
+<li>realized the chosen terminations with <strong>compact single-stub transmission-line networks</strong> (IMN + OMN)</li>
+</ul>
+<p>Selected terminations at 15 GHz:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub><mo>=</mo><mn>0.4256</mn><mi mathvariant="normal">∠</mi><mo>−</mo><msup><mn>136.02</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\Gamma_S = 0.4256\angle -136.02^\circ</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>L</mi></msub><mo>=</mo><mn>0.2904</mn><mi mathvariant="normal">∠</mi><mo>+</mo><msup><mn>146.09</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\Gamma_L = 0.2904\angle +146.09^\circ</annotation></semantics></math></span></li>
+</ul>
+<hr>
+<h2 id="verified-performance--15-ghz">Verified performance @ 15 GHz</h2>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>T</mi></msub><mo>=</mo><mrow><mn mathvariant="bold">12.26</mn><mtext> </mtext><mi mathvariant="bold">d</mi><mi mathvariant="bold">B</mi></mrow></mrow><annotation encoding="application/x-tex">G_T = \mathbf{12.26~dB}</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>F</mi><mo>=</mo><mrow><mn mathvariant="bold">0.580</mn><mtext> </mtext><mi mathvariant="bold">d</mi><mi mathvariant="bold">B</mi></mrow></mrow><annotation encoding="application/x-tex">NF = \mathbf{0.580~dB}</annotation></semantics></math></span></li>
+<li>VSWR (IMN) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn mathvariant="bold">1.50</mn></mrow><annotation encoding="application/x-tex">= \mathbf{1.50}</annotation></semantics></math></span></li>
+<li>VSWR (OMN) <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mn mathvariant="bold">1.39</mn></mrow><annotation encoding="application/x-tex">= \mathbf{1.39}</annotation></semantics></math></span></li>
+</ul>
+<p>Matching network electrical lengths (open-stub TL networks):</p>
+<ul>
+<li><strong>IMN:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>I</mi><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>43.25</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{I1}=43.25^\circ</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>I</mi><mn>2</mn></mrow></msub><mo>=</mo><msup><mn>10.42</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{I2}=10.42^\circ</annotation></semantics></math></span></li>
+<li><strong>OMN:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>O</mi><mn>1</mn></mrow></msub><mo>=</mo><msup><mn>31.26</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{O1}=31.26^\circ</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>O</mi><mn>2</mn></mrow></msub><mo>=</mo><msup><mn>53.52</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\theta_{O2}=53.52^\circ</annotation></semantics></math></span></li>
+</ul>
+<hr>
+<h2 id="independent-toolchain-verification">Independent toolchain verification</h2>
+<p>The final design was validated using <strong>two independent flows</strong>:</p>
+<ul>
+<li><strong>ADS:</strong> full circuit simulation (IMN + device + OMN) across ~14–16 GHz</li>
+<li><strong>MATLAB:</strong> Touchstone export + re-plot overlays for gain, NF, VSWR, and S-parameters</li>
+</ul>
+<p>The overlays agree closely, confirming the selected operating point and the matching implementation near 15 GHz.</p>
+<hr>
+<h2 id="repo-contents">Repo contents</h2>
+<ul>
+<li>Slides (PDF/PPTX) + plots/screenshots used in the deck</li>
+<li>MATLAB scripts (design + verification)</li>
+<li>ADS project (schematics + simulations)</li>
+<li>Excel summary tables (trade-space + final selection)</li>
+<li>Touchstone files (.s2p) + exported noise data (.csv)</li>
+</ul>
+<p>This is an <strong>ideal transmission-line</strong> matching exercise to isolate the gain–NF–match trade-space cleanly. A layout-ready revision would add substrate-backed lines, losses/discontinuities, wideband stability checks, bias network implementation, and EM-aware validation.</p>
+
+</article>
+
+<nav class="related" aria-label="Related articles"><h2>Related articles</h2>
+<ul>
+<li><a href="/blog/2025/ee456-design-project-05/">Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</a></li>
+<li><a href="/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/">Optimized Silicon Solar Cell Design</a></li>
+<li><a href="/blog/2025/ee322-final-lab-portfolio-detailed-announcement/">Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</a></li>
+<li><a href="/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/">Single-Phase H-Bridge Inverter Analysis</a></li>
+<li><a href="/blog/2025/ee302-design-project-01/">Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</a></li></ul></nav>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 GHz GaAs HEMT Amplifier Design · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="15 GHz GaAs HEMT amplifier (MGF4941AL) with TL-based input/output matching. MATLAB &#43; Keysight ADS (ideal TRLs) verification.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee456_design_01_15GHz_GaAs_HEMT_amp/">
+<meta property="og:description" content="15 GHz GaAs HEMT amplifier (MGF4941AL) with TL-based input/output matching. MATLAB &#43; Keysight ADS (ideal TRLs) verification.">
+<meta property="og:title" content="15 GHz GaAs HEMT Amplifier Design">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee456_design_01_15GHz_GaAs_HEMT_amp/">
+<meta name="keywords" content="15ghz amplifier, gaas hemt, mgf4941al, input matching network, output matching network, s-parameter simulation, keysight ads, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design01/All_Params_vs_Frequency_ADS_ALL_TRLs.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>15 GHz GaAs HEMT Amplifier Design</h1>
+
+<p class="lede">15 GHz GaAs HEMT amplifier (MGF4941AL) with TL-based input/output matching. MATLAB &#43; Keysight ADS (ideal TRLs) verification.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-456 Microwave Active Circuits
+<strong>Project:</strong> Design Project 01
+<strong>Author:</strong> Steven Placzek
+<strong>Date:</strong> 2025-02-25 9:00 AM
+<strong>Tools:</strong> Keysight ADS + MATLAB (Touchstone workflows, Smith chart synthesis, S-parameter comparison)<br>
+<strong>Frequency sweep:</strong> 14–16 GHz (centered at 15 GHz)</p>
+<p>This project (completed for the EE-456/556: RF &amp; Microwave Active Circuit Design course at Western New England University College of Engineering) designs a <strong>15 GHz microwave amplifier</strong> using the <strong>MGF4941AL super–low-noise InGaAs HEMT</strong>, biased at <strong>V<sub>DS</sub> = 2 V</strong> and <strong>I<sub>DS</sub> = 10 mA</strong>. The design goal was <strong>maximum gain at 15 GHz</strong> by synthesizing <strong>input and output matching networks</strong> using transmission-line sections, then validating performance with <strong>S-parameter simulations</strong> in both <strong>MATLAB</strong> and <strong>Keysight ADS</strong>.</p>
+<hr>
+<h2 id="design-strategy">Design Strategy</h2>
+<h3 id="1-find-the-optimum-sourceload-terminations-for-max-gain">1. Find the optimum source/load terminations (for max gain)</h3>
+<p>The amplifier is designed around the device S-parameters at 15 GHz, selecting the <strong>target source and load reflection coefficients</strong> (Γ<sub>S</sub>, Γ<sub>L</sub>) for maximum gain operation.</p>
+<h3 id="2-synthesize-imn--omn-with-transmission-lines">2. Synthesize IMN + OMN with transmission lines</h3>
+<p>Both the <strong>Input Matching Network (IMN)</strong> and <strong>Output Matching Network (OMN)</strong> are implemented using <strong>ideal transmission-line (TRL/TLIN) models</strong> (series lines + shunt stubs) and DC blocks to realize the target Γ<sub>S</sub> and Γ<sub>L</sub> at <strong>f<sub>0</sub> = 15 GHz</strong>.</p>
+<h3 id="3-verify-in-two-independent-toolchains">3. Verify in two independent toolchains</h3>
+<ul>
+<li><strong>MATLAB:</strong> compute/plot S-parameters and gain vs. frequency from Touchstone files</li>
+<li><strong>ADS:</strong> simulate the matching networks and complete amplifier schematic (ideal TLs), then export Touchstone and compare directly to MATLAB</li>
+</ul>
+<hr>
+<h2 id="schematics-ads">Schematics (ADS)</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/ALL_TRLs_Schematic_ADS_hu_91c1db2a8467dad9.webp 480w, /assets/img/ee456/design01/ALL_TRLs_Schematic_ADS_hu_963cad53728bb3d0.webp 800w, /assets/img/ee456/design01/ALL_TRLs_Schematic_ADS_hu_e9482ee6a2dd1ca9.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/ALL_TRLs_Schematic_ADS.png" width="2274" height="976" alt="Complete amplifier schematic (ADS, ideal TLs)" loading="eager" decoding="async">
+    </picture><figcaption>Complete amplifier schematic (ADS, ideal TLs)</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/ADS_IMN_SCHEMATIC_hu_281c17c1d6336ab9.webp 480w, /assets/img/ee456/design01/ADS_IMN_SCHEMATIC_hu_733c46332a64b333.webp 800w, /assets/img/ee456/design01/ADS_IMN_SCHEMATIC_hu_7502a2cf46e96a3e.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/ADS_IMN_SCHEMATIC.png" width="2258" height="1006" alt="Input Matching Network (IMN) schematic" loading="eager" decoding="async">
+    </picture><figcaption>Input Matching Network (IMN) schematic</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/ADS_OMN_Schematic_hu_8675c5e670ac77d.webp 480w, /assets/img/ee456/design01/ADS_OMN_Schematic_hu_91bbffffe51ef948.webp 800w, /assets/img/ee456/design01/ADS_OMN_Schematic_hu_d39b71d22b2dcd0a.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/ADS_OMN_Schematic.png" width="2247" height="1011" alt="Output Matching Network (OMN) schematic" loading="eager" decoding="async">
+    </picture><figcaption>Output Matching Network (OMN) schematic</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  ADS schematics for the complete amplifier and the standalone IMN/OMN. Simulations use ideal transmission-line models at <b>f<sub>0</sub> = 15 GHz</b>.
+</div>
+<hr>
+<h2 id="results-matching--gain-1416-ghz">Results: Matching + Gain (14–16 GHz)</h2>
+<p>At 15 GHz, the design hits a strong conjugate-match condition and produces near-theoretical maximum transducer gain for the chosen device/bias point.</p>
+<p><strong>Representative performance near 15 GHz (from the final simulations):</strong></p>
+<ul>
+<li><strong>Peak gain:</strong> peak |S21| / gain = ~12.9 dB near 15 GHz</li>
+<li><strong>Input return loss:</strong> deep notch near 15 GHz (|S11| well below −30 dB)</li>
+<li><strong>Output return loss:</strong> deep notch near 15 GHz (|S22| well below −30 dB)</li>
+<li><strong>Reverse transmission:</strong> |S12| around the mid −10s dB near 15 GHz</li>
+</ul>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-8 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_3be7b004ab43f5ae.webp 480w, /assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_3f5a1dc006ecb6f3.webp 800w, /assets/img/ee456/design01/ADS_all_TRL_Simulation_hu_aed83e1807c0b252.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/ADS_all_TRL_Simulation.png" width="946" height="1051" alt="ADS results: Smith charts &#43; S-parameters vs frequency (full design)" loading="eager" decoding="async">
+    </picture><figcaption>ADS results: Smith charts + S-parameters vs frequency (full design)</figcaption></figure>
+  </div>
+  <div class="col-sm-4 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/S21_hu_ce7c958a5a685a96.webp 480w, /assets/img/ee456/design01/S21_hu_4ad2935a7b44ea19.webp 800w, /assets/img/ee456/design01/S21_hu_eedfcee1f80af0a4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/S21.png" width="1920" height="1000" alt="MATLAB vs ADS comparison: |S21| (gain) overlay" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB vs ADS comparison: |S21| (gain) overlay</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  Full-design ADS outputs (Smith + S-parameters) and a direct MATLAB-vs-ADS overlay for |S21|. The agreement confirms the Touchstone workflow and the ideal-TL implementation.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/S11_hu_b2b5ecc8ce56ca8c.webp 480w, /assets/img/ee456/design01/S11_hu_efe94936e172b981.webp 800w, /assets/img/ee456/design01/S11_hu_675fa32a71c68949.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/S11.png" width="1920" height="1000" alt="MATLAB vs ADS comparison: |S11| overlay" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB vs ADS comparison: |S11| overlay</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/S21_hu_ce7c958a5a685a96.webp 480w, /assets/img/ee456/design01/S21_hu_4ad2935a7b44ea19.webp 800w, /assets/img/ee456/design01/S21_hu_eedfcee1f80af0a4.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/S21.png" width="1920" height="1000" alt="MATLAB vs ADS comparison: |S21| overlay" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB vs ADS comparison: |S21| overlay</figcaption></figure>
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design01/S22_hu_c27292c5f1e2425f.webp 480w, /assets/img/ee456/design01/S22_hu_4410f257eb8f4659.webp 800w, /assets/img/ee456/design01/S22_hu_df116fff097d7bef.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design01/S22.png" width="1920" height="1000" alt="MATLAB vs ADS comparison: |S22| overlay" loading="eager" decoding="async">
+    </picture><figcaption>MATLAB vs ADS comparison: |S22| overlay</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  MATLAB and ADS comparisons for the key S-parameters, verifying that both toolchains predict essentially the same matching behavior and gain across 14–16 GHz.
+</div>
+<hr>
+<h2 id="repository-contents">Repository Contents</h2>
+<ul>
+<li><strong>ADS workspace</strong> (schematics + ideal TL networks)</li>
+<li><strong>MATLAB scripts</strong> (Touchstone parsing + plotting, design verification)
+<ul>
+<li><code>Design_Project_1_Final_Draft_vMacOS.m</code></li>
+<li><code>Design_Project_1_Final_Draft_vWindows.m</code></li>
+</ul>
+</li>
+<li><strong>Touchstone exports</strong> (IMN / OMN / full amplifier)
+<ul>
+<li><code>EE456_DsgnPrjct1_Placzek_ADS_Ideal_TRLs_IMN.s2p</code></li>
+<li><code>EE456_DsgnPrjct1_Placzek_ADS_Ideal_TRLs_OMN.s2p</code></li>
+<li><code>EE456_DsgnPrjct1_Placzek_ADS_Ideal_TRLs_All.s2p</code></li>
+</ul>
+</li>
+<li><strong>Comparison tables</strong> (CSV/XLSX) used to summarize Γ targets, VSWR, and gain consistency</li>
+</ul>
+<hr>
+<h2 id="notes--limitations">Notes / Limitations</h2>
+<p>This project intentionally uses <strong>ideal transmission lines</strong> (lossless, dispersion-free) to focus on <strong>matching synthesis and verification</strong>. A layout-ready version would require physical line models (microstrip/CPW), substrate definition, losses, discontinuities, and stability/noise analysis with the full device model.</p>
+<hr>
+<h2 id="download">Download</h2>
+<ul>
+<li><strong>Full report PDF:</strong> <a href="/assets/pdf/ee456/design01/EE_456_Design_Project_01_Placzek_Presentation.pdf">EE_456_Design_Project_01_Placzek_Presentation.pdf</a>
+</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

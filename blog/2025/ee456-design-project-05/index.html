@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Electrical engineering portfolio showcasing design projects, coursework, and research in RF wireless power transfer systems, analog, mixed-signal design, SDR signal processing, and measurement-driven project work.">
+<link rel="canonical" href="https://spkhz.github.io/blog/2025/ee456-design-project-05/">
+
+<meta property="og:title" content="Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT">
+<meta property="og:url" content="https://spkhz.github.io/blog/2025/ee456-design-project-05/">
+<meta name="keywords" content="rf, microwave, oscillator, negative-resistance, phemt, s-parameters, matching-networks">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design05/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Designing an 8 GHz Negative-Resistance Oscillator with an ATF-33143 GaAs pHEMT</h1>
+
+<p class="byline">Created on <time datetime="2025-05-08T23:46:00-05:00">May 08, 2025</time>
+</p>
+<p class="tags"><a href="/blog/2025/">2025</a>
+ <a href="/blog/tag/rf/">rf</a> <a href="/blog/tag/microwave/">microwave</a> <a href="/blog/tag/oscillator/">oscillator</a> <a href="/blog/tag/negative-resistance/">negative-resistance</a> <a href="/blog/tag/phemt/">phemt</a> <a href="/blog/tag/s-parameters/">s-parameters</a> <a href="/blog/tag/matching-networks/">matching-networks</a>
+ <a href="/blog/category/coursework/">coursework</a></p>
+
+
+<p>I&rsquo;ve published <strong>EE-456 (RF &amp; mm-Wave Active Circuits) — Design Project 05</strong>: an <strong>8 GHz negative-resistance oscillator</strong> built around the <strong>Avago ATF-33143 GaAs pHEMT</strong> (biased at </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>4</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">V_{DS} = 4\ \text{V}</annotation></semantics></math></span><p>, </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>80</mn><mtext> mA</mtext></mrow><annotation encoding="application/x-tex">I_{DS} = 80\ \text{mA}</annotation></semantics></math></span><p>) using <strong>common-gate topology with inductive gate feedback</strong>.</p>
+<hr>
+<h2 id="design-overview">Design Overview</h2>
+<p>The focus is <strong>oscillator synthesis via S-parameter manipulation</strong>: converting the device to common-gate configuration, introducing deliberate instability through feedback, and designing transmission-line termination/resonator networks to satisfy the oscillation conditions.</p>
+<p><strong>Key design targets:</strong></p>
+<ul>
+<li>Oscillation frequency: 8 GHz</li>
+<li>Optimize gate reactance
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">X_B</annotation></semantics></math></span>to maximize
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span></li>
+<li>Synthesize termination network for target
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub><mo>=</mo><mn>0.5000</mn><mi mathvariant="normal">∠</mi><mn>162.019</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\Gamma_T = 0.5000 \angle 162.019°</annotation></semantics></math></span></li>
+<li>Synthesize resonator network for target
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub><mo>=</mo><mn>0.7500</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>127.733</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\Gamma_R = 0.7500 \angle -127.733°</annotation></semantics></math></span></li>
+<li>Verify
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>⋅</mo><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub><mo stretchy="false">∣</mo><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lvert\Gamma_{\text{in}} \cdot \Gamma_R\rvert &gt; 1</annotation></semantics></math></span>with proper phase alignment</li>
+</ul>
+<hr>
+<h2 id="core-results">Core Results</h2>
+<p><strong>Optimum feedback reactance:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mrow><mi>B</mi><mo separator="true">,</mo><mtext>opt</mtext></mrow></msub><mo>=</mo><mo>+</mo><mn>130</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msub><mi>L</mi><mi>B</mi></msub><mo>=</mo><mn>2.586</mn><mtext> nH</mtext></mrow><annotation encoding="application/x-tex">
+X_{B,\text{opt}} = +130\ \Omega \quad \Rightarrow \quad L_B = 2.586\ \text{nH}
+</annotation></semantics></math></span><p><strong>Verification with termination attached:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>=</mo><mn>0.8403</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>17.172</mn><mi mathvariant="normal">°</mi><mo separator="true">,</mo><mspace width="1em"/><msub><mi>Z</mi><mtext>in</mtext></msub><mo>=</mo><mn>146.305</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">
+\Gamma_{\text{in}} = 0.8403 \angle -17.172°, \quad Z_{\text{in}} = 146.305\ \Omega
+</annotation></semantics></math></span><p>The indefinite admittance matrix technique cleanly converts between device configurations, while parametric sweeps over feedback reactance reveal optimal operating points for maximum instability.</p>
+<hr>
+<h2 id="whats-included">What&rsquo;s Included</h2>
+<ul>
+<li>MATLAB synthesis/verification scripts</li>
+<li>Touchstone files for ATF-33143</li>
+<li>Contour plots showing
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_T</annotation></semantics></math></span>over the design space</li>
+</ul>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee456/design05/gammaT_contours_hu_c33c54bf75848969.webp 480w, /assets/img/ee456/design05/gammaT_contours_hu_836e2ba0b15f1ddf.webp 800w, /assets/img/ee456/design05/gammaT_contours_hu_ae3f47c111e67168.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee456/design05/gammaT_contours.png" width="2200" height="1400" alt="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" loading="eager" decoding="async">
+</picture><figcaption>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</figcaption></figure>
+<p>See the <a href="/projects/ee456_design_05/">full project page</a>
+ for detailed derivations, S-parameter tables, and network synthesis steps.</p>
+
+</article>
+
+<nav class="related" aria-label="Related articles"><h2>Related articles</h2>
+<ul>
+<li><a href="/blog/2025/ee212-design-01-optimized-solar-cell-detailed-announcement/">Optimized Silicon Solar Cell Design</a></li>
+<li><a href="/blog/2025/ee322-final-lab-portfolio-detailed-announcement/">Final Lab Portfolio Notebook EE-322  —  Electronics Laboratory II Western New England University College of Engineering E.C.E. Department Spring 2025</a></li>
+<li><a href="/blog/2025/ee336-week-14-h-bridge-inverter-analysis-detailed-announcement/">Single-Phase H-Bridge Inverter Analysis</a></li>
+<li><a href="/blog/2025/ee302-design-project-01/">Designing a Personalized Audiogram-Driven FIR Virtual Filterbank for a Hearing Aid using MATLAB ©</a></li>
+<li><a href="/blog/2025/ee470-design-project-01/">Discrete-Time Control for Receiver Positioning and Satellite Tracking</a></li></ul></nav>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

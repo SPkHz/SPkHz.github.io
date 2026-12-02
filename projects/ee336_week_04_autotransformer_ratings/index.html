@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autotransformer Power Rating · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Isolation transformer to autotransformer conversion analysis (3:1 turns ratio • power rating comparison • step-up vs step-down configurations).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee336_week_04_autotransformer_ratings/">
+<meta property="og:description" content="Isolation transformer to autotransformer conversion analysis (3:1 turns ratio • power rating comparison • step-up vs step-down configurations).">
+<meta property="og:title" content="Autotransformer Power Rating">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee336_week_04_autotransformer_ratings/">
+<meta name="keywords" content="autotransformer, power rating, turns ratio, step-up step-down, apparent power, transformer analysis">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee336/assignment-04/04_power_comparison.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Autotransformer Power Rating</h1>
+
+<p class="lede">Isolation transformer to autotransformer conversion analysis (3:1 turns ratio • power rating comparison • step-up vs step-down configurations).</p>
+
+
+<p>This assignment analyzes how a <strong>3:1 isolation transformer</strong> rated at <strong>10 kVA</strong> can be rewired as an <strong>autotransformer</strong> to achieve higher power capacity. The key insight is that <strong>two distinct autotransformer configurations exist</strong>, and identifying the <strong>maximum power rating</strong> requires evaluating both.</p>
+<p><strong>Author:</strong> Steven Placzek<br>
+<strong>Course:</strong> EE-336 — Electrical Energy Systems<br>
+<strong>Date:</strong> 2025-02-16</p>
+<hr>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>Consider a two-winding transformer with turns ratio <strong>N₁ = 3</strong> and <strong>N₂ = 1</strong> (3:1 step-down), rated at <strong>10 kVA</strong> when used as an isolation transformer. Determine the <strong>maximum power rating</strong> when this transformer is rewired as an autotransformer.</p>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-04/01_isolation_transformer_hu_f17c227b2e437153.webp 480w, /assets/img/ee336/assignment-04/01_isolation_transformer_hu_af5149d1466fd614.webp 800w, /assets/img/ee336/assignment-04/01_isolation_transformer_hu_67695c120eacbe90.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-04/01_isolation_transformer.png" width="1125" height="879" alt="Isolation transformer configuration" loading="eager" decoding="async">
+    </picture><figcaption>Isolation transformer configuration</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Isolation Transformer:</b> Standard configuration with electrically isolated primary (N₁=3) and secondary (N₂=1) windings. Power rating S<sub>iso</sub> = 10 kVA.
+</div>
+<hr>
+<h2 id="fundamental-relationships">Fundamental Relationships</h2>
+<p>For an ideal transformer operating as an <strong>isolation transformer</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>V</mi><mn>1</mn></msub><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>1</mn></msub><msub><mi>N</mi><mn>2</mn></msub></mfrac><mo>=</mo><mn>3</mn><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">
+\frac{V_1}{V_2} = \frac{N_1}{N_2} = 3 \quad \Rightarrow \quad V_2 = \frac{V_1}{3}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>I</mi><mn>1</mn></msub><msub><mi>I</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><msub><mi>N</mi><mn>2</mn></msub><msub><mi>N</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">
+\frac{I_1}{I_2} = \frac{N_2}{N_1} = \frac{1}{3} \quad \Rightarrow \quad I_2 = 3I_1
+</annotation></semantics></math></span><p>The apparent power is constrained by the winding ratings:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mtext>iso</mtext></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mtext> kVA</mtext></mrow><annotation encoding="application/x-tex">
+S_{\text{iso}} = V_1 I_1 = V_2 I_2 = 10 \text{ kVA}
+</annotation></semantics></math></span><hr>
+<h2 id="autotransformer-configurations">Autotransformer Configurations</h2>
+<p>When windings are connected in series-additive configuration, an autotransformer is formed. <strong>Two distinct configurations</strong> are possible depending on which terminals serve as input/output.</p>
+<h3 id="configuration-a--step-down-input-across-full-winding">Configuration A — Step-Down (Input Across Full Winding)</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-04/02_autotransformer_config_a_hu_3900d3ef0f67e25f.webp 480w, /assets/img/ee336/assignment-04/02_autotransformer_config_a_hu_e91510ee01c3e366.webp 800w, /assets/img/ee336/assignment-04/02_autotransformer_config_a_hu_30c6d117359862a3.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-04/02_autotransformer_config_a.png" width="988" height="1025" alt="Autotransformer Configuration A" loading="eager" decoding="async">
+    </picture><figcaption>Autotransformer Configuration A</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Configuration A:</b> Input applied across both windings (V<sub>H</sub> = V₁ + V₂), output tapped from N₂ only. This creates a <b>step-down</b> autotransformer.
+</div>
+<p><strong>Voltage Analysis:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>H</mi></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>+</mo><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>+</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">
+V_H = V_1 + V_2 = V_1 + \frac{V_1}{3} = \frac{4}{3}V_1
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>X</mi></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">
+V_X = V_1
+</annotation></semantics></math></span><p><strong>Power Calculation:</strong></p>
+<p>The input current equals the primary current (series path):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>H</mi></msub><mo>=</mo><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">
+I_H = I_1 = \frac{10\text{ kVA}}{V_1}
+</annotation></semantics></math></span><p>Therefore:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>A</mi></msub><mo>=</mo><msub><mi>V</mi><mi>H</mi></msub><mo>⋅</mo><msub><mi>I</mi><mi>H</mi></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msub><mi>V</mi><mn>1</mn></msub><mo>⋅</mo><mfrac><mrow><mn>10</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mn>40</mn><mn>3</mn></mfrac><mtext> kVA</mtext><mo>=</mo><mn>13.33</mn><mtext> kVA</mtext></mrow><annotation encoding="application/x-tex">
+S_A = V_H \cdot I_H = \frac{4}{3}V_1 \cdot \frac{10\text{ kVA}}{V_1} = \frac{40}{3} \text{ kVA} = 13.33 \text{ kVA}
+</annotation></semantics></math></span><p>This represents a <strong>+33.3%</strong> increase over the isolation rating.</p>
+<hr>
+<h3 id="configuration-b--step-up-input-across-n-only--maximum">Configuration B — Step-Up (Input Across N₂ Only) ✓ MAXIMUM</h3>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-04/03_autotransformer_config_b_hu_b0a5423e2743bf57.webp 480w, /assets/img/ee336/assignment-04/03_autotransformer_config_b_hu_591e4c71f48e265e.webp 800w, /assets/img/ee336/assignment-04/03_autotransformer_config_b_hu_f7935266fbbb5235.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-04/03_autotransformer_config_b.png" width="964" height="1027" alt="Autotransformer Configuration B" loading="eager" decoding="async">
+    </picture><figcaption>Autotransformer Configuration B</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Configuration B:</b> Input applied across N₂ only (V<sub>H</sub> = V₂), output taken across both windings. This creates a <b>step-up</b> autotransformer with <b>maximum power transfer</b>.
+</div>
+<p><strong>Voltage Analysis:</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>H</mi></msub><mo>=</mo><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">
+V_H = V_2 = \frac{V_1}{3}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mi>X</mi></msub><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>+</mo><msub><mi>V</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><msub><mi>V</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">
+V_X = V_1 + V_2 = \frac{4}{3}V_1
+</annotation></semantics></math></span><p><strong>Power Calculation:</strong></p>
+<p>The key insight is that in this configuration, the input current is the <strong>sum</strong> of both winding currents:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>H</mi></msub><mo>=</mo><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">
+I_H = I_1 + I_2
+</annotation></semantics></math></span><p>From the isolation transformer ratings:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo separator="true">,</mo><mspace width="1em"/><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> kVA</mtext></mrow><mrow><msub><mi>V</mi><mn>1</mn></msub><mi mathvariant="normal">/</mi><mn>3</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>30</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">
+I_1 = \frac{10\text{ kVA}}{V_1}, \quad I_2 = \frac{10\text{ kVA}}{V_2} = \frac{10\text{ kVA}}{V_1/3} = \frac{30\text{ kVA}}{V_1}
+</annotation></semantics></math></span><p>Therefore:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>H</mi></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mrow><mn>30</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mrow><mn>40</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">
+I_H = \frac{10\text{ kVA}}{V_1} + \frac{30\text{ kVA}}{V_1} = \frac{40\text{ kVA}}{V_1}
+</annotation></semantics></math></span><p>And the autotransformer power rating:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>B</mi></msub><mo>=</mo><msub><mi>V</mi><mi>H</mi></msub><mo>⋅</mo><msub><mi>I</mi><mi>H</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mn>1</mn></msub><mn>3</mn></mfrac><mo>⋅</mo><mfrac><mrow><mn>40</mn><mtext> kVA</mtext></mrow><msub><mi>V</mi><mn>1</mn></msub></mfrac><mo>=</mo><mfrac><mn>40</mn><mn>3</mn></mfrac><mo>⋅</mo><mn>3</mn><mtext> kVA</mtext><mo>=</mo><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mn>40</mn><mtext> kVA</mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+S_B = V_H \cdot I_H = \frac{V_1}{3} \cdot \frac{40\text{ kVA}}{V_1} = \frac{40}{3} \cdot 3 \text{ kVA} = \boxed{40 \text{ kVA}}
+</annotation></semantics></math></span><p>This represents a <strong>+300%</strong> increase over the isolation rating.</p>
+<hr>
+<h2 id="general-formula">General Formula</h2>
+<p>The autotransformer power rating can be expressed as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mtext>auto</mtext></msub><mo>=</mo><msub><mi>S</mi><mtext>iso</mtext></msub><mo>×</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mi>x</mi></mfrac></mrow><annotation encoding="application/x-tex">
+S_{\text{auto}} = S_{\text{iso}} \times \frac{x + 1}{x}
+</annotation></semantics></math></span><p>where </p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span><p> is the <strong>effective turns ratio</strong> for the given configuration.</p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Configuration</th>
+					<th class="align-center">Turns Ratio x</th>
+					<th class="align-center">S<sub>auto</sub></th>
+					<th class="align-center">Increase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center">A (Step-Down)</td>
+					<td class="align-center">N₁/N₂ = 3</td>
+					<td class="align-center">10 × (4/3) = 13.33 kVA</td>
+					<td class="align-center">+33.3%</td>
+			</tr>
+			<tr>
+					<td class="align-center">B (Step-Up)</td>
+					<td class="align-center">N₂/N₁ = 1/3</td>
+					<td class="align-center">10 × (4/1) = 40 kVA</td>
+					<td class="align-center">+300%</td>
+			</tr>
+	</tbody>
+</table>
+<p>The formula shows that <strong>smaller values of x yield larger power ratings</strong>. For a step-up configuration where x &lt; 1, the multiplier (x+1)/x becomes large.</p>
+<hr>
+<h2 id="results-summary">Results Summary</h2>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-04/04_power_comparison_hu_6b9b07e79abab9f6.webp 480w, /assets/img/ee336/assignment-04/04_power_comparison_hu_a101bc280fa81e9b.webp 800w, /assets/img/ee336/assignment-04/04_power_comparison_hu_625e9ee5c649d56.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-04/04_power_comparison.png" width="1479" height="782" alt="Power rating comparison" loading="eager" decoding="async">
+    </picture><figcaption>Power rating comparison</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Comparison:</b> The step-up autotransformer configuration (B) achieves the maximum power rating of <b>40 kVA</b>, a 4× improvement over the isolation transformer.
+</div>
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee336/assignment-04/05_autotransformer_principles_hu_d052a628dcbbbd1e.webp 480w, /assets/img/ee336/assignment-04/05_autotransformer_principles_hu_9934ae9515cd65ab.webp 800w, /assets/img/ee336/assignment-04/05_autotransformer_principles_hu_7b8b38da9d766d31.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee336/assignment-04/05_autotransformer_principles.png" width="1780" height="725" alt="Autotransformer principles" loading="eager" decoding="async">
+    </picture><figcaption>Autotransformer principles</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  <b>Key Principle:</b> Autotransformers achieve higher power ratings by utilizing <i>conduction</i> (direct electrical connection) in addition to <i>transformation</i> (magnetic coupling). The step-up configuration maximizes this benefit.
+</div>
+<hr>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ol>
+<li>
+<p><strong>Two configurations exist</strong>: Any two-winding transformer can be rewired as either a step-up or step-down autotransformer.</p>
+</li>
+<li>
+<p><strong>Maximum power occurs in step-up mode</strong>: For a 3:1 isolation transformer, the step-up autotransformer achieves <strong>40 kVA</strong> (4× the isolation rating).</p>
+</li>
+<li>
+<p><strong>The original submission error</strong>: Finding only one configuration (13.33 kVA) missed the maximum power rating by not considering the step-up arrangement.</p>
+</li>
+<li>
+<p><strong>Physical interpretation</strong>: Autotransformers handle more power because part of the energy transfer occurs via direct electrical conduction rather than magnetic coupling, reducing the VA burden on the windings.</p>
+</li>
+</ol>
+<hr>
+<h2 id="correction-notes">Correction Notes</h2>
+<p>The original submission calculated <strong>S = 13.33 kVA</strong> using only Configuration A. The correct answer requires recognizing that <strong>Configuration B yields the maximum</strong> at <strong>S = 40 kVA</strong>.</p>
+<blockquote>
+<p><strong>Maximum Power Rating as Autotransformer: 40 kVA</strong></p>
+</blockquote>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

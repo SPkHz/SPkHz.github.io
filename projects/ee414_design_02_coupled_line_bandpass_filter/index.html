@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 GHz Coupled-Line Bandpass Filter on Duroid 6010 · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="A Chebyshev coupled-line filter compared from lumped synthesis through optimized microstrip simulation.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee414_design_02_coupled_line_bandpass_filter/">
+<meta property="og:description" content="A Chebyshev coupled-line filter compared from lumped synthesis through optimized microstrip simulation.">
+<meta property="og:title" content="8 GHz Coupled-Line Bandpass Filter on Duroid 6010">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee414_design_02_coupled_line_bandpass_filter/">
+<meta name="keywords" content="rf, filters">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee414/ee414_design_02_coupled_line_bandpass_filter/figure-1.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>8 GHz Coupled-Line Bandpass Filter on Duroid 6010</h1>
+
+<p class="lede">A Chebyshev coupled-line filter compared from lumped synthesis through optimized microstrip simulation.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-414 — Microwave Engineering<br>
+<strong>Project:</strong> Design Project 02<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2026-03-18<br>
+<strong>Tools:</strong> ADS and LineCalc</p>
+<p>The design starts with a seventh-order Chebyshev prototype and transforms the lumped elements into a bandpass network. The prototype values then determine the J-inverters and the even- and odd-mode impedances of the coupled lines. LineCalc converts those impedances to microstrip dimensions on Rogers Duroid 6010.</p>
+<h2 id="requirements">Requirements</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Requirement</th>
+					<th>Target</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Passband</td>
+					<td>7.6 to 8.4 GHz</td>
+			</tr>
+			<tr>
+					<td>Reference impedance</td>
+					<td>50 Ω</td>
+			</tr>
+			<tr>
+					<td>Maximum insertion loss</td>
+					<td>0.5 dB</td>
+			</tr>
+			<tr>
+					<td>Minimum return loss</td>
+					<td>22 dB</td>
+			</tr>
+			<tr>
+					<td>Lower stopband rejection</td>
+					<td>At least 40 dB at and below 7.25 GHz</td>
+			</tr>
+			<tr>
+					<td>Upper stopband rejection</td>
+					<td>At least 50 dB at and above 9.0 GHz</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="simulation-comparison">Simulation comparison</h2>
+<p>The presentation compares the lumped prototype, ideal coupled lines, the untuned MCFIL model, and the optimized microstrip model. Its center-frequency comparison separates the effect of optimization on return loss from the insertion loss that remains.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Model</th>
+					<th class="align-right">Insertion loss (dB)</th>
+					<th class="align-right">Return loss (dB)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Lumped</td>
+					<td class="align-right">0.028</td>
+					<td class="align-right">22.00</td>
+			</tr>
+			<tr>
+					<td>Ideal coupled lines</td>
+					<td class="align-right">0.279</td>
+					<td class="align-right">12.06</td>
+			</tr>
+			<tr>
+					<td>Untuned MCFIL</td>
+					<td class="align-right">2.16</td>
+					<td class="align-right">13.27</td>
+			</tr>
+			<tr>
+					<td>Optimized microstrip</td>
+					<td class="align-right">1.72</td>
+					<td class="align-right">27.34</td>
+			</tr>
+	</tbody>
+</table>
+<p>The optimization shortens sections to compensate for the difference in even- and odd-mode phase velocities. The optimized model recovers the return-loss target at the center frequency, while insertion loss remains above the target. The presentation identifies conductor and dielectric loss as limiting the physical realization.</p>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee414/ee414_design_02_coupled_line_bandpass_filter/figure-1_hu_be4b2939c569dc53.webp 480w, /assets/img/ee414/ee414_design_02_coupled_line_bandpass_filter/figure-1_hu_3ddc6c49fe83db00.webp 800w, /assets/img/ee414/ee414_design_02_coupled_line_bandpass_filter/figure-1_hu_a04a83817f7fd360.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee414/ee414_design_02_coupled_line_bandpass_filter/figure-1.png" width="954" height="541" alt="Transmission-response overlay for the lumped, ideal coupled-line, and two microstrip models" loading="lazy" decoding="async">
+</picture><figcaption>Transmission-response overlay for the lumped, ideal coupled-line, and two microstrip models</figcaption></figure>
+<h2 id="download">Download</h2>
+<p><a href="/assets/pdf/ee414/EE_414_Design_Project_02_Presentation_Placzek.pdf">Download the project document</a>
+</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

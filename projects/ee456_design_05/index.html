@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design of an 8 GHz Oscillator using Negative-Resistance (ATF-33143) · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="Negative-resistance oscillator synthesis at 8 GHz using common-gate conversion, feedback-reactance optimization, and transmission-line termination/resonator networks (MATLAB • Touchstone).">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee456_design_05/">
+<meta property="og:description" content="Negative-resistance oscillator synthesis at 8 GHz using common-gate conversion, feedback-reactance optimization, and transmission-line termination/resonator networks (MATLAB • Touchstone).">
+<meta property="og:title" content="Design of an 8 GHz Oscillator using Negative-Resistance (ATF-33143)">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee456_design_05/">
+<meta name="keywords" content="negative-resistance oscillator, 8ghz, atf-33143, resonator design, stability analysis, transmission-line matching, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee456/design05/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Design of an 8 GHz Oscillator using Negative-Resistance (ATF-33143)</h1>
+
+<p class="lede">Negative-resistance oscillator synthesis at 8 GHz using common-gate conversion, feedback-reactance optimization, and transmission-line termination/resonator networks (MATLAB • Touchstone).</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE-456 RF &amp; Microwave Active Circuit Design<br>
+<strong>Project:</strong> Design Project 05 — 8 GHz Negative-Resistance Oscillator<br>
+<strong>Author:</strong> Steven Placzek<br>
+<strong>Date:</strong> 2025-05-08<br>
+<strong>Frequency:</strong> 8 GHz<br>
+<strong>Device / Bias:</strong> ATF-33143 GaAs pHEMT @ <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>4</mn><mtext> V</mtext></mrow><annotation encoding="application/x-tex">V_{DS} = 4\ \text{V}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>D</mi><mi>S</mi></mrow></msub><mo>=</mo><mn>80</mn><mtext> mA</mtext></mrow><annotation encoding="application/x-tex">I_{DS} = 80\ \text{mA}</annotation></semantics></math></span><br>
+<strong>Tooling:</strong> MATLAB (Touchstone I/O, indefinite-admittance conversion, parameter sweeps)</p>
+<p>This project follows the <strong>negative-resistance oscillator workflow</strong>: convert the device to <strong>common-gate</strong>, add <strong>gate feedback reactance</strong> to drive the input toward instability, then synthesize <strong>termination</strong> and <strong>resonator</strong> networks (ideal transmission lines) to realize target reflection coefficients and verify the resulting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">\Gamma_{\text{in}}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">Z_{\text{in}}</annotation></semantics></math></span> at 8 GHz.</p>
+<hr>
+<h2 id="design-targets">Design Targets</h2>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>8</mn><mtext> GHz</mtext></mrow><annotation encoding="application/x-tex">f_0 = 8\ \text{GHz}</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>0</mn></msub><mo>=</mo><mn>50</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">Z_0 = 50\ \Omega</annotation></semantics></math></span></li>
+<li><strong>Convert</strong> common-source S-parameters → <strong>common-gate</strong></li>
+<li><strong>Optimize</strong> gate feedback reactance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">X_B</annotation></semantics></math></span> to maximize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span> (common-gate)</li>
+<li><strong>Replace</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">X_B</annotation></semantics></math></span> with an <strong>ideal short-circuited transmission-line stub</strong></li>
+<li><strong>Synthesize:</strong>
+<ul>
+<li><strong>Drain termination network</strong> to realize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_T</annotation></semantics></math></span></li>
+<li><strong>Source resonator network</strong> to realize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_R</annotation></semantics></math></span></li>
+</ul>
+</li>
+<li><strong>Verify</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">\Gamma_{\text{in}}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">Z_{\text{in}}</annotation></semantics></math></span> with the termination attached</li>
+</ul>
+<p>Core relationship used for verification:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>=</mo><msub><mi>S</mi><mn>11</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>S</mi><mn>12</mn></msub><msub><mi>S</mi><mn>21</mn></msub><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>S</mi><mn>22</mn></msub><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\Gamma_{\text{in}} = S_{11} + \frac{S_{12}S_{21}\Gamma_T}{1 - S_{22}\Gamma_T}
+</annotation></semantics></math></span><hr>
+<h2 id="task-1--common-source--common-gate-conversion">Task 1 — Common-Source → Common-Gate Conversion</h2>
+<p>Starting from the ATF-33143 Touchstone file (common-source), the device was converted to <strong>common-gate</strong> using the <strong>indefinite admittance matrix</strong> method.</p>
+<h3 id="conversion-method">Conversion Method</h3>
+<p>First, compute the 2-port Y-parameters from common-source S-parameters:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">Y</mi><mo>=</mo><msub><mi>Y</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi mathvariant="bold">I</mi><mo>−</mo><mi mathvariant="bold">S</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi mathvariant="bold">I</mi><mo>+</mo><mi mathvariant="bold">S</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">
+\mathbf{Y} = Y_0 (\mathbf{I} - \mathbf{S})(\mathbf{I} + \mathbf{S})^{-1}
+</annotation></semantics></math></span><p>Expand to the 3×3 indefinite admittance matrix by enforcing current conservation at each node:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="bold">Y</mi><mrow><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>Y</mi><mn>11</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>Y</mi><mn>12</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mn>11</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>12</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>Y</mi><mn>21</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>Y</mi><mn>22</mn></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mn>21</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>22</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mn>11</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>21</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>Y</mi><mn>12</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>22</mn></msub><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>Y</mi><mn>11</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>12</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>21</mn></msub><mo>+</mo><msub><mi>Y</mi><mn>22</mn></msub></mrow></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbf{Y}^{(I)} = \begin{bmatrix} Y_{11} &amp; Y_{12} &amp; -(Y_{11}+Y_{12}) \\ Y_{21} &amp; Y_{22} &amp; -(Y_{21}+Y_{22}) \\ -(Y_{11}+Y_{21}) &amp; -(Y_{12}+Y_{22}) &amp; Y_{11}+Y_{12}+Y_{21}+Y_{22} \end{bmatrix}
+</annotation></semantics></math></span><p>Extract common-gate parameters by selecting the gate (node 1) as the new common terminal:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">Y</mi><mtext>CG</mtext></msub><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msubsup><mi>Y</mi><mn>33</mn><mrow><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></msubsup></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msubsup><mi>Y</mi><mn>32</mn><mrow><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></msubsup></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msubsup><mi>Y</mi><mn>23</mn><mrow><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></msubsup></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msubsup><mi>Y</mi><mn>22</mn><mrow><mo stretchy="false">(</mo><mi>I</mi><mo stretchy="false">)</mo></mrow></msubsup></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbf{Y}_{\text{CG}} = \begin{bmatrix} Y_{33}^{(I)} &amp; Y_{32}^{(I)} \\ Y_{23}^{(I)} &amp; Y_{22}^{(I)} \end{bmatrix}
+</annotation></semantics></math></span><p>Convert back to S-parameters:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">S</mi><mtext>CG</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><mi mathvariant="bold">I</mi><mo>−</mo><msub><mi>Z</mi><mn>0</mn></msub><msub><mi mathvariant="bold">Y</mi><mtext>CG</mtext></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi mathvariant="bold">I</mi><mo>+</mo><msub><mi>Z</mi><mn>0</mn></msub><msub><mi mathvariant="bold">Y</mi><mtext>CG</mtext></msub><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">
+\mathbf{S}_{\text{CG}} = (\mathbf{I} - Z_0\mathbf{Y}_{\text{CG}})(\mathbf{I} + Z_0\mathbf{Y}_{\text{CG}})^{-1}
+</annotation></semantics></math></span><h3 id="results">Results</h3>
+<p><strong>Common-source S-parameters @ 8 GHz (from Touchstone):</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Parameter</th>
+					<th class="align-center">Magnitude</th>
+					<th class="align-center">Phase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">S_{11}</annotation></semantics></math></span></td>
+					<td class="align-center">0.7373</td>
+					<td class="align-center">+84.18°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">S_{12}</annotation></semantics></math></span></td>
+					<td class="align-center">0.1486</td>
+					<td class="align-center">−33.05°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>21</mn></msub></mrow><annotation encoding="application/x-tex">S_{21}</annotation></semantics></math></span></td>
+					<td class="align-center">1.7979</td>
+					<td class="align-center">−22.87°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>22</mn></msub></mrow><annotation encoding="application/x-tex">S_{22}</annotation></semantics></math></span></td>
+					<td class="align-center">0.2815</td>
+					<td class="align-center">+83.13°</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Common-gate S-parameters @ 8 GHz:</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Parameter</th>
+					<th class="align-center">Magnitude</th>
+					<th class="align-center">Phase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">S_{11}</annotation></semantics></math></span></td>
+					<td class="align-center">1.0823</td>
+					<td class="align-center">−17.95°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">S_{12}</annotation></semantics></math></span></td>
+					<td class="align-center">0.9455</td>
+					<td class="align-center">−26.68°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>21</mn></msub></mrow><annotation encoding="application/x-tex">S_{21}</annotation></semantics></math></span></td>
+					<td class="align-center">1.9676</td>
+					<td class="align-center">+96.82°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>22</mn></msub></mrow><annotation encoding="application/x-tex">S_{22}</annotation></semantics></math></span></td>
+					<td class="align-center">1.3885</td>
+					<td class="align-center">+81.73°</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="task-2--optimum-gate-feedback-reactance">Task 2 — Optimum Gate Feedback Reactance</h2>
+<p>A parametric sweep of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub><mo>∈</mo><mo stretchy="false">[</mo><mo>−</mo><mn>300</mn><mo separator="true">,</mo><mo>+</mo><mn>300</mn><mo stretchy="false">]</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">X_B \in [-300, +300]\ \Omega</annotation></semantics></math></span> was used to maximize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span> in common-gate configuration.</p>
+<h3 id="feedback-analysis">Feedback Analysis</h3>
+<p>The feedback admittance matrix added to the common-gate Y-matrix:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">Y</mi><mtext>FB</mtext></msub><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>Y</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>Y</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>Y</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>Y</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo separator="true">,</mo><mspace width="1em"/><msub><mi>Y</mi><mrow><mi>f</mi><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><msub><mi>X</mi><mi>B</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\mathbf{Y}_{\text{FB}} = \begin{bmatrix} Y_{fb} &amp; -Y_{fb} \\ -Y_{fb} &amp; Y_{fb} \end{bmatrix}, \quad Y_{fb} = \frac{1}{jX_B}
+</annotation></semantics></math></span><p>Combined Y-matrix with feedback:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">Y</mi><mtext>total</mtext></msub><mo>=</mo><msub><mi mathvariant="bold">Y</mi><mtext>CG</mtext></msub><mo>+</mo><msub><mi mathvariant="bold">Y</mi><mtext>FB</mtext></msub></mrow><annotation encoding="application/x-tex">
+\mathbf{Y}_{\text{total}} = \mathbf{Y}_{\text{CG}} + \mathbf{Y}_{\text{FB}}
+</annotation></semantics></math></span><h3 id="optimum-result">Optimum Result</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>X</mi><mrow><mi>B</mi><mo separator="true">,</mo><mtext>opt</mtext></mrow></msub><mo>=</mo><mo>+</mo><mn>130</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{X_{B,\text{opt}} = +130\ \Omega}
+</annotation></semantics></math></span><p>Equivalent lumped inductance at 8 GHz:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>B</mi></msub><mo>=</mo><mfrac><msub><mi>X</mi><mi>B</mi></msub><mrow><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mn>130</mn><mrow><mn>2</mn><mi>π</mi><mo>⋅</mo><mn>8</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow></mfrac><mo>=</mo><mn>2.586</mn><mtext> nH</mtext></mrow><annotation encoding="application/x-tex">
+L_B = \frac{X_B}{2\pi f_0} = \frac{130}{2\pi \cdot 8 \times 10^9} = 2.586\ \text{nH}
+</annotation></semantics></math></span><p><strong>Common-gate S-parameters with optimum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">X_B</annotation></semantics></math></span> @ 8 GHz:</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th class="align-center">Parameter</th>
+					<th class="align-center">Magnitude</th>
+					<th class="align-center">Phase</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">S_{11}</annotation></semantics></math></span></td>
+					<td class="align-center">1.2295</td>
+					<td class="align-center">+17.05°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>12</mn></msub></mrow><annotation encoding="application/x-tex">S_{12}</annotation></semantics></math></span></td>
+					<td class="align-center">1.2486</td>
+					<td class="align-center">−12.55°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>21</mn></msub></mrow><annotation encoding="application/x-tex">S_{21}</annotation></semantics></math></span></td>
+					<td class="align-center">1.4692</td>
+					<td class="align-center">+123.23°</td>
+			</tr>
+			<tr>
+					<td class="align-center"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>22</mn></msub></mrow><annotation encoding="application/x-tex">S_{22}</annotation></semantics></math></span></td>
+					<td class="align-center">1.4487</td>
+					<td class="align-center">+102.96°</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="task-3--transmission-line-feedback-implementation">Task 3 — Transmission-Line Feedback Implementation</h2>
+<p>The optimum reactance was realized using an <strong>ideal short-circuited stub</strong> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mn>0</mn></msub><mo>=</mo><mn>50</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">Z_0 = 50\ \Omega</annotation></semantics></math></span>).</p>
+<h3 id="stub-design">Stub Design</h3>
+<p>For a short-circuited stub, the input impedance is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mtext>SC</mtext></msub><mo>=</mo><mi>j</mi><msub><mi>Z</mi><mn>0</mn></msub><mi>tan</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>x</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+Z_{\text{SC}} = jZ_0 \tan(\theta_x)
+</annotation></semantics></math></span><p>Setting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext>SC</mtext></msub><mo>=</mo><mi>j</mi><msub><mi>X</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">Z_{\text{SC}} = jX_B</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mi>x</mi></msub><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><msub><mi>X</mi><mi>B</mi></msub><msub><mi>Z</mi><mn>0</mn></msub></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mn>130</mn><mn>50</mn></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\theta_x = \arctan\left(\frac{X_B}{Z_0}\right) = \arctan\left(\frac{130}{50}\right)
+</annotation></semantics></math></span><h3 id="results-1">Results</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>θ</mi><mi>x</mi></msub><mo>=</mo><mn>0.3672</mn><mtext> rad</mtext><mo>=</mo><mn>21.04</mn><mi mathvariant="normal">°</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\theta_x = 0.3672\ \text{rad} = 21.04°}
+</annotation></semantics></math></span><p>Physical dimensions at 8 GHz (free-space wavelength <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mi>c</mi><mi mathvariant="normal">/</mi><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>37.47</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">\lambda_0 = c/f_0 = 37.47\ \text{mm}</annotation></semantics></math></span>):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>d</mi><mi>λ</mi></mfrac><mo>=</mo><mfrac><msub><mi>θ</mi><mi>x</mi></msub><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mn>0.0584</mn></mrow><annotation encoding="application/x-tex">
+\frac{d}{\lambda} = \frac{\theta_x}{2\pi} = 0.0584
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo>=</mo><mfrac><msub><mi>θ</mi><mi>x</mi></msub><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>⋅</mo><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mn>2.190</mn><mtext> mm</mtext></mrow><annotation encoding="application/x-tex">
+\ell = \frac{\theta_x}{2\pi} \cdot \lambda_0 = 2.190\ \text{mm}
+</annotation></semantics></math></span><p><em>(Physical length depends on actual propagation velocity if implemented on a substrate.)</em></p>
+<hr>
+<h2 id="task-4--drain-termination-network">Task 4 — Drain Termination Network</h2>
+<p>A transmission-line termination network (series-line + shunt shorted-stub) was synthesized to realize the target reflection coefficient.</p>
+<h3 id="network-topology">Network Topology</h3>
+<pre tabindex="0"><code>         θ_T2
+          ┃
+    ──────┨──────○ Port
+    θ_T1  ┃  Z_0
+          ┃
+         ═╧═ (SC)
+</code></pre><h3 id="target">Target</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub><mo>=</mo><mn>0.5000</mn><mi mathvariant="normal">∠</mi><mn>162.019</mn><mi mathvariant="normal">°</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\Gamma_T = 0.5000 \angle 162.019°}
+</annotation></semantics></math></span><h3 id="synthesis">Synthesis</h3>
+<p>Convert to normalized impedance:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mi>T</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+z_T = \frac{1 + \Gamma_T}{1 - \Gamma_T}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>T</mi></msub><mo>=</mo><mfrac><mn>1</mn><msub><mi>z</mi><mi>T</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">
+y_T = \frac{1}{z_T}
+</annotation></semantics></math></span><p>Using single-stub matching, the series line rotates the load admittance on the Smith chart, and the shunt stub cancels the susceptance. The network parameters were determined via contour sweeps over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>θ</mi><mrow><mi>T</mi><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>θ</mi><mrow><mi>T</mi><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(θ_{T1}, θ_{T2})</annotation></semantics></math></span> design space (see plots below).</p>
+<hr>
+<h2 id="task-5--source-resonator-network">Task 5 — Source Resonator Network</h2>
+<p>A transmission-line resonator network (series-line + shunt open-stub) was synthesized to realize the conjugate match condition.</p>
+<h3 id="network-topology-1">Network Topology</h3>
+<pre tabindex="0"><code>         θ_R2
+          ┃
+    ──────┨──────○ Port
+    θ_R1  ┃  Z_0
+          ┃
+          ○ (OC)
+</code></pre><h3 id="target-1">Target</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub><mo>=</mo><mn>0.7500</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>127.733</mn><mi mathvariant="normal">°</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\Gamma_R = 0.7500 \angle -127.733°}
+</annotation></semantics></math></span><h3 id="open-stub-susceptance">Open-Stub Susceptance</h3>
+<p>For an open-circuited stub:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Y</mi><mtext>OC</mtext></msub><mo>=</mo><mi>j</mi><msub><mi>Y</mi><mn>0</mn></msub><mi>tan</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>θ</mi><mrow><mi>R</mi><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+Y_{\text{OC}} = jY_0 \tan(\theta_{R2})
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>B</mi><mtext>OC</mtext></msub><mo>=</mo><msub><mi>Y</mi><mn>0</mn></msub><mi>tan</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>θ</mi><mrow><mi>R</mi><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">
+B_{\text{OC}} = Y_0 \tan(\theta_{R2})
+</annotation></semantics></math></span><hr>
+<h2 id="task-6--verification-with-termination-attached">Task 6 — Verification with Termination Attached</h2>
+<p>With the termination network connected to the feedback-enhanced common-gate device, the input reflection coefficient is computed using:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>=</mo><msub><mi>S</mi><mn>11</mn></msub><mo>+</mo><mfrac><mrow><msub><mi>S</mi><mn>12</mn></msub><msub><mi>S</mi><mn>21</mn></msub><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>S</mi><mn>22</mn></msub><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+\Gamma_{\text{in}} = S_{11} + \frac{S_{12} S_{21} \Gamma_T}{1 - S_{22} \Gamma_T}
+</annotation></semantics></math></span><h3 id="final-results">Final Results</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>=</mo><mn>0.8403</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>17.172</mn><mi mathvariant="normal">°</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{\Gamma_{\text{in}} = 0.8403 \angle -17.172°}
+</annotation></semantics></math></span><p>Converting to input impedance:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>Z</mi><mtext>in</mtext></msub><mo>=</mo><msub><mi>Z</mi><mn>0</mn></msub><mo>⋅</mo><mfrac><mrow><mn>1</mn><mo>+</mo><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+Z_{\text{in}} = Z_0 \cdot \frac{1 + \Gamma_{\text{in}}}{1 - \Gamma_{\text{in}}}
+</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>Z</mi><mtext>in</mtext></msub><mo>=</mo><mn>146.305</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">
+\boxed{Z_{\text{in}} = 146.305\ \Omega}
+</annotation></semantics></math></span><p>Extracted term (per course method):</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>R</mi></msub><mo>=</mo><mn>8.8188</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">
+\tilde{Z}_R = 8.8188\ \Omega
+</annotation></semantics></math></span><hr>
+<h2 id="results-summary">Results Summary</h2>
+<table>
+	<thead>
+			<tr>
+					<th class="align-left">Parameter</th>
+					<th class="align-right">Value</th>
+					<th class="align-left">Notes</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">X_B</annotation></semantics></math></span></td>
+					<td class="align-right">130 Ω</td>
+					<td class="align-left">Maximizes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span> (common-gate)</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">L_B</annotation></semantics></math></span></td>
+					<td class="align-right">2.586 nH</td>
+					<td class="align-left">Equivalent lumped inductance</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">\theta_x</annotation></semantics></math></span></td>
+					<td class="align-right">0.3672 rad (21.04°)</td>
+					<td class="align-left">Feedback stub electrical length</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_T</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5000</mn><mi mathvariant="normal">∠</mi><mn>162.019</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">0.5000 \angle 162.019°</annotation></semantics></math></span></td>
+					<td class="align-left">Drain termination reflection coefficient</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">Z_{\text{in}}</annotation></semantics></math></span></td>
+					<td class="align-right">146.305 Ω</td>
+					<td class="align-left">With termination attached</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">\Gamma_{\text{in}}</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8403</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>17.172</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">0.8403 \angle -17.172°</annotation></semantics></math></span></td>
+					<td class="align-left">With termination attached</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>Z</mi><mo>~</mo></mover><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{Z}_R</annotation></semantics></math></span></td>
+					<td class="align-right">8.8188 Ω</td>
+					<td class="align-left">Extracted term (course method)</td>
+			</tr>
+			<tr>
+					<td class="align-left"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_R</annotation></semantics></math></span></td>
+					<td class="align-right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.7500</mn><mi mathvariant="normal">∠</mi><mo>−</mo><mn>127.733</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">0.7500 \angle -127.733°</annotation></semantics></math></span></td>
+					<td class="align-left">Source resonator reflection coefficient</td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="plots">Plots</h2>
+<pre><code><figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design05/s11_vs_xb_hu_f3ed8b2ba0d4f71d.webp 480w, /assets/img/ee456/design05/s11_vs_xb_hu_c5fdf5c0c45a7d39.webp 800w, /assets/img/ee456/design05/s11_vs_xb_hu_9b1d8fd26dcee1cc.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design05/s11_vs_xb.png" width="2000" height="1200" alt="|S11| vs. feedback reactance (common-gate)" loading="eager" decoding="async">
+    </picture><figcaption>|S11| vs. feedback reactance (common-gate)</figcaption></figure>
+
+
+
+
+<figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design05/stability_vs_xb_hu_76dfa29a0e260eb6.webp 480w, /assets/img/ee456/design05/stability_vs_xb_hu_72cbab184973119f.webp 800w, /assets/img/ee456/design05/stability_vs_xb_hu_1da257b21e65d72b.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design05/stability_vs_xb.png" width="2000" height="1200" alt="Stability factors vs. feedback reactance" loading="eager" decoding="async">
+    </picture><figcaption>Stability factors vs. feedback reactance</figcaption></figure>
+
+
+
+
+<figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design05/gammaT_contours_hu_c33c54bf75848969.webp 480w, /assets/img/ee456/design05/gammaT_contours_hu_836e2ba0b15f1ddf.webp 800w, /assets/img/ee456/design05/gammaT_contours_hu_ae3f47c111e67168.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design05/gammaT_contours.png" width="2200" height="1400" alt="ΓT contour sweep (series-line &#43; shunt-stub) over the design space" loading="eager" decoding="async">
+    </picture><figcaption>ΓT contour sweep (series-line + shunt-stub) over the design space</figcaption></figure>
+
+
+
+
+<figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee456/design05/gammaT_contours_raw_hu_20cadc6b7244b16e.webp 480w, /assets/img/ee456/design05/gammaT_contours_raw_hu_9e6550ff7f56d354.webp 800w, /assets/img/ee456/design05/gammaT_contours_raw_hu_a2603c270f1e9a8c.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee456/design05/gammaT_contours_raw.png" width="2048" height="1153" alt="Raw MATLAB sweep output (reference capture)" loading="eager" decoding="async">
+    </picture><figcaption>Raw MATLAB sweep output (reference capture)</figcaption></figure>
+</code></pre>
+<hr>
+<h2 id="design-methodology">Design Methodology</h2>
+<p>The oscillator design follows the <strong>negative-resistance</strong> approach:</p>
+<ol>
+<li>
+<p><strong>Device configuration:</strong> Common-gate topology naturally provides higher <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span> than common-source, facilitating the required instability.</p>
+</li>
+<li>
+<p><strong>Feedback optimization:</strong> Inductive feedback at the gate increases <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span> beyond unity, creating negative resistance at the input port.</p>
+</li>
+<li>
+<p><strong>Termination network:</strong> The drain termination presents <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma_T</annotation></semantics></math></span> such that when combined with device S-parameters, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">\Gamma_{\text{in}}</annotation></semantics></math></span> has sufficient magnitude for oscillation.</p>
+</li>
+<li>
+<p><strong>Resonator network:</strong> Must satisfy both conditions:</p>
+<ul>
+<li><strong>Start-up:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>⋅</mo><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub><mo stretchy="false">∣</mo><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lvert\Gamma_{\text{in}} \cdot \Gamma_R\rvert &gt; 1</annotation></semantics></math></span></li>
+<li><strong>Resonance:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∠</mi><mo stretchy="false">(</mo><msub><mi mathvariant="normal">Γ</mi><mtext>in</mtext></msub><mo>⋅</mo><msub><mi mathvariant="normal">Γ</mi><mi>R</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mi mathvariant="normal">°</mi></mrow><annotation encoding="application/x-tex">\angle(\Gamma_{\text{in}} \cdot \Gamma_R) = 0°</annotation></semantics></math></span></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="repository-contents">Repository Contents</h2>
+<ul>
+<li><strong>MATLAB synthesis scripts:</strong> indefinite-Y conversion, feedback sweep, stability metrics, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi></mrow><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math></span> sweeps</li>
+<li><strong>Touchstone file(s):</strong> ATF-33143 S-parameters at the specified bias</li>
+<li><strong>Exported figures:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">∣</mo><msub><mi>S</mi><mn>11</mn></msub><mo stretchy="false">∣</mo></mrow><annotation encoding="application/x-tex">\lvert S_{11}\rvert</annotation></semantics></math></span> sweep, stability factors, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi></mrow><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math></span> sweeps/contours</li>
+</ul>
+<hr>
+<h2 id="notes">Notes</h2>
+<p>A complete oscillator design would additionally check the start-up/phase conditions (magnitude and phase closure around the loop). This page documents the synthesis steps and extracted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mi mathvariant="normal">/</mi><mi>Z</mi></mrow><annotation encoding="application/x-tex">\Gamma/Z</annotation></semantics></math></span> results at 8 GHz. The <strong>indefinite admittance matrix</strong> technique cleanly converts between device configurations without re-measurement, while <strong>transmission-line implementations</strong> provide practical realizability at microwave frequencies.</p>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

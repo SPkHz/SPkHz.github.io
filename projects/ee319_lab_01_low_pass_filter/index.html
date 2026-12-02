@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-Pass Filter Measurement and Analysis · Steven Placzek, Electrical Engineer</title>
+<meta name="description" content="First-order RC low-pass filter build &#43; Bode measurement (10 Hz–100 kHz) with MATLAB/LTspice validation.">
+<link rel="canonical" href="https://spkhz.github.io/projects/ee319_lab_01_low_pass_filter/">
+<meta property="og:description" content="First-order RC low-pass filter build &#43; Bode measurement (10 Hz–100 kHz) with MATLAB/LTspice validation.">
+<meta property="og:title" content="Low-Pass Filter Measurement and Analysis">
+<meta property="og:url" content="https://spkhz.github.io/projects/ee319_lab_01_low_pass_filter/">
+<meta name="keywords" content="rc low-pass, first-order filter, bode magnitude, phase response, ltspice, waveforms, matlab">
+<meta property="og:image" content="https://spkhz.github.io/assets/img/ee319/lab-01/lpf/thumbnail.png">
+
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="shortcut icon" href="/assets/img/favicon.svg">
+<link rel="alternate" type="application/atom+xml" href="/feed.xml" title="SPkHz feed">
+<script defer src="/assets/color-mode.js"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+<nav aria-label="Main navigation">
+<div class="nav-links">
+
+<a class="nav-home" href="/">About</a><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/code/">Code</a><a href="/contact/">Contact</a><a href="/cv/">CV</a>
+</div>
+<button type="button" id="theme-toggle" hidden aria-pressed="false">Change Theme</button>
+</nav>
+</header>
+<main id="main-content">
+<article>
+
+<h1>Low-Pass Filter Measurement and Analysis</h1>
+
+<p class="lede">First-order RC low-pass filter build &#43; Bode measurement (10 Hz–100 kHz) with MATLAB/LTspice validation.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p><strong>Course:</strong> EE 319 — Electrical Engineering Lab I (Western New England University - College of Engineering)<br>
+<strong>Lab:</strong> Lab #01 — Low-Pass Filter Measurements<br>
+<strong>Goal:</strong> build a 1st-order low-pass filter and compare <strong>calculated</strong>, <strong>LTspice simulated</strong>, and <strong>measured</strong> frequency/time-domain behavior.</p>
+<p><strong>Tools:</strong> Digilent WaveForms (Bode + scope), MATLAB (post-processing/plots), LTspice (AC analysis)</p>
+<hr>
+<h2 id="circuit">Circuit</h2>
+<p>The lab circuit is a simple RC low-pass with a resistive load:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_1 = 10\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mtext>k</mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R_2 = 10\,\text{k}\Omega</annotation></semantics></math></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>=</mo><mn>3.3</mn><mtext> </mtext><mtext>nF</mtext></mrow><annotation encoding="application/x-tex">C_1 = 3.3\,\text{nF}</annotation></semantics></math></span></li>
+</ul>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/schematic_hu_928bd360b67ccfd0.webp 480w, /assets/img/ee319/lab-01/lpf/schematic_hu_2b694efe575be36d.webp 800w, /assets/img/ee319/lab-01/lpf/schematic_hu_c33d258929a622ea.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-01/lpf/schematic.png" width="1400" height="954" alt="Low-pass filter schematic (R1 series, C1 || R2 shunt, Vo at the node)" loading="eager" decoding="async">
+</picture><figcaption>Low-pass filter schematic (R1 series, C1 || R2 shunt, Vo at the node)</figcaption></figure>
+<hr>
+<h2 id="transfer-function-calculated">Transfer function (calculated)</h2>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>p</mi></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>∥</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_p = R_2 \parallel \frac{1}{j\omega C_1}</annotation></semantics></math></span>, the gain is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>V</mi><mi>o</mi></msub><msub><mi>V</mi><mi>i</mi></msub></mfrac><mo>=</mo><mfrac><msub><mi>Z</mi><mi>p</mi></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Z</mi><mi>p</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+H(j\omega) = \frac{V_o}{V_i} = \frac{Z_p}{R_1 + Z_p}
+</annotation></semantics></math></span><p>Using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>p</mi></msub><mo>=</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>R</mi><mn>2</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">Z_p = \frac{R_2}{1 + j\omega R_2 C_1}</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mi>j</mi><mi>ω</mi><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+H(j\omega)=\frac{R_2}{R_1 + R_2 + j\omega R_1 R_2 C_1}
+</annotation></semantics></math></span><p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">R_1 = R_2 = R</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><mstyle scriptlevel="0" displaystyle="false"><mfrac><mrow><mi>R</mi><msub><mi>C</mi><mn>1</mn></msub></mrow><mn>2</mn></mfrac></mstyle></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+H(j\omega)=\frac{\tfrac{1}{2}}{1 + j\omega\tfrac{RC_1}{2}}
+</annotation></semantics></math></span><p>So the low-frequency gain is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>LF</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">A_v(\text{LF}) = 0.5</annotation></semantics></math></span> (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6.02</mn><mtext> </mtext><mtext>dB</mtext></mrow><annotation encoding="application/x-tex">-6.02\,\text{dB}</annotation></semantics></math></span>), and the 3 dB frequency is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>π</mi><mi>R</mi><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+f_H = \frac{1}{\pi R C_1}
+</annotation></semantics></math></span><hr>
+<h2 id="measurement-setup">Measurement setup</h2>
+<ul>
+<li><strong>Bode sweep:</strong> 10 Hz → 100 kHz (log sweep)</li>
+<li><strong>Stimulus:</strong> 1 V sine (WaveForms wavegen)</li>
+<li><strong>Acquisition:</strong> WaveForms Network Analyzer (gain magnitude + phase)</li>
+</ul>
+<figure><picture>
+<source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/bode-waveforms_hu_fad0a5bce76f2a1b.webp 480w, /assets/img/ee319/lab-01/lpf/bode-waveforms_hu_15e766db1bb7fbba.webp 800w, /assets/img/ee319/lab-01/lpf/bode-waveforms_hu_5d3162de90a17342.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+<img src="/assets/img/ee319/lab-01/lpf/bode-waveforms.png" width="4088" height="2324" alt="WaveForms measured Bode plot (magnitude &#43; phase)" loading="eager" decoding="async">
+</picture><figcaption>WaveForms measured Bode plot (magnitude + phase)</figcaption></figure>
+<hr>
+<h2 id="results">Results</h2>
+<h3 id="frequency-response-overlays-calculated-vs-ltspice-vs-measured">Frequency response overlays (calculated vs LTspice vs measured)</h3>
+<div class="row justify-content-sm-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/bode-magnitude_hu_447e92e6f66251ff.webp 480w, /assets/img/ee319/lab-01/lpf/bode-magnitude_hu_b6ad7f521c0f70e.webp 800w, /assets/img/ee319/lab-01/lpf/bode-magnitude_hu_daf757836bc0846d.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/lpf/bode-magnitude.jpg" width="3584" height="2000" alt="Magnitude response overlay" loading="eager" decoding="async">
+    </picture><figcaption>Magnitude response overlay</figcaption></figure>
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    <figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/bode-phase_hu_b41ea075fb414efc.webp 480w, /assets/img/ee319/lab-01/lpf/bode-phase_hu_c2a046a1397df17.webp 800w, /assets/img/ee319/lab-01/lpf/bode-phase_hu_b607458ff1ffd555.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/lpf/bode-phase.jpg" width="3584" height="2000" alt="Phase response overlay" loading="eager" decoding="async">
+    </picture><figcaption>Phase response overlay</figcaption></figure>
+  </div>
+</div>
+<div class="caption">
+  MATLAB overlays of the calculated transfer function, LTspice AC simulation, and the measured WaveForms Bode sweep.
+</div>
+<h3 id="key-parameters">Key parameters</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Parameter</th>
+					<th class="align-right">Calculated</th>
+					<th class="align-right">LTspice</th>
+					<th class="align-right">Measured</th>
+					<th>Units</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>LF</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_v(\text{LF})</annotation></semantics></math></span></td>
+					<td class="align-right">500.0000</td>
+					<td class="align-right">500.0000</td>
+					<td class="align-right">498.0422</td>
+					<td>mV/V</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>LF</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_v(\text{LF})</annotation></semantics></math></span></td>
+					<td class="align-right">-6.0206</td>
+					<td class="align-right">-6.0206</td>
+					<td class="align-right">-6.0547</td>
+					<td>dB</td>
+			</tr>
+			<tr>
+					<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span></td>
+					<td class="align-right">9.6458</td>
+					<td class="align-right">9.6458</td>
+					<td class="align-right">9.4945</td>
+					<td>kHz</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>Measured vs calculated error:</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>v</mi></msub><mo stretchy="false">(</mo><mtext>LF</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_v(\text{LF})</annotation></semantics></math></span>: 0.39% (mV/V)</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span>: 1.57%</li>
+</ul>
+<hr>
+<h2 id="time-domain-snapshots">Time-domain snapshots</h2>
+<p>Scope captures show the expected behavior: near-constant attenuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\approx 0.5</annotation></semantics></math></span> at low frequency, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mo>−</mo><msup><mn>45</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">\approx -45^\circ</annotation></semantics></math></span> around <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span>, and strong attenuation with phase approaching <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mn>90</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-90^\circ</annotation></semantics></math></span> at high frequency.</p>
+<pre><code><figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/scope-10Hz_hu_e1976a3437099ea5.webp 480w, /assets/img/ee319/lab-01/lpf/scope-10Hz_hu_1d920346f436795e.webp 800w, /assets/img/ee319/lab-01/lpf/scope-10Hz_hu_5e3fc73e2fb247a7.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/lpf/scope-10Hz.png" width="4088" height="2324" alt="10 Hz: output ~0.497 V, phase ~0°" loading="eager" decoding="async">
+    </picture><figcaption>10 Hz: output ~0.497 V, phase ~0°</figcaption></figure>
+
+
+
+
+<figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/scope-fH_hu_722ac2512e3f29bb.webp 480w, /assets/img/ee319/lab-01/lpf/scope-fH_hu_fbd575c345fdc4dc.webp 800w, /assets/img/ee319/lab-01/lpf/scope-fH_hu_5c793a8aa5a9196f.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/lpf/scope-fH.png" width="4088" height="2324" alt="fH = 9.4945 kHz: output ~0.352 V, phase ~-44.45°" loading="eager" decoding="async">
+    </picture><figcaption>fH = 9.4945 kHz: output ~0.352 V, phase ~-44.45°</figcaption></figure>
+
+
+
+
+<figure><picture>
+    <source type="image/webp" srcset="/assets/img/ee319/lab-01/lpf/scope-100kHz_hu_45d54a1d10859cf8.webp 480w, /assets/img/ee319/lab-01/lpf/scope-100kHz_hu_138d489060b2c598.webp 800w, /assets/img/ee319/lab-01/lpf/scope-100kHz_hu_881e110f9e873b64.webp 1400w" sizes="(max-width: 50rem) 96vw, 48rem">
+    <img src="/assets/img/ee319/lab-01/lpf/scope-100kHz.png" width="4088" height="2324" alt="100 kHz: output ~0.0469 V, phase ~-83°" loading="eager" decoding="async">
+    </picture><figcaption>100 kHz: output ~0.0469 V, phase ~-83°</figcaption></figure>
+</code></pre>
+<hr>
+<h2 id="notes">Notes</h2>
+<ul>
+<li>The <strong>calculated</strong> and <strong>LTspice</strong> curves match essentially perfectly (ideal components).</li>
+<li>The <strong>measured</strong> curve tracks the expected 1st-order response closely; the small shift in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">f_H</annotation></semantics></math></span> is consistent with component tolerance + measurement non-idealities (source/output impedance, parasitics, etc.).</li>
+</ul>
+
+</article>
+
+</main>
+<footer>
+<p><a href="#top">Back to top</a></p>
+<p>All rights reserved. <a href="https://github.com/SPkHz" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+</body>
+</html>

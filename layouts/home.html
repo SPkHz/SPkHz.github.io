@@ -6,7 +6,7 @@
 {{ with .Params.profile }}{{ partial "picture.html" (dict "resource" . "alt" "KiCad PCB layout for an RF/microwave main board" "loading" "eager") }}{{ end }}
 <div><p><strong>Connect</strong></p>
 <p><a href="https://github.com/{{ hugo.Data.socials.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-<p><a href="mailto:{{ hugo.Data.socials.email }}">Email</a></p></div>
+</div>
 </div>
 </section>
 {{ .Content }}

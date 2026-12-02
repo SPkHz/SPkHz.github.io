@@ -1,0 +1,28 @@
+{{ define "cv-spans" }}{{ range . }}{{ if .href }}<a href="{{ .href }}" target="_blank" rel="noopener noreferrer">{{ .text }}</a>{{ else if .date }}<time datetime="{{ .date }}">{{ .text }}</time>{{ else }}{{ .text }}{{ end }}{{ end }}{{ end }}
+{{ define "main" }}
+{{ $cv := hugo.Data.cv }}
+<article class="cv">
+  <h1>{{ .Title }}</h1>
+  <ul class="cv-downloads" aria-label="PDF downloads">
+    <li><a href="/assets/pdf/resume.pdf">Résumé (PDF)</a></li>
+    <li><a href="/assets/pdf/cv.pdf">CV (PDF)</a></li>
+  </ul>
+  {{ range $cv.links }}<p>{{ template "cv-spans" . }}</p>{{ end }}
+  {{ range $i, $section := $cv.sections }}
+  <section aria-labelledby="cv-section-{{ $i }}">
+    <h2 id="cv-section-{{ $i }}">{{ .title }}</h2>
+    {{ range .content }}
+      {{ if eq .kind "course" }}
+      <h3>{{ template "cv-spans" .spans }}</h3>
+      {{ else if eq .kind "entry" }}
+      <p><strong>{{ template "cv-spans" .spans }}</strong></p>
+      {{ else if eq .kind "coursework" }}
+      <ul>{{ range .items }}<li><strong>{{ template "cv-spans" .title }}</strong><br>{{ template "cv-spans" .course }}<br>{{ template "cv-spans" .text }}</li>{{ end }}</ul>
+      {{ else if eq .kind "list" }}
+      <ul>{{ range .items }}<li>{{ template "cv-spans" . }}</li>{{ end }}</ul>
+      {{ end }}
+    {{ end }}
+  </section>
+  {{ end }}
+</article>
+{{ end }}

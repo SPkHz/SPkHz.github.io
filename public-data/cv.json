@@ -1,0 +1,923 @@
+{
+  "links": [
+    [
+      {
+        "text": "LinkedIn  "
+      },
+      {
+        "text": "https://www.linkedin.com/in/Steven-Placzek314",
+        "href": "https://www.linkedin.com/in/Steven-Placzek314"
+      }
+    ],
+    [
+      {
+        "text": "GitHub  "
+      },
+      {
+        "text": "https://github.com/SPkHz",
+        "href": "https://github.com/SPkHz"
+      }
+    ]
+  ],
+  "sections": [
+    {
+      "title": "RF ENGINEERING EXPERIENCE",
+      "content": [
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Precision mmWave — Intern  —  March–"
+            },
+            {
+              "text": "June 2023",
+              "date": "2023-06"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            [
+              {
+                "text": "Performed frequency-response testing of RF detectors, switches, and mixers, comparing measured behavior with component specifications."
+              }
+            ],
+            [
+              {
+                "text": "Worked with detectors across 1–80 GHz, switches across 12–48 GHz, and mixers across 1–40 GHz, using laboratory instrumentation and waveguide components."
+              }
+            ],
+            [
+              {
+                "text": "Disassembled components, made precise corrective adjustments, and reassembled and retested them to address linearity and frequency-response issues."
+              }
+            ],
+            [
+              {
+                "text": "Performed GaAs IC assembly under a microscope using soldering, wiring, and epoxy; installed and operated laser engraving equipment for product labeling."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "TECHNICAL SKILLS",
+      "content": [
+        {
+          "kind": "list",
+          "items": [
+            [
+              {
+                "text": "RF / EM: Keysight ADS, Momentum, LineCalc, Ansys HFSS; S-parameters, matching networks, transmission lines, filters, amplifiers, waveguides, and antennas."
+              }
+            ],
+            [
+              {
+                "text": "Circuit / mechanical: KiCad, LTspice, OrCAD/PSpice, OpenSCAD; PCB layout, schematic capture, simulation, and 3D modeling."
+              }
+            ],
+            [
+              {
+                "text": "Analysis / programming: MATLAB, Simulink, Python (NumPy, SciPy, Matplotlib, TensorFlow), Wolfram Mathematica, Java, and Microsoft Office."
+              }
+            ],
+            [
+              {
+                "text": "Laboratory: Spectrum analyzers, bench power supplies, Analog Discovery Studio, frequency-response testing, soldering, wiring, epoxy, and GaAs IC microscope assembly."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "EDUCATION",
+      "content": [
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Western New England University — M.S.E., Electrical Engineering  —  In progress"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Western New England University — B.S.E., Electrical Engineering  —  Completed "
+            },
+            {
+              "text": "May 2026",
+              "date": "2026-05"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            [
+              {
+                "text": "Dean’s List: Spring "
+              },
+              {
+                "text": "2025",
+                "date": "2025"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "https://meritpages.com/Steven_Placzek_WNEU",
+                "href": "https://meritpages.com/Steven_Placzek_WNEU"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Holyoke Community College — A.S., Engineering Studies  —  "
+            },
+            {
+              "text": "June 1, 2024",
+              "date": "2024-06-01"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            [
+              {
+                "text": "Dean’s List: Spring "
+              },
+              {
+                "text": "2024",
+                "date": "2024"
+              },
+              {
+                "text": ", Fall "
+              },
+              {
+                "text": "2023",
+                "date": "2023"
+              },
+              {
+                "text": ", Spring "
+              },
+              {
+                "text": "2023",
+                "date": "2023"
+              },
+              {
+                "text": ", Fall "
+              },
+              {
+                "text": "2022",
+                "date": "2022"
+              },
+              {
+                "text": "."
+              }
+            ],
+            [
+              {
+                "text": "https://meritpages.com/Steven-Michael-Placzek/6954547",
+                "href": "https://meritpages.com/Steven-Michael-Placzek/6954547"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ADDITIONAL EXPERIENCE",
+      "content": [
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "NSF S-STEM Scholars Program, HCC — Scholarship Recipient / Student  —  January–"
+            },
+            {
+              "text": "May 2024",
+              "date": "2024-05"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            [
+              {
+                "text": "Led a four-student project demonstrating 3D printing in STEM; designed 34 OpenSCAD models for physics, mathematics, and chemistry instruction."
+              }
+            ],
+            [
+              {
+                "text": "Completed 28 successful prints in under two weeks with limited printer access; used lattice structures to reduce print time from approximately 12 to 4 hours and delivered models to faculty."
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "HCC Theater Department — Theater Lighting Operator  —  March–"
+            },
+            {
+              "text": "June 2023",
+              "date": "2023-06"
+            }
+          ]
+        },
+        {
+          "kind": "list",
+          "items": [
+            [
+              {
+                "text": "Set up, programmed, and operated lighting for A Midsummer Night’s Dream."
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "COURSEWORK & DESIGN PROJECTS",
+      "content": [
+        {
+          "kind": "coursework",
+          "items": [
+            {
+              "title": [
+                {
+                  "text": "Batteryless implantable backscatter tag — "
+                },
+                {
+                  "text": "September 26, 2025",
+                  "date": "2025-09-26"
+                },
+                {
+                  "text": "–Present"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-436 / EE-440 — Senior Design and Master’s Thesis Continuation"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Completed three PCB designs in KiCad: the backscatter tag main board and separate transmit and receive coil boards for a system combining 13.56 MHz inductive wireless power transfer with 2.4 GHz backscatter modulation. Ordered fabrication and received an assembled prototype. Planned thesis work includes prototype testing and characterization of the power-transfer and backscatter functions."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "5 GHz coaxial-to-microstrip transition — "
+                },
+                {
+                  "text": "May 7, 2026",
+                  "date": "2026-05-07"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-414 — Microwave Engineering"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Used HFSS transition S-parameters to design a double-shunt open-stub matching network in MATLAB, then converted and tuned the network in ADS microstrip. Compared the bare SMA launch, ideal matching network, tuned ADS realization, and HFSS reference response using Smith charts and S-parameter overlays."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "22 GHz WR42 inductive-iris waveguide filter — "
+                },
+                {
+                  "text": "May 7, 2026",
+                  "date": "2026-05-07"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-414 — Microwave Engineering"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Synthesized a fifth-order waveguide bandpass filter in MATLAB, deriving iris apertures and resonator spacings from a Chebyshev prototype and single-iris HFSS sweep data. Modeled the complete filter in HFSS with perfect-conductor and copper cases; compared S-parameters, conductor loss, and passband/stopband behavior."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "8 GHz multisection impedance transformer — "
+                },
+                {
+                  "text": "April 30, 2026",
+                  "date": "2026-04-30"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-414 — Microwave Engineering"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed quarter-wave transformers between 50 Ω and 100 Ω terminations, comparing five-section Butterworth and three-section Chebyshev responses in MATLAB. Realized and retuned the Chebyshev network in ADS microstrip, including step discontinuities; reconciled Touchstone reference impedances before comparing bandwidth and return loss."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "5 GHz, 10 dB directional coupler — "
+                },
+                {
+                  "text": "April 29, 2026",
+                  "date": "2026-04-29"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-414 — Microwave Engineering"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Synthesized a four-port coupled-line directional coupler using even/odd-mode analysis; compared an ideal MATLAB model with ADS stripline and microstrip realizations. Evaluated coupling, isolation, directivity, and port match across frequency, identifying microstrip phase-velocity mismatch and a stripline model-range limitation."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "8 GHz edge-coupled bandpass filter — "
+                },
+                {
+                  "text": "March 18, 2026",
+                  "date": "2026-03-18"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-414 — Microwave Engineering"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed a seventh-order Chebyshev microstrip bandpass filter; synthesized J-inverters and even/odd-mode impedances and converted them to physical coupled-line dimensions. Used ADS LineCalc and circuit optimization to compare ideal, synthesized, and tuned responses; evaluated return loss, insertion loss, and the effects of unequal modal phase velocities."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "8 GHz stepped-impedance low-pass filter — "
+                },
+                {
+                  "text": "March 3, 2026",
+                  "date": "2026-03-03"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-414 — Microwave Engineering"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Synthesized a seventh-order Chebyshev low-pass prototype and converted it to alternating high- and low-impedance microstrip sections on Rogers Duroid 6010. Compared lumped, ideal transmission-line, ADS circuit, and Momentum EM models; tuned section lengths and analyzed discontinuity, material-loss, and cutoff-shift effects."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "Patch antenna feeds and array scanning — Spring "
+                },
+                {
+                  "text": "2026",
+                  "date": "2026"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-615 — Antenna Theory and Design"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Analyzed 1.575 GHz coaxial-, edge-, and inset-fed patches in MATLAB and HFSS. Modeled quadrature excitation for circular polarization and used an HFSS unit cell to study array scanning in the E and H planes."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "2.66 GHz open-ended circular waveguide antenna — Spring "
+                },
+                {
+                  "text": "2026",
+                  "date": "2026"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-615 — Antenna Theory and Design"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed a Type-N probe-fed open-ended circular waveguide antenna operating between the TE11 and TM01 cutoff frequencies; calculated cutoffs, guided wavelength, and probe placement in MATLAB. Simulated the antenna in HFSS and evaluated input match, −10 dB bandwidth, gain, and E- and H-plane beamwidths."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "DC servo motor observer and state feedback — April–"
+                },
+                {
+                  "text": "May 2026",
+                  "date": "2026-05"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-425 — Linear Systems Theory"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed gain-constrained pole-placement feedback in MATLAB and Simulink (report submitted April 27). Modeled full-state estimation and tested estimated-state feedback with output noise in simulation (report dated May 1)."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "PWM generation and oscilloscope measurement — "
+                },
+                {
+                  "text": "February 2, 2026",
+                  "date": "2026-02-02"
+                },
+                {
+                  "text": " (report)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "CPE-470 — Real-Time Embedded Controls"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Co-authored the lab report in a team of three. The team varied output-compare registers in MPLAB X on a Cerebot 32MX4 and measured pulse duty cycle and period on a Rigol oscilloscope."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "14 GHz waveguide slot-array antennas — "
+                },
+                {
+                  "text": "December 2025",
+                  "date": "2025-12"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-457 — Transmission and Reception of Electromagnetic Waves"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed and simulated 1 × 8 and 8 × 8 resonant longitudinal slot arrays fed by WR-62 waveguides. Applied Chebyshev amplitude tapering, calculated slot conductances and offsets in MATLAB, and compared HFSS radiation patterns, gain, and beamwidth for the two array sizes."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "3 GHz coaxial-fed microstrip patch antenna — "
+                },
+                {
+                  "text": "November 2025",
+                  "date": "2025-11"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-457 — Transmission and Reception of Electromagnetic Waves"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed a coaxial-fed patch on FR4 using analytical dimensions and HFSS parameter sweeps to refine patch geometry and feed position. Evaluated simulated input match, impedance bandwidth, gain, directivity, radiation efficiency, and principal-plane radiation patterns; compared HFSS results with MATLAB calculations."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "14 GHz WR-62 pyramidal horn antenna — Fall "
+                },
+                {
+                  "text": "2025",
+                  "date": "2025"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-457 — Transmission and Reception of Electromagnetic Waves"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed a WR-62-fed pyramidal horn antenna in MATLAB and HFSS, targeting 25 dB gain at 14 GHz."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "14 GHz WR-62 waveguide aperture matching — "
+                },
+                {
+                  "text": "October 9, 2025",
+                  "date": "2025-10-09"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-457 — Transmission and Reception of Electromagnetic Waves"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed an impedance-matching network for a WR-62 waveguide aperture radiating into free space, using HFSS aperture data and MATLAB transmission-line calculations. Synthesized matching-section dimensions and compared input reflection, Smith-chart response, and radiation patterns in HFSS."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "Digital control of a DC motor — Spring "
+                },
+                {
+                  "text": "2025",
+                  "date": "2025"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-470 — Digital Control Systems"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed a digital controller in MATLAB and Simulink against transient-response requirements for peak time, delay, settling time, and overshoot."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "10–20 GHz broadband amplifier — Spring "
+                },
+                {
+                  "text": "2025",
+                  "date": "2025"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-456 — RF & Microwave Active Circuit Design"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Synthesized reactive input and output matching networks for a broadband FET amplifier; compared MATLAB and ADS frequency responses to study gain flatness and impedance matching."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "15 GHz low-noise amplifier — "
+                },
+                {
+                  "text": "March 28, 2025",
+                  "date": "2025-03-28"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-456 — RF & Microwave Active Circuit Design"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Evaluated gain, noise figure, stability, and input/output matching tradeoffs; designed matching networks and compared simulated S-parameters in MATLAB and ADS."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "15 GHz high-gain amplifier — Spring "
+                },
+                {
+                  "text": "2025",
+                  "date": "2025"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-456 — RF & Microwave Active Circuit Design"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed input and output matching networks for an InGaAs HEMT amplifier targeting maximum gain at 15 GHz; compared MATLAB network calculations with ADS ideal transmission-line simulations."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "4 kHz sixth-order active low-pass filter — Spring "
+                },
+                {
+                  "text": "2025",
+                  "date": "2025"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-322 — Electrical Engineering Lab II"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Completed the active filter project in EE-322."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "Audiogram-based FIR hearing-aid equalizer — Spring "
+                },
+                {
+                  "text": "2025",
+                  "date": "2025"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-302 — Digital Signal Processing"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Co-developed and compared eight-filter and five-filter FIR banks in MATLAB, tailoring band gains and bandwidths to an individual audiogram. Evaluated combined frequency responses and processed audio examples with spectral comparisons to assess the two equalization approaches."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "4 GHz microstrip impedance-matching networks — Fall "
+                },
+                {
+                  "text": "2024",
+                  "date": "2024"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-314 — Electromagnetic Fields and Waves"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed shunt-stub and quarter-wave-transformer matching networks; produced ADS microstrip schematics, layouts, and S-parameter results. Compared input reflection, transmission, and Smith-chart responses for the two matching approaches around the design frequency."
+                }
+              ]
+            },
+            {
+              "title": [
+                {
+                  "text": "Three-band audio equalizer — Summer "
+                },
+                {
+                  "text": "2024",
+                  "date": "2024"
+                },
+                {
+                  "text": " (course term)"
+                }
+              ],
+              "course": [
+                {
+                  "text": "EE-206 — Electrical Engineering II"
+                }
+              ],
+              "text": [
+                {
+                  "text": "Designed and built low-, mid-, and high-band active filters with a summing amplifier on an Analog Discovery Studio protoboard. Compared MATLAB calculations, LTspice simulations, and measured gain/phase responses across boost, cut, and flat settings; documented a resistor substitution that altered the flat-response level."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "AWARDS & ACKNOWLEDGEMENTS",
+      "content": [
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Community Foundation of Western Massachusetts Scholarship  —  "
+            },
+            {
+              "text": "2025",
+              "date": "2025"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Community Foundation of Western Massachusetts Scholarship  —  Fall "
+            },
+            {
+              "text": "2024",
+              "date": "2024"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Big Y Academic Excellence Scholarship  —  "
+            },
+            {
+              "text": "2024",
+              "date": "2024"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "E. Thomas Sr. Scholarship, HCC Foundation  —  "
+            },
+            {
+              "text": "2024",
+              "date": "2024"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "NSF S-STEM Scholars Scholarship  —  Spring "
+            },
+            {
+              "text": "2024",
+              "date": "2024"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "John S. Sullivan Scholarship, HCC Foundation  —  "
+            },
+            {
+              "text": "2023",
+              "date": "2023"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ORGANIZATIONS & LICENSES",
+      "content": [
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "FCC Amateur Radio — General Class; HCRA Member  —  "
+            },
+            {
+              "text": "March 2025",
+              "date": "2025-03"
+            },
+            {
+              "text": "–Present"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "IEEE — Student Member, Region 1  —  Fall "
+            },
+            {
+              "text": "2023",
+              "date": "2023"
+            },
+            {
+              "text": "–Present"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "FCC Amateur Radio — Technician; MTARA Member  —  "
+            },
+            {
+              "text": "March 2022",
+              "date": "2022-03"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "Phi Theta Kappa Honor Society"
+            }
+          ]
+        },
+        {
+          "kind": "entry",
+          "spans": [
+            {
+              "text": "National Society of Leadership and Success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
